@@ -1,0 +1,8 @@
+date,attempt,what,value,unit,note
+2026-11-28,00-phone-senses,accel x mean still,-1.03,m/s^2,Oppo F19 Pro+ phyphox 421 Hz flat on table; still stretch 50-150 s
+2026-11-28,00-phone-senses,accel y mean still,-0.75,m/s^2,Oppo F19 Pro+ phyphox 421 Hz flat on table; still stretch 50-150 s
+2026-11-28,00-phone-senses,accel z mean still,9.96,m/s^2,Oppo F19 Pro+ phyphox 421 Hz flat on table; still stretch 50-150 s; stepped 9.99 to 9.93 at ~120 s
+2026-11-28,00-phone-senses,accel noise sd still,0.03,m/s^2,Oppo F19 Pro+ phyphox 421 Hz flat on table; largest axis spread in 5 s windows
+2026-11-28,00-phone-senses,gyro-only angle error after 60 s,1.01,deg,Oppo F19 Pro+ phyphox 421 Hz flat still; worst axis y; x 0.02 z 0.22; trapezoid sum of rate
+2026-12-01,01-press-play,seconds until pelvis below half height (default start),>10,s,did not fall; G1 menagerie 79a68d4; mujoco 4.0.1
+2026-12-01,01-press-play,seconds until pelvis below half height (stand keyframe),>10,s,did not fall; G1 menagerie 79a68d4; mujoco 4.0.1

@@ -1,0 +1,11 @@
+import { makeSim, run } from './headless.mjs';
+import { jumpController } from '../src/acts/lib/a67-jump.js';
+const sim = await makeSim();
+const p = JSON.parse(process.argv[2]);
+sim.reset('stand'); sim.controllers.add(jumpController(sim, p));
+const m = sim.m, d = sim.d; const feet = [m.site('left_foot').id, m.site('right_foot').id];
+console.log('foot site z at start', feet.map(f => d.site_xpos[3*f+2].toFixed(3)).join(' '));
+let i = 0;
+run(sim, 3, (s) => { if (i++ % 50 === 0) { const bodies = new Set(); 
+  const cons = d.contact; for (let k=0;k<d.ncon;k++){ const cc = cons.get(k); const g = cc.geom1===0?cc.geom2:cc.geom1; bodies.add(s.bodyNames[m.geom_bodyid[g]].replace('_link','')); cc.delete(); } cons.delete();
+  console.log(s.time.toFixed(2), 'pelvis', s.pelvisHeight().toFixed(2), 'tilt', s.tilt().toFixed(0), 'feet', feet.map(f => d.site_xpos[3*f+2].toFixed(2)).join('/'), 'touching', [...bodies].join(',')); } });

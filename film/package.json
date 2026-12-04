@@ -1,0 +1,21 @@
+{
+  "name": "krux-film",
+  "version": "1.0.0",
+  "description": "The Hero Jump: an interactive film about how a humanoid robot learns to jump. Real physics in the browser.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "type": "module",
+  "private": "true",
+  "dependencies": {
+    "@mujoco/mujoco": "^4.0.1",
+    "onnxruntime-web": "^1.31.1",
+    "roughjs": "^4.6.6",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.0"
+  }
+}

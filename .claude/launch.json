@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "film",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "film", "run", "dev"],
+      "port": 5199
+    },
+    {
+      "name": "film-build",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "film", "run", "preview", "--", "--port", "4173", "--strictPort"],
+      "port": 4173
+    }
+  ]
+}
