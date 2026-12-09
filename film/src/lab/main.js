@@ -350,6 +350,7 @@ async function boot() {
     }
     try {
       await tracker.openCamera(id);
+      Object.assign(blank, { t: 0, count: 0, retried: false, was: false });
       await fillCameraPicker();
       try {
         localStorage.setItem('handlab.camera', tracker.deviceId);
@@ -600,6 +601,41 @@ async function boot() {
     return hands;
   };
 
+  // --- blank-camera watch: DroidCam's virtual camera sends plain green when no video reaches it ---
+  const blank = { t: 0, count: 0, retried: false, shown: false, was: false };
+  const watchBlank = async () => {
+    if (!tracker.ready || tracker.phone) return;
+    const now = performance.now(); // wall time: checks once a second however slow the frames are
+    if (now - blank.t < 1000) return;
+    blank.t = now;
+    const kind = tracker.blankFrame();
+    blank.count = kind ? blank.count + 1 : 0;
+    const isBlank = blank.count >= 2;
+    if (isBlank && !blank.retried) {
+      // first try: ask for 640 x 480, the size DroidCam's free version actually sends
+      blank.retried = true;
+      blank.count = 0;
+      try {
+        await tracker.openCamera(tracker.deviceId, true);
+        if (camLook) (bg.srcObject = video.srcObject), bg.play().catch(() => {});
+      } catch {}
+      return;
+    }
+    if (isBlank && !blank.was) {
+      if (camLook) setCameraLook(false);
+      hud.toast(
+        `<b>${tracker.label || 'This camera'} is sending a plain ${kind === 'green' ? 'green' : 'single-colour'} picture, not video.</b> ` +
+          (/droidcam/i.test(tracker.label) ? 'The DroidCam PC app is not passing the phone video on yet. In the DroidCam PC app choose File, then Exit, open it again, connect, and wait until its own preview shows your room. The lab switches back by itself.' : 'Check that nothing else is using it, or pick another camera.'),
+        12000,
+      );
+    }
+    if (!isBlank && blank.was && !camLook) {
+      setCameraLook(true);
+      hud.toast('<b>Video is coming through.</b> The robot is back in your room.');
+    }
+    blank.was = isBlank;
+  };
+
   // --- main loop --------------------------------------------------------------------------------------
   const timer = new THREE.Timer();
   let fps = 60;
@@ -640,6 +676,7 @@ async function boot() {
     if (snap?.on) $('.snap-meter i').style.width = `${Math.min(100, snap.peak * 400)}%`;
     updateRig(dt);
     updateRoom(dt);
+    watchBlank();
     stage.scene.updateMatrixWorld();
 
     // hover under each hand, or under the mouse when no hand is up

@@ -107,7 +107,7 @@ export class HandTracker {
 
   // Open a camera by id (any video device: a webcam, or a phone shown to the PC as a webcam).
   // Falls back to the default camera if that one is gone.
-  async openCamera(deviceId = null) {
+  async openCamera(deviceId = null, small = false) {
     if (deviceId?.startsWith('phone:')) {
       const [, ip, port] = deviceId.split(':');
       try {
@@ -121,7 +121,9 @@ export class HandTracker {
       }
     }
     this.stopPhone();
-    const size = { width: { ideal: 1280 }, height: { ideal: 720 } };
+    // small: ask for 640 x 480. Some virtual cameras (DroidCam's free version) only really
+    // deliver that size and send a flat green picture when asked for a bigger one.
+    const size = small ? { width: { exact: 640 }, height: { exact: 480 } } : { width: { ideal: 1280 }, height: { ideal: 720 } };
     let stream;
     try {
       stream = await navigator.mediaDevices.getUserMedia({ video: deviceId ? { ...size, deviceId: { exact: deviceId } } : { ...size, facingMode: 'user' }, audio: false });
@@ -133,6 +135,7 @@ export class HandTracker {
     this.video.srcObject = stream;
     await this.video.play();
     this.deviceId = stream.getVideoTracks()[0]?.getSettings().deviceId || deviceId;
+    this.label = stream.getVideoTracks()[0]?.label || '';
     this.lastVideoTime = -1;
     for (const h of this.hands.values()) h.present = false;
     return stream;
@@ -192,6 +195,27 @@ export class HandTracker {
     this.phone.img.src = '';
     this.phone.img.remove();
     this.phone = null;
+  }
+
+  // Is the camera sending a flat, single-colour picture (DroidCam sends plain green when it
+  // has no video from the phone)? Samples a tiny copy of the frame.
+  blankFrame() {
+    const v = this.video;
+    if (v.readyState < 2 || !v.videoWidth) return null;
+    this.probe ||= Object.assign(document.createElement('canvas'), { width: 32, height: 24 });
+    const g = this.probe.getContext('2d', { willReadFrequently: true });
+    g.drawImage(v, 0, 0, 32, 24);
+    const px = g.getImageData(0, 0, 32, 24).data;
+    let r = 0, gr = 0, b = 0, r2 = 0, g2 = 0, b2 = 0;
+    const n = px.length / 4;
+    for (let i = 0; i < px.length; i += 4) {
+      r += px[i]; gr += px[i + 1]; b += px[i + 2];
+      r2 += px[i] ** 2; g2 += px[i + 1] ** 2; b2 += px[i + 2] ** 2;
+    }
+    r /= n; gr /= n; b /= n;
+    const spread = Math.sqrt(Math.max(0, r2 / n - r * r) + Math.max(0, g2 / n - gr * gr) + Math.max(0, b2 / n - b * b));
+    if (spread > 6) return null; // a real room has variety
+    return gr > r + 40 && gr > b + 40 ? 'green' : 'flat';
   }
 
   static async cameras() {
