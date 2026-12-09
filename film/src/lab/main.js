@@ -37,7 +37,7 @@ const LEGENDS = {
 };
 
 async function boot() {
-  const stage = new Stage($('#stage'));
+  const stage = new Stage($('#stage'), { alpha: true });
   stage.controls.enabled = false;
   stage.controls.enableDamping = false;
   const status = $('[data-t="load"]');
@@ -312,21 +312,92 @@ async function boot() {
   const baseEnv = stage.scene.environment;
   const baseEnvIntensity = stage.scene.environmentIntensity;
   const room = { on: false, tex: null, rt: null, t: 0 };
-  tRoom.onclick = () => {
-    room.on = !room.on;
+  const setRoom = (on, quiet = false) => {
+    room.on = on;
     tRoom.classList.toggle('on', room.on);
     if (room.on) {
       room.tex ||= new THREE.VideoTexture(video);
       room.tex.mapping = THREE.EquirectangularReflectionMapping;
       room.tex.colorSpace = THREE.SRGBColorSpace;
       stage.scene.environmentIntensity = 1.0;
-      hud.toast('<b>Mirror my room.</b> The camera picture is wrapped around the scene, so the metal reflects you.');
+      if (!quiet) hud.toast('<b>Room light on.</b> Your camera picture lights the robot and shows in its metal.');
     } else {
       stage.scene.environment = baseEnv;
       stage.scene.environmentIntensity = baseEnvIntensity;
       room.rt?.dispose();
       room.rt = null;
     }
+  };
+  tRoom.onclick = () => setRoom(!room.on);
+
+  // --- camera picker: any video device Chrome can see (a webcam, or a phone app acting as one) ---
+  const pick = $('#cam-pick');
+  const fillCameraPicker = async () => {
+    const cams = await HandTracker.cameras();
+    pick.innerHTML = cams.map((c, i) => `<option value="${c.deviceId}">${(c.label || `Camera ${i + 1}`).replace(/</g, '')}</option>`).join('');
+    pick.value = tracker.deviceId || '';
+    pick.classList.remove('hidden');
+  };
+  pick.onchange = async () => {
+    try {
+      await tracker.openCamera(pick.value);
+      try {
+        localStorage.setItem('handlab.camera', tracker.deviceId);
+      } catch {}
+      if (camLook) bg.srcObject = video.srcObject, bg.play().catch(() => {});
+      room.tex?.dispose();
+      room.tex = null;
+      if (room.on) setRoom(true, true);
+      hud.toast(`<b>Camera:</b> ${pick.selectedOptions[0]?.textContent || 'changed'}`);
+    } catch (e) {
+      hud.toast(`That camera did not open: ${e?.message || e}`);
+    }
+  };
+  navigator.mediaDevices?.addEventListener?.('devicechange', () => tracker.ready && fillCameraPicker());
+
+  // --- camera look: your room is the world ------------------------------------------------------
+  // The 3D canvas becomes see-through, the live webcam fills the screen behind it, the floor
+  // disappears (only the robot's shadow stays), and the camera picture lights the metal.
+  const bg = $('#bgvideo');
+  const coverMap = (mx, my) => {
+    // where a point of the (mirrored) camera picture lands on screen with object-fit: cover
+    const va = (video.videoWidth || 640) / (video.videoHeight || 480);
+    const sa = innerWidth / innerHeight;
+    if (sa > va) {
+      const h = sa / va; // shown height as a multiple of the screen height
+      return { x: mx, y: (my * h - (h - 1) / 2) };
+    }
+    const w = va / sa;
+    return { x: mx * w - (w - 1) / 2, y: my };
+  };
+  let camLook = false;
+  const setCameraLook = (on) => {
+    camLook = on;
+    document.body.classList.toggle('cam-look', on);
+    stage.scene.background = on ? null : new THREE.Color('#f9fafb');
+    stage.scene.fog = on ? null : new THREE.Fog(new THREE.Color('#f9fafb'), 7, 22);
+    stage.floor.visible = !on;
+    stage.pool.visible = !on;
+    shadowCatcher.visible = on;
+    stage.grade.uniforms.uVignette.value = on ? 0 : 0.06;
+    if (on) {
+      bg.srcObject = video.srcObject;
+      bg.play().catch(() => {});
+    }
+    tracker.map = on ? coverMap : null;
+    if (on) goal.radius = Math.min(goal.radius, 2.6); // closer: the robot should feel present in the room
+    setRoom(on, true);
+    $('#t-look').classList.toggle('on', on);
+  };
+  const shadowCatcher = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), new THREE.ShadowMaterial({ opacity: 0.28 }));
+  shadowCatcher.rotation.x = -Math.PI / 2;
+  shadowCatcher.position.y = 0.001;
+  shadowCatcher.receiveShadow = true;
+  shadowCatcher.visible = false;
+  stage.scene.add(shadowCatcher);
+  $('#t-look').onclick = () => {
+    setCameraLook(!camLook);
+    hud.toast(camLook ? '<b>Your room.</b> The robot stands in your camera picture.' : '<b>Studio.</b> The plain lab stage.');
   };
   const updateRoom = (dt) => {
     if (!room.on || video.readyState < 2) return;
@@ -581,7 +652,11 @@ async function boot() {
     hud.lightLegend(active);
 
     const leader = selected != null ? toScreen(exploder.drawnPoint(selected)) : null;
-    hud.draw({ cursors, leader: leader && { from: leader }, arms, t: now / 1000 });
+    const skeletons = camLook ? hands.map((h) => h.pts.map((p) => {
+      const c = coverMap(1 - p.x, p.y);
+      return [c.x * innerWidth, c.y * innerHeight];
+    })) : null;
+    hud.draw({ cursors, leader: leader && { from: leader }, arms, skeletons, t: now / 1000 });
     hud.updateCard();
     if (tracker.ready) {
       hud.drawCam(hands, video);
@@ -623,6 +698,7 @@ async function boot() {
   };
   requestAnimationFrame(loop);
   window.lab = {
+    setCameraLook,
     Hand, sim, stage, robot, exploder, inside, scan, hud, tracker, sound, plan, select, setMode, toggleExplode, wave, crouch, tall, push, reset, rig, goal,
     get mode() {
       return mode;
@@ -647,9 +723,16 @@ async function boot() {
   goCam.onclick = async () => {
     goCam.disabled = goMouse.disabled = true;
     try {
-      await tracker.start((msg) => (status.textContent = msg));
+      let saved = null;
+      try {
+        saved = localStorage.getItem('handlab.camera');
+      } catch {}
+      await tracker.start((msg) => (status.textContent = msg), saved);
+      await fillCameraPicker();
       $('#cam').classList.remove('hidden');
       $('#t-room').classList.remove('hidden');
+      $('#t-look').classList.remove('hidden');
+      setCameraLook(true);
       begin('hand');
       hud.toast(`<b>Hand tracking on</b> (${tracker.delegate}). Raise a hand. Pinch a button to press it.`, 3600);
     } catch (e) {

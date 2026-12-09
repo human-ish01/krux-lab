@@ -18,6 +18,12 @@ hand at 1.23 m (shoulder 1.08 m), a crouch lowers the pelvis to 0.71 m, a 60 N p
 Not yet tried with a real webcam or microphone: pinch feel, the open-hand swipe push, finger-snap detection and
 "Mirror my room".
 
+**Camera look (default with a camera):** the 3D canvas is see-through and the live webcam fills the screen behind it,
+so the robot stands in your real room. Panels turn to frosted glass, the floor is hidden (only the robot's shadow stays),
+the camera picture lights the robot and shows in its metal, and the hand cursor and a 21-point hand skeleton sit on
+your real hand. "My room" switches back to the plain studio. A camera picker lists every video device Chrome can see,
+including a phone running a phone-as-webcam app, and remembers the choice in this browser.
+
 ## Rules (same honesty rules as the film)
 
 - Physics is always on. The robot on screen is the simulated one. Moving it means sending targets to its

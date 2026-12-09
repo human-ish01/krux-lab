@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="/src/lab/lab.css" />
   </head>
   <body>
+    <video id="bgvideo" playsinline muted></video>
     <div id="stage"></div>
     <div id="flash"></div>
     <canvas id="hud"></canvas>
@@ -37,7 +38,9 @@
     </div>
 
     <div id="toggles">
-      <button id="t-room" class="btn-ghost hidden" title="Use your camera picture as the room the metal reflects"><span class="dot"></span>Mirror my room</button>
+      <select id="cam-pick" class="pick hidden" title="Which camera to use"></select>
+      <button id="t-look" class="btn-ghost hidden" title="Show your camera picture as the world"><span class="dot"></span>My room</button>
+      <button id="t-room" class="btn-ghost hidden" title="Your camera picture lights the robot and shows in its metal"><span class="dot"></span>Room light</button>
       <button id="t-snap" class="btn-ghost" title="Listen for a finger snap"><span class="dot"></span>Snap</button>
       <button id="t-sound" class="btn-ghost on" title="Sound (M)"><span class="dot"></span>Sound</button>
     </div>

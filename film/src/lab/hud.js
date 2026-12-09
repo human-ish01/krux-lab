@@ -198,7 +198,7 @@ export class Hud {
   }
 
   // --- hand cursors and leader line, drawn every frame ------------------------------------
-  draw({ cursors, leader, arms, t }) {
+  draw({ cursors, leader, arms, skeletons, t }) {
     const g = this.g;
     const r = this.dpr;
     g.clearRect(0, 0, this.canvas.width, this.canvas.height);
@@ -227,9 +227,32 @@ export class Hud {
       g.arc(px, py, 9 + Math.sin(t * 4) * 2, 0, Math.PI * 2);
       g.stroke();
     }
+    if (skeletons) this.drawSkeletons(skeletons);
     if (arms) this.drawArms(arms);
     for (const c of cursors) this.drawCursor(c, t);
     g.restore();
+  }
+
+  // Over the live camera: the 21 tracked points drawn on your real hand.
+  drawSkeletons(skeletons) {
+    const g = this.g;
+    for (const P of skeletons) {
+      g.lineWidth = 2;
+      g.strokeStyle = `rgba(${TEAL},0.85)`;
+      g.beginPath();
+      for (const { start, end } of CONNECTIONS) {
+        g.moveTo(P[start][0], P[start][1]);
+        g.lineTo(P[end][0], P[end][1]);
+      }
+      g.stroke();
+      for (let i = 0; i < 21; i++) {
+        const tip = [4, 8, 12, 16, 20].includes(i);
+        g.fillStyle = tip ? `rgb(${TEAL})` : 'rgba(255,255,255,0.95)';
+        g.beginPath();
+        g.arc(P[i][0], P[i][1], tip ? 4 : 2.5, 0, Math.PI * 2);
+        g.fill();
+      }
+    }
   }
 
   // In drive mode: a thin line from each hand to the robot shoulder it moves.

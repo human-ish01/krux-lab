@@ -47,9 +47,10 @@ const ease = {
 };
 
 export class Stage {
-  constructor(container) {
+  // alpha: let the page behind the canvas show through where there is no background (used by the Hand Lab).
+  constructor(container, { alpha = false } = {}) {
     this.container = container;
-    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', alpha });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(container.clientWidth, container.clientHeight);
     renderer.shadowMap.enabled = true;

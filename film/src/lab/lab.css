@@ -166,3 +166,24 @@ button { font: inherit; color: inherit; }
   .gate-inner .display { font-size: 36px; }
   .gate-card { flex-direction: column; align-items: stretch; }
 }
+
+/* ---------- camera look: the live webcam is the world, panels are glass ---------- */
+#bgvideo { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); z-index: 0; display: none; }
+#stage { z-index: 1; }
+body.cam-look { background: #0b0c0e; }
+body.cam-look #bgvideo { display: block; }
+body.cam-look #cam { display: none !important; }
+body.cam-look .card, body.cam-look #card, body.cam-look .seg, body.cam-look .chips button, body.cam-look #actions, body.cam-look .btn-ghost, body.cam-look #legend .chip {
+  background: rgba(255, 255, 255, 0.58);
+  border-color: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+body.cam-look .seg button.on { background: var(--ink); }
+body.cam-look .chips button.on { background: rgba(13, 148, 136, 0.18); border-color: rgba(13, 148, 136, 0.5); }
+body.cam-look #legend .chip.on { background: var(--accent); border-color: var(--accent); }
+body.cam-look #brand { background: rgba(255, 255, 255, 0.58); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); padding: 8px 12px; border-radius: 10px; margin: -6px 0 0 -6px; }
+body.cam-look #card .calc { background: rgba(255, 255, 255, 0.5); }
+.pick { font: 500 12.5px var(--sans); color: var(--ink-2); background: rgba(255, 255, 255, 0.7); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; max-width: 220px; cursor: pointer; }
+body.cam-look .pick { background: rgba(255, 255, 255, 0.58); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }

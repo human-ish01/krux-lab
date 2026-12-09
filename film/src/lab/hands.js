@@ -50,7 +50,8 @@ export class Hand {
     this.open = false;
     this.cursor = { x: 0.5, y: 0.5 }; // screen fraction, already mirrored
   }
-  update(raw, dt, aspect) {
+  // map(mx, my): screen position for a mirrored camera point; default stretches the middle of the picture
+  update(raw, dt, aspect, map = null) {
     for (let i = 0; i < 21; i++) {
       const p = this.pts[i];
       p.x = this.filters[3 * i].filter(raw[i].x, dt);
@@ -73,8 +74,14 @@ export class Hand {
     // camera picture covers the whole screen so you never reach the edge.
     const mx = 1 - (P[2].x + P[5].x) / 2;
     const my = (P[2].y + P[5].y) / 2;
-    this.cursor.x = Math.min(1, Math.max(0, (mx - 0.15) / 0.7));
-    this.cursor.y = Math.min(1, Math.max(0, (my - 0.12) / 0.66));
+    if (map) {
+      const c = map(mx, my);
+      this.cursor.x = Math.min(1, Math.max(0, c.x));
+      this.cursor.y = Math.min(1, Math.max(0, c.y));
+    } else {
+      this.cursor.x = Math.min(1, Math.max(0, (mx - 0.15) / 0.7));
+      this.cursor.y = Math.min(1, Math.max(0, (my - 0.12) / 0.66));
+    }
   }
 }
 
@@ -87,16 +94,40 @@ export class HandTracker {
     this.lastT = 0;
     this.ready = false;
     this.ms = 0; // last detection cost
+    this.map = null; // see Hand.update
   }
 
-  async start(onStatus = () => {}) {
+  async start(onStatus = () => {}, deviceId = null) {
     onStatus('Asking for the camera…');
-    const stream = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480, facingMode: 'user' }, audio: false });
-    this.video.srcObject = stream;
-    await this.video.play();
+    await this.openCamera(deviceId);
     onStatus('Loading the hand model…');
     await this.loadModel();
     this.ready = true;
+  }
+
+  // Open a camera by id (any video device: a webcam, or a phone shown to the PC as a webcam).
+  // Falls back to the default camera if that one is gone.
+  async openCamera(deviceId = null) {
+    const size = { width: { ideal: 1280 }, height: { ideal: 720 } };
+    let stream;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ video: deviceId ? { ...size, deviceId: { exact: deviceId } } : { ...size, facingMode: 'user' }, audio: false });
+    } catch (e) {
+      if (!deviceId) throw e;
+      stream = await navigator.mediaDevices.getUserMedia({ video: { ...size, facingMode: 'user' }, audio: false });
+    }
+    this.video.srcObject?.getTracks().forEach((t) => t.stop());
+    this.video.srcObject = stream;
+    await this.video.play();
+    this.deviceId = stream.getVideoTracks()[0]?.getSettings().deviceId || deviceId;
+    this.lastVideoTime = -1;
+    for (const h of this.hands.values()) h.present = false;
+    return stream;
+  }
+
+  static async cameras() {
+    const all = await navigator.mediaDevices.enumerateDevices();
+    return all.filter((d) => d.kind === 'videoinput');
   }
 
   async loadModel() {
@@ -139,7 +170,7 @@ export class HandTracker {
       let h = this.hands.get(label);
       if (!h) this.hands.set(label, (h = new Hand(label)));
       if (!h.present) h.filters.forEach((f) => (f.x = null)); // re-entering: no smoothing from stale points
-      h.update(lm, dt, aspect);
+      h.update(lm, dt, aspect, this.map);
       h.present = true;
       h.seen = now;
     });
