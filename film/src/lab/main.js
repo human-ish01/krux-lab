@@ -358,7 +358,8 @@ async function boot() {
       room.tex?.dispose();
       room.tex = null;
       if (room.on) setRoom(true, true);
-      hud.toast(`<b>Camera:</b> ${pick.selectedOptions[0]?.textContent || 'changed'}`);
+      hud.toast(tracker.lastError ? `${tracker.lastError} Using ${pick.selectedOptions[0]?.textContent || 'the PC camera'} for now.` : `<b>Camera:</b> ${pick.selectedOptions[0]?.textContent || 'changed'}`, tracker.lastError ? 7000 : 2600);
+      tracker.lastError = null;
     } catch (e) {
       hud.toast(`That camera did not open: ${e?.message || e}`);
     }
@@ -769,7 +770,10 @@ async function boot() {
       $('#t-look').classList.remove('hidden');
       setCameraLook(true);
       begin('hand');
-      hud.toast(`<b>Hand tracking on</b> (${tracker.delegate}). Raise a hand. Pinch a button to press it.`, 3600);
+      if (tracker.lastError) {
+        hud.toast(`${tracker.lastError} Using a camera on this PC for now.`, 8000);
+        tracker.lastError = null;
+      } else hud.toast(`<b>Hand tracking on</b> (${tracker.delegate}). Raise a hand. Pinch a button to press it.`, 3600);
     } catch (e) {
       console.error(e);
       status.textContent = `Camera or hand model failed: ${e?.message || e}. The mouse still works.`;

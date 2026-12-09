@@ -18,6 +18,17 @@ function phoneCam() {
       return res.end('Only a phone on your own network (10.x, 172.16-31.x, 192.168.x) is allowed.');
     }
     const up = http.get({ host: ip, port, path, timeout: 5000 }, (r) => {
+      // DroidCam answers with a small web page instead of video when another program
+      // (such as its own PC app) is already using the phone's camera.
+      if (/text\/html/.test(r.headers['content-type'] || '')) {
+        let body = '';
+        r.on('data', (c) => (body += c));
+        r.on('end', () => {
+          res.statusCode = 409;
+          res.end(/busy/i.test(body) ? 'BUSY' : 'NOT_VIDEO');
+        });
+        return;
+      }
       res.writeHead(r.statusCode || 502, { 'content-type': r.headers['content-type'] || 'application/octet-stream', 'cache-control': 'no-store' });
       r.pipe(res);
       req.on('close', () => up.destroy());

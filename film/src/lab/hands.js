@@ -110,7 +110,15 @@ export class HandTracker {
   async openCamera(deviceId = null) {
     if (deviceId?.startsWith('phone:')) {
       const [, ip, port] = deviceId.split(':');
-      return this.openPhone(ip, port);
+      try {
+        return await this.openPhone(ip, port);
+      } catch (e) {
+        // The phone failed: use a camera on the PC instead, if there is one.
+        const cams = await HandTracker.cameras().catch(() => []);
+        if (!cams.length) throw e;
+        this.lastError = e.message;
+        deviceId = null;
+      }
     }
     this.stopPhone();
     const size = { width: { ideal: 1280 }, height: { ideal: 720 } };
@@ -134,10 +142,21 @@ export class HandTracker {
   // the dev server (see vite.config.js) and turned into a normal video stream for the page.
   async openPhone(ip, port = 4747) {
     this.stopPhone();
+    // Ask once, briefly, to read the phone's answer: a busy page instead of video gets a clear message.
+    const url = `${import.meta.env.BASE_URL}phonecam?ip=${encodeURIComponent(ip)}&port=${encodeURIComponent(port)}`;
+    const ctl = new AbortController();
+    const probe = await fetch(`${url}&t=${Date.now()}`, { signal: ctl.signal }).catch((e) => ({ ok: false, status: 0, text: async () => e.message }));
+    if (!probe.ok) {
+      const why = await probe.text();
+      if (why === 'BUSY') throw new Error('The phone app is busy: another program, probably the DroidCam PC app, is already using it. Pick "DroidCam Video" in the camera menu instead, or close the DroidCam PC app and try again.');
+      if (why === 'NOT_VIDEO') throw new Error(`The phone at ${ip}:${port} answered, but not with video. Is the camera app open on the phone?`);
+      throw new Error(why || `No answer from the phone at ${ip}:${port}.`);
+    }
+    ctl.abort();
     const img = document.createElement('img');
     img.style.cssText = 'position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none';
     document.body.appendChild(img);
-    img.src = `${import.meta.env.BASE_URL}phonecam?ip=${encodeURIComponent(ip)}&port=${encodeURIComponent(port)}&t=${Date.now()}`;
+    img.src = `${url}&t=${Date.now()}`;
     const t0 = performance.now();
     while (!img.naturalWidth) {
       if (performance.now() - t0 > 7000) {
