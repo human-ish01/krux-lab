@@ -1,0 +1,118 @@
+/* Hand Lab: a dark instrument room. One accent (cyan-teal) for "live", amber for "working hard",
+   red only for "over the limit". */
+:root {
+  --bg: #04060a;
+  --ink: #e8eef3;
+  --muted: #8a96a3;
+  --faint: #56616d;
+  --line: rgba(140, 220, 230, 0.14);
+  --glass: rgba(10, 16, 22, 0.62);
+  --accent: #3ee6d5;
+  --accent-dim: rgba(62, 230, 213, 0.18);
+  --amber: #ffb547;
+  --danger: #ff4d5e;
+  --mono: 'Geist Mono', ui-monospace, monospace;
+  --sans: 'Geist', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font-family: var(--sans); overflow: hidden; }
+#stage { position: fixed; inset: 0; }
+#stage canvas { display: block; }
+#hud { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
+.hidden { display: none !important; }
+.pixel { font-family: 'Geist Pixel', var(--mono); }
+
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  backdrop-filter: blur(14px) saturate(1.3);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4), 0 20px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+#brand { position: fixed; top: 20px; left: 24px; z-index: 6; pointer-events: none; }
+#brand .mark { font-family: var(--mono); font-weight: 500; letter-spacing: 0.24em; font-size: 13px; color: var(--ink); }
+#brand .mark span { color: var(--accent); margin: 0 6px; }
+#brand .sub { font-family: var(--mono); font-size: 10.5px; color: var(--muted); letter-spacing: 0.12em; margin-top: 6px; text-transform: uppercase; }
+
+#telemetry { position: fixed; top: 74px; left: 24px; width: 220px; padding: 12px 14px; z-index: 6; font-family: var(--mono); font-size: 11px; }
+#telemetry .row { display: flex; justify-content: space-between; padding: 3px 0; color: var(--muted); }
+#telemetry .row b { color: var(--ink); font-weight: 500; }
+#telemetry .row b.bad { color: var(--danger); }
+#telemetry .bar { height: 3px; background: rgba(255, 255, 255, 0.06); border-radius: 2px; margin: 3px 0 6px; overflow: hidden; }
+#telemetry .bar i { display: block; height: 100%; width: 0; background: var(--accent); box-shadow: 0 0 8px var(--accent); transition: width 0.15s; }
+
+#cam { position: fixed; left: 24px; bottom: 74px; width: 240px; aspect-ratio: 4 / 3; overflow: hidden; z-index: 6; padding: 0; }
+#cam video, #cam canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+#cam video { opacity: 0.38; filter: grayscale(1) contrast(1.2) brightness(0.9); }
+.cam-tag { position: absolute; left: 10px; top: 8px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.cam-tag i { width: 6px; height: 6px; border-radius: 50%; background: var(--faint); }
+.cam-tag.live i { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+.cam-tag.live { color: var(--ink); }
+
+#card {
+  position: fixed; top: 74px; right: 24px; width: 340px; max-height: calc(100vh - 160px); overflow: auto;
+  padding: 18px 20px 16px; z-index: 6; animation: cardIn 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes cardIn { from { opacity: 0; transform: translateX(18px) scale(0.98); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+#card .kind { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+#card h2 { font-size: 22px; font-weight: 600; margin: 6px 0 10px; letter-spacing: -0.01em; }
+#card p { font-size: 13.5px; line-height: 1.55; color: #c4ccd4; margin: 0 0 10px; }
+#card p b { color: var(--ink); font-weight: 600; }
+#card .sec { font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); margin: 14px 0 6px; border-top: 1px solid var(--line); padding-top: 12px; }
+#card .grid { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; font-family: var(--mono); font-size: 11.5px; }
+#card .grid .k { color: var(--muted); }
+#card .grid .v { color: var(--ink); text-align: right; }
+#card .meter { margin: 8px 0 2px; }
+#card .meter .lbl { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10.5px; color: var(--muted); margin-bottom: 4px; }
+#card .meter .track { position: relative; height: 6px; background: rgba(255, 255, 255, 0.06); border-radius: 3px; overflow: hidden; }
+#card .meter .fill { position: absolute; top: 0; bottom: 0; left: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+#card .meter .fill.hot { background: var(--amber); box-shadow: 0 0 10px var(--amber); }
+#card .meter .fill.bad { background: var(--danger); box-shadow: 0 0 10px var(--danger); }
+#card .meter .mid { position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: rgba(255, 255, 255, 0.25); }
+#card canvas.spark { width: 100%; height: 54px; display: block; margin-top: 8px; }
+#card .note { font-size: 11px; color: var(--faint); margin-top: 10px; }
+#card .x { position: absolute; top: 12px; right: 12px; background: none; border: 0; color: var(--muted); font-size: 14px; cursor: pointer; }
+
+#legend { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; gap: 8px; z-index: 6; pointer-events: none; }
+#legend .chip {
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.06em; color: var(--muted);
+  padding: 7px 11px; border-radius: 999px; background: rgba(10, 16, 22, 0.55); border: 1px solid var(--line);
+  transition: all 0.2s; white-space: nowrap;
+}
+#legend .chip b { color: var(--ink); font-weight: 500; margin-right: 6px; }
+#legend .chip.on { color: var(--bg); background: var(--accent); border-color: var(--accent); box-shadow: 0 0 18px var(--accent-dim), 0 0 30px rgba(62, 230, 213, 0.35); }
+#legend .chip.on b { color: var(--bg); }
+
+#toast {
+  position: fixed; left: 50%; bottom: 66px; transform: translate(-50%, 10px); max-width: min(560px, calc(100vw - 32px)); text-align: center; z-index: 7; opacity: 0; transition: all 0.35s;
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; line-height: 1.5; padding: 9px 16px; border-radius: 14px;
+  background: rgba(10, 16, 22, 0.75); border: 1px solid var(--line); color: var(--ink); pointer-events: none;
+}
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+#gate { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; background: radial-gradient(ellipse at 50% 60%, rgba(4, 6, 10, 0.55), rgba(4, 6, 10, 0.94)); transition: opacity 0.8s; }
+#gate.gone { opacity: 0; pointer-events: none; }
+.gate-inner { max-width: 560px; padding: 24px; }
+.gate-inner .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); }
+.gate-inner h1 { font-size: 48px; line-height: 1.04; letter-spacing: -0.03em; margin: 14px 0 16px; font-weight: 600; }
+.gate-inner h1 .pixel { color: var(--accent); text-shadow: 0 0 24px rgba(62, 230, 213, 0.45); }
+.gate-inner p { color: #b4bec8; font-size: 15px; line-height: 1.6; }
+.gate-inner .fine { font-size: 12px; color: var(--faint); }
+.gate-status { font-family: var(--mono); font-size: 12px; color: var(--muted); margin: 18px 0 14px; }
+.gate-btns { display: flex; gap: 10px; }
+button { font-family: var(--sans); }
+.btn-primary, .btn-ghost { font-size: 14px; font-weight: 600; padding: 12px 20px; border-radius: 10px; cursor: pointer; transition: all 0.2s; }
+.btn-primary { background: var(--accent); color: #03110f; border: 0; box-shadow: 0 0 24px rgba(62, 230, 213, 0.35); }
+.btn-primary:hover:not(:disabled) { box-shadow: 0 0 36px rgba(62, 230, 213, 0.6); }
+.btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.btn-ghost:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: 0.4; cursor: default; }
+
+@media (max-width: 760px) {
+  #telemetry, #cam { display: none; }
+  #card { left: 12px; right: 12px; width: auto; top: auto; bottom: 70px; max-height: 45vh; }
+  #legend { flex-wrap: wrap; justify-content: center; width: calc(100% - 24px); }
+  .gate-inner h1 { font-size: 34px; }
+}

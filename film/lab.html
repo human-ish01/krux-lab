@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hand Lab</title>
+    <meta name="description" content="Open a simulated humanoid robot with your hands. Real physics in the browser." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Geist+Pixel&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/lab/lab.css" />
+  </head>
+  <body>
+    <div id="stage"></div>
+    <canvas id="hud"></canvas>
+
+    <header id="brand">
+      <div class="mark">KRUX<span>/</span>HAND LAB</div>
+      <div class="sub">Unitree G1 · MuJoCo · live physics</div>
+    </header>
+
+    <section id="telemetry" class="glass">
+      <div class="row"><span>State</span><b data-t="state">—</b></div>
+      <div class="row"><span>Pelvis height</span><b data-t="height">—</b></div>
+      <div class="row"><span>Sim time</span><b data-t="time">—</b></div>
+      <div class="row"><span>Motor effort</span><b data-t="effort">—</b></div>
+      <div class="bar"><i data-t="effortbar"></i></div>
+      <div class="row"><span>Frame rate</span><b data-t="fps">—</b></div>
+    </section>
+
+    <section id="cam" class="glass hidden">
+      <video id="video" playsinline muted></video>
+      <canvas id="camdraw"></canvas>
+      <div class="cam-tag"><i></i><span data-t="hands">No hands</span></div>
+    </section>
+
+    <aside id="card" class="glass hidden"></aside>
+
+    <footer id="legend"></footer>
+    <div id="toast"></div>
+
+    <div id="gate">
+      <div class="gate-inner">
+        <div class="eyebrow">Krux · Hand Lab</div>
+        <h1>Open the robot<br /><span class="pixel">with your hands.</span></h1>
+        <p>Your webcam watches one or two hands. Pinch to pick a part, pinch and drag to turn the robot, pinch with both hands to zoom, make a fist to pull it apart. The robot is a real physics simulation: it stands because its motors hold it up.</p>
+        <div class="gate-status" data-t="load">Loading the physics engine…</div>
+        <div class="gate-btns">
+          <button id="go-cam" class="btn-primary" disabled>Use my camera</button>
+          <button id="go-mouse" class="btn-ghost" disabled>Mouse only</button>
+        </div>
+        <p class="fine">The camera picture stays in this browser. Nothing is uploaded. The hand model file is fetched once from Google's MediaPipe server.</p>
+      </div>
+    </div>
+
+    <script type="module" src="/src/lab/main.js"></script>
+  </body>
+</html>

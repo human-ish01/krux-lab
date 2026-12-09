@@ -1,0 +1,153 @@
+// Webcam hand tracking with MediaPipe Hand Landmarker (@mediapipe/tasks-vision 1.3.0).
+// It finds 21 points on each hand. We smooth them, then turn distances between
+// points into simple, stable signals: where the cursor is, how closed the pinch
+// is, whether the hand is a fist or an open palm.
+//
+// Landmark numbers (MediaPipe): 0 wrist, 4 thumb tip, 5 index knuckle, 8 index tip,
+// 9 middle knuckle, 12 middle tip, 16 ring tip, 20 little-finger tip.
+
+import { HandLandmarker } from '@mediapipe/tasks-vision';
+import wasmLoaderPath from '@mediapipe/tasks-vision/vision_wasm_internal.js?url';
+import wasmBinaryPath from '@mediapipe/tasks-vision/vision_wasm_internal.wasm?url';
+
+const MODEL_URL = 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
+export const CONNECTIONS = HandLandmarker.HAND_CONNECTIONS;
+
+// One Euro filter: smooths hard when the hand is still (kills shake), smooths
+// little when it moves fast (kills lag). Casiez, Roussel and Vogel, CHI 2012.
+class OneEuro {
+  constructor(minCutoff = 1.4, beta = 0.02, dCutoff = 1.0) {
+    Object.assign(this, { minCutoff, beta, dCutoff, x: null, dx: 0 });
+  }
+  static alpha(cutoff, dt) {
+    const tau = 1 / (2 * Math.PI * cutoff);
+    return 1 / (1 + tau / dt);
+  }
+  filter(v, dt) {
+    if (this.x === null) return (this.x = v);
+    const dxRaw = (v - this.x) / dt;
+    this.dx += OneEuro.alpha(this.dCutoff, dt) * (dxRaw - this.dx);
+    const cutoff = this.minCutoff + this.beta * Math.abs(this.dx);
+    this.x += OneEuro.alpha(cutoff, dt) * (v - this.x);
+    return this.x;
+  }
+}
+
+const dist = (a, b, aspect) => Math.hypot((a.x - b.x) * aspect, a.y - b.y);
+
+// One tracked hand: smoothed points plus the signals built from them.
+export class Hand {
+  constructor(label) {
+    this.label = label;
+    this.filters = Array.from({ length: 63 }, () => new OneEuro());
+    this.pts = Array.from({ length: 21 }, () => ({ x: 0, y: 0, z: 0 }));
+    this.seen = 0; // time last seen
+    this.present = false;
+    this.pinch = 1; // thumb-index gap divided by hand size (small = pinched)
+    this.pinching = false;
+    this.curl = 2; // fingertip-to-wrist distance / hand size, averaged over 4 fingers
+    this.fist = false;
+    this.open = false;
+    this.cursor = { x: 0.5, y: 0.5 }; // screen fraction, already mirrored
+  }
+  update(raw, dt, aspect) {
+    for (let i = 0; i < 21; i++) {
+      const p = this.pts[i];
+      p.x = this.filters[3 * i].filter(raw[i].x, dt);
+      p.y = this.filters[3 * i + 1].filter(raw[i].y, dt);
+      p.z = this.filters[3 * i + 2].filter(raw[i].z, dt);
+    }
+    const P = this.pts;
+    const size = Math.max(1e-3, dist(P[0], P[9], aspect));
+    this.pinch = dist(P[4], P[8], aspect) / size;
+    // Two thresholds so the pinch does not flicker at the edge.
+    if (!this.pinching && this.pinch < 0.32) this.pinching = true;
+    else if (this.pinching && this.pinch > 0.46) this.pinching = false;
+    this.curl = [8, 12, 16, 20].reduce((s, i) => s + dist(P[i], P[0], aspect), 0) / 4 / size;
+    if (!this.fist && this.curl < 1.12 && !this.pinching) this.fist = true;
+    else if (this.fist && this.curl > 1.35) this.fist = false;
+    this.open = this.curl > 1.75 && this.pinch > 0.6;
+    // Cursor: the base of the thumb and index finger (points 2 and 5). The
+    // fingertips move when a pinch closes; their base barely does, so the ring
+    // stays on the part you aimed at. Mirrored, and the middle 70% of the
+    // camera picture covers the whole screen so you never reach the edge.
+    const mx = 1 - (P[2].x + P[5].x) / 2;
+    const my = (P[2].y + P[5].y) / 2;
+    this.cursor.x = Math.min(1, Math.max(0, (mx - 0.15) / 0.7));
+    this.cursor.y = Math.min(1, Math.max(0, (my - 0.12) / 0.66));
+  }
+}
+
+export class HandTracker {
+  constructor(video) {
+    this.video = video;
+    this.landmarker = null;
+    this.hands = new Map(); // 'Left' | 'Right' -> Hand
+    this.lastVideoTime = -1;
+    this.lastT = 0;
+    this.ready = false;
+    this.ms = 0; // last detection cost
+  }
+
+  async start(onStatus = () => {}) {
+    onStatus('Asking for the camera…');
+    const stream = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480, facingMode: 'user' }, audio: false });
+    this.video.srcObject = stream;
+    await this.video.play();
+    onStatus('Loading the hand model…');
+    await this.loadModel();
+    this.ready = true;
+  }
+
+  async loadModel() {
+    if (this.landmarker) return;
+    const opts = (delegate) => ({
+      baseOptions: { modelAssetPath: MODEL_URL, delegate },
+      runningMode: 'VIDEO',
+      numHands: 2,
+      minHandDetectionConfidence: 0.6,
+      minHandPresenceConfidence: 0.5,
+      minTrackingConfidence: 0.5,
+    });
+    const fileset = { wasmLoaderPath, wasmBinaryPath };
+    try {
+      this.landmarker = await HandLandmarker.createFromOptions(fileset, opts('GPU'));
+      this.delegate = 'GPU';
+    } catch (e) {
+      console.warn('GPU hand tracking failed, using CPU', e);
+      this.landmarker = await HandLandmarker.createFromOptions(fileset, opts('CPU'));
+      this.delegate = 'CPU';
+    }
+  }
+
+  // Call every frame. Runs the model only when the camera has a new picture.
+  update(now) {
+    if (!this.ready || this.video.readyState < 2) return false;
+    if (this.video.currentTime === this.lastVideoTime) return false;
+    this.lastVideoTime = this.video.currentTime;
+    const dt = this.lastT ? Math.max(1 / 120, (now - this.lastT) / 1000) : 1 / 30;
+    this.lastT = now;
+    const t0 = performance.now();
+    const res = this.landmarker.detectForVideo(this.video, now);
+    this.ms = performance.now() - t0;
+    const aspect = this.video.videoWidth / Math.max(1, this.video.videoHeight);
+    const seenNow = new Set();
+    (res.landmarks || []).forEach((lm, i) => {
+      const label = res.handedness?.[i]?.[0]?.categoryName || res.handednesses?.[i]?.[0]?.categoryName || `h${i}`;
+      if (seenNow.has(label)) return; // two hands given the same label: keep the first
+      seenNow.add(label);
+      let h = this.hands.get(label);
+      if (!h) this.hands.set(label, (h = new Hand(label)));
+      if (!h.present) h.filters.forEach((f) => (f.x = null)); // re-entering: no smoothing from stale points
+      h.update(lm, dt, aspect);
+      h.present = true;
+      h.seen = now;
+    });
+    for (const h of this.hands.values()) if (!seenNow.has(h.label) && now - h.seen > 150) h.present = false;
+    return true;
+  }
+
+  present() {
+    return [...this.hands.values()].filter((h) => h.present);
+  }
+}

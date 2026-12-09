@@ -22,6 +22,8 @@ npm run dev --prefix film
 
 Open http://localhost:5199. Development shortcut: `http://localhost:5199/index.html#act=4` opens Act IV directly.
 
+The **Hand Lab** (open the robot with your webcam and hands) is a separate page on the same server: http://localhost:5199/lab.html. Plan and gestures: [HANDLAB.md](HANDLAB.md).
+
 ## Build and host
 
 ```powershell

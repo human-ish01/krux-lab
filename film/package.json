@@ -10,6 +10,7 @@
   "type": "module",
   "private": "true",
   "dependencies": {
+    "@mediapipe/tasks-vision": "1.3.0",
     "@mujoco/mujoco": "^4.0.1",
     "onnxruntime-web": "^1.31.1",
     "roughjs": "^4.6.6",
