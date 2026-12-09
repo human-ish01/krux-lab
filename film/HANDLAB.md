@@ -8,6 +8,16 @@ It lives next to the film, not inside it: `film/lab.html`, opened at http://loca
 It reuses the film's physics (`src/sim/sim.js`), the robot meshes (`src/render/robot.js`) and the part notes
 (`src/content/parts.js`). The film itself is not touched.
 
+## Status (2026-12-09)
+
+All four phases are built. The look is the film's own (light canvas, white cards, teal, Geist fonts), and the
+3D stage is the film's `Stage` class. Modes: Explore, Inside, Drive, Scan (keys 1 to 4, or pinch the buttons).
+Checked in the simulation: an arm raised by hand lifts the robot's hand to 1.41 m without a fall, the wave keeps the
+hand at 1.23 m (shoulder 1.08 m), a crouch lowers the pelvis to 0.71 m, a 60 N push for 0.1 s is survived and a
+120 N push knocks it over, and the card's spring-and-slowing rule gives the same torque the simulator measures.
+Not yet tried with a real webcam or microphone: pinch feel, the open-hand swipe push, finger-snap detection and
+"Mirror my room".
+
 ## Rules (same honesty rules as the film)
 
 - Physics is always on. The robot on screen is the simulated one. Moving it means sending targets to its
@@ -31,8 +41,11 @@ moment so a passing hand does not trigger it.
 | Pinch and drag | Turns the robot around (orbits the camera). |
 | Pinch with both hands, pull apart or push together | Zoom in or out. |
 | Make a fist and hold | Pull the robot apart (exploded view). Fist again puts it back together. |
-| Open palm held still (later) | Back / cancel. |
-| Finger snap heard by the microphone (later) | Trigger an action, for example "jump" or "wave". |
+| Open palm held still | After a fall: put the robot back on its feet (a reset by the simulator, not a skill). |
+| Finger snap heard by the microphone | Pull apart / put back; in Drive, wave. |
+| In Drive: hand height and spread | That side's shoulder (mirror: your right hand moves its left arm); pinch or fist bends the elbow. |
+| In Drive: fast open-hand swipe | Push the torso, 40 to 150 N for 0.1 s. |
+| Pinch over any on-screen button | Press it. |
 
 Mouse works too, so the page is usable without a camera: drag to turn, wheel to zoom, click to pick, E to explode.
 
@@ -63,11 +76,12 @@ Mouse works too, so the page is usable without a camera: drag to turn, wheel to 
 
 ```
 lab.html                 the page
-src/lab/main.js          boot, loop, wiring
-src/lab/stage.js         dark stage: lights, floor, glow
-src/lab/hands.js         webcam + MediaPipe hand tracking + smoothing + gestures
-src/lab/explode.js       exploded view (drawing only)
-src/lab/hud.js           cursor, camera preview, part card, status
-src/lab/sound.js         lab sounds (WebAudio, no files)
-src/lab/lab.css          styles
+src/lab/main.js          boot, loop, modes, motor plan (arms, wave, crouch), gestures, actions
+src/lab/hands.js         webcam + MediaPipe hand tracking + One Euro smoothing + pinch/fist/palm signals
+src/lab/fx.js            drawing-only layers: pull apart, selection glow, inside view, scan, floor ripple
+src/lab/hud.js           cursors, part card (with "under the shell"), telemetry, camera preview
+src/lab/sound.js         lab sounds (WebAudio, no files), motor strain buzz
+src/lab/snap.js          finger-snap detection from the microphone
+src/lab/lab.css          styles (the film's design tokens)
+tools/lab-*.mjs          headless checks behind the numbers above
 ```

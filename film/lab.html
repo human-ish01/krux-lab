@@ -15,44 +15,79 @@
   </head>
   <body>
     <div id="stage"></div>
+    <div id="flash"></div>
     <canvas id="hud"></canvas>
 
     <header id="brand">
-      <div class="mark">KRUX<span>/</span>HAND LAB</div>
-      <div class="sub">Unitree G1 · MuJoCo · live physics</div>
+      <div class="eyebrow">Krux · Hand Lab</div>
+      <div class="title">Unitree G1 <span class="pixel">live physics</span></div>
     </header>
 
-    <section id="telemetry" class="glass">
+    <nav id="modes" class="seg">
+      <button data-mode="explore" class="on"><span class="n">1</span>Explore</button>
+      <button data-mode="inside"><span class="n">2</span>Inside</button>
+      <button data-mode="drive"><span class="n">3</span>Drive</button>
+      <button data-mode="scan"><span class="n">4</span>Scan</button>
+    </nav>
+    <div id="layers" class="chips hidden">
+      <button data-layer="joints" class="on">Joints</button>
+      <button data-layer="motors" class="on">Motors</button>
+      <button data-layer="mass" class="on">Centre of mass</button>
+      <button data-layer="contact">Collision shapes</button>
+    </div>
+
+    <div id="toggles">
+      <button id="t-room" class="btn-ghost hidden" title="Use your camera picture as the room the metal reflects"><span class="dot"></span>Mirror my room</button>
+      <button id="t-snap" class="btn-ghost" title="Listen for a finger snap"><span class="dot"></span>Snap</button>
+      <button id="t-sound" class="btn-ghost on" title="Sound (M)"><span class="dot"></span>Sound</button>
+    </div>
+
+    <section id="telemetry" class="card">
       <div class="row"><span>State</span><b data-t="state">—</b></div>
       <div class="row"><span>Pelvis height</span><b data-t="height">—</b></div>
       <div class="row"><span>Sim time</span><b data-t="time">—</b></div>
       <div class="row"><span>Motor effort</span><b data-t="effort">—</b></div>
       <div class="bar"><i data-t="effortbar"></i></div>
+      <div class="row"><span>Hardest motor</span><b data-t="strain">—</b></div>
       <div class="row"><span>Frame rate</span><b data-t="fps">—</b></div>
     </section>
 
-    <section id="cam" class="glass hidden">
+    <section id="cam" class="card hidden">
       <video id="video" playsinline muted></video>
       <canvas id="camdraw"></canvas>
       <div class="cam-tag"><i></i><span data-t="hands">No hands</span></div>
+      <div class="snap-meter hidden"><i></i></div>
     </section>
 
-    <aside id="card" class="glass hidden"></aside>
+    <aside id="card" class="hidden"></aside>
 
+    <div id="actions" class="hidden">
+      <button data-act="wave" class="btn-secondary">Wave</button>
+      <button data-act="crouch" class="btn-secondary">Crouch</button>
+      <button data-act="tall" class="btn-secondary">Stand tall</button>
+      <button data-act="push" class="btn-secondary">Push 60 N</button>
+      <button data-act="shove" class="btn-secondary">Push 120 N</button>
+      <button data-act="reset" class="btn-secondary">Reset</button>
+    </div>
     <footer id="legend"></footer>
     <div id="toast"></div>
 
     <div id="gate">
       <div class="gate-inner">
         <div class="eyebrow">Krux · Hand Lab</div>
-        <h1>Open the robot<br /><span class="pixel">with your hands.</span></h1>
-        <p>Your webcam watches one or two hands. Pinch to pick a part, pinch and drag to turn the robot, pinch with both hands to zoom, make a fist to pull it apart. The robot is a real physics simulation: it stands because its motors hold it up.</p>
-        <div class="gate-status" data-t="load">Loading the physics engine…</div>
-        <div class="gate-btns">
-          <button id="go-cam" class="btn-primary" disabled>Use my camera</button>
-          <button id="go-mouse" class="btn-ghost" disabled>Mouse only</button>
+        <h1 class="display"><span>Open the robot.</span><span class="pixel">With your hands.</span></h1>
+        <p class="lead">Your webcam watches your hands. Pinch to pick a part, drag to turn the robot, hold a fist to pull it apart, look under its shell, then drive its arms with yours. The robot is a real physics simulation: it stands only because its 29 motors hold it up, and it can fall.</p>
+        <div class="card gate-card">
+          <div>
+            <div class="eyebrow" data-t="load-eyebrow">Loading</div>
+            <div class="gate-status" data-t="load">Waking the physics engine</div>
+          </div>
+          <div class="gate-btns">
+            <button id="go-mouse" class="btn-secondary" disabled>Mouse only</button>
+            <button id="go-cam" class="btn-primary" disabled>Use my camera <span class="arrow">→</span></button>
+          </div>
         </div>
-        <p class="fine">The camera picture stays in this browser. Nothing is uploaded. The hand model file is fetched once from Google's MediaPipe server.</p>
+        <p class="fineprint">The camera and microphone stay in this browser. Nothing is recorded or uploaded. The hand model file is fetched once from Google's MediaPipe server.</p>
       </div>
     </div>
 

@@ -128,6 +128,31 @@ export class LabSound {
     zo.start();
     zo2.start();
     this.motion = { bp, g, zo, zo2, zg };
+    // Strain: a rough buzz that rises when any motor nears its limit.
+    const so = ctx.createOscillator();
+    so.type = 'sawtooth';
+    so.frequency.value = 70;
+    const sf = ctx.createBiquadFilter();
+    sf.type = 'bandpass';
+    sf.frequency.value = 900;
+    sf.Q.value = 3;
+    const sg = ctx.createGain();
+    sg.gain.value = 0;
+    so.connect(sf);
+    sf.connect(sg);
+    sg.connect(this.dry);
+    so.start();
+    this.strain = { so, sf, sg };
+  }
+
+  // f: the hardest-working motor's twist as a share of its limit (0..1)
+  setStrain(f) {
+    if (!this.ctx) return;
+    const t = this.ctx.currentTime;
+    const x = Math.max(0, (f - 0.6) / 0.4);
+    this.strain.sg.gain.setTargetAtTime(this.enabled ? x * x * 0.06 : 0, t, 0.05);
+    this.strain.so.frequency.setTargetAtTime(60 + x * 60, t, 0.05);
+    this.strain.sf.frequency.setTargetAtTime(700 + x * 1400, t, 0.05);
   }
 
   // speed: how fast the view turns (rad/s); zoom: radius change rate; radius: camera distance
@@ -223,6 +248,23 @@ export class LabSound {
         break;
       case 'hand-out':
         this.tone('sine', 780, 520, 0.18, 0.04, 0, this.space);
+        break;
+      case 'snap': // heard a snap: a bright answer
+        this.tone('sine', 1320, 1320, 0.25, 0.08, 0, this.space);
+        this.tone('sine', 1980, 1980, 0.3, 0.06, 0.05, this.space);
+        break;
+      case 'mode':
+        this.tone('sine', 520, 520, 0.08, 0.06);
+        this.tone('sine', 780, 780, 0.12, 0.05, 0.05);
+        this.hiss(0.2, 0.05, 1500, 5000, 0, this.space);
+        break;
+      case 'push': // a shove: a punchy whoosh
+        this.hiss(0.35, 0.3 * k, 300, 2500, 0, this.space, 0.8);
+        this.tone('sine', 110, 45, 0.25, 0.35 * k);
+        break;
+      case 'scan':
+        this.hiss(1.2, 0.08, 200, 8000, 0, this.space, 2);
+        this.tone('sine', 220, 880, 1.2, 0.04, 0, this.space);
         break;
       case 'reset':
         this.hiss(0.5, 0.15, 400, 3000, 0, this.space);
