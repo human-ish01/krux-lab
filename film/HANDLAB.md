@@ -23,6 +23,10 @@ so the robot stands in your real room. Panels turn to frosted glass, the floor i
 the camera picture lights the robot and shows in its metal, and the hand cursor and a 21-point hand skeleton sit on
 your real hand. "My room" switches back to the plain studio. A camera picker lists every video device Chrome can see,
 including a phone running a phone-as-webcam app, and remembers the choice in this browser.
+It also offers "Phone over Wi-Fi…": type the address the phone camera app shows (for DroidCam, IP and port 4747)
+and the lab reads its picture directly, with no PC client needed. The dev server passes the stream through
+(`/phonecam` in vite.config.js, private network addresses only), because a browser will not let a page read
+pixels from another address.
 
 ## Rules (same honesty rules as the film)
 

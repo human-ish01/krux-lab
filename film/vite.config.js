@@ -1,7 +1,47 @@
 import { defineConfig } from 'vite';
+import http from 'node:http';
+
+// Hand Lab: a phone camera app over Wi-Fi (e.g. DroidCam at http://PHONE-IP:4747/video) sends an
+// MJPEG stream from another address, and the browser will not let the page read the pixels of a
+// picture from another address. This dev-server route passes the stream through this server, so
+// the page sees it as its own. Only private network addresses are allowed.
+const PRIVATE = /^(10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)$/;
+function phoneCam() {
+  const route = (req, res, next) => {
+    if (!req.url.startsWith('/phonecam')) return next();
+    const q = new URL(req.url, 'http://x').searchParams;
+    const ip = q.get('ip') || '';
+    const port = parseInt(q.get('port') || '4747', 10);
+    const path = (q.get('path') || '/video').replace(/[^\w\/.?=&-]/g, '');
+    if (!PRIVATE.test(ip) || !(port > 0 && port < 65536)) {
+      res.statusCode = 400;
+      return res.end('Only a phone on your own network (10.x, 172.16-31.x, 192.168.x) is allowed.');
+    }
+    const up = http.get({ host: ip, port, path, timeout: 5000 }, (r) => {
+      res.writeHead(r.statusCode || 502, { 'content-type': r.headers['content-type'] || 'application/octet-stream', 'cache-control': 'no-store' });
+      r.pipe(res);
+      req.on('close', () => up.destroy());
+    });
+    up.on('timeout', () => up.destroy(new Error('timeout')));
+    up.on('error', (e) => {
+      if (!res.headersSent) res.statusCode = 502;
+      res.end(`Could not reach the phone at ${ip}:${port}: ${e.message}`);
+    });
+  };
+  return {
+    name: 'phone-cam',
+    configureServer(server) {
+      server.middlewares.use(route);
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use(route);
+    },
+  };
+}
 
 export default defineConfig({
   base: './',
+  plugins: [phoneCam()],
   optimizeDeps: {
     // The MuJoCo package loads its own .wasm next to its .js; don't pre-bundle it.
     exclude: ['@mujoco/mujoco', 'onnxruntime-web', '@mediapipe/tasks-vision'],

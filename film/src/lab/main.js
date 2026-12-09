@@ -334,13 +334,23 @@ async function boot() {
   const pick = $('#cam-pick');
   const fillCameraPicker = async () => {
     const cams = await HandTracker.cameras();
-    pick.innerHTML = cams.map((c, i) => `<option value="${c.deviceId}">${(c.label || `Camera ${i + 1}`).replace(/</g, '')}</option>`).join('');
+    const phone = tracker.deviceId?.startsWith('phone:') ? tracker.deviceId : null;
+    pick.innerHTML =
+      cams.map((c, i) => `<option value="${c.deviceId}">${(c.label || `Camera ${i + 1}`).replace(/</g, '')}</option>`).join('') +
+      (phone ? `<option value="${phone}">Phone over Wi-Fi (${phone.split(':')[1]})</option>` : '') +
+      `<option value="__phone__">Phone over Wi-Fi…</option>`;
     pick.value = tracker.deviceId || '';
     pick.classList.remove('hidden');
   };
   pick.onchange = async () => {
+    let id = pick.value;
+    if (id === '__phone__') {
+      id = askPhone();
+      if (!id) return fillCameraPicker();
+    }
     try {
-      await tracker.openCamera(pick.value);
+      await tracker.openCamera(id);
+      await fillCameraPicker();
       try {
         localStorage.setItem('handlab.camera', tracker.deviceId);
       } catch {}
@@ -353,6 +363,20 @@ async function boot() {
       hud.toast(`That camera did not open: ${e?.message || e}`);
     }
   };
+  // The phone app shows its address on screen, e.g. "WiFi IP 192.168.1.7, Port 4747".
+  function askPhone() {
+    let last = '';
+    try {
+      last = localStorage.getItem('handlab.phone') || '';
+    } catch {}
+    const ans = prompt('The phone camera app shows an address like 192.168.1.7 and a port like 4747. Type it here as IP:PORT', last || '192.168.1.');
+    if (!ans) return null;
+    const [ip, port = '4747'] = ans.trim().split(':');
+    try {
+      localStorage.setItem('handlab.phone', `${ip}:${port}`);
+    } catch {}
+    return `phone:${ip}:${port}`;
+  }
   navigator.mediaDevices?.addEventListener?.('devicechange', () => tracker.ready && fillCameraPicker());
 
   // --- camera look: your room is the world ------------------------------------------------------
@@ -727,7 +751,18 @@ async function boot() {
       try {
         saved = localStorage.getItem('handlab.camera');
       } catch {}
-      await tracker.start((msg) => (status.textContent = msg), saved);
+      try {
+        await tracker.start((msg) => (status.textContent = msg), saved);
+      } catch (e) {
+        // No camera on this PC (or it failed): offer the phone over Wi-Fi.
+        const id = askPhone();
+        if (!id) throw e;
+        status.textContent = 'Connecting to the phone…';
+        await tracker.start((msg) => (status.textContent = msg), id);
+        try {
+          localStorage.setItem('handlab.camera', tracker.deviceId);
+        } catch {}
+      }
       await fillCameraPicker();
       $('#cam').classList.remove('hidden');
       $('#t-room').classList.remove('hidden');

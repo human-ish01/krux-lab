@@ -108,6 +108,11 @@ export class HandTracker {
   // Open a camera by id (any video device: a webcam, or a phone shown to the PC as a webcam).
   // Falls back to the default camera if that one is gone.
   async openCamera(deviceId = null) {
+    if (deviceId?.startsWith('phone:')) {
+      const [, ip, port] = deviceId.split(':');
+      return this.openPhone(ip, port);
+    }
+    this.stopPhone();
     const size = { width: { ideal: 1280 }, height: { ideal: 720 } };
     let stream;
     try {
@@ -123,6 +128,51 @@ export class HandTracker {
     this.lastVideoTime = -1;
     for (const h of this.hands.values()) h.present = false;
     return stream;
+  }
+
+  // A phone camera app over Wi-Fi (MJPEG at http://IP:PORT/video, e.g. DroidCam), passed through
+  // the dev server (see vite.config.js) and turned into a normal video stream for the page.
+  async openPhone(ip, port = 4747) {
+    this.stopPhone();
+    const img = document.createElement('img');
+    img.style.cssText = 'position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none';
+    document.body.appendChild(img);
+    img.src = `${import.meta.env.BASE_URL}phonecam?ip=${encodeURIComponent(ip)}&port=${encodeURIComponent(port)}&t=${Date.now()}`;
+    const t0 = performance.now();
+    while (!img.naturalWidth) {
+      if (performance.now() - t0 > 7000) {
+        img.remove();
+        throw new Error(`No picture from the phone at ${ip}:${port}. Is the camera app open, and is the phone on the same Wi-Fi?`);
+      }
+      await new Promise((r) => setTimeout(r, 100));
+    }
+    const canvas = document.createElement('canvas');
+    canvas.width = img.naturalWidth;
+    canvas.height = img.naturalHeight;
+    const g = canvas.getContext('2d');
+    const timer = setInterval(() => {
+      if (img.naturalWidth && (canvas.width !== img.naturalWidth || canvas.height !== img.naturalHeight)) {
+        canvas.width = img.naturalWidth;
+        canvas.height = img.naturalHeight;
+      }
+      g.drawImage(img, 0, 0, canvas.width, canvas.height);
+    }, 1000 / 30);
+    const stream = canvas.captureStream(30);
+    this.video.srcObject?.getTracks().forEach((t) => t.stop());
+    this.video.srcObject = stream;
+    await this.video.play();
+    this.phone = { img, timer };
+    this.deviceId = `phone:${ip}:${port}`;
+    this.lastVideoTime = -1;
+    for (const h of this.hands.values()) h.present = false;
+    return stream;
+  }
+  stopPhone() {
+    if (!this.phone) return;
+    clearInterval(this.phone.timer);
+    this.phone.img.src = '';
+    this.phone.img.remove();
+    this.phone = null;
   }
 
   static async cameras() {
