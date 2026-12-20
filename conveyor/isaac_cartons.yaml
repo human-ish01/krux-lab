@@ -1,0 +1,7 @@
+# YOLO dataset made by isaac/belt_scene.py. Train and val are separate simulator runs
+# (different random seeds), so validation is on cartons the model never saw.
+path: data/isaac_belt
+train: train_s1/images
+val: val_s2/images
+names:
+  0: carton

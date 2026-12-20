@@ -22,6 +22,32 @@ Type `Yes` at the prompt. The first start builds a shader cache and can take 5 t
 
 **Pass looks like:** `cube height: start 2.000 m -> end 0.100 m` and `PASS: cube fell and landed under physics`.
 
+Passed on 2026-12-20: boot 108.7 s, cube came to rest at 0.100 m.
+
+## The belt scene (`belt_scene.py`)
+
+A 5 m physics belt (PhysX surface velocity, so friction carries the cartons), side rails,
+a camera 2.3 m above the middle, cartons of random size and angle every 1.6 s, about 1 in 10
+with a dark dent on top. For every captured frame it writes the picture, a YOLO label file
+(boxes from Replicator's `bounding_box_2d_tight` annotator), and the ground truth.
+
+```powershell
+isaac\.venv\Scripts\python isaac\belt_scene.py --seconds 120 --seed 1 --out train_s1
+```
+
+Output goes to `conveyor\data\isaac_belt\<out>\`: `images\`, `labels\`, `belt.mp4`,
+`truth.json` (cartons spawned / crossing the middle / dented), `frames.jsonl` (every box with
+its carton id and dent flag). Options: `--speed`, `--every`, `--defect-rate`, `--fps`, `--width`, `--height`.
+
+Checked on 2026-12-20 with a 30 s run: 450 frames in 71 s of wall time, 1485 boxes, every box
+drawn on a sample frame sits tight on its carton (`conveyor\isaac_belt_labels_check.jpg`),
+15 cartons crossed the middle, matching the count expected from speed and spacing.
+
+Known shortcut: Replicator's box annotator returned empty prim paths here, so a box is
+linked to its carton by position along the belt (image x ≈ 480 + 489 px per metre).
+1 of 1485 boxes stayed unlinked. The YOLO labels don't depend on this link; only the dent
+flag in `frames.jsonl` does.
+
 ## Why 6.2 and not 5.x
 
 Isaac Sim 6.2 is the current release (checked 2026-12-20 on docs.isaacsim.omniverse.nvidia.com and the

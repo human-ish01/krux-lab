@@ -65,6 +65,19 @@ trained on COCO's 80 everyday classes, and "carton on a belt" is not one of them
 the defaults, nothing reaches the count line. That is the first bottleneck to put in
 `BOTTLENECKS.md`, with your prediction, before trying fixes.
 
+## Labelled cartons from Isaac Sim
+
+`isaac\belt_scene.py` renders a physics belt and writes YOLO-format labels (see `isaac\README.md`).
+Two runs exist: `data\isaac_belt\train_s1` (120 s, seed 1) and `data\isaac_belt\val_s2`
+(40 s, seed 2, held out). `isaac_cartons.yaml` points YOLO at them. Each run also has a
+`belt.mp4` with its own `truth.json`, which Step 1 can read directly:
+
+```powershell
+.venv\Scripts\python run.py --source data\isaac_belt\val_s2\belt.mp4
+```
+
+What to do with the labelled images is the fix for the current wall, so it's your call.
+
 ## Not set up, and why
 
 - **No real conveyor video was downloaded.** Free stock sites need sign-up or a licence check,
