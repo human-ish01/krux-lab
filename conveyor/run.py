@@ -38,6 +38,7 @@ def main():
     ap.add_argument("--config", default=ROOT / "config.json")
     ap.add_argument("--source")
     ap.add_argument("--port", type=int)
+    ap.add_argument("--data", help="folder for the database, crops and bank (default: conveyor\\data)")
     args = ap.parse_args()
     cfg = json.loads(Path(args.config).read_text())
     if args.source:
@@ -48,7 +49,7 @@ def main():
 
     if not torch.cuda.is_available():
         raise SystemExit("CUDA not available: run tools\\smoke_gpu.py to see why")
-    data = ROOT / "data"
+    data = Path(args.data) if args.data else ROOT / "data"
     crops = data / "crops"
     crops.mkdir(parents=True, exist_ok=True)
 

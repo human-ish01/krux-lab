@@ -12,7 +12,7 @@
   "count_line_x": 0.5,
 
   "seed_good_dir": null,
-  "anomaly_threshold": 1.0,
+  "anomaly_threshold": 1.486,
 
   "api_port": 8000
 }

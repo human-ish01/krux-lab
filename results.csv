@@ -18,3 +18,7 @@ date,attempt,what,value,unit,note
 2026-12-20,conveyor,count vs truth on held-out Isaac run val_s2,21/21,cartons,count line at x=0.5; best.pt; bytetrack; tools/eval_count.py
 2026-12-20,conveyor,count vs truth on my_test (belt 0.5 m/s; not trained on this speed),10/10,cartons,seed 7; 30% dented
 2026-12-20,conveyor,count vs truth on train_s1 (training run; not a fair test),71/71,cartons,84 track IDs for 75 spawned
+2026-12-20,conveyor,dented cartons flagged on held-out run val_dents,10/10,cartons,PatchCore-style ResNet-18 layer2+3 patches; bank 18816 patches from 32 good train_s1 cartons; threshold 1.486 set from train only; good max 1.41 dented min 3.17
+2026-12-20,conveyor,false alarms on held-out run val_dents,0/24,cartons,same settings; count 34/34
+2026-12-20,conveyor,false alarms on val_s2 and my_test,2/27,cartons,good scores 1.49 and 1.51 just above threshold 1.486; dents 4/4 flagged; counts 21/21 and 10/10
+2026-12-20,conveyor,bank growth after one 'not a defect' review,196,patches,18816 -> 19012; live loop on port 8001 with isolated data folder
