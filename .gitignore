@@ -4,3 +4,7 @@ __pycache__/
 node_modules/
 film/dist/
 sketchbook/
+
+# conveyor counter and Isaac Sim setup
+*.log
+*.pt

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conveyor counter</title>
+<style>
+  body { margin: 0; font: 16px/1.4 system-ui, sans-serif; background: #111; color: #eee; }
+  main { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; padding: 16px; }
+  img { width: 100%; border-radius: 8px; background: #222; }
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tile { background: #1c1c1c; border-radius: 8px; padding: 12px; }
+  .tile b { display: block; font-size: 40px; font-variant-numeric: tabular-nums; }
+  .warn { color: #f5c542; }
+  .err { color: #ff6b6b; }
+  small { color: #999; }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <img id="frame" alt="Annotated conveyor frame">
+    <p><small id="pipe">connecting…</small></p>
+    <p id="note" class="warn"></p>
+  </section>
+  <section class="tiles">
+    <div class="tile">Good<b id="good">0</b></div>
+    <div class="tile">Suspect<b id="suspect">0</b></div>
+    <div class="tile">Total<b id="total">0</b></div>
+    <div class="tile">Waiting for review<b id="pending">0</b></div>
+    <p><small>Phone review: open <code>/review</code> on this PC's address.</small></p>
+  </section>
+</main>
+<script>
+  const $ = id => document.getElementById(id);
+  setInterval(() => { $("frame").src = "/api/frame.jpg?t=" + Date.now(); }, 200);
+  const es = new EventSource("/api/stream");
+  es.onmessage = ev => {
+    const d = JSON.parse(ev.data), c = d.counts, p = d.pipeline;
+    $("good").textContent = c.good; $("suspect").textContent = c.suspect;
+    $("total").textContent = c.total; $("pending").textContent = c.reviews_pending;
+    $("pipe").textContent = `${p.fps} fps · ${p.frames} frames · ${p.tracks} tracked now`;
+    $("note").className = p.error ? "err" : "warn";
+    $("note").textContent = p.error || (p.countline !== "ok" ? p.countline : "");
+  };
+</script>
+</body>
+</html>

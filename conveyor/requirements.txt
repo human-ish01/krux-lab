@@ -1,0 +1,11 @@
+# Install torch first, from the CUDA 12.8 index (needed for the RTX 50 series, Blackwell):
+#   uv pip install --python .venv\Scripts\python.exe torch torchvision --index-url https://download.pytorch.org/whl/cu128
+# then the rest:
+#   uv pip install --python .venv\Scripts\python.exe -r requirements.txt
+ultralytics
+lap
+opencv-python
+numpy
+fastapi
+uvicorn[standard]
+requests

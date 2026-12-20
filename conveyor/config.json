@@ -1,0 +1,18 @@
+{
+  "source": "data/sample_conveyor.mp4",
+  "loop": true,
+  "realtime": true,
+  "roi": null,
+  "frame_width": 960,
+
+  "yolo_weights": "yolo26n.pt",
+  "yolo_conf": 0.25,
+  "yolo_classes": null,
+
+  "count_line_x": 0.5,
+
+  "seed_good_dir": null,
+  "anomaly_threshold": 1.0,
+
+  "api_port": 8000
+}

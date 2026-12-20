@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review suspect part</title>
+<style>
+  body { margin: 0; font: 18px/1.4 system-ui, sans-serif; background: #111; color: #eee;
+         display: flex; flex-direction: column; align-items: center; padding: 16px; gap: 12px; }
+  img { max-width: 100%; max-height: 50vh; border-radius: 8px; image-rendering: pixelated; }
+  .row { display: flex; gap: 12px; width: 100%; max-width: 420px; }
+  button { flex: 1; font-size: 22px; padding: 20px; border: 0; border-radius: 12px; color: #fff; }
+  #yes { background: #c0392b; } #no { background: #27ae60; }
+</style>
+</head>
+<body>
+  <h2 id="title">Waiting for a suspect part…</h2>
+  <img id="crop" alt="Suspect part" hidden>
+  <p id="score"></p>
+  <div class="row" id="buttons" hidden>
+    <button id="yes">Yes, defect</button>
+    <button id="no">No, it's fine</button>
+  </div>
+<script>
+  const $ = id => document.getElementById(id);
+  let current = null;
+  async function loadNext() {
+    const r = await fetch("/api/review/next");
+    if (r.status === 204) { current = null; show(false); return; }
+    current = await r.json();
+    $("crop").src = current.crop_url; $("score").textContent = "score " + current.score;
+    show(true);
+  }
+  function show(on) {
+    $("crop").hidden = $("buttons").hidden = !on;
+    $("title").textContent = on ? "Is this part defective?" : "Waiting for a suspect part…";
+    if (!on) $("score").textContent = "";
+  }
+  async function answer(defect) {
+    if (!current) return;
+    await fetch(`/api/review/${current.id}`, { method: "POST",
+      headers: { "Content-Type": "application/json" }, body: JSON.stringify({ defect }) });
+    loadNext();
+  }
+  $("yes").onclick = () => answer(true);
+  $("no").onclick = () => answer(false);
+  new EventSource("/api/stream").onmessage = ev => {
+    if (!current && JSON.parse(ev.data).review_pending) loadNext();
+  };
+  loadNext();
+</script>
+</body>
+</html>
