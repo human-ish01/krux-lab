@@ -8,3 +8,4 @@ sketchbook/
 # conveyor counter and Isaac Sim setup
 *.log
 *.pt
+runs/
