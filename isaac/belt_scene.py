@@ -155,6 +155,8 @@ physics_dt = 1.0 / 60.0
 steps_per_capture = max(1, round(1 / (args.fps * physics_dt)))
 total_steps = int(args.seconds / physics_dt)
 video = cv2.VideoWriter(str(out / "belt.mp4"), cv2.VideoWriter_fourcc(*"mp4v"), args.fps, (args.width, args.height))
+if not video.isOpened():  # Isaac's bundled OpenCV has no video writer; the conveyor venv makes the mp4 after
+    video = None
 frames_log = open(out / "frames.jsonl", "w")
 spawned, crossed, crossed_dented, frame_idx, removed = 0, 0, 0, 0, 0
 next_spawn = 0.0
@@ -191,7 +193,8 @@ for step in range(total_steps):
     img = cv2.cvtColor(np.asarray(rgb)[:, :, :3], cv2.COLOR_RGB2BGR)
     name = f"{frame_idx:06d}"
     cv2.imwrite(str(out / "images" / f"{name}.jpg"), img, [cv2.IMWRITE_JPEG_QUALITY, 92])
-    video.write(img)
+    if video is not None:
+        video.write(img)
     lines, boxes = [], []
     for row in bb["data"]:
         x0, y0, x1, y1 = (float(row[k]) for k in ("x_min", "y_min", "x_max", "y_max"))
@@ -221,7 +224,12 @@ if args.gui:
     while app.is_running():
         app.update()
 timeline.stop()
-video.release()
+if video is not None:
+    video.release()
+else:
+    import subprocess
+    conv_py = ROOT / "conveyor" / ".venv" / "Scripts" / "python.exe"
+    subprocess.run([str(conv_py), str(ROOT / "conveyor" / "tools" / "frames_to_video.py"), str(out)], check=False)
 frames_log.close()
 truth = {
     "run": run_name, "sim_seconds": args.seconds, "frames": frame_idx, "fps": args.fps,

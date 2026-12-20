@@ -21,14 +21,30 @@ from counter.updater import Updater
 ROOT = Path(__file__).parent
 
 
+def resolve_source(src):
+    """Accept a path relative to where you are, to krux-lab, or to this folder."""
+    if str(src).isdigit() or "://" in str(src):
+        return src  # camera index or stream URL
+    for p in (Path(src), ROOT.parent / src, ROOT / src):
+        if p.is_dir() and (p / "images").is_dir():  # an Isaac run folder: read its frames directly
+            return str((p / "images" / "%06d.jpg").resolve())
+        if p.exists():
+            return str(p.resolve())
+    raise SystemExit(f"video not found: {src}  (looked in {Path.cwd()}, {ROOT.parent} and {ROOT})")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default=ROOT / "config.json")
     ap.add_argument("--source")
+    ap.add_argument("--port", type=int)
     args = ap.parse_args()
     cfg = json.loads(Path(args.config).read_text())
     if args.source:
         cfg["source"] = args.source
+    cfg["source"] = resolve_source(cfg["source"])
+    if args.port:
+        cfg["api_port"] = args.port
 
     if not torch.cuda.is_available():
         raise SystemExit("CUDA not available: run tools\\smoke_gpu.py to see why")
@@ -44,7 +60,8 @@ def main():
         bank.save()
     bank_lock = threading.Lock()
     scorer = AnomalyScorer(embedder, bank, cfg["anomaly_threshold"])
-    perceiver = Perceiver(cfg["yolo_weights"], 0, cfg["yolo_conf"], cfg.get("yolo_classes"))
+    weights = ROOT / cfg["yolo_weights"]  # keep weights in this folder, wherever you run from
+    perceiver = Perceiver(str(weights) if weights.exists() else cfg["yolo_weights"], 0, cfg["yolo_conf"], cfg.get("yolo_classes"))
     pipeline = Pipeline(cfg, perceiver, scorer, store, crops, bank_lock)
     updater = Updater(embedder, bank, bank_lock)
     pipeline.start()
