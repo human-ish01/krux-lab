@@ -15,3 +15,6 @@ date,attempt,what,value,unit,note
 2026-12-20,isaac-belt,frames rendered with YOLO labels (held-out run),600,frames,40 s sim at 15 fps; 1539 boxes; 25 spawned; 21 crossed middle; 1 dented crossed; seed 2; 90 s wall
 2026-12-20,conveyor,YOLO26n fine-tuned on Isaac cartons: mAP50 on held-out run val_s2,1.000,ratio,0.99997; mAP50-95 0.991; 20 epochs; imgsz 960; 1800 train frames train_s1; 17 min on RTX 5060 Ti; workers=0
 2026-12-20,conveyor,boxes tracked vs ground-truth boxes on held-out video val_s2,2023/2092,boxes,96.7%; box count equals truth in 547 of 600 frames; 26 unique track IDs for 25 spawned cartons; bytetrack; best.pt
+2026-12-20,conveyor,count vs truth on held-out Isaac run val_s2,21/21,cartons,count line at x=0.5; best.pt; bytetrack; tools/eval_count.py
+2026-12-20,conveyor,count vs truth on my_test (belt 0.5 m/s; not trained on this speed),10/10,cartons,seed 7; 30% dented
+2026-12-20,conveyor,count vs truth on train_s1 (training run; not a fair test),71/71,cartons,84 track IDs for 75 spawned

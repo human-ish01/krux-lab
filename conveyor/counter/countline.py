@@ -1,8 +1,6 @@
 """Box: Count line. One crossing per ID.
 
-YOURS TO WRITE. This is the idea that turns "one part seen 30 times" into "+1".
-Until it is written the pipeline still runs, draws tracked boxes, and the dashboard
-says "count line not written yet".
+This is the idea that turns "one part seen 30 times" into "+1".
 
 Contract the pipeline relies on:
     crossed(track_id, prev_xy, xy) -> bool
@@ -10,13 +8,21 @@ Contract the pipeline relies on:
         Return True exactly once for each track_id, on the frame it crosses the line.
 
 The line's position comes from config.json "count_line_x" (a fraction of frame width).
-Ask for a hint when stuck: Look, Try, or Show me.
+Parts move left to right.
 """
 
 
 class CountLine:
     def __init__(self, x_fraction, frame_width):
         self.x = x_fraction * frame_width
+        self.counted = set()  # track IDs already counted, so jitter over the line can't count twice
 
     def crossed(self, track_id, prev_xy, xy):
-        raise NotImplementedError("count line not written yet")
+        if track_id in self.counted:
+            return False
+        # The crossing frame is the only one where the centre was left of the line
+        # last frame and is on or past it now.
+        if prev_xy[0] < self.x <= xy[0]:
+            self.counted.add(track_id)
+            return True
+        return False
