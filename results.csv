@@ -9,3 +9,5 @@ date,attempt,what,value,unit,note
 2026-12-20,conveyor,YOLO26n per-frame time on GPU (track + bytetrack),18.3,ms,100 frames of synthetic sample clip 960x540; torch 2.11.0+cu128; ultralytics yolo26n.pt; RTX 5060 Ti
 2026-12-20,conveyor,boxes tracked by off-the-shelf YOLO26n on sample clip,0,boxes,100 frames; COCO classes do not include cartons; conf 0.25
 2026-12-20,conveyor,4096x4096 matmul GPU vs CPU speedup,47,x,8.3 ms GPU vs 385.6 ms CPU; torch 2.11.0+cu128
+2026-12-20,isaac-smoke,Isaac Sim headless boot time (first run with shader cache build),108.7,s,isaacsim 6.2.0.0; Python 3.12; 15.9 GB RAM; driver 610.88
+2026-12-20,isaac-smoke,cube resting height after 240 app updates (dropped from 2 m),0.100,m,expected 0.10 for 0.2 m cube on ground; PASS; run by Manish
