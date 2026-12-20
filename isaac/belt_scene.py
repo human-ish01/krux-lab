@@ -34,11 +34,12 @@ ap.add_argument("--width", type=int, default=960)
 ap.add_argument("--height", type=int, default=540)
 ap.add_argument("--seed", type=int, default=0)
 ap.add_argument("--out", default=None)
+ap.add_argument("--gui", action="store_true", help="open the Isaac Sim window so you can watch the belt in 3D")
 args = ap.parse_args()
 
 from isaacsim import SimulationApp  # noqa: E402
 
-app = SimulationApp({"headless": True})
+app = SimulationApp({"headless": not args.gui})
 
 import cv2  # noqa: E402
 import numpy as np  # noqa: E402
@@ -214,8 +215,12 @@ for step in range(total_steps):
     if frame_idx % 50 == 0:
         print(f"[belt] sim {t:5.1f} s | frames {frame_idx} | spawned {spawned} | crossed middle {crossed}", flush=True)
 
-timeline.stop()
 rep.orchestrator.wait_until_complete()
+if args.gui:
+    print("[belt] done recording. The window stays open: orbit with Alt + left drag, zoom with the wheel. Close it to finish.", flush=True)
+    while app.is_running():
+        app.update()
+timeline.stop()
 video.release()
 frames_log.close()
 truth = {
