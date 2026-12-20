@@ -32,8 +32,8 @@ Use your own clip: `.venv\Scripts\python run.py --source data\my_clip.mp4`. Put 
 |---|---|---|
 | Video file, Frame ingest, Preprocess (ROI) | `counter/ingest.py` | done |
 | YOLO detector + ByteTrack tracker | `counter/perceive.py` | done (YOLO26n, `tracker="bytetrack.yaml"`) |
-| Count line | `counter/countline.py` | **yours to write** (raises "count line not written yet") |
-| Anomaly scorer | `counter/anomaly.py` `AnomalyScorer.score` | **yours to write** (returns 0.0, so every part is "good") |
+| Count line | `counter/countline.py` | done (21/21 on val_s2, 34/34 on val_dents) |
+| Anomaly scorer | `counter/anomaly.py` `AnomalyScorer.score` | done: PatchCore-style patch k-NN; dents 10/10, false alarms 0/24 on val_dents |
 | Normal memory bank, model snapshot | `counter/anomaly.py` `MemoryBank` | done (GPU tensor, saved to `data/memory_bank.npy`) |
 | Model updater | `counter/updater.py` | done (thread, appends embedding on "not a defect") |
 | SQLite (parts, reviews, cycles) | `counter/store.py` | done (`data/counter.db`), pattern from `sentowl/sentowl/store.py` |
@@ -42,8 +42,11 @@ Use your own clip: `.venv\Scripts\python run.py --source data\my_clip.mp4`. Put 
 | Live dashboard / Review app | `web/dashboard.html`, `web/review.html` | done |
 | Pipeline thread tying steps 1 to 9 | `counter/pipeline.py` | done |
 
-The two boxes left for you are the two ideas that make this a counter instead of a
-video player. Per CLAUDE.md: ask for a Look, Try or Show me hint when stuck.
+All boxes are filled (Manish asked for the count line and anomaly score to be written for him, 2026-12-20).
+
+Rebuild the good-carton bank and threshold: `.venv\Scripts\python tools\build_bank.py data\isaac_belt\train_s1`
+Score any Isaac run: `.venv\Scripts\python tools\eval_count.py data\isaac_belt\val_dents`
+Retrain the detector: `.venv\Scripts\python train_cartons.py`
 
 Settings are in `config.json` (count line position, YOLO weights and confidence,
 anomaly threshold, seed folder for good images, port).
