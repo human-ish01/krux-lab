@@ -13,3 +13,5 @@ date,attempt,what,value,unit,note
 2026-12-20,isaac-smoke,cube resting height after 240 app updates (dropped from 2 m),0.100,m,expected 0.10 for 0.2 m cube on ground; PASS; run by Manish
 2026-12-20,isaac-belt,frames rendered with YOLO labels (train run),1800,frames,120 s sim at 15 fps; 5220 boxes; 75 cartons spawned; 71 crossed middle; 8 dented crossed; seed 1; 278 s wall; isaacsim 6.2.0.0
 2026-12-20,isaac-belt,frames rendered with YOLO labels (held-out run),600,frames,40 s sim at 15 fps; 1539 boxes; 25 spawned; 21 crossed middle; 1 dented crossed; seed 2; 90 s wall
+2026-12-20,conveyor,YOLO26n fine-tuned on Isaac cartons: mAP50 on held-out run val_s2,1.000,ratio,0.99997; mAP50-95 0.991; 20 epochs; imgsz 960; 1800 train frames train_s1; 17 min on RTX 5060 Ti; workers=0
+2026-12-20,conveyor,boxes tracked vs ground-truth boxes on held-out video val_s2,2023/2092,boxes,96.7%; box count equals truth in 547 of 600 frames; 26 unique track IDs for 25 spawned cartons; bytetrack; best.pt
