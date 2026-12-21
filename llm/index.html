@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LLM from scratch</title>
+    <meta name="description" content="An interactive course that builds a large language model from scratch, one wall at a time. Chapter 1: the perceptron, on a 3D board of switches, knobs and a meter." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Geist+Pixel&family=Architects+Daughter&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="stage"></div>
+
+    <!-- Top bar: chapters, chapter stepper, restart -->
+    <header id="topbar" class="hidden">
+      <button id="menu-btn" class="btn-ghost" title="All chapters (M)"><span class="ico">▤</span><span class="lbl">Chapters</span></button>
+      <div class="chapter-stepper">
+        <button id="prev-chapter" class="btn-icon" title="Previous chapter">‹</button>
+        <div id="act-label" class="eyebrow"></div>
+        <button id="next-chapter" class="btn-icon" title="Next chapter">›</button>
+      </div>
+      <div class="spacer"></div>
+      <button id="labels-btn" class="btn-ghost" title="Show or hide the part labels"><span class="ico">⌗</span><span class="lbl">Labels on</span></button>
+      <button id="restart-btn" class="btn-ghost" title="Restart this chapter"><span class="ico">↺</span><span class="lbl">Restart</span></button>
+    </header>
+
+    <div id="panels"></div>
+
+    <!-- Story page (scenes without the board) -->
+    <div id="story-card" class="hidden">
+      <article class="page">
+        <div class="eyebrow place"></div>
+        <div class="body"></div>
+        <div class="src"></div>
+      </article>
+    </div>
+
+    <!-- Title card -->
+    <div id="title-card" class="hidden">
+      <div class="eyebrow kicker"></div>
+      <h1><span class="l1"></span><span class="l2 pixel"></span></h1>
+    </div>
+
+    <!-- The dialogue card: the line, optional buttons, and Back / Next -->
+    <div id="dialogue" class="hidden">
+      <div class="d-head">
+        <div class="who eyebrow"></div>
+        <div class="review-tag eyebrow hidden"></div>
+      </div>
+      <div class="line"></div>
+      <div class="d-acts hidden"></div>
+      <div class="d-foot">
+        <button class="btn-secondary nav-back" title="Back (←)"><span class="arrow-left">←</span> Back</button>
+        <div class="d-hint"></div>
+        <button class="btn-primary nav-next" title="Next (→ or space)">Next <span class="arrow">→</span></button>
+      </div>
+    </div>
+
+    <div id="choices" class="hidden"></div>
+
+    <!-- Blackboard: a roller shutter over a sheet of paper -->
+    <div id="lesson" class="hidden" role="dialog" aria-modal="true">
+      <div class="lesson-frame">
+        <div class="paper">
+          <button class="lesson-close" title="Close (Esc)">✕</button>
+          <div class="paper-inner"></div>
+        </div>
+        <div class="shutter"><div class="shutter-handle"></div></div>
+      </div>
+    </div>
+
+    <div id="menu" class="modal hidden"></div>
+
+    <!-- Title screen -->
+    <main id="home">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">Krux · Course</div>
+          <h1 class="display"><span>LLM from scratch.</span><span class="pixel">One neuron first.</span></h1>
+          <p class="lead">A large language model is built from billions of one small unit. This course starts with that unit, a 1958 machine made of switches, knobs and a meter, and builds up from there one wall at a time. Every board on screen runs the real arithmetic in your browser.</p>
+          <div class="meta eyebrow" id="home-meta"></div>
+        </div>
+        <div class="hero-book" id="hero-book"></div>
+      </section>
+      <section class="card progress-card">
+        <div class="pc-left">
+          <div class="eyebrow" id="pc-eyebrow">Chapter 1</div>
+          <div class="pc-title" id="pc-title">The Perceptron</div>
+          <div class="pc-bar"><div></div></div>
+        </div>
+        <button id="start-btn" class="btn-primary">Begin <span class="arrow">→</span></button>
+      </section>
+      <p class="fineprint">Follows <i>The Welch Labs Illustrated Guide to AI</i>. New chapters are added as the course reaches them. Your place is saved in this browser.</p>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
