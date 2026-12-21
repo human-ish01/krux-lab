@@ -10,6 +10,11 @@ import { CHAPTERS, BOOK, CORNERS, trainGateLive } from './course.js';
 
 const $ = (s) => document.querySelector(s);
 const KEY = 'krux-llm:pos';
+// Storage can be missing or refused (private windows, sandboxed frames): the course still runs.
+const store = {
+  get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
+  set: (k, v) => { try { store.set(k, v); } catch {} },
+};
 const SEEN = 'krux-llm:seen';
 
 // ---------- state ----------
@@ -19,7 +24,7 @@ let ctx = {};
 let token = 0; // bumps on every screen change; cancels live training
 let task = null; // { beat, snap, done }
 let labelsOn = true;
-const seen = new Set(JSON.parse(localStorage.getItem(SEEN) || '[]'));
+const seen = new Set((() => { try { return JSON.parse(store.get(SEEN) || '[]'); } catch { return []; } })());
 const chapter = () => CHAPTERS[ch];
 const beats = () => chapter().beats;
 
@@ -48,7 +53,7 @@ const board = new Blackboard();
 function openLesson(id) {
   if (!LESSONS[id]) return;
   seen.add(id);
-  localStorage.setItem(SEEN, JSON.stringify([...seen]));
+  store.set(SEEN, JSON.stringify([...seen]));
   board.open(id);
 }
 document.addEventListener('click', (e) => {
@@ -224,7 +229,7 @@ function go(k, fwd = false) {
     rig.snapSettle();
   }
   i = k;
-  localStorage.setItem(KEY, JSON.stringify({ ch, i }));
+  store.set(KEY, JSON.stringify({ ch, i }));
   show(list[k], fwd);
 }
 
@@ -415,7 +420,7 @@ function boot() {
   $('#home-meta').textContent = `${CHAPTERS.length} chapter so far · about ${c.minutes} min · ${Object.keys(LESSONS).length} blackboard pages`;
   let saved = null;
   try {
-    saved = JSON.parse(localStorage.getItem(KEY));
+    saved = JSON.parse(store.get(KEY));
   } catch {}
   const at = saved && saved.ch === 0 && saved.i > 0 && saved.i < c.beats.length ? saved.i : 0;
   const start = $('#start-btn');
