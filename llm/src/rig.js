@@ -373,10 +373,10 @@ export function createRig(host, { onChange = () => {} } = {}) {
       wire(V(kx - 2 + (i % 4), 2.4, KZ - KD / 2 + 0.2), V(RX - 4 - (n * rs) / 2 + i * rs, 1, RZ - 4), cols[i % 5], 5 + Math.random() * 6, G);
     }
     B.tags = [
-      ['Inputs: switches xᵢ', V(SWX, 7, SWZ - SD / 2 - 1), 'switches'],
-      ['LEDs', V(LX, 4, LZ - LD / 2 - 1), 'leds'],
-      ['Weights: knobs wᵢ', V(KX, 5, KZ - KD / 2), 'knobs'],
-      ['Bias b', V(KX, 6, KZ + KD / 2 - 9.5), 'bias'],
+      ['Switches', V(SWX, 7, SWZ - SD / 2 - 1), 'switches'],
+      ['Lights', V(LX, 4, LZ - LD / 2 - 1), 'leds'],
+      ['Knobs', V(KX, 5, KZ - KD / 2), 'knobs'],
+      ['The odd knob', V(KX, 6, KZ + KD / 2 - 9.5), 'bias'],
     ];
     B.anchors = { switches: V(SWX, 2, SWZ), leds: V(LX, 1, LZ), knobs: V(KX, 2, KZ - (nr > 1 ? 3 : 2)), bias: V(KX, 2, KZ + KD / 2 - 6) };
     return B;
@@ -397,9 +397,9 @@ export function createRig(host, { onChange = () => {} } = {}) {
     return d;
   };
   const tags = [
-    ['Batteries ±V', V(-46, 4, -25), null, 'bat'],
-    ['Summing circuit Σ', V(RX, 4, RZ - 2), null, 'sum'],
-    ['Meter: output', V(MX, 8, MZ - 11), null, 'meter'],
+    ['Batteries', V(-46, 4, -25), null, 'bat'],
+    ['Adds it all up', V(RX, 4, RZ - 2), null, 'sum'],
+    ['Needle', V(MX, 8, MZ - 11), null, 'meter'],
   ];
   for (const k of ['big', 'small']) for (const [t, p, id] of MODES[k].B.tags) tags.push([t, p, k, id]);
   tags.forEach((a) => a.push(mkTag(a[0])));
@@ -424,13 +424,14 @@ export function createRig(host, { onChange = () => {} } = {}) {
   const tipText = (u) => {
     if (!u) return '';
     const x = C.x[u.i];
-    if (u.kind === 'sw') return `<b>Switch ${u.i + 1}</b> is ${x > 0 ? 'up: it sends +1.5 V, so x = +1' : 'down: it sends −1.5 V, so x = −1'}. Click to flip.`;
-    if (u.kind === 'led') return `<b>LED ${u.i + 1}</b> is ${x > 0 ? 'lit' : 'dark'}. It lights when its switch is up. It shows the picture and adds nothing to the sum.`;
-    if (u.kind === 'knob') return `<b>Knob ${u.i + 1}</b> is at ${fmt(C.w[u.i]) || '0'}. It multiplies switch ${u.i + 1}: ${x > 0 ? '+1' : '−1'} × ${fmt(C.w[u.i]) || '0'} = <b>${fmt(x * C.w[u.i]) || '0'} µA</b>. Drag up or down, or scroll.`;
-    if (u.kind === 'bias') return `<b>Bias knob</b> at ${fmt(C.b) || '0'}. It is wired to a fixed +V, so it always adds ${fmt(C.b) || '0'} µA.`;
-    if (u.kind === 'sum') return `<b>Summing circuit.</b> Every knob's current runs into one node. Currents into a node add up, so this gives Σ = <b>${fmt(sum()) || '0'} µA</b>.`;
-    if (u.kind === 'meter') return `<b>Microammeter</b>: ${fmt(sum()) || '0'} µA. Right of zero is one answer, left is the other. It pins at ±100.`;
-    if (u.kind === 'bat') return `<b>Two 1.5 V cells</b> in series. The joint between them is ground, which gives a +1.5 V rail (switch up) and a −1.5 V rail (switch down).`;
+    const n = (v) => fmt(v) || '0';
+    if (u.kind === 'sw') return `<b>Switch ${u.i + 1}</b> is ${x > 0 ? 'up, so it sends +1' : 'down, so it sends −1'}. Click to flip it.`;
+    if (u.kind === 'led') return `<b>Light ${u.i + 1}</b> is ${x > 0 ? 'on' : 'off'}. It just shows you what its switch is doing.`;
+    if (u.kind === 'knob') return `<b>Knob ${u.i + 1}</b> is at ${n(C.w[u.i])}. Its switch sends ${x > 0 ? '+1' : '−1'}, so it pushes the needle by <b>${n(x * C.w[u.i])}</b>. Drag up or down, or scroll.`;
+    if (u.kind === 'bias') return `<b>The odd knob</b> is at ${n(C.b)}. It has no switch, so it always pushes by ${n(C.b)}.`;
+    if (u.kind === 'sum') return `<b>All the wires meet here.</b> The pushes add up to <b>${n(sum())}</b>.`;
+    if (u.kind === 'meter') return `<b>The needle</b> says ${n(sum())}. Right of zero is one answer, left is the other. It can only swing as far as 100.`;
+    if (u.kind === 'bat') return `<b>Two ordinary batteries.</b> One gives the switches their plus, the other their minus.`;
     return '';
   };
   const showTip = (u, e) => {
@@ -548,7 +549,7 @@ export function createRig(host, { onChange = () => {} } = {}) {
   }
 
   // ---------- loop ----------
-  let needle = 0, nv = 0, last = performance.now(), running = true;
+  let needle = 0, nv = 0, last = performance.now(), running = true, raf = 0;
   const tmp = new THREE.Vector3();
   function frame(now) {
     if (!running) return;
@@ -600,7 +601,7 @@ export function createRig(host, { onChange = () => {} } = {}) {
       d.style.top = ((1 - tmp.y) / 2) * h + 'px';
       d.style.display = tmp.z < 1 ? '' : 'none';
     }
-    requestAnimationFrame(frame);
+    raf = requestAnimationFrame(frame);
   }
   const fit = () => {
     const w = host.clientWidth, h = host.clientHeight;
@@ -615,7 +616,7 @@ export function createRig(host, { onChange = () => {} } = {}) {
   new ResizeObserver(fit).observe(host);
   fit();
   shot('wide', true);
-  requestAnimationFrame(frame);
+  raf = requestAnimationFrame(frame);
 
   // ---------- public API ----------
   return {
@@ -671,7 +672,8 @@ export function createRig(host, { onChange = () => {} } = {}) {
       running = on;
       if (on) {
         last = performance.now();
-        requestAnimationFrame(frame);
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(frame);
       }
     },
     setInteractive(on) {

@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>LLM from scratch</title>
-    <meta name="claude:search" content="An interactive 3D film that teaches how language models work, from one 1958 perceptron up to GPT-3. Chapter 1 has nine scenes: dive into a chatbot down to one neuron, train a board of switches and knobs to tell a T from a J, run the Mark I, hit the XOR wall, wire three boards, walk downhill in fog, melt the step function, and stack 96 layers. Predict-first questions, sound, live arithmetic and today's AI companies." />
-    <meta name="description" content="A film you can touch about how language models work. Chapter 1: one small machine from 1958, and everything that was built on it." />
+    <meta name="claude:search" content="An interactive 3D documentary that teaches how language models work, in very plain words. It opens on a ChatGPT screen, falls down to one 1958 perceptron, and builds back up to GPT-3. Chapter 1 has nine scenes with real photographs and news from 2026 between the ideas: send a message, train a board of switches and knobs to tell a T from a J, run the Mark I, hit the XOR wall, wire three boards, walk downhill in fog, melt the step function, stack 96 layers. Asks what intelligence is, and asks again at the end." />
+    <meta name="description" content="A film you can touch about how ChatGPT works, in plain words. Chapter 1: one small machine from 1958, and everything that was built on it." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -30,6 +30,21 @@
       <button id="labels-btn" class="btn-ghost" title="Show or hide the part labels"><span class="ico">⌗</span><span class="lbl">Labels on</span></button>
       <button id="restart-btn" class="btn-ghost" title="Play this scene again"><span class="ico">↺</span><span class="lbl">Replay</span></button>
     </header>
+
+    <!-- ChatGPT's screen, drawn by us -->
+    <div id="chatgpt" class="hidden"></div>
+
+    <!-- A real photograph, full screen -->
+    <div id="photo" class="hidden">
+      <div class="ph-shots"></div>
+      <div class="ph-shade"></div>
+      <div class="ph-text"></div>
+      <div class="ph-src"></div>
+    </div>
+    <nav id="reel" class="hidden"></nav>
+
+    <!-- A small photograph beside the 3D picture -->
+    <figure id="pic" class="hidden"></figure>
 
     <div id="panels"></div>
 
@@ -84,7 +99,7 @@
         <div class="hero-copy">
           <div class="eyebrow">Krux · Course</div>
           <h1 class="display"><span>LLM from scratch.</span><span class="pixel">It starts with a knob.</span></h1>
-          <p class="lead">You type a question. Words come back. Nobody wrote them. This is a film you can touch, about where those words come from. It goes from today's chatbots down to one small machine from 1958, then builds back up with your hands on it.</p>
+          <p class="lead">You type a question into ChatGPT. Words come back. Who wrote them? Nobody did. So what just happened? This is a film you can touch. No maths degree, no coding. If you can turn a knob, you can follow it.</p>
           <div class="meta eyebrow" id="home-meta"></div>
         </div>
         <div class="hero-book" id="hero-book"></div>
@@ -97,7 +112,7 @@
         </div>
         <button id="start-btn" class="btn-primary">Begin <span class="arrow">→</span></button>
       </section>
-      <p class="fineprint">You need school maths and a little patience. No coding needed; there are two short Python pages if you like them. The story follows <i>The Welch Labs Illustrated Guide to AI</i>, in our own words and drawings. Every number on the boards is worked out live in your browser.</p>
+      <p class="fineprint">The story follows <i>The Welch Labs Illustrated Guide to AI</i>, in our own words and drawings. The photographs are real, with credits on each one. News was checked on 22 December 2026. Every number on the boards is worked out live in your browser.</p>
     </main>
 
     <script type="module" src="/src/main.js"></script>

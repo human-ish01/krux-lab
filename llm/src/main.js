@@ -11,6 +11,8 @@ import { bookCover, CHAPTER_COLORS } from './book.js';
 import { CHAPTERS, PLAN } from './course.js';
 import { trainGateLive } from './course-kit.js';
 import { makePanels } from './panels.js';
+import { makeScreens } from './screens.js';
+import { photo } from './photos.js';
 
 const $ = (s) => document.querySelector(s);
 // Storage can be missing or refused (private windows, sandboxed frames): the course still runs.
@@ -28,7 +30,7 @@ const store = {
     } catch {}
   },
 };
-const POS = 'krux-llm:film-pos', SEEN = 'krux-llm:seen', DONE = 'krux-llm:scenes', SOUND = 'krux-llm:sound';
+const POS = 'krux-llm:film-pos', SEEN = 'krux-llm:seen', DONE = 'krux-llm:scenes', SOUND = 'krux-llm:sound', VOTES = 'krux-llm:votes';
 
 // ---------- state ----------
 const chapter = CHAPTERS[0];
@@ -40,6 +42,7 @@ let task = null; // { beat, snap, done }
 let labelsOn = true;
 const seen = new Set(store.get(SEEN) || []);
 const doneScenes = new Set(store.get(DONE) || []);
+const votes = store.get(VOTES) || {}; // what the reader answered when there was no right answer
 const sceneOf = (k) => scenes[beats[k].sc];
 
 // ---------- sound ----------
@@ -75,8 +78,17 @@ function changed() {
 const rig = createRig($('#stage-rig'), { onChange: changed });
 const world = createWorld($('#stage-world'), { onChange: changed });
 const PANELS = makePanels({ rig, world, ctx: () => ctx, sfx });
+const screens = makeScreens({
+  sfx,
+  // The reader pressed send on the ChatGPT screen. `gone` is true once the message has left.
+  onSend(gone) {
+    ctx.sent = true;
+    checkTask();
+    if (gone) go(i + 1, true);
+  },
+});
 
-let onStage = null, hideTimer = 0;
+let onStage = null, hideTimer = 0, covered = false;
 // Bring one set forward. The one behind it stops drawing once the fade is over.
 function stage(name) {
   if (name === onStage) return;
@@ -84,13 +96,24 @@ function stage(name) {
   const isRig = name === 'rig';
   $('#stage-rig').classList.toggle('on', isRig);
   $('#stage-world').classList.toggle('on', !!name && !isRig);
-  clearTimeout(hideTimer);
   if (isRig) rig.setRunning(true);
   else if (name) world.show(name);
+  power();
+}
+// Only the set in front draws, and nothing draws while a photograph covers the stage.
+function power() {
+  clearTimeout(hideTimer);
   hideTimer = setTimeout(() => {
-    if (onStage !== 'rig') rig.setRunning(false);
-    if (onStage === 'rig' || !onStage) world.show(null);
-  }, 800);
+    if (covered || onStage !== 'rig') rig.setRunning(false);
+    if (covered) world.pause(true);
+    else if (onStage === 'rig' || !onStage) world.show(null);
+  }, 900);
+}
+function cover(on) {
+  if (on === covered) return;
+  covered = on;
+  if (!on) onStage === 'rig' ? rig.setRunning(true) : world.pause(false);
+  power();
 }
 function camera(b, still) {
   if (!b.cam) return;
@@ -162,9 +185,6 @@ function checkTask() {
     paintFoot();
   }
 }
-function gate(hint, isDone) {
-  task = { beat: { task: { hint, done: isDone } }, done: false };
-}
 function paintFoot() {
   const hint = $('#dialogue .d-hint'), next = $('#dialogue .nav-next');
   const blocked = task && !task.done, sc = sceneOf(i);
@@ -173,7 +193,7 @@ function paintFoot() {
   if (blocked) {
     hint.innerHTML = `${task.beat.task.hint}<button class="skip">skip</button>`;
     hint.querySelector('.skip').onclick = () => ((task.done = true), paintFoot());
-  } else hint.textContent = task ? 'Done' : `${i - sc.at + 1} / ${sc.n}`;
+  } else hint.textContent = task ? 'Done' : screens.reelAt ? screens.reelAt.join(' / ') : `${i - sc.at + 1} / ${sc.n}`;
   $('#dialogue .nav-back').disabled = i <= 0;
   next.innerHTML = `${i >= beats.length - 1 ? 'Finish' : 'Next'} <span class="arrow">→</span>`;
 }
@@ -244,7 +264,11 @@ function show(b, fwd) {
   score.cue(sc.cue, 3);
   rig.emphasize(b.emph || []);
   world.emphasize(b.emph || [], b.kind === 'title' ? [] : labelsFor(i));
+  cover(screens.set(b, beats[i - 1], fwd) && b.kind !== 'title');
   camera(b, false);
+  screens.preload(beats.slice(i + 1, i + 5).flatMap((x) => [].concat(x.img || x.photo?.img || x.pic?.img || [])));
+  snapshot(b.pic);
+  document.body.classList.toggle('nav-photo', b.kind === 'photo' || b.kind === 'reel');
 
   const nav = (only) => {
     d.classList.remove('hidden');
@@ -259,11 +283,15 @@ function show(b, fwd) {
       void x.offsetWidth;
       x.style.animation = '';
     }
+    el.classList.toggle('dark', document.body.classList.contains('on-photo'));
     el.classList.remove('hidden');
     setPanels([]);
     nav(true);
     if (fwd) sfx('title', 0.8);
-  } else if (b.kind === 'page' || b.kind === 'cards' || b.kind === 'code') {
+  } else if (b.kind === 'photo' || b.kind === 'reel') {
+    setPanels([]);
+    nav(true);
+  } else if (b.kind === 'page' || b.kind === 'code') {
     page(b);
     setPanels([]);
     nav(true);
@@ -277,22 +305,33 @@ function show(b, fwd) {
       task = { beat: b, snap: b.task.init?.(rig, ctx, world), done: false };
       checkTask();
     }
-    if (b.lesson && fwd && !seen.has(b.lesson)) setTimeout(() => beats[i] === b && openLesson(b.lesson), 900);
   } else {
     d.classList.add('hidden');
     setPanels(b.panels);
-    b.kind === 'ways' ? ways(b) : ask(b);
+    (b.kind === 'ways' ? ways : b.kind === 'vote' ? vote : ask)(b);
   }
   paintFoot();
 }
 
-// ---------- full pages: story, cards to turn over, code ----------
+// ---------- a small photograph beside the 3D picture ----------
+function snapshot(o) {
+  const el = $('#pic'), p = o && photo(o.img);
+  el.classList.toggle('hidden', !p);
+  if (!p) return (el.innerHTML = '');
+  el.className = o.when || '';
+  el.innerHTML = `<div class="frame"><img src="${p.src}" alt="${esc(p.what || '')}"></div><figcaption>${o.cap}<small>${p.credit}</small></figcaption>`;
+  el.style.animation = 'none';
+  void el.offsetWidth;
+  el.style.animation = '';
+}
+
+// ---------- full pages: story and code ----------
 function page(b) {
   const card = $('#story-card'), body = card.querySelector('.body');
   card.dataset.kind = b.kind;
   card.querySelector('.place').textContent = b.place || '';
   card.querySelector('.src').innerHTML = b.src || '';
-  const paras = b.lead ? [b.lead] : b.body || [];
+  const paras = b.body || [];
   body.innerHTML = paras.map((p, k) => `<p style="animation-delay:${k * 0.35}s">${rich(p)}</p>`).join('');
   if (b.kind === 'code') {
     body.insertAdjacentHTML('beforeend', `<div class="code-page"><button class="btn-secondary copy">Copy</button><pre class="code">${esc(b.code)}</pre><div class="eyebrow">It prints</div><pre class="code out">${esc(b.out)}</pre></div>`);
@@ -307,25 +346,6 @@ function page(b) {
         btn.textContent = 'Selected. Press Ctrl C';
       }
     };
-  }
-  if (b.kind === 'cards') {
-    const wrap = document.createElement('div'), open = new Set();
-    wrap.className = 'flips';
-    b.cards.forEach((c, k) => {
-      const el = document.createElement('div');
-      el.className = `flip ${c.state || ''}`;
-      el.innerHTML = `<button class="front" aria-expanded="false">${c.word}<small>turn over</small></button><div class="back"><div class="eyebrow">${c.word}</div><b class="h">${c.head}</b><p>${c.body}</p>${c.next ? `<div class="next-ch">${c.next}</div>` : ''}<div class="s">${c.src}</div></div>`;
-      el.querySelector('.front').onclick = (e) => {
-        el.classList.add('open');
-        e.currentTarget.setAttribute('aria-expanded', 'true');
-        open.add(k);
-        sfx('page', 0.6);
-        checkTask();
-      };
-      wrap.appendChild(el);
-    });
-    body.appendChild(wrap);
-    gate(`Turn over ${b.min} cards`, () => open.size >= b.min);
   }
   card.classList.remove('hidden');
   card.scrollTop = 0;
@@ -452,11 +472,30 @@ function ways(b) {
   });
 }
 
+// No right answer. The film remembers what you said and brings it back later.
+function vote(b) {
+  const before = votes[b.recall];
+  const el = choices(b, b.tag || 'No wrong answer', (k, btns, say) => {
+    el.open = true;
+    btns.forEach((x, j) => (x.classList.toggle('picked', j === k), x.classList.toggle('dim', j !== k)));
+    votes[b.id] = k;
+    store.set(VOTES, votes);
+    sfx('reveal', 0.6);
+    say(rich(typeof b.reply === 'function' ? b.reply(k, before) : b.reply[k]), true);
+  });
+  if (b.recall && before !== undefined) el.querySelector('.q').insertAdjacentHTML('beforeend', `<small>At the start you said: “${b.opts[before]}”</small>`);
+}
+
+const asking = (b) => b.kind === 'ask' || b.kind === 'ways' || b.kind === 'vote';
 function next() {
-  const b = beats[i];
-  if ((b.kind === 'ask' || b.kind === 'ways') && !$('#choices').open) return;
+  if (asking(beats[i]) && !$('#choices').open) return;
   if (task && !task.done) return;
+  if (screens.reelStep(1)) return paintFoot();
   go(i + 1, true);
+}
+function back() {
+  if (screens.reelStep(-1)) return paintFoot();
+  go(i - 1);
 }
 
 // ---------- menu ----------
@@ -517,6 +556,10 @@ function paintSound() {
 }
 
 function boot() {
+  // On a phone the panels sit on top of the dialogue card, however tall it is.
+  const cards = ['#dialogue', '#choices'].map($);
+  const measure = () => document.body.style.setProperty('--card-h', Math.max(...cards.map((c) => c.offsetHeight)) + 'px');
+  cards.forEach((c) => new ResizeObserver(measure).observe(c));
   $('#hero-book').appendChild(bookCover({ title: 'LLM from scratch', tag: 'Krux', color: '#334155', num: '01', large: true }));
   $('#home-meta').textContent = `Chapter 1 · ${scenes.length} scenes · about ${chapter.minutes} min · sound on is better`;
   $('#strip').innerHTML = scenes.map((s) => `<i title="${s.title}"></i>`).join('');
@@ -549,7 +592,11 @@ function boot() {
   };
   paintSound();
   $('#dialogue .nav-next').onclick = next;
-  $('#dialogue .nav-back').onclick = () => go(i - 1);
+  $('#dialogue .nav-back').onclick = back;
+  $('#reel').onclick = (e) => {
+    const t = e.target.closest('[data-k]');
+    if (t) screens.reelTo(+t.dataset.k), paintFoot();
+  };
 
   window.addEventListener('keydown', (e) => {
     if (!started || e.target?.matches?.('input, textarea, select')) return;
@@ -559,15 +606,14 @@ function boot() {
       return;
     }
     if (board.isOpen || !$('#menu').classList.contains('hidden')) return;
-    const asking = beats[i].kind === 'ask' || beats[i].kind === 'ways';
-    if (asking && /^[1-9]$/.test(e.key)) return $('#choices').pick(parseInt(e.key, 10) - 1);
+    if (asking(beats[i]) && /^[1-9]$/.test(e.key)) return $('#choices').pick(parseInt(e.key, 10) - 1);
     if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') {
       if (e.target?.matches?.('button') && e.key !== 'ArrowRight') return;
       e.preventDefault();
       next();
     } else if (e.key === 'ArrowLeft' || e.key === 'Backspace') {
       e.preventDefault();
-      go(i - 1);
+      back();
     } else if (e.key === 'm' || e.key === 'M') openMenu();
   });
 

@@ -8,13 +8,15 @@
 // perceptron block).
 
 import * as THREE from 'three';
-import { add, INK, M, MONO, SANS, TEAL, tex, V, lerp } from '../kit.js';
+import { add, INK, M, SANS, tex, V, lerp } from '../kit.js';
+import { CHATGPT } from '../logo.js';
+import { ANSWER } from '../screens.js';
 
 export const GPT3 = { layers: 96, attention: 49152, mlp: 61440, perLayer: 110592, weights: 175e9 };
 const COLS = 384, ROWS = 288, W = 48, D = 36, PITCH = 0.92;
 const ATT = (128 / ROWS) * D;
 
-const REPLY = 'Because air scatters blue light more than red light, so blue reaches your eyes from every direction.'.split(' ');
+const REPLY = ANSWER.join('').split(' ');
 
 export function towerSet(scene) {
   const G = new THREE.Group();
@@ -72,28 +74,56 @@ export function towerSet(scene) {
     g.fillText(line, x, y);
     return [x + g.measureText(line).width, y];
   };
+  // The same drawing of ChatGPT's screen as in screens.js, so the film can cut between them.
+  const mark = new Path2D(CHATGPT);
+  const logo = (g, x, y, size) => {
+    g.save();
+    g.translate(x, y);
+    g.scale(size / 24, size / 24);
+    g.fillStyle = '#0d0d0d';
+    g.fill(mark, 'evenodd');
+    g.restore();
+  };
+  const pill = (g, x, y, w, h, r, fill, line) => {
+    g.beginPath();
+    g.roundRect(x, y, w, h, r);
+    if (fill) (g.fillStyle = fill), g.fill();
+    if (line) (g.strokeStyle = line), (g.lineWidth = 3), g.stroke();
+  };
   const draw = (g, w, h) => {
-    g.fillStyle = '#fff';
+    g.save();
+    pill(g, 3, 3, w - 6, h - 6, 40, '#fff');
+    g.clip();
+    g.fillStyle = '#f9f9f9';
+    g.fillRect(0, 0, 290, h);
+    logo(g, 44, 44, 50);
+    [150, 190, 128, 170, 142].forEach((n, k) => pill(g, 44, 160 + k * 48, n, 15, 7, '#e6e6e6'));
+    g.restore();
+    pill(g, 3, 3, w - 6, h - 6, 40, null, '#dcdcdc');
+    g.fillStyle = '#0d0d0d';
+    g.font = `500 38px ${SANS}`;
+    g.fillText('ChatGPT', 335, 82);
+    pill(g, w - 580, 134, 510, 92, 42, '#f4f4f4');
+    g.fillStyle = '#0d0d0d';
+    g.font = `400 45px ${SANS}`;
+    g.fillText('Why is the sky blue?', w - 536, 195);
+    logo(g, 335, 296, 48);
+    g.fillStyle = '#0d0d0d';
+    g.font = `400 48px ${SANS}`;
+    const [cx, cy] = wrap(g, REPLY.slice(0, words).join(' '), 412, 338, w - 500, 76);
+    if (words < REPLY.length) {
+      g.beginPath();
+      g.arc(cx + 16, cy - 15, 15, 0, 7);
+      g.fill();
+    }
+    pill(g, 335, h - 146, w - 405, 96, 48, '#fff', '#dcdcdc');
+    g.fillStyle = '#8f8f8f';
+    g.font = `400 36px ${SANS}`;
+    g.fillText('Ask anything', 384, h - 86);
+    g.fillStyle = '#0d0d0d';
     g.beginPath();
-    g.roundRect(4, 4, w - 8, h - 8, 44);
+    g.arc(w - 122, h - 98, 34, 0, 7);
     g.fill();
-    g.strokeStyle = '#e4e4e7';
-    g.lineWidth = 4;
-    g.stroke();
-    g.fillStyle = '#f4f4f5';
-    g.beginPath();
-    g.roundRect(w - 780, 90, 690, 130, 40);
-    g.fill();
-    g.fillStyle = '#18181b';
-    g.font = `500 54px ${SANS}`;
-    g.fillText('Why is the sky blue?', w - 700, 174);
-    g.font = `400 58px ${SANS}`;
-    const [cx, cy] = wrap(g, REPLY.slice(0, words).join(' '), 100, 350, w - 220, 92);
-    g.fillStyle = '#0d9488';
-    if (words < REPLY.length) g.fillRect(cx, cy - 48, 26, 58);
-    g.fillStyle = '#a1a1aa';
-    g.font = `500 30px ${MONO}`;
-    g.fillText(`${words} WORD${words === 1 ? '' : 'S'} SO FAR`, 100, h - 70);
   };
   const face = tex(1500, 860, draw);
   const card = new THREE.Mesh(new THREE.PlaneGeometry(45, 25.8), new THREE.MeshBasicMaterial({ map: face, transparent: true, toneMapped: false }));

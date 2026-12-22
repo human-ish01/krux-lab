@@ -1,12 +1,17 @@
 # LLM from scratch: story bible
 
-A film you can touch, about how language models work. It starts inside a chatbot,
+A film you can touch, about how language models work. It opens on a ChatGPT screen,
 falls down to one small machine from 1958, and builds back up one layer at a time.
+Between the ideas it cuts to the real world, like a documentary.
 Nine chapters, following *The Welch Labs Illustrated Guide to AI*. The order of
 ideas is the book's. The words, drawings and 3D sets are ours.
 
-**Reader:** has never opened up a language model. Knows school maths. Maybe a
-little code. Likes films.
+**Reader:** has never been near any of this. Uses ChatGPT, has no idea what happens
+after pressing send. Likes films.
+
+**The question under everything:** what is intelligence? The film asks the reader
+at the start, reminds them while they train a machine that is right without
+understanding, and asks again at the end. It never answers for them.
 
 ## How every idea is told
 
@@ -16,8 +21,11 @@ little code. Likes films.
    too and finds out why they are bad.
 4. **Do it.** They turn, press, walk or stack. No idea is only told.
 5. **Name it last.** The proper word comes after the thing it names.
-6. **Now.** Where the same idea is today: a product, a company, a wall. With a
-   date and a source.
+6. **Now, in the middle.** As soon as the reader has felt an idea with their hands,
+   cut to where it is happening today. Not after the chapter, not after the scene:
+   between two steps. Then cut back. Each cut must be the same idea at full size,
+   or it does not belong. (A board that only hears "wrong" → an AI that hacked a
+   company to pass a test.)
 
 ## How scenes join
 
@@ -29,11 +37,32 @@ little code. Likes films.
 - What the reader built stays. The board becomes three boards, then a layer, then
   a tower.
 
+## Real photographs
+
+- Anything from the real world is shown with a real photograph, full screen, slowly
+  moving. No cards to turn over, no stock drawings, no AI pictures (except one that
+  is about AI pictures, and says so).
+- One thought per photograph: a line, a number, or a quote. Never a paragraph.
+- History is black and white and marked "Then". Today is in colour, marked "Now".
+- Only free licences. Every photo carries its credit on screen. Who took it, when,
+  the licence and the page are in `src/photos.json`; the files are in `public/photos`.
+- Crop and tone only. Never change a person's face, or put anyone somewhere they
+  were not. The caption must be true of the photo that is up.
+
+## The ChatGPT screen
+
+The film opens and closes on our own drawing of ChatGPT's screen, so the reader
+starts from something they know. It is always labelled as a drawing. It takes no
+typing and asks for nothing. The pieces it is cut into are real: the question and
+the answer split the way GPT-4o's tokenizer (o200k_base) splits them. The answer is
+an example we wrote.
+
 ## Voice
 
-The rules in [`film/STORY.md`](../film/STORY.md) apply, banned words included.
-Talk to one person. Short sentences, under 25 words. Say "you". Numbers a hand
-can feel before numbers a paper would print.
+Talk like you would to a friend across a kitchen table who has never been into
+this. Contractions. Short sentences, under 25 words. "You", "we", "look at that".
+A small joke is fine. If a word needs explaining, use a different word, and give the
+proper name last. The banned words in [`film/STORY.md`](../film/STORY.md) apply.
 
 ## Honesty
 
@@ -43,24 +72,25 @@ can feel before numbers a paper would print.
 - History comes from the book unless another source is linked.
 - Simplified models say so in the code: the Mark I here has one answer lamp, not
   eight, and shows only some of its wires.
-- Short quotes only, always credited. No pages, figures or long passages copied.
+- Quotes are word for word from the linked page, short, with who, when and where.
+  Alarm gets an answer from somebody who disagrees.
+- The course is written with Claude, which Anthropic makes. Say so where Anthropic
+  or its rivals are discussed.
+- Short quotes from the book only, always credited. No pages, figures or long passages copied.
 
 ## Chapter 1 · The Perceptron (made)
 
-| Scene | The wall it hits | What the reader does |
-|---|---|---|
-| 1 The next word | Where do the words come from? | Falls from a chat window to one of 110,592 dots |
-| 2 The machine | No program. So how? | Flips switches, turns a knob, sees the needle add |
-| 3 Teach it | Nobody can search 61¹⁶ settings | Picks a way, trains T and J, tests, runs it in Python |
-| 4 The promise | Turning knobs by hand is slow | Shows cards to the Mark I until its motors stop |
-| 5 The wall | Two switches beat it | Watches a line fail at XOR |
-| 6 Three boards | One line is not enough | Teaches three boards, then finds nobody can blame the right one |
-| 7 One weekend | "Wrong" is not enough. How wrong? | Finds the bottom of a valley in fog, then for free |
-| 8 The brick wall | The ground is flat. Down is nowhere | Swaps a snap switch for a dimmer and watches cliffs melt |
-| 9 Stack it | Two layers learn. Why stop? | Stacks 96 layers and arrives back at the chat window |
-
-Today: the 1958 promises, one by one. Why models keep improving. Memory chips and
-power as the wall of 2026. Five companies and the bet each one makes.
+| Scene | The wall it hits | What the reader does | Where it cuts to today |
+|---|---|---|---|
+| 1 The next word | Where do the words come from? | Presses send, watches it answer piece by piece, falls to one of 110,592 dots | The data centre. 1.2 billion people. "We don't know how they work, right?" |
+| 2 The machine | No program. So how? | Flips switches, turns a knob, sees the needle add | One Nvidia chip: 208 billion switches, same sum |
+| 3 Teach it | Nobody can search 61¹⁶ settings | Trains T and J, tests, decides if it "knows" a T | The AI that hacked a company to pass its test. "Like growing a plant" |
+| 4 The promise | Turning knobs by hand is slow | Shows cards to the Mark I until its motors stop | AI that writes its maker's code. The 1958 promises, one by one |
+| 5 The wall | Two switches beat it | Watches a line fail at XOR | Sutskever: they still learn worse than people |
+| 6 Three boards | One line is not enough | Teaches three boards, then can't say who is to blame | Who decides? The washing machine. The researcher who quit |
+| 7 One weekend | "Wrong" is not enough. How wrong? | Finds the bottom of a valley in fog, then for free | The proof that is right and teaches nobody anything |
+| 8 The brick wall | The ground is flat. Down is nowhere | Swaps a snap switch for a dimmer and watches cliffs melt | Hinton, then and now |
+| 9 Stack it | Two layers learn. Why stop? | Stacks 96 layers and arrives back at the ChatGPT screen | A city's worth of power. The strange Saturday. Five bets |
 
 ## The rest of the film (planned, not made)
 

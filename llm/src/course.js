@@ -2,12 +2,18 @@
 //
 // Beat kinds:
 //   title  { kicker, l1, l2 }                          a title card over the last frame
-//   page   { place, body[], src? }                     a full page of story
-//   say    { text, set?, cam?, panels?, task?, buttons?, lesson?, emph?, tags? }
-//   ask    { tag, q, opts[], right, replies?, explain } predict before the reveal
+//   say    { text, set?, cam?, panels?, task?, buttons?, emph?, tags?, pic? }
+//   photo  { img, when, place?, line?, big?, sub?, quote?, who?, role?, posts?, src? }
+//                                                      a real photograph, full screen
+//   reel   { place, lead, img, items[], src }          a list, one photograph per word
+//   ask    { tag, q, opts[], right, replies?, explain } guess before the answer
 //   ways   { q, opts: [{ t, r, good? }] }              several fixes to try; one opens the way
-//   cards  { place, lead, cards[], min, src }          cards to turn over
+//   vote   { id, q, opts[], reply, recall? }           no right answer; remembered for later
+//   page   { place, body[], src? }                     a full page of words. Rare.
 //   code   { place, body[], code, out }                the same idea in Python
+//
+// Photo ids are in photos.json. `pic: { img, cap }` puts a small photo beside the 3D
+// picture. `chat: 'ready' | 'reply' | 'done' | 'peek'` shows our ChatGPT screen.
 //
 // `cam` is 'set:shot', for example 'rig:wide' or 'tower:chat'. `cut` starts a new
 // set with a camera push instead of a move. `set(rig, ctx, world)` changes what is
@@ -19,8 +25,10 @@ import { SCENES } from './chapter1.js';
 const beats = [];
 const scenes = SCENES.map((s, k) => {
   const at = beats.length;
-  beats.push({ kind: 'title', kicker: k ? `Scene ${k + 1} of ${SCENES.length}` : 'Chapter 1 · The Perceptron', l1: s.title, l2: s.line, sc: k });
-  for (const b of s.beats) beats.push({ ...b, sc: k });
+  const title = { kind: 'title', kicker: k ? `Scene ${k + 1} of ${SCENES.length}` : 'Chapter 1 · The Perceptron', l1: s.title, l2: s.line, sc: k };
+  const list = s.beats.map((b) => ({ ...b, sc: k }));
+  list.splice(s.cold || 0, 0, title);
+  beats.push(...list);
   return { ...s, beats: undefined, at, n: s.beats.length + 1 };
 });
 
@@ -29,8 +37,8 @@ export const CHAPTERS = [
     id: 'perceptron',
     numeral: '1',
     title: 'The Perceptron',
-    logline: 'What is the smallest machine that can learn, and why did it take sixty years to talk back?',
-    minutes: 45,
+    logline: 'What is the smallest machine that can learn, and why did it take sixty years to answer you?',
+    minutes: 50,
     scenes,
     beats,
   },

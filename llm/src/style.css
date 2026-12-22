@@ -442,25 +442,6 @@ svg.plane { width: 100%; aspect-ratio: 1; display: block; margin-top: 6px; borde
 #choices .opt.tried.picked { opacity: 1; }
 #choices .explain > div { flex: 1; }
 
-/* cards to turn over */
-#story-card[data-kind='cards'] .page { width: min(980px, 100%); }
-#story-card[data-kind='cards'] .body > p { font-size: 19px; max-width: 720px; }
-.flips { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; }
-.flip { position: relative; min-height: 196px; display: grid; }
-.flip > * { grid-area: 1 / 1; border-radius: 14px; border: 1px solid var(--border); transition: transform 0.55s var(--ease), opacity 0.3s; backface-visibility: hidden; }
-.flip .front { background: linear-gradient(180deg, #2e2e32, #18181b); color: #fff; border-color: #09090b; font-family: var(--pixel); font-size: 25px; cursor: pointer; display: grid; place-content: center; gap: 10px; box-shadow: var(--shadow-lift); }
-.flip .front small { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: #a1a1aa; }
-.flip .front:hover { transform: translateY(-3px); }
-.flip .front:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.flip .back { background: var(--card); padding: 14px 16px; transform: perspective(900px) rotateY(-90deg); opacity: 0; visibility: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 6px; }
-.flip.open .front { transform: perspective(900px) rotateY(90deg); opacity: 0; pointer-events: none; visibility: hidden; }
-.flip.open .back { transform: none; opacity: 1; visibility: visible; transition-delay: 0.18s; }
-.flip .back .h { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
-.flip.yes .back .h { color: var(--accent-ink); }
-#story-card .flip .back p { font-size: 14.5px; line-height: 1.5; color: var(--ink-2); margin: 0; opacity: 1; animation: none; flex: 1; }
-.flip .back .next-ch { font-family: var(--mono); font-size: 11.5px; color: var(--accent-ink); }
-.flip .back .s { font-size: 11.5px; color: var(--muted); }
-
 /* code pages */
 #story-card[data-kind='code'] .page { width: min(760px, 100%); }
 #story-card[data-kind='code'] .body > p { font-size: 19px; }
@@ -509,12 +490,185 @@ svg.plane { width: 100%; aspect-ratio: 1; display: block; margin-top: 6px; borde
 @media (max-width: 899px) {
   /* narrow screens: picture on top, panel in the middle, dialogue below */
   #stage { bottom: 150px; }
-  body.has-panels #stage { bottom: calc(32vh + 190px); }
-  #panels { left: 12px; width: auto; bottom: 212px; max-height: 30vh; }
+  body.has-panels #stage { bottom: calc(30vh + var(--card-h, 190px) + 20px); }
+  #panels { left: 12px; width: auto; bottom: calc(var(--card-h, 184px) + 28px); max-height: 30vh; }
   #panels .plane { max-width: 190px; margin-inline: auto; }
   .d-hint { white-space: normal; }
-  .flip { min-height: 120px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .stage-layer, .flip > * { transition: none; }
+  .stage-layer { transition: none; }
 }
+
+/* =====================================================================
+   Photographs, full screen. Dark, so the 3D scenes and the real world
+   never look like the same thing.
+   ===================================================================== */
+#photo { position: fixed; inset: 0; z-index: 18; background: #0b0b0d; color: #fff; opacity: 0; transition: opacity 0.7s ease; overflow: hidden; }
+#photo.on { opacity: 1; }
+.ph-shots, .ph-shots .shot, .ph-shade { position: absolute; inset: 0; }
+.ph-shots .shot { opacity: 0; transition: opacity 1s ease; overflow: hidden; }
+.ph-shots .shot.on { opacity: 1; }
+.ph-shots img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%; }
+#photo.then .ph-shots img { filter: grayscale(1) contrast(1.06) brightness(0.94); }
+/* a slow camera: in, out, left, right */
+.shot.on .pic { animation: 16s ease-out forwards cam-in; }
+.shot.m1.on .pic { animation-name: cam-out; }
+.shot.m2.on .pic { animation-name: cam-left; }
+.shot.m3.on .pic { animation-name: cam-right; }
+@keyframes cam-in { from { transform: scale(1.02); } to { transform: scale(1.14); } }
+@keyframes cam-out { from { transform: scale(1.15); } to { transform: scale(1.03); } }
+@keyframes cam-left { from { transform: scale(1.1) translateX(2%); } to { transform: scale(1.1) translateX(-2%); } }
+@keyframes cam-right { from { transform: scale(1.1) translateX(-2%); } to { transform: scale(1.1) translateX(2%); } }
+/* a tall picture (a portrait) keeps its face: it stands on the right, over a blurred copy of itself */
+.shot.tall .blur { filter: blur(38px) brightness(0.42) saturate(0.8); transform: scale(1.2); }
+#photo.then .shot.tall .blur { filter: grayscale(1) blur(38px) brightness(0.42); }
+.shot.tall .pic { left: auto; right: 0; width: min(48%, 88vh); -webkit-mask-image: linear-gradient(90deg, transparent, #000 26%); mask-image: linear-gradient(90deg, transparent, #000 26%); }
+.ph-shade { background: linear-gradient(180deg, rgba(11, 11, 13, 0.55) 0%, rgba(11, 11, 13, 0) 24%, rgba(11, 11, 13, 0.1) 40%, rgba(11, 11, 13, 0.9) 100%), linear-gradient(90deg, rgba(11, 11, 13, 0.55), rgba(11, 11, 13, 0) 62%); }
+#photo .ph-big.long { font-size: clamp(44px, 9.2vw, 128px); }
+#photo.bare .ph-shade { background: radial-gradient(ellipse at 30% 40%, #232327, #0b0b0d 70%); }
+
+.ph-text { position: absolute; left: clamp(20px, 6vw, 96px); right: clamp(20px, 6vw, 96px); bottom: 118px; max-width: 900px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+#photo.tall .ph-text { max-width: min(900px, 54vw); }
+.ph-chip { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 11.5px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; }
+.ph-chip i { width: 8px; height: 8px; border-radius: 50%; background: #2dd4bf; animation: blink 1.6s infinite; }
+.ph-chip.then i { background: none; border: 1.5px solid #d4d4d8; animation: none; }
+.ph-chip span { color: #d4d4d8; padding-left: 10px; border-left: 1px solid rgba(255, 255, 255, 0.35); }
+.ph-big { font-family: var(--pixel); font-size: clamp(64px, 12.5vw, 168px); line-height: 0.95; letter-spacing: -0.02em; -webkit-font-smoothing: none; font-variant-numeric: tabular-nums; }
+.ph-line { font-size: clamp(25px, 3.7vw, 50px); font-weight: 600; line-height: 1.16; letter-spacing: -0.025em; text-wrap: balance; }
+.ph-line.small { font-size: clamp(20px, 2.3vw, 30px); font-weight: 500; line-height: 1.3; letter-spacing: -0.015em; }
+.ph-quote { margin: 0; font-size: clamp(26px, 3.9vw, 54px); font-weight: 600; line-height: 1.14; letter-spacing: -0.028em; text-wrap: balance; }
+.ph-who { border-left: 3px solid #2dd4bf; padding-left: 12px; display: grid; gap: 2px; font-size: 14.5px; animation: rise 0.7s 1.5s var(--ease) both; }
+.ph-who span { color: #d4d4d8; }
+.ph-sub { margin: 0; font-size: clamp(16px, 1.45vw, 19px); line-height: 1.5; color: #e4e4e7; max-width: 640px; animation: rise 0.8s 1.1s var(--ease) both; }
+.ph-text .w { display: inline-block; animation: word 0.7s var(--ease) both; }
+@keyframes word { from { opacity: 0; transform: translateY(0.35em); filter: blur(5px); } to { opacity: 1; transform: none; filter: none; } }
+.ph-src { position: absolute; left: clamp(20px, 6vw, 96px); right: clamp(20px, 6vw, 96px); bottom: 74px; font-size: 11.5px; line-height: 1.45; color: rgba(255, 255, 255, 0.62); }
+.ph-src a { color: rgba(255, 255, 255, 0.82); }
+/* a dialogue card or a question under the photo needs more room */
+body.on-photo:not(.nav-photo) .ph-text { bottom: 230px; }
+body.on-photo:not(.nav-photo) .ph-src { bottom: auto; top: 62px; text-align: right; left: 40%; }
+
+.posts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: min(1000px, 88vw); margin-top: 4px; }
+.post { background: #fff; color: var(--ink); border-radius: 16px; padding: 14px 16px; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.4); display: flex; flex-direction: column; gap: 9px; animation: post 0.6s var(--ease) both; }
+@keyframes post { from { opacity: 0; transform: translateY(26px) scale(0.96); } to { opacity: 1; transform: none; } }
+.p-head { display: flex; gap: 10px; align-items: center; font-size: 14px; }
+.p-head small { display: block; color: var(--muted); font-size: 12px; }
+.face { width: 38px; height: 38px; border-radius: 50%; flex: none; background: #3f3f46 center / cover; color: #fff; display: grid; place-items: center; font-weight: 600; }
+.post p { margin: 0; font-size: 17px; line-height: 1.38; letter-spacing: -0.01em; flex: 1; }
+.post > a { font-size: 12px; color: var(--muted); }
+
+/* while a photo is up, the controls turn to glass */
+body.nav-photo #dialogue { background: rgba(20, 20, 23, 0.5); border-color: rgba(255, 255, 255, 0.16); backdrop-filter: blur(14px); box-shadow: none; }
+body.nav-photo #dialogue .btn-secondary { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.22); color: #fff; box-shadow: none; }
+body.nav-photo #dialogue .btn-primary { background: #fff; border-color: #fff; color: var(--ink); }
+body.nav-photo #dialogue .d-hint { color: rgba(255, 255, 255, 0.6); }
+#title-card.dark { color: #fff; }
+#title-card.dark::before { background: rgba(11, 11, 13, 0.62); }
+#title-card.dark .kicker, #title-card.dark h1 .l2 { color: #d4d4d8; }
+
+/* the list on the left while a reel plays */
+#reel { position: fixed; z-index: 21; left: clamp(20px, 6vw, 96px); top: 78px; color: #fff; }
+#reel .r-title { font-family: var(--mono); font-size: 11.5px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #d4d4d8; margin-bottom: 10px; }
+#reel ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+#reel button { background: none; border: 0; padding: 3px 0; color: rgba(255, 255, 255, 0.55); font-family: var(--pixel); font-size: clamp(17px, 1.9vw, 24px); cursor: pointer; display: flex; align-items: center; gap: 10px; transition: color 0.3s; }
+#reel button:hover, #reel li.now button { color: #fff; }
+#reel button:focus-visible { outline: 2px solid #2dd4bf; outline-offset: 3px; }
+#reel i { width: 20px; font-style: normal; font-size: 0.85em; color: #2dd4bf; text-align: center; }
+#reel li.seen.yes i::before { content: '✓'; }
+#reel li.seen.half i::before { content: '~'; }
+#reel li.seen.no i::before { content: '?'; }
+#reel li.now button { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; text-decoration-color: #2dd4bf; }
+
+/* a small photo beside the 3D picture */
+#pic { position: fixed; z-index: 13; left: 12px; top: 62px; width: min(268px, 23vw); margin: 0; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 7px 7px 9px; box-shadow: var(--shadow-lift); transform: rotate(-1.2deg); animation: picin 0.7s var(--ease); }
+@keyframes picin { from { opacity: 0; transform: translate(-18px, 10px) rotate(-5deg); } to { opacity: 1; transform: rotate(-1.2deg); } }
+#pic .frame { overflow: hidden; border-radius: 6px; aspect-ratio: 4 / 3; }
+#pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; animation: 18s ease-out forwards cam-in; }
+#pic.then img { filter: grayscale(1); }
+#pic figcaption { font-size: 12.5px; line-height: 1.4; color: var(--ink-2); padding: 7px 3px 0; }
+#pic figcaption small { display: block; color: var(--muted); font-size: 10.5px; margin-top: 3px; }
+
+/* =====================================================================
+   Our drawing of ChatGPT's screen
+   ===================================================================== */
+#chatgpt { position: fixed; inset: 0; z-index: 17; display: flex; background: #fff; color: #0d0d0d; font-family: ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; transition: opacity 0.8s ease, transform 0.9s cubic-bezier(0.6, 0, 0.8, 0.3); transform-origin: 56% 46%; }
+#chatgpt.gone { opacity: 0; transform: scale(1.5); pointer-events: none; }
+#chatgpt aside { width: 248px; flex: none; background: #f9f9f9; border-right: 1px solid #ececec; padding: 64px 14px 0; font-size: 14px; }
+.cg-top { padding: 0 8px 16px; }
+.cg-logo { width: 26px; height: 26px; display: block; }
+#chatgpt ul { list-style: none; margin: 0; padding: 0; }
+.cg-nav li { padding: 8px; border-radius: 8px; }
+.cg-label { color: #8f8f8f; font-size: 13px; padding: 22px 8px 8px; }
+.cg-old li { height: 9px; width: var(--w); margin: 13px 8px; border-radius: 5px; background: #e6e6e6; }
+#chatgpt section { flex: 1; min-width: 0; position: relative; }
+#chatgpt header { position: absolute; top: 64px; left: 20px; right: 20px; display: flex; justify-content: space-between; align-items: center; font-size: 18px; z-index: 2; }
+#chatgpt header b { font-weight: 500; }
+#chatgpt header small { color: #8f8f8f; }
+#chatgpt header em { font-style: normal; font-size: 12px; color: #6e6e6e; border: 1px dashed #cfcfcf; border-radius: 999px; padding: 4px 11px; background: #fff; }
+#chatgpt h2 { position: absolute; left: 0; right: 0; top: calc(38% - 64px); text-align: center; font-size: clamp(22px, 2.4vw, 29px); font-weight: 400; margin: 0; transition: opacity 0.3s; }
+.cg-box { position: absolute; left: 50%; top: 38%; transform: translateX(-50%); width: min(740px, calc(100% - 32px)); min-height: 58px; border: 1px solid #dedede; border-radius: 30px; background: #fff; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.06); display: flex; align-items: center; gap: 12px; padding: 9px 10px 9px 18px; transition: top 0.7s var(--ease); }
+.cg-plus { font-size: 24px; font-weight: 300; color: #3d3d3d; line-height: 1; }
+.cg-type { flex: 1; font-size: 17px; }
+.cg-type::after { content: ''; display: inline-block; width: 1.5px; height: 1.1em; background: #0d0d0d; vertical-align: -0.18em; margin-left: 1px; animation: blink 1s steps(1) infinite; }
+.cg-send { width: 38px; height: 38px; border-radius: 50%; border: 0; background: #0d0d0d; color: #fff; display: grid; place-items: center; cursor: pointer; }
+.cg-send svg { width: 20px; height: 20px; }
+#chatgpt[data-phase='ready'] .cg-send { animation: press 1.5s infinite; }
+.cg-send:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+@keyframes press { 0% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.55); } 100% { box-shadow: 0 0 0 20px rgba(13, 148, 136, 0); } }
+.cg-foot { position: absolute; bottom: 176px; left: 0; right: 0; text-align: center; font-size: 12px; color: #8f8f8f; margin: 0; }
+.cg-talk { position: absolute; left: 50%; top: 116px; transform: translateX(-50%); width: min(740px, calc(100% - 40px)); display: flex; flex-direction: column; gap: 26px; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.7; }
+.cg-me { align-self: flex-end; background: #f4f4f4; border-radius: 22px; padding: 9px 18px; white-space: pre-wrap; animation: rise 0.4s var(--ease); }
+.cg-it { display: flex; gap: 14px; }
+.cg-mark { width: 26px; height: 26px; flex: none; margin-top: 4px; }
+.cg-words { white-space: pre-wrap; }
+.cg-dot { display: inline-block; width: 13px; height: 13px; border-radius: 50%; background: #0d0d0d; animation: pulse 0.9s ease-in-out infinite alternate; vertical-align: -1px; }
+@keyframes pulse { from { transform: scale(0.75); } to { transform: scale(1.12); } }
+.fresh { animation: fresh 0.5s ease; }
+@keyframes fresh { from { opacity: 0; color: var(--accent); } }
+#chatgpt[data-phase='ready'] .cg-talk, #chatgpt:not([data-phase='ready']) h2 { opacity: 0; pointer-events: none; }
+#chatgpt[data-phase='ready'] .cg-foot { opacity: 0; }
+#chatgpt:not([data-phase='ready']) .cg-box { top: calc(100% - 262px); }
+#chatgpt:not([data-phase='ready']) .cg-type::before { content: 'Ask anything'; color: #8f8f8f; }
+#chatgpt:not([data-phase='ready']) .cg-type::after { display: none; }
+/* the pieces */
+.pc { display: inline-block; white-space: pre; border-radius: 6px; box-shadow: inset 0 0 0 1px rgba(13, 148, 136, 0.45); padding: 0 3px; margin: 0 1px 3px; transition: background 0.25s; }
+.pc.hit { background: rgba(13, 148, 136, 0.28); transition: none; }
+.pc.fresh { background: var(--accent); color: #fff; animation: none; transition: background 0.7s 0.1s, color 0.7s 0.1s; }
+.pc.fresh:not(:last-child) { background: none; color: inherit; }
+.pc.fresh.hit:not(:last-child) { background: rgba(13, 148, 136, 0.28); }
+#chatgpt.leaving .pc { animation: leave 1s cubic-bezier(0.5, -0.2, 0.9, 0.4) forwards; }
+#chatgpt.leaving .pc:nth-child(2) { animation-delay: 0.08s; }
+#chatgpt.leaving .pc:nth-child(3) { animation-delay: 0.16s; }
+#chatgpt.leaving .pc:nth-child(4) { animation-delay: 0.24s; }
+#chatgpt.leaving .pc:nth-child(5) { animation-delay: 0.32s; }
+#chatgpt.leaving .pc:nth-child(6) { animation-delay: 0.4s; }
+@keyframes leave { 20% { background: var(--accent); color: #fff; } 100% { background: var(--accent); color: #fff; transform: translateY(-75vh) scale(0.5); opacity: 0; } }
+.cg-count { position: absolute; left: 50%; transform: translateX(-50%); bottom: 270px; font-family: var(--mono); font-size: 15px; color: var(--ink-2); background: #fff; border: 1px solid var(--border-strong); border-radius: 999px; padding: 8px 16px; opacity: 0; white-space: nowrap; }
+.cg-count b { color: var(--accent-ink); font-size: 1.15em; }
+#chatgpt[data-phase='peek'] .cg-count { opacity: 1; }
+#chatgpt:is([data-phase='peek'], [data-phase='done']) :is(.cg-box, .cg-foot) { opacity: 0; }
+
+@media (max-width: 899px) {
+  #chatgpt aside { display: none; }
+  #chatgpt header { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .cg-talk { top: 138px; }
+  #pic { width: 128px; padding: 5px 5px 6px; }
+  #pic figcaption { font-size: 10.5px; padding-top: 4px; }
+  #pic figcaption small { display: none; }
+  .shot.tall .pic { width: 100%; height: 62%; bottom: auto; -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent); }
+  #photo.tall .ph-text { max-width: none; }
+  .ph-text { bottom: 154px; gap: 11px; }
+  .ph-src { bottom: 88px; font-size: 10px; }
+  .posts { grid-template-columns: 1fr; gap: 8px; }
+  .post { padding: 10px 13px; gap: 6px; }
+  .post p { font-size: 15px; }
+  #reel { top: 62px; }
+  #reel button { font-size: 15px; padding: 1px 0; }
+  body.on-photo:not(.nav-photo) .ph-text { bottom: 330px; }
+  body.on-photo:not(.nav-photo) .ph-src { left: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shot.on .pic, #pic img, .ph-text .w, .post, .ph-who, .ph-sub { animation: none; }
+  #chatgpt { transition: opacity 0.3s; }
+}
+#choices .q small { display: block; font-size: 14px; font-weight: 400; color: var(--accent-ink); letter-spacing: 0; margin-top: 6px; }

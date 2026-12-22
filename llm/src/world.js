@@ -39,7 +39,7 @@ export function createWorld(host, { onChange = () => {} } = {}) {
   const stats = { flips: 0, turns: 0 };
   const changed = () => onChange();
   const sets = {};
-  let cur = null, name = null, move = null, running = false, last = 0, lastShot = null, hot = [], only = null;
+  let cur = null, name = null, move = null, running = false, last = 0, raf = 0, lastShot = null, hot = [], only = null;
 
   // A set is built the first time it is needed.
   function get(k) {
@@ -120,7 +120,8 @@ export function createWorld(host, { onChange = () => {} } = {}) {
     if (!running) {
       running = true;
       last = performance.now();
-      requestAnimationFrame(frame);
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(frame);
     }
   }
 
@@ -198,7 +199,7 @@ export function createWorld(host, { onChange = () => {} } = {}) {
       t.el.style.top = ((1 - p.y) / 2) * h + 'px';
       t.el.classList.toggle('hot', hot.includes(t.id));
     }
-    requestAnimationFrame(frame);
+    raf = requestAnimationFrame(frame);
   }
   function fit() {
     const w = host.clientWidth, h = host.clientHeight;
@@ -241,6 +242,16 @@ export function createWorld(host, { onChange = () => {} } = {}) {
     emphasize(ids = [], show = null) {
       hot = ids;
       only = show;
+    },
+    // Stop and start drawing without losing the picture.
+    pause(on) {
+      if (on) running = false;
+      else if (cur && !running) {
+        running = true;
+        last = performance.now();
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(frame);
+      }
     },
     labels(on) {
       layer.classList.toggle('off', !on);
