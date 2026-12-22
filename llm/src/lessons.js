@@ -498,4 +498,29 @@ export const LESSONS = {
     notes: ['A chip doesn\'t build these from boards with knobs. It wires a handful of transistors for each yes or no. The logic is the same: “at least one”, “not both”, and then “both of those”.', 'The circuit for one digit is called a half adder. With room for a carry coming in, it is a full adder.'],
     seeAlso: ['xor', 'bits', 'machine-code'],
   },
+  slice: {
+    title: 'A slice of the land',
+    eyebrow: 'Blackboard',
+    big: 'Two knobs make a land you can draw. 529 knobs make one you can\'t. So we cut a slice.',
+    diagram(d) {
+      d.text(140, 40, 'two knobs: the whole land', { size: 18 });
+      d.line(60, 190, 220, 190);
+      d.line(60, 190, 60, 80);
+      d.text(230, 195, 'knob 1', { size: 15, color: d.SOFT });
+      d.text(60, 68, 'knob 2', { size: 15, color: d.SOFT });
+      d.arrow(300, 135, 380, 135);
+      d.text(540, 40, '529 knobs: one slice', { size: 18 });
+      d.line(450, 190, 620, 190);
+      d.line(450, 190, 450, 80);
+      d.text(540, 222, 'some of every knob', { size: 15, color: d.SOFT });
+      d.text(450, 68, 'another mix', { size: 15, color: d.SOFT });
+    },
+    body: [
+      'The land in the film is real. It belongs to a small network with 529 knobs, learning the same four letters you taught: T, J, J, T. Your computer works out every point of it.',
+      'To draw it, we pick two random mixes of all 529 knobs. Walking right turns every knob a little, in one mix. Walking away from you turns them in the other mix. The height is how wrong the network is there.',
+      'People who study big models draw them the same way. It shows you a lot. It also hides 527 other ways to move.',
+    ],
+    formulas: [{ expr: 'height = √( average of (truth − answer)² )', legend: [['truth', '+1 for a T, −1 for a J'], ['answer', 'what the network said, between −1 and +1']] }],
+    seeAlso: ['error', 'slope'],
+  },
 };

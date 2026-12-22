@@ -1,5 +1,5 @@
-// Chapter 1, The Perceptron, as eleven scenes. The first frame and the last frame
-// are the same ChatGPT screen.
+// Chapter 1, The Perceptron, as twelve scenes. It opens on a ChatGPT screen and comes
+// back to it, and then the last scene opens the next wall.
 //
 // Voice rules: STORY.md. In short: one idea a screen, about twenty words at most,
 // and the picture does the work. At most one photograph from today in a scene, and
@@ -9,13 +9,14 @@
 // programs.js), and the film follows that code down to the switches and back.
 //
 // `set(rig, ctx, w)` changes what is on stage: rig is the first board, w is the
-// world of other 3D sets (w.tower, w.mark1, w.trio, w.bowl, w.cubes, w.chip).
+// world of other 3D sets (w.tower, w.mark1, w.trio, w.bowl, w.cubes, w.chip, w.peaks).
 
 import { fmt } from './rig.js';
 import { BOOK, GATES, grid, learnBeat, pix, trainGateNow } from './course-kit.js';
 import { ADD, ADD_BITS, afterJ, afterT, CODE, J1, T1, trained } from './programs.js';
 import { BETS, PROMISES } from './facts.js';
 import { DIVE, GPT3 } from './sets/tower.js';
+import { DEEP } from './sets/peaks.js';
 
 const num = (n) => Math.round(n).toLocaleString('en-US');
 const say = (text, o = {}) => ({ kind: 'say', text, ...o });
@@ -486,6 +487,43 @@ const stack = [
   }),
 ];
 
+// ---------------------------------------------------------------- scene 12
+// The end. Eyes shut, the whole chapter goes by, and then the thing we left out.
+// This scene opens the wall of the next chapter and stops there. It never explains it.
+const dark = (b) => ({ night: true, ...b });
+const stuck = (w) => !w.peaks.s.tries.some((t) => t.miss < DEEP);
+const trap = [
+  say('Bit by bit, like before. Only now you know why. Close your eyes for a second.', { chat: 'reply', tags: [], next: 'Close your eyes' }),
+  { kind: 'flash', chat: 'done', cue: 'silence', img: ['hinton', 'widrow', 'minsky', 'mark1', 'turing', 'altair', 'rosenblatt', 'ibm704'] },
+  say('From one switch to this. Great story. But I left something out.', { chat: 'done', cue: 'wonder' }),
+  say('Remember this? You let go, and it rolled to the bottom. Easy.', { cam: 'peaks:wide', cut: true, tags: ['err'], cue: 'wonder', set: (r, c, w) => w.peaks.calm() }),
+  // The title card comes in here, and the land buckles behind it.
+  dark(say('That land had two knobs. [[slice|This one]] has 529. Drop three balls. Can one reach the bottom?', {
+    cam: 'peaks:wide', tags: ['ball'], panels: ['tries'], set: (r, c, w) => (w.peaks.rise(true), w.peaks.open(true), w.peaks.prepare()),
+    task: { hint: 'Click the land three times', init: (r, c, w) => w.peaks.s.drops, done: (r, s, c, w) => w.peaks.s.drops - s >= 3 && !w.peaks.s.busy, solve: (r, c, w) => [[-20, 8], [6, -14], [14, 20]].forEach((p) => w.peaks.put(...p)) },
+  })),
+  dark(say((r, c, w) => (stuck(w) ? 'Stuck, every time. You can see the deep hole. The ball can\'t.' : 'One got lucky. But most get stuck. You can see the deep hole. The ball can\'t.'), {
+    cam: 'peaks:low', tags: ['ball'], panels: ['tries'], set: (r, c, w) => w.peaks.s.tries.length || w.peaks.put(6, -14),
+  })),
+  now('dc_inside', { line: 'And GPT-3 has 175 billion knobs. So how many traps is that?' }),
+  then('hinton', { date: 'Around 1982', line: 'Remember him? He knew about the traps. So he figured', quote: 'it wasn\'t really worth investigating', who: 'Geoffrey Hinton' }),
+  dark(say('Your turn. The ball is stuck. Get it out.', {
+    cam: 'peaks:wide', cut: true, tags: ['ball'], panels: ['escape'], set: (r, c, w) => (w.peaks.open(false), w.peaks.rest(), delete c.tried),
+    buttons: [{ label: 'Shake it', act: 'shake' }, { label: 'Drop 100 balls', act: 'rain' }, { label: 'Add more knobs', act: 'more' }],
+    task: { hint: 'Try all three', done: (r, s, c) => c.tried && 'shake' in c.tried && 'rain' in c.tried && c.tried.more },
+  })),
+  then([], { line: 'He tried shaking too. For more than a year. It didn\'t work.', quote: 'In despair, I thought, ‘Well, maybe, why don\'t I just program up that old idea…’', who: 'Geoffrey Hinton' }),
+  dark(say('The old idea. No shaking. Just turn all 529 knobs downhill, together.', {
+    cam: 'peaks:ball', cut: true, tags: ['ball'], panels: ['depth'], set: (r, c, w) => (w.peaks.rise(true), w.peaks.rest(), w.peaks.prepare()),
+    buttons: [{ label: 'Run it', act: 'sink' }],
+    task: { hint: 'Press Run it', done: (r, s, c) => c.sunk, then: 1 },
+  })),
+  {
+    kind: 'end', cue: 'silence', then: 'Chapter 2', sub: 'soon',
+    lines: ['It didn\'t climb out.', 'It didn\'t jump.', 'Nearly every AI you\'ve used learned this way.', 'So what opened the ground?'],
+  },
+];
+
 export const SCENES = [
   // `cold` scenes play that many screens before their title card, like a film does.
   { id: 'next-word', title: 'The next word', line: 'What happens after you press send', cue: 'wonder', cold: 7, beats: nextWord },
@@ -499,4 +537,5 @@ export const SCENES = [
   { id: 'weekend', title: 'One weekend', line: 'Finding the bottom in the fog', cue: 'warm', beats: weekend },
   { id: 'brick', title: 'The brick wall', line: 'Stuck for 27 years', cue: 'tension', beats: brick },
   { id: 'stack', title: 'Stack it', line: 'From your kitchen table to ChatGPT', cue: 'resolve', beats: stack },
+  { id: 'trap', title: 'The trap', line: 'None of this should have worked', cue: 'tension', cold: 4, open: { night: true, cam: 'peaks:low', set: (r, c, w) => w.peaks.rise() }, beats: trap },
 ];

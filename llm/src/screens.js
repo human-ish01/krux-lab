@@ -233,6 +233,7 @@ export function makeScreens({ sfx, onSend }) {
       } else setPhoto(p, fwd);
       return !!(p || b.chat);
     },
+    chat: setChat,
     // Move inside the list. False means the list has no more to show that way.
     reelStep(d) {
       if (!reel) return false;

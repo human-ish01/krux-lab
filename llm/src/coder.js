@@ -34,7 +34,7 @@ const save = (id, src) => {
 // ---------- colours ----------
 const TOKEN = /(#.*$)|("[^"\n]*"?|'[^'\n]*'?)|(___)|\b(for|in|if|else|elif|while|and|or|not|def|return|break|import|from)\b|\b(range|print|len|sum|list|int|abs)\b|(\b\d+\.?\d*\b)/gm;
 const CLS = ['cm', 'st', 'gap', 'kw', 'fn', 'nm'];
-function paintCode(src, caret) {
+export function paintCode(src, caret = null) {
   let out = '', at = 0;
   const put = (text, cls) => {
     // The caret is drawn by us while the keyboard is away.

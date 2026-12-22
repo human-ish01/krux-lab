@@ -9,10 +9,15 @@
 //   ask    { tag, q, opts[], right, replies?, explain } guess before the answer
 //   ways   { q, opts: [{ t, r, good? }] }              several fixes to try; one opens the way
 //   vote   { id, q, opts[], reply, recall? }           no right answer; remembered for later
+//   flash  { chat, img[] }                             eyes shut, the whole chapter in half a minute: flash.js
+//   end    { lines[], then, sub }                      black, one line at a time, then what comes next
 //   page   { place, body[] }                           a full page. Rare.
 //   a `say` with `code` is a coding step: see programs.js and coder.js
 //
 // `task` is { hint, done, init?, solve?, then? }. `solve` does the task for a reader who asks.
+//
+// `night` turns the lights off around the 3D picture. `next` renames the Next button, and
+// `cue` changes the music for one screen. A scene's `open` is put on its title card.
 //
 // Photo ids are in photos.json, post ids in tweets.json. `pic: { img, cap }` puts a small photo beside the 3D
 // picture. `chat: 'ready' | 'reply' | 'done' | 'peek'` shows our ChatGPT screen.
@@ -27,11 +32,11 @@ import { SCENES } from './chapter1.js';
 const beats = [];
 const scenes = SCENES.map((s, k) => {
   const at = beats.length;
-  const title = { kind: 'title', kicker: k ? `Scene ${k + 1} of ${SCENES.length}` : 'Chapter 1 · The Perceptron', l1: s.title, l2: s.line, sc: k };
+  const title = { kind: 'title', kicker: k ? `Scene ${k + 1} of ${SCENES.length}` : 'Chapter 1 · The Perceptron', l1: s.title, l2: s.line, sc: k, ...s.open };
   const list = s.beats.map((b) => ({ ...b, sc: k }));
   list.splice(s.cold || 0, 0, title);
   beats.push(...list);
-  return { ...s, beats: undefined, at, n: s.beats.length + 1, codes: s.beats.some((b) => b.code) };
+  return { ...s, beats: undefined, open: undefined, at, n: s.beats.length + 1, codes: s.beats.some((b) => b.code) };
 });
 
 export const CHAPTERS = [
@@ -40,7 +45,7 @@ export const CHAPTERS = [
     numeral: '1',
     title: 'The Perceptron',
     logline: 'What is the smallest machine that can learn, and why did it take sixty years to answer you?',
-    minutes: 40,
+    minutes: 45,
     scenes,
     beats,
   },

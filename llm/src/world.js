@@ -11,8 +11,9 @@ import { mark1Set } from './sets/mark1.js';
 import { trioSet } from './sets/trio.js';
 import { bowlSet } from './sets/bowl.js';
 import { chipSet } from './sets/chip.js';
+import { peaksSet } from './sets/peaks.js';
 
-const MAKE = { tower: towerSet, cubes: cubesSet, mark1: mark1Set, trio: trioSet, bowl: bowlSet, chip: chipSet };
+const MAKE = { tower: towerSet, cubes: cubesSet, mark1: mark1Set, trio: trioSet, bowl: bowlSet, chip: chipSet, peaks: peaksSet };
 
 export function createWorld(host, { onChange = () => {} } = {}) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -95,7 +96,7 @@ export function createWorld(host, { onChange = () => {} } = {}) {
 
   // A zoom shrinks the distance by the same share every moment, so things grow at an
   // even pace however far you travel.
-  const dir0 = new THREE.Vector3(), dir1 = new THREE.Vector3();
+  const up = new THREE.Vector3(0, 1, 0), dir0 = new THREE.Vector3(), dir1 = new THREE.Vector3();
   function fly(m, e) {
     dir0.copy(m.p0).sub(m.q0);
     dir1.copy(m.p1).sub(m.q1);
@@ -231,8 +232,8 @@ export function createWorld(host, { onChange = () => {} } = {}) {
     const was = cam.aspect;
     cam.aspect = w / h;
     // The dialogue card covers the bottom of the picture, so aim everything a little higher.
-    const up = Math.round(Math.min(90, h * 0.095));
-    cam.setViewOffset(w, h, 0, up, w, h);
+    const lift = Math.round(Math.min(90, h * 0.095));
+    cam.setViewOffset(w, h, 0, lift, w, h);
     if (cur && lastShot && Math.abs(was - cam.aspect) > 0.02) shot(lastShot);
   }
   new ResizeObserver(fit).observe(host);
@@ -261,6 +262,9 @@ export function createWorld(host, { onChange = () => {} } = {}) {
     get bowl() {
       return get('bowl');
     },
+    get peaks() {
+      return get('peaks');
+    },
     get chip() {
       return get('chip');
     },
@@ -284,6 +288,22 @@ export function createWorld(host, { onChange = () => {} } = {}) {
     },
     snap() {
       cur?.snap();
+    },
+    // One frame, right now, whether or not the loop is running. Returns the canvas.
+    draw(dt = 0) {
+      if (!cur) return R.domElement;
+      if (dt) cur.tick(dt, true, cam);
+      ctl.update();
+      R.render(cur.scene, cam);
+      return R.domElement;
+    },
+    // Push in or pull out from a shot: 1 is the shot itself, 1.2 is a fifth further out.
+    dolly(id, far, turn = 0) {
+      if (!cur) return;
+      const g = goal(id), d = g.p.sub(g.t).multiplyScalar(far).applyAxisAngle(up, turn);
+      move = null;
+      ctl.target.copy(g.t);
+      cam.position.copy(g.t).add(d);
     },
   };
 }

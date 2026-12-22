@@ -16,6 +16,7 @@ import { photo, photoCredits } from './photos.js';
 import { makeCoder } from './coder.js';
 import { race } from './python/index.js';
 import { RACE } from './programs.js';
+import { makeFlash } from './flash.js';
 
 const $ = (s) => document.querySelector(s);
 // Storage can be missing or refused (private windows, sandboxed frames): the course still runs.
@@ -95,6 +96,16 @@ const screens = makeScreens({
     ctx.sent = true;
     checkTask();
     if (gone) go(i + 1, true);
+  },
+});
+
+const flash = makeFlash({
+  rig, world, sfx, score,
+  stage: (name) => stage(name),
+  // The ChatGPT screen is what the reader was looking at when the eyes closed.
+  chat(on) {
+    screens.chat(on ? 'done' : null);
+    cover(on);
   },
 });
 
@@ -217,12 +228,12 @@ function paintFoot() {
     };
   } else hint.textContent = task ? 'Done' : screens.reelAt ? screens.reelAt.join(' / ') : `${i - sc.at + 1} / ${sc.n}`;
   $('#dialogue .nav-back').disabled = i <= 0;
-  next.innerHTML = `${i >= beats.length - 1 ? 'Finish' : 'Next'} <span class="arrow">→</span>`;
+  next.innerHTML = `${beats[i].next || (i >= beats.length - 1 ? 'Finish' : 'Next')} <span class="arrow">→</span>`;
 }
 
 // ---------- moving through the film ----------
 function hideAll() {
-  for (const id of ['#story-card', '#title-card', '#choices']) $(id).classList.add('hidden');
+  for (const id of ['#story-card', '#title-card', '#choices', '#end']) $(id).classList.add('hidden');
   const acts = $('#dialogue .d-acts');
   acts.innerHTML = '';
   acts.classList.add('hidden');
@@ -257,7 +268,7 @@ function go(k, fwd = false) {
     clearStage();
     let cam = null;
     // A title card sits on the last frame of the scene before it, so replay that one too.
-    const from = b.kind === 'title' && b.sc ? scenes[b.sc - 1].at : sceneOf(k).at;
+    const from = b.kind === 'title' && b.sc && k === sceneOf(k).at ? scenes[b.sc - 1].at : sceneOf(k).at;
     for (let j = from; j <= k; j++) {
       applyBeat(beats[j]);
       if (beats[j].cam) cam = beats[j];
@@ -274,6 +285,7 @@ function go(k, fwd = false) {
 }
 
 function show(b, fwd) {
+  flash.stop();
   hideAll();
   coder.leave();
   task = null;
@@ -285,14 +297,16 @@ function show(b, fwd) {
     el.classList.toggle('done', k < b.sc);
     el.style.setProperty('--p', k === b.sc ? (i - sc.at + 1) / sc.n : k < b.sc ? 1 : 0);
   });
-  score.cue(sc.cue, 3);
+  score.cue(b.cue || sc.cue, 3);
+  document.body.classList.toggle('night', !!b.night);
+  document.body.classList.remove('quiet');
   rig.emphasize(b.emph || []);
   world.emphasize(b.emph || [], b.kind === 'title' ? [] : labelsFor(i));
   cover(screens.set(b, beats[i - 1], fwd) && b.kind !== 'title');
   camera(b, false);
   screens.preload(beats.slice(i + 1, i + 5).flatMap((x) => [].concat(x.img || x.pic?.img || [])));
   snapshot(b.pic);
-  document.body.classList.toggle('nav-photo', document.body.classList.contains('on-photo'));
+  document.body.classList.toggle('nav-photo', b.kind === 'end' || document.body.classList.contains('on-photo'));
 
   const nav = (only) => {
     d.classList.remove('hidden');
@@ -307,7 +321,7 @@ function show(b, fwd) {
       void x.offsetWidth;
       x.style.animation = '';
     }
-    el.classList.toggle('dark', document.body.classList.contains('on-photo'));
+    el.classList.toggle('dark', !!b.night || document.body.classList.contains('on-photo'));
     el.classList.remove('hidden');
     setPanels([]);
     nav(true);
@@ -315,6 +329,15 @@ function show(b, fwd) {
   } else if (b.kind === 'photo' || b.kind === 'reel') {
     setPanels([]);
     nav(true);
+  } else if (b.kind === 'flash') {
+    d.classList.add('hidden');
+    setPanels([]);
+    const my = token;
+    flash.play(() => my === token && go(i + 1, true));
+  } else if (b.kind === 'end') {
+    setPanels([]);
+    nav(true);
+    ending(b);
   } else if (b.kind === 'page') {
     page(b);
     setPanels([]);
@@ -362,6 +385,24 @@ function page(b) {
   card.scrollTop = 0;
 }
 
+// ---------- the last screen of a chapter ----------
+// Black. One line, then the next, and then a door that is still shut.
+async function ending(b) {
+  const el = $('#end'), my = token, wait = (ms) => new Promise((r) => setTimeout(() => r(my === token), ms));
+  el.innerHTML = '';
+  el.classList.remove('hidden', 'over');
+  if (!(await wait(1500))) return;
+  for (const [k, line] of b.lines.entries()) {
+    const last = k === b.lines.length - 1;
+    el.innerHTML = `<div class="en-line${last ? ' last' : ''}">${line}</div>`;
+    sfx(last ? 'impact' : 'heartbeat', last ? 0.8 : 0.7);
+    if (!(await wait(last ? 2600 : 2700))) return;
+  }
+  el.insertAdjacentHTML('beforeend', `<div class="en-then"><span class="pixel">${b.then}</span><small>${b.sub}</small></div>`);
+  el.classList.add('over');
+  sfx('title', 1);
+}
+
 // ---------- buttons that do something on the stage ----------
 const ACTS = {
   card1: async () => sfx(world.mark1.one().ok ? 'step' : 'type', 0.7),
@@ -389,6 +430,52 @@ const ACTS = {
     sfx('impact', 0.5);
     changed();
     await wait(200);
+  },
+  // Ways out of a trap.
+  async shake(wait) {
+    const p = world.peaks;
+    if (p.s.rained !== null) p.rest();
+    p.shake();
+    while (p.s.busy) {
+      sfx('step', 0.5);
+      if (!(await wait(230))) return;
+    }
+    (ctx.tried ||= {}).shake = p.here;
+    sfx('thud', 0.7);
+    changed();
+  },
+  async rain(wait) {
+    const p = world.peaks;
+    p.rain();
+    for (let k = 0; p.s.busy; k++) {
+      if (k < 26) sfx('step', 0.35);
+      if (!(await wait(90))) return;
+    }
+    (ctx.tried ||= {}).rain = p.s.rained;
+    sfx('thud', 0.7);
+    changed();
+  },
+  async more(wait) {
+    (ctx.tried ||= {}).more = true;
+    sfx('thud', 0.7);
+    changed();
+    await wait(200);
+  },
+  // All the knobs at once. The film takes over from here.
+  async sink(wait) {
+    const p = world.peaks;
+    document.body.classList.add('quiet');
+    world.shot('over');
+    sfx('riser', 1.75);
+    p.sink();
+    let near = false;
+    while (p.s.sunk < 1) {
+      if (!near && p.s.sunk > 0.72) (near = true), world.shot('into');
+      if (!(await wait(50))) return;
+    }
+    if (!(await wait(250))) return;
+    ctx.sunk = true;
+    changed();
   },
   async grow() {
     const n = world.tower.count;
@@ -509,6 +596,7 @@ function vote(b) {
 
 const asking = (b) => b.kind === 'ask' || b.kind === 'ways' || b.kind === 'vote';
 function next() {
+  if (beats[i].kind === 'flash') return go(i + 1, true);
   if (asking(beats[i]) && !$('#choices').open) return;
   if (task && !task.done) return;
   if (screens.reelStep(1)) return paintFoot();
@@ -516,7 +604,7 @@ function next() {
 }
 function back() {
   if (screens.reelStep(-1)) return paintFoot();
-  go(i - 1);
+  go(beats[i - 1]?.kind === 'flash' ? i - 2 : i - 1);
 }
 
 // ---------- menu ----------
@@ -527,11 +615,11 @@ function openMenu() {
     .join('');
   el.innerHTML = `<div class="box">
     <div class="modal-head">
-      <div><div class="eyebrow">Chapter 1 · The Perceptron · about ${chapter.minutes} min</div><h2>${finished ? 'That was chapter 1' : 'Eleven scenes'}</h2>
+      <div><div class="eyebrow">Chapter 1 · The Perceptron · about ${chapter.minutes} min</div><h2>${finished ? 'That was chapter 1' : 'Twelve scenes'}</h2>
 </div>
       <button class="btn-icon" data-close title="Close (Esc)">✕</button>
     </div>
-    <div class="scene-list">${list}</div>
+    <div class="scene-list">${list}<p class="soon"><span class="n">?</span><span class="t">Chapter 2<small>What opened the ground?</small></span><span class="st">soon</span></p></div>
     <div class="eyebrow section-title">Blackboard pages · ${[...seen].filter((s) => LESSONS[s]).length} of ${Object.keys(LESSONS).length} opened</div>
     <div class="glossary">${Object.entries(LESSONS)
       .map(([id, L]) => `<button data-lesson="${id}">${L.title}<small>${seen.has(id) ? 'read' : ''}</small></button>`)
@@ -609,6 +697,7 @@ function boot() {
   paintSound();
   $('#dialogue .nav-next').onclick = next;
   $('#dialogue .nav-back').onclick = back;
+  $('#flash .fl-skip').onclick = next;
 
   window.addEventListener('keydown', (e) => {
     if (!started || e.target?.matches?.('input, textarea, select')) return;
@@ -633,7 +722,7 @@ function boot() {
   const q = new URLSearchParams(location.search);
   if (q.has('beat')) begin(Math.max(0, Math.min(beats.length - 1, parseInt(q.get('beat'), 10) || 0)));
   else if (q.has('scene')) begin(scenes[Math.max(1, Math.min(scenes.length, parseInt(q.get('scene'), 10) || 1)) - 1].at);
-  window.course = { go, next, rig, world, beats, scenes, get i() { return i; }, get ctx() { return ctx; }, get task() { return task; } };
+  window.course = { go, next, back, rig, world, flash, beats, scenes, get i() { return i; }, get ctx() { return ctx; }, get task() { return task; } };
 }
 
 boot();

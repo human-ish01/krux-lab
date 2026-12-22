@@ -34,7 +34,8 @@ understanding, and asks again at the end. It never answers for them.
 - No links, no web addresses, no sources, no footnotes. Sources live in
   `src/facts.js`.
 - The book is credited once, in the closed "Credits" line of the menu. Nowhere else.
-- Never say what a later chapter will cover. The reader should not see it coming.
+- Never say what a later chapter will cover while a chapter is running. Only its last
+  scene opens the next wall, and even that never explains it (see "How a chapter ends").
 - Things that are the same look the same. All 110,592 dots are one size. To show one
   of them, move the camera closer. Never blow one up.
 
@@ -43,10 +44,34 @@ understanding, and asks again at the end. It never answers for them.
 - A scene opens on the last frame of the one before it. The title card is laid
   over that frame.
 - A scene ends on a question the next scene answers.
-- The last frame of a chapter is its first frame again. It looks different
-  because the reader is different.
+- Near its end a chapter comes back to its first frame. It looks different because the
+  reader is different.
 - What the reader built stays. The board becomes three boards, then a layer, then
   a tower.
+
+## How a chapter ends
+
+Like an episode, not like a lesson. About two minutes, in this order:
+
+1. **Eyes shut.** The reader presses "Close your eyes". The lids get heavy, open once
+   more, and close.
+2. **Back.** Everything they did, newest first, faster and faster, down to the very first
+   thing they touched. No words.
+3. **Forward.** The same story once more in about twenty seconds. One live shot and two to
+   five words for each idea.
+4. **Eyes open**, on the frame they closed them on. "But I left something out."
+5. **The next wall.** The lights go out. The reader runs into it with their own hands:
+   where the machine falls short, who got stuck there, what people tried. They try
+   those things too, and they fail.
+6. **The impossible thing happens**, for real, and the film cuts to black before saying
+   why. Three or four short lines, then the number of the next chapter.
+
+Never explain the ending. The next chapter opens on that question.
+
+What rushes past is drawn live from the real sets, never a video. The set in step 5 is
+computed, never animated by hand: if it can't really happen, it isn't in the ending. No
+flashing: the flashback stays dark and moves without hard cuts, and a reader who asked
+their system for less motion gets the forward part only.
 
 ## Real photographs
 
@@ -112,6 +137,7 @@ proper name last. The banned words in [`film/STORY.md`](../film/STORY.md) apply.
 | 9 One weekend | "Wrong" is not enough. How wrong? | Finds the bottom of a valley in fog, then for free | Turn by the size of the mistake | AI cracks a maths problem about water |
 | 10 The brick wall | The ground is flat. Down is nowhere | Swaps a snap switch for a dimmer and watches cliffs melt | | Hinton: 27 years for one small change |
 | 11 Stack it | Two layers learn. Why stop? | Stacks 96 layers and arrives back at the ChatGPT screen | | What "please" costs. A city's worth of power. A builder quits. Five bets. "The hottest new programming language is English" |
+| 12 The trap | More knobs, more traps. None of this should work | Closes their eyes for the flashback, drops balls on a slice of a 529-knob land, tries three ways out, then lets every knob go downhill at once | | GPT-3: how many traps is that? Then black |
 
 ## Code, in the same breath
 
@@ -139,7 +165,7 @@ variable, an `if` and a `for`, and nothing more. There is no separate practice p
 Each chapter gets its own close reading of the book and its own fact check when it
 is made. The links to today below are starting points.
 
-**2 · Downhill.** *Wall:* with a billion knobs there are valleys everywhere, and
+**2 · Downhill.** *Opens on:* what opened the ground at the end of chapter 1? *Wall:* with a billion knobs there are valleys everywhere, and
 Hinton expected learning to get stuck in the first one. *Do:* roll balls on ground
 with many valleys; then add a third knob and watch a trap open into a way out.
 *Name:* gradient descent, loss. *Today:* what a training run costs and what the

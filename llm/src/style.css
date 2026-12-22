@@ -466,7 +466,7 @@ svg.plane { width: 100%; aspect-ratio: 1; display: block; margin-top: 6px; borde
 .meter-bar { height: 6px; border-radius: 6px; background: var(--hover); overflow: hidden; margin: 12px 0 8px; }
 .meter-bar div { height: 100%; background: var(--accent); transition: width 0.4s var(--ease); }
 
-/* menu: the nine scenes */
+/* menu: the scenes */
 .scene-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 8px; }
 .scene-list button { display: flex; align-items: center; gap: 12px; text-align: left; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px; cursor: pointer; }
 .scene-list button:hover { border-color: var(--ink); }
@@ -773,3 +773,57 @@ body.has-code #panels { width: min(var(--code-w), calc(100vw - 24px)); }
 @supports (-webkit-touch-callout: none) {
   @media (max-width: 899px) { .panel.code { --fs: 16px; --lh: 24px; } }
 }
+
+/* =====================================================================
+   The end of a chapter: eyes shut, the flashback, the dark land, the black
+   screen. The lights go out behind the 3D picture; the cards stay as they are.
+   ===================================================================== */
+body::before { content: ''; position: fixed; inset: 0; background: radial-gradient(ellipse 90% 80% at 50% 42%, #26262c, #0b0b0d 78%); opacity: 0; transition: opacity 1.4s ease; pointer-events: none; }
+body.night::before { opacity: 1; }
+body.night #dialogue { box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); border-color: transparent; }
+/* the film takes over: the card gets out of the way */
+body.quiet :is(#dialogue, #topbar) { opacity: 0; pointer-events: none; transition: opacity 0.5s ease; }
+body.quiet .rig-tags { opacity: 0; transition: opacity 0.5s ease; }
+body.quiet.has-panels #stage { inset: 0; -webkit-mask-image: none; mask-image: none; }
+body.quiet #panels .panel { background: none; border-color: transparent; box-shadow: none; }
+body.quiet .panel h3 { color: rgba(255, 255, 255, 0.7); }
+body.quiet .panel .big-read { color: #fff; font-size: 44px; text-shadow: 0 0 24px #000; }
+
+#flash { position: fixed; inset: 0; z-index: 40; overflow: hidden; color: #fff; }
+#flash > * { position: absolute; inset: 0; }
+#flash canvas { width: 100%; height: 100%; opacity: 0; transition: opacity 0.35s ease; background: #0b0b0d; }
+#flash canvas.on { opacity: 1; transition: none; }
+#flash .fl-vig { pointer-events: none; background: radial-gradient(ellipse 75% 75% at 50% 46%, transparent 40%, rgba(8, 8, 10, 0.86) 100%); }
+/* two soft lids: a hole in the dark that is wide and gets less and less tall */
+#flash .fl-lids { --open: 2; background: #060607; -webkit-mask-image: radial-gradient(ellipse 94% calc(var(--open) * 74%) at 50% 50%, transparent 60%, #000 100%); mask-image: radial-gradient(ellipse 94% calc(var(--open) * 74%) at 50% 50%, transparent 60%, #000 100%); }
+#flash .fl-lids.shut { -webkit-mask-image: none; mask-image: none; }
+#flash .fl-word { display: grid; place-items: end center; padding: 0 6vw clamp(76px, 13vh, 140px); text-align: center; pointer-events: none; }
+#flash .fl-word span { font-size: clamp(34px, 6.4vw, 92px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.04; text-wrap: balance; text-shadow: 0 2px 30px rgba(0, 0, 0, 0.75); animation: hit 0.34s cubic-bezier(0.15, 0.9, 0.3, 1) both; }
+#flash .fl-word.slow { place-items: center; }
+#flash .fl-word.slow span { font-size: clamp(24px, 3vw, 42px); font-weight: 500; animation: rise 1s 0.2s var(--ease) both; }
+@keyframes hit { from { opacity: 0; transform: scale(1.22); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
+#flash .fl-code { background: #0b0b0d; opacity: 0; display: flex; justify-content: center; overflow: hidden; }
+#flash .fl-code.on { opacity: 1; }
+#flash .fl-code::after { content: ''; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, #0b0b0d 45%); }
+#flash .fl-code pre { margin: 0; padding-top: 30vh; font: 500 clamp(12px, 1.9vw, 27px) / 1.62 var(--mono); color: #f4f4f5; will-change: transform; height: max-content; }
+@media (max-width: 899px) { #flash .fl-code pre { font-size: 2.75vw; } }
+#flash .fl-code .kw { color: #c4b5fd; } #flash .fl-code .fn { color: #7dd3fc; } #flash .fl-code .st { color: #fcd34d; } #flash .fl-code .nm { color: #5eead4; } #flash .fl-code .cm { color: #71717a; }
+#flash .fl-skip { inset: auto clamp(20px, 5vw, 72px) clamp(20px, 4vh, 40px) auto; background: none; border: 1px solid rgba(255, 255, 255, 0.25); color: rgba(255, 255, 255, 0.7); border-radius: 999px; padding: 9px 16px; font: 500 13px/1 var(--sans); cursor: pointer; }
+#flash .fl-skip:hover { color: #fff; border-color: #fff; }
+body.flashing #stage { inset: 0; }
+body.flashing .stage-layer { transition: none; }
+body.flashing :is(#topbar, #dialogue, #panels, .rig-tags) { visibility: hidden; }
+
+#end { position: fixed; inset: 0; z-index: 19; background: #060607; color: #fff; display: grid; place-content: center; justify-items: center; text-align: center; gap: clamp(28px, 6vh, 60px); padding: 0 6vw; }
+#end .en-line { font-size: clamp(28px, 4.6vw, 64px); font-weight: 600; letter-spacing: -0.032em; line-height: 1.1; text-wrap: balance; animation: en 2.7s ease both; }
+#end .en-line.last { animation: rise 1.4s var(--ease) both; }
+@keyframes en { 0% { opacity: 0; transform: scale(1.03); } 22%, 80% { opacity: 1; } 100% { opacity: 0; transform: scale(0.985); } }
+#end .en-then { display: grid; gap: 10px; animation: rise 1.6s var(--ease) both; }
+#end .en-then .pixel { font-size: clamp(38px, 6vw, 80px); line-height: 1; color: #5eead4; }
+#end .en-then small { font: 500 13px/1 var(--mono); color: rgba(255, 255, 255, 0.6); }
+body:has(#end:not(.hidden):not(.over)) #dialogue { opacity: 0; pointer-events: none; }
+body:has(#end:not(.hidden)) #topbar { opacity: 0.0; pointer-events: none; }
+
+.scene-list .soon { display: flex; align-items: center; gap: 12px; margin: 0; background: #0b0b0d; color: #fff; border-radius: 10px; padding: 11px 13px; }
+.scene-list .soon .n { color: #5eead4; } .scene-list .soon .t small { color: rgba(255, 255, 255, 0.65); } .scene-list .soon .st { color: #5eead4; font: 500 11px/1 var(--mono); }
+@media (prefers-reduced-motion: reduce) { #end .en-line { animation: none; } #flash .fl-word span { animation: none; } }

@@ -7,6 +7,7 @@ import { BOOK, CORNERS } from './course-kit.js';
 import { JOBS } from './sets/trio.js';
 import { GPT3 } from './sets/tower.js';
 import { ADD_BITS } from './programs.js';
+import { DEEP } from './sets/peaks.js';
 
 const MONO = 'Geist Mono, monospace';
 const num = (n) => Math.round(n).toLocaleString('en-US');
@@ -56,6 +57,7 @@ const square = (areas, targets, got, now) => {
 const softOf = (t) => (t < 0.02 ? Infinity : Math.pow(20, 1 - t));
 
 export function makePanels({ rig, world, ctx, sfx, coder }) {
+  const peaks = () => world.peaks;
   const bowl = () => world.bowl;
   const range = (label, min, max, step, value) =>
     `<div class="ctl"><div class="row"><span>${label}</span><span class="v"></span></div><input type="range" min="${min}" max="${max}" step="${step}" value="${value}" aria-label="${label}"></div>`;
@@ -174,6 +176,29 @@ export function makePanels({ rig, world, ctx, sfx, coder }) {
         el.innerHTML = `<h3>Under the ball</h3><div class="readout">
           ${row('how wrong', f2(b.err()), b.err() < 0.27 ? 'good' : '')}
           ${row('slope', z < 1e-6 ? '0.00 (flat)' : f2(z), z < 1e-6 && b.err() > 0.3 ? 'bad' : '')}${row('steps taken', b.s.steps)}</div>`;
+      },
+    },
+    // How deep each dropped ball got.
+    tries: {
+      paint(el) {
+        const p = peaks(), t = p.s.tries;
+        el.innerHTML = `<h3>How wrong</h3><div class="big-read">${f2(p.here)}</div><div class="readout">
+          ${t.slice(-3).map((x, k) => row(`ball ${Math.max(0, t.length - 3) + k + 1}`, x.miss < DEEP ? 'made it' : 'stuck', x.miss < DEEP ? 'good' : 'bad')).join('') || row('the bottom', '0.00')}</div>`;
+      },
+    },
+    // Three ways to get it unstuck, and how each one went.
+    escape: {
+      paint(el) {
+        const t = ctx().tried || {}, none = '<i>not tried</i>';
+        el.innerHTML = `<h3>Ways out</h3><div class="readout">
+          ${row('shake it', t.shake === undefined ? none : t.shake < DEEP ? 'lucky, once' : 'still stuck', t.shake === undefined ? '' : 'bad')}
+          ${row('100 balls', t.rain === undefined ? none : `${100 - t.rain} stuck`, t.rain === undefined ? '' : 'bad')}
+          ${row('more knobs', t.more ? 'more traps' : none, t.more ? 'bad' : '')}</div>`;
+      },
+    },
+    depth: {
+      paint(el) {
+        el.innerHTML = `<h3>How wrong</h3><div class="big-read">${f2(peaks().here)}</div>`;
       },
     },
     lms: {

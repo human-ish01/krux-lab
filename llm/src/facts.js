@@ -38,6 +38,13 @@
 //          The five teams: https://fortune.com/2026/12/16/openai-struggles-to-close-funding-round-investors-anthropic-ipo/
 //            https://techcrunch.com/2026/07/27/ilya-sutskevers-safe-superintelligence-partners-with-nvidia-to-scale-its-ai-research/
 //            https://bfl.ai/blog/our-300m-series-b
+// Scene 12 Both Hinton quotes, "circa 1982", the year and more lost on Boltzmann machines, and the shock when the old
+//            idea worked: the same book, pages 66 and 82, from the interview book Talking Nets, pages 376 and 377
+//          "Shaking": a Boltzmann machine jumps at random to get out of dips. Ackley, Hinton and Sejnowski, 1985, section 2.2,
+//            https://papers.cnl.salk.edu/PDFs/A%20learning%20algorithm%20for%20Boltzmann%20machines%201985-4616.pdf
+//          "Nearly every AI learned this way": the same book, chapter 2, first page
+//          The land, the balls and the opening ground are computed in net.js and sets/peaks.js. Nothing is drawn by hand.
+//            In the book the same thing happens to a real language model, figure 2.21
 //
 // This film was written with Claude, which Anthropic makes. Say so wherever Anthropic is shown (the credits do).
 

@@ -46,7 +46,7 @@ export function createRig(host, { onChange = () => {} } = {}) {
   ctl.target.set(0, 0, 8);
   ctl.enableDamping = true;
   ctl.maxPolarAngle = 1.35;
-  ctl.minDistance = 35;
+  ctl.minDistance = 12;
   ctl.maxDistance = 420;
   scene.add(new THREE.HemisphereLight(0xffffff, 0x3a2a1a, 0.7));
   const sun = new THREE.DirectionalLight(0xfff4e6, 2.2);
@@ -524,6 +524,7 @@ export function createRig(host, { onChange = () => {} } = {}) {
 
   // ---------- camera shots ----------
   let shotT = null;
+  const UP = V(0, 1, 0);
   const SHOTS = {
     wide: { t: V(0, 0, 8), dir: V(0, 105, 92) },
     code: { t: V(0, 0, 9), dir: V(0, 120, 74), fit: 64 }, // beside the coding card: closer, and from higher up
@@ -531,17 +532,22 @@ export function createRig(host, { onChange = () => {} } = {}) {
     knobs: { t: V(10, 0, 2), dir: V(0, 85, 60), dist: 95 },
     meter: { t: V(46, 2, 4), dir: V(0, 80, 60), dist: 70 },
     sum: { t: V(40, 0, -14), dir: V(0, 80, 60), dist: 85 },
+    one: { t: V(-51.8, 2.6, -1.8), dir: V(18, 30, 60), dist: 15 }, // the top-left switch, close up
+    turn: { t: V(5.3, 3, 9.2), dir: V(-14, 44, 50), dist: 24 }, // one knob near the front, clear of the wires
   };
   function baseDist(fit = 72) {
     // On a phone the board fills the width, edge to edge.
     return Math.max(130, (cam.aspect < 0.8 ? 64 : fit) / (Math.tan((18 * Math.PI) / 180) * cam.aspect));
   }
   let lastShot = 'wide';
-  function shot(name = 'wide', instant = false) {
-    lastShot = name;
+  function place(name, far = 1, turn = 0) {
     const s = SHOTS[name] || SHOTS.wide;
     const dist = s.dist ? Math.max(s.dist, s.dist * (1.4 / Math.max(0.5, Math.min(1.4, cam.aspect)))) : baseDist(s.fit);
-    const to = s.t.clone().add(s.dir.clone().normalize().multiplyScalar(dist));
+    return { s, to: s.t.clone().add(s.dir.clone().normalize().multiplyScalar(dist * far).applyAxisAngle(UP, turn)) };
+  }
+  function shot(name = 'wide', instant = false) {
+    lastShot = name;
+    const { s, to } = place(name);
     if (instant || reduce) {
       ctl.target.copy(s.t);
       cam.position.copy(to);
@@ -705,6 +711,28 @@ export function createRig(host, { onChange = () => {} } = {}) {
       pulse[i] = 1;
     },
     shot,
+    // Push in or pull out from a shot: 1 is the shot itself, 1.2 is a fifth further out.
+    dolly(name, far, turn) {
+      const { s, to } = place(name, far, turn);
+      ctl.target.copy(s.t);
+      cam.position.copy(to);
+      shotT = null;
+    },
+    // One frame, right now, whether or not the loop is running. Returns the canvas.
+    draw() {
+      const B = C.B;
+      for (let i = 0; i < C.n; i++) {
+        B.levers[i].rotation.x = C.x[i] > 0 ? -0.42 : 0.42;
+        B.leds[i].emissiveIntensity = C.x[i] > 0 ? 3.2 : 0;
+        B.glows[i].material.opacity = C.x[i] > 0 ? 0.95 : 0;
+      }
+      for (let i = 0; i <= C.n; i++) B.knobs[i].rotation.y = ((-(i < C.n ? C.w[i] : C.b)) / 30) * 2.356;
+      needle = Math.max(-1.06, Math.min(1.06, sum() / 100)) * 0.873;
+      piv.rotation.y = -needle;
+      ctl.update();
+      R.render(scene, cam);
+      return R.domElement;
+    },
     snapSettle() {
       for (const m of Object.values(MODES)) {
         for (let i = 0; i <= m.n; i++) m.B.wd[i] = i < m.n ? m.w[i] : m.b;
