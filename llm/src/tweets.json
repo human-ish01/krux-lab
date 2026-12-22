@@ -1,0 +1,110 @@
+{
+  "1912287012058722659": {
+    "name": "tomie",
+    "handle": "tomieinlove",
+    "verified": "blue",
+    "text": "I wonder how much money OpenAI has lost in electricity costs from people saying “please” and “thank you” to their models.",
+    "truncated": false,
+    "created_at": "2025-04-15T23:28:46.000Z",
+    "likes": 168726,
+    "replies": 1101,
+    "reply_to": null,
+    "fetched": "2026-12-23"
+  },
+  "1912646035979239430": {
+    "name": "Sam Altman",
+    "handle": "sama",
+    "verified": "blue",
+    "text": "tens of millions of dollars well spent--you never know",
+    "truncated": false,
+    "created_at": "2025-04-16T23:15:24.000Z",
+    "likes": 12888,
+    "replies": 434,
+    "reply_to": "1912287012058722659",
+    "fetched": "2026-12-23"
+  },
+  "2098789109980332057": {
+    "name": "Elon Musk",
+    "handle": "elonmusk",
+    "verified": "blue",
+    "text": "Dario is right",
+    "truncated": false,
+    "created_at": "2026-09-12T15:01:32.000Z",
+    "likes": 57380,
+    "replies": 6202,
+    "reply_to": null,
+    "fetched": "2026-12-23"
+  },
+  "2098811563415150910": {
+    "name": "Sam Altman",
+    "handle": "sama",
+    "verified": "blue",
+    "text": "I agree with Dario that we need to pace the frontier. This has been a primary topic of discussions we've had at OpenAI in recent weeks.\n\nCommitting to having independent evaluators with employee-like access is a great idea, and we will do the same. We'll have more to share soon.",
+    "truncated": false,
+    "created_at": "2026-09-12T16:30:45.000Z",
+    "likes": 66921,
+    "replies": 5018,
+    "reply_to": null,
+    "fetched": "2026-12-23"
+  },
+  "2098773920774074715": {
+    "name": "Dario Amodei",
+    "handle": "DarioAmodei",
+    "verified": "blue",
+    "text": "We Must Pace the Frontier: I’ve written a new essay on why the AI industry should slow down, with a three-part plan for doing so.\n\nAnthropic is unilaterally committing to the first of these steps. We’ll provide third-party evaluators with permanent, employee-level access to our",
+    "truncated": true,
+    "created_at": "2026-09-12T14:01:10.000Z",
+    "likes": 87370,
+    "replies": 10484,
+    "reply_to": null,
+    "fetched": "2026-12-23"
+  },
+  "1991910395720925418": {
+    "name": "Andrej Karpathy",
+    "handle": "karpathy",
+    "verified": "blue",
+    "text": "Something I think people continue to have poor intuition for: The space of intelligences is large and animal intelligence (the only kind we've ever known) is only a single point, arising from a very specific kind of optimization that is fundamentally distinct from that of our",
+    "truncated": true,
+    "created_at": "2025-11-21T16:43:40.000Z",
+    "likes": 11244,
+    "replies": 716,
+    "reply_to": null,
+    "fetched": "2026-12-23"
+  },
+  "2097476196791709843": {
+    "name": "Jacob Coxon",
+    "handle": "hilbertspaess",
+    "verified": "blue",
+    "text": "I resigned from Anthropic today. I spent the last three years doing pretraining research at both OpenAI and Anthropic. Neither company is acting responsibly. They are racing straight to self-improving superintelligence and gambling with our lives. More thoughts below.",
+    "truncated": false,
+    "created_at": "2026-09-09T00:04:29.000Z",
+    "likes": 796966,
+    "replies": 20174,
+    "reply_to": null,
+    "fetched": "2026-12-23"
+  },
+  "2134011614433317272": {
+    "name": "Neel Nanda",
+    "handle": "NeelNanda5",
+    "verified": "blue",
+    "text": "Nobody at AI labs knows how to deeply align models. Our alignment methods boil down to patching everything we can see. I don’t expect this to scale. Worse, if we patch every small issue there’s no clear warning before disaster. And we’re going too fast to listen to subtle doubts",
+    "truncated": false,
+    "created_at": "2026-12-18T19:43:11.000Z",
+    "likes": 8897,
+    "replies": 49,
+    "reply_to": "2134011602773201112",
+    "fetched": "2026-12-23"
+  },
+  "1905296867145154688": {
+    "name": "Sam Altman",
+    "handle": "sama",
+    "verified": "blue",
+    "text": "it's super fun seeing people love images in chatgpt.\n\nbut our GPUs are melting.\n\nwe are going to temporarily introduce some rate limits while we work on making it more efficient. hopefully won't be long!\n\nchatgpt free tier will get 3 generations per day soon.",
+    "truncated": false,
+    "created_at": "2025-03-27T16:32:26.000Z",
+    "likes": 65048,
+    "replies": 2493,
+    "reply_to": null,
+    "fetched": "2026-12-23"
+  }
+}
