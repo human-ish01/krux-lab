@@ -372,5 +372,115 @@
     "what": "Cpl. Irwin Goldstein sets switches on the ENIAC computer at the Moore School of Electrical Engineering in 1946 (US Army photo).",
     "w": 1600,
     "h": 1157
+  },
+  "wave": {
+    "title": "File:A surfer inside a wave at The Wedge.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:A_surfer_inside_a_wave_at_The_Wedge.jpg",
+    "author": "SkiEngineer",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "date": "2016-08-04",
+    "what": "A large green ocean wave breaks at The Wedge in August 2016.",
+    "w": 1600,
+    "h": 1068
+  },
+  "equations": {
+    "title": "File:Einsteini tahvel.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Einsteini_tahvel.jpg",
+    "author": "Phfyysik",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "date": "2013-05-04",
+    "what": "A blackboard with equations in Albert Einstein's own handwriting, from a lecture at Oxford in 1931 about the expanding universe.",
+    "w": 1600,
+    "h": 1072
+  },
+  "code": {
+    "title": "File:Colorful lines of code (Unsplash).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Colorful_lines_of_code_(Unsplash).jpg",
+    "author": "Ilya Pavlov",
+    "licence": "CC0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "date": "2016-04-27",
+    "what": "Close-up of colourful lines of web page code on a dark computer screen.",
+    "w": 1600,
+    "h": 1068
+  },
+  "washing": {
+    "title": "File:32545359081 - Flickr - Thomas Leuthard.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:32545359081_-_Flickr_-_Thomas_Leuthard.jpg",
+    "author": "Thomas Leuthard from Zug, Switzerland",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "date": "2017-01-29",
+    "what": "View out through the round door of a washing machine, with a person standing by a row of machines in a laundromat (black and white).",
+    "w": 1600,
+    "h": 1126
+  },
+  "sandiego": {
+    "title": "File:San Diego Night From Coronado.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:San_Diego_Night_From_Coronado.jpg",
+    "author": "Ted \"Rufus\" Ross",
+    "licence": "CC BY 2.5",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.5",
+    "date": "2006-03-29",
+    "what": "The San Diego skyline at night, seen across the water from Coronado.",
+    "w": 1600,
+    "h": 1064
+  },
+  "hangzhou": {
+    "title": "File:Hangzhou CBD at night 2.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Hangzhou_CBD_at_night_2.jpg",
+    "author": "EditQ",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "date": "2022-10-13",
+    "what": "The business district of Hangzhou, China, at night, with a round golden building reflected in the water.",
+    "w": 1600,
+    "h": 1054
+  },
+  "sky": {
+    "title": "File:2013-05-19 14-50-31-nuages.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:2013-05-19_14-50-31-nuages.jpg",
+    "author": "Thomas Bresson",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+    "date": "2013-05-19",
+    "what": "A wide blue sky with scattered white clouds.",
+    "w": 1600,
+    "h": 1200
+  },
+  "neurons": {
+    "title": "File:4-week-old neurons (7184654817).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:4-week-old_neurons_(7184654817).jpg",
+    "author": "Jason Snyder from Washington, DC, United States",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "date": "2012-06-13",
+    "what": "Microscope picture of four-week-old neurons, glowing white with long branches among blue-stained cells.",
+    "w": 1600,
+    "h": 1600
+  },
+  "solder": {
+    "title": "File:Scope soldering iron (early model).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Scope_soldering_iron_(early_model).jpg",
+    "author": "Doug butler",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "date": "2022-07-15",
+    "what": "A technician uses an early model Scope soldering iron to melt solder into a small metal connector contact, over a wooden table.",
+    "w": 1600,
+    "h": 1067
+  },
+  "classroom": {
+    "title": "File:At Long Island Museum 2025 185.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:At_Long_Island_Museum_2025_185.jpg",
+    "author": "Mike Peel (www.mikepeel.net)",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "date": "2025-03-15",
+    "what": "Empty wooden desks and a stove inside the Nassakeag Schoolhouse, built in 1877, now at the Long Island Museum.",
+    "w": 1600,
+    "h": 1200
   }
 }
