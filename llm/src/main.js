@@ -7,12 +7,12 @@ import { createWorld } from './world.js';
 import { Score } from './score.js';
 import { Blackboard } from './blackboard.js';
 import { LESSONS } from './lessons.js';
-import { bookCover, CHAPTER_COLORS } from './book.js';
-import { CHAPTERS, PLAN } from './course.js';
+import { bookCover } from './book.js';
+import { CHAPTERS } from './course.js';
 import { trainGateLive } from './course-kit.js';
 import { makePanels } from './panels.js';
 import { makeScreens } from './screens.js';
-import { photo } from './photos.js';
+import { photo, photoCredits } from './photos.js';
 
 const $ = (s) => document.querySelector(s);
 // Storage can be missing or refused (private windows, sandboxed frames): the course still runs.
@@ -183,6 +183,11 @@ function checkTask() {
     task.done = true;
     sfx('pencil-tick');
     paintFoot();
+    // Some tasks carry the film on by themselves once they are done.
+    if (task.beat.task.then) {
+      const my = token;
+      setTimeout(() => my === token && go(i + 1, true), task.beat.task.then);
+    }
   }
 }
 function paintFoot() {
@@ -266,9 +271,9 @@ function show(b, fwd) {
   world.emphasize(b.emph || [], b.kind === 'title' ? [] : labelsFor(i));
   cover(screens.set(b, beats[i - 1], fwd) && b.kind !== 'title');
   camera(b, false);
-  screens.preload(beats.slice(i + 1, i + 5).flatMap((x) => [].concat(x.img || x.photo?.img || x.pic?.img || [])));
+  screens.preload(beats.slice(i + 1, i + 5).flatMap((x) => [].concat(x.img || x.pic?.img || [])));
   snapshot(b.pic);
-  document.body.classList.toggle('nav-photo', b.kind === 'photo' || b.kind === 'reel');
+  document.body.classList.toggle('nav-photo', document.body.classList.contains('on-photo'));
 
   const nav = (only) => {
     d.classList.remove('hidden');
@@ -291,7 +296,7 @@ function show(b, fwd) {
   } else if (b.kind === 'photo' || b.kind === 'reel') {
     setPanels([]);
     nav(true);
-  } else if (b.kind === 'page' || b.kind === 'code') {
+  } else if (b.kind === 'page') {
     page(b);
     setPanels([]);
     nav(true);
@@ -319,34 +324,19 @@ function snapshot(o) {
   el.classList.toggle('hidden', !p);
   if (!p) return (el.innerHTML = '');
   el.className = o.when || '';
-  el.innerHTML = `<div class="frame"><img src="${p.src}" alt="${esc(p.what || '')}"></div><figcaption>${o.cap}<small>${p.credit}</small></figcaption>`;
+  el.innerHTML = `<div class="frame"><img src="${p.src}" alt="${esc(p.what || '')}"></div>${o.cap ? `<figcaption>${o.cap}</figcaption>` : ''}`;
   el.style.animation = 'none';
   void el.offsetWidth;
   el.style.animation = '';
 }
 
-// ---------- full pages: story and code ----------
+// ---------- a full page ----------
 function page(b) {
   const card = $('#story-card'), body = card.querySelector('.body');
   card.dataset.kind = b.kind;
   card.querySelector('.place').textContent = b.place || '';
-  card.querySelector('.src').innerHTML = b.src || '';
   const paras = b.body || [];
   body.innerHTML = paras.map((p, k) => `<p style="animation-delay:${k * 0.35}s">${rich(p)}</p>`).join('');
-  if (b.kind === 'code') {
-    body.insertAdjacentHTML('beforeend', `<div class="code-page"><button class="btn-secondary copy">Copy</button><pre class="code">${esc(b.code)}</pre><div class="eyebrow">It prints</div><pre class="code out">${esc(b.out)}</pre></div>`);
-    const btn = body.querySelector('.copy');
-    btn.onclick = async () => {
-      try {
-        await navigator.clipboard.writeText(b.code);
-        btn.textContent = 'Copied';
-      } catch {
-        // No clipboard permission: select the text so the reader can copy it by hand.
-        getSelection().selectAllChildren(body.querySelector('.code'));
-        btn.textContent = 'Selected. Press Ctrl C';
-      }
-    };
-  }
   card.classList.remove('hidden');
   card.scrollTop = 0;
 }
@@ -504,27 +494,21 @@ function openMenu() {
   el.innerHTML = `<div class="box">
     <div class="modal-head">
       <div><div class="eyebrow">Chapter 1 · The Perceptron · about ${chapter.minutes} min</div><h2>${finished ? 'That was chapter 1' : 'Nine scenes'}</h2>
-      <p class="lead">Every scene starts on the last frame of the one before it.</p></div>
+</div>
       <button class="btn-icon" data-close title="Close (Esc)">✕</button>
     </div>
     <div class="scene-list">${scenes
       .map((s, k) => `<button data-scene="${k}" class="${i >= 0 && beats[i].sc === k ? 'current' : ''}"><span class="n">${k + 1}</span><span class="t">${s.title}<small>${s.line}</small></span><span class="st">${doneScenes.has(s.id) ? '✓' : ''}</span></button>`)
       .join('')}</div>
-    <div class="eyebrow section-title">The whole story · nine chapters</div>
-    <div class="shelf"></div>
     <div class="eyebrow section-title">Blackboard pages · ${[...seen].filter((s) => LESSONS[s]).length} of ${Object.keys(LESSONS).length} opened</div>
     <div class="glossary">${Object.entries(LESSONS)
       .map(([id, L]) => `<button data-lesson="${id}">${L.title}<small>${seen.has(id) ? 'read' : ''}</small></button>`)
       .join('')}</div>
+    <details class="credits"><summary>Credits</summary>
+      <p>The lesson follows <i>The Welch Labs Illustrated Guide to AI</i>, in our own words and drawings. The posts are real, copied from X on 23 December 2026. ChatGPT and its logo belong to OpenAI. Written with Claude, which Anthropic makes.</p>
+      <p>Photographs from Wikimedia Commons, cropped: ${photoCredits().map((p) => `${esc(p.what)} (${esc(p.author)}, ${esc(p.licence)})`).join('; ')}.</p>
+    </details>
   </div>`;
-  const shelf = el.querySelector('.shelf');
-  [chapter, ...PLAN].forEach((a, k) => {
-    const item = document.createElement('div');
-    item.className = 'shelf-item soon' + (k ? '' : ' current');
-    item.appendChild(bookCover({ title: a.title, tag: `Ch ${a.numeral}`, color: CHAPTER_COLORS[k % CHAPTER_COLORS.length], num: a.numeral }));
-    item.insertAdjacentHTML('beforeend', `<div><div class="s-title">${a.title}</div><div class="eyebrow s-meta">${k ? 'not made yet' : 'you are here'}</div><div class="s-log">${a.logline}</div></div>`);
-    shelf.appendChild(item);
-  });
   el.classList.remove('hidden');
   el.scrollTop = 0;
   el.onclick = (e) => {
@@ -593,10 +577,6 @@ function boot() {
   paintSound();
   $('#dialogue .nav-next').onclick = next;
   $('#dialogue .nav-back').onclick = back;
-  $('#reel').onclick = (e) => {
-    const t = e.target.closest('[data-k]');
-    if (t) screens.reelTo(+t.dataset.k), paintFoot();
-  };
 
   window.addEventListener('keydown', (e) => {
     if (!started || e.target?.matches?.('input, textarea, select')) return;

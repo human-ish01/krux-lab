@@ -63,13 +63,11 @@ export function makePanels({ rig, world, ctx, sfx }) {
     meter: {
       paint(el) {
         const s = rig.state(), says = rig.mode === 'small' ? ['yes', 'no'] : ctx().letters ? ['T', 'J'] : null;
-        const verdict = s.sum ? (s.sum > 0 ? 'Right' : 'Left') + ' of zero.' + (says ? ` It says ${says[s.sum > 0 ? 0 : 1]}.` : '') : 'Exactly zero. No answer yet.';
-        const pinned = Math.abs(s.sum) > 100 ? `<small>needle stops at ${fmt(Math.sign(s.sum) * 100)}</small>` : '';
+        const verdict = s.sum ? (says ? `It says ${says[s.sum > 0 ? 0 : 1]}.` : s.sum > 0 ? 'Right.' : 'Left.') : 'No answer yet.';
         const cell = (v, tip) => `<span class="${cellCls(v)}" title="${tip}">${fmt(v)}</span>`;
         el.innerHTML = `<h3>The needle</h3>
-          <div class="big-read">${fmt(s.sum)}<small>µA</small>${pinned}</div>
+          <div class="big-read">${fmt(s.sum)}</div>
           <p class="desc" style="margin:0">${verdict}</p>
-          <p class="desc" style="margin:10px 0 0">Each box is one push: switch × knob.</p>
           <div class="contrib" style="grid-template-columns:repeat(${s.cols},1fr)">${s.x.map((x, k) => cell(x * s.w[k], `switch ${k + 1}: ${x > 0 ? 'up' : 'down'} (${fmt(x)}) × knob ${fmt(s.w[k])}`)).join('')}</div>
           <div class="contrib" style="grid-template-columns:1fr"><span class="${cellCls(s.b)}">bias ${fmt(s.b)}</span></div>`;
       },
@@ -77,22 +75,19 @@ export function makePanels({ rig, world, ctx, sfx }) {
     cases: {
       paint(el) {
         const c = ctx().last?.c;
-        const box = (n, t) => `<div class="${c === n ? 'on' : ''}"><b>Case ${n}</b>${t}</div>`;
+        const box = (on, t, d) => `<div class="${on ? 'on' : ''}"><b>${t}</b>${d}</div>`;
         el.innerHTML = `<h3>The rule</h3>
-          <p class="desc">What we wanted, against what the needle said.</p>
           <div class="cases-mini">
-            ${box(1, 'Wanted right, got 0 or left. Knobs turn toward their switches.')}
-            ${box(2, 'Wanted left, got 0 or right. Knobs turn away from their switches.')}
-            ${box(3, 'Wanted right, got right. Nothing moves.')}
-            ${box(4, 'Wanted left, got left. Nothing moves.')}
+            ${box(c === 1, 'Should be right', 'Knobs turn toward their switches')}
+            ${box(c === 2, 'Should be left', 'Knobs turn away from them')}
+            ${box(c > 2, 'Correct', 'Touch nothing')}
           </div>`;
       },
     },
     tests: {
       paint(el) {
         const t = ctx().tests || [];
-        el.innerHTML = `<h3>Test · knobs frozen</h3>
-          <p class="desc">${t.filter(Boolean).length} of ${t.filter((v) => v !== undefined).length} shown so far are correct.</p>
+        el.innerHTML = `<h3>The test</h3>
           <div class="tests-row">${BOOK.map((p, k) => {
             const m = t[k] === undefined ? '<span class="mark">·</span>' : t[k] ? `<span class="mark ok">✓ ${p.name}</span>` : '<span class="mark bad">✗</span>';
             return `<div class="t"><span class="pix">${p.rows.map((r) => [...r].map((c) => `<i class="${c === 'X' ? 'on' : ''}"></i>`).join('')).join('')}</span>${m}</div>`;
@@ -103,7 +98,7 @@ export function makePanels({ rig, world, ctx, sfx }) {
       paint(el) {
         if (rig.mode !== 'small') return;
         const { w, b } = rig.state(), tg = ctx().gateTargets;
-        el.innerHTML = `<h3>All four settings</h3><p class="desc">${tg ? 'Filled corners should be yes.' : 'Each corner is one way to set the two switches.'} The teal side is where the needle goes right.</p>
+        el.innerHTML = `<h3>All four settings</h3><p class="desc">${tg ? 'Filled corners should be yes.' : 'Teal means yes.'}</p>
           ${square(half(w, b, 'rgba(13,148,136,0.16)'), tg, (x, y) => w[0] * x + w[1] * y + b)}`;
       },
     },
@@ -112,11 +107,10 @@ export function makePanels({ rig, world, ctx, sfx }) {
     cards: {
       paint(el) {
         const { log, last } = world.mark1, tail = log.slice(-20).filter(Boolean).length;
-        const word = (v) => (v > 0 ? 'right' : v < 0 ? 'left' : 'nothing');
         el.innerHTML = `<h3>Cards shown</h3>
           <div class="big-read">${log.length}<small>${log.length ? `last ${Math.min(20, log.length)}: ${tail} correct` : 'none yet'}</small></div>
           <div class="log-dots">${log.slice(-80).map((ok) => `<i class="${ok ? 'ok' : 'bad'}"></i>`).join('')}</div>
-          <p class="desc">${last ? (last.ok ? `The mark was on the ${word(last.right ? 1 : -1)}. It said ${word(last.said)}. No motor ran.` : `The mark was on the ${word(last.right ? 1 : -1)}. It said ${word(last.said)}. Wrong, so ${last.moved} motors ran.`) : 'It has never seen a card. Every knob is at zero.'}</p>`;
+          <p class="desc">${last ? (last.ok ? 'Correct. No motor ran.' : `Wrong. ${last.moved} motors ran.`) : 'It has never seen a card.'}</p>`;
       },
     },
 
@@ -134,9 +128,9 @@ export function makePanels({ rig, world, ctx, sfx }) {
         const areas = ids.filter((id) => id !== 'C').map((id) => half(s[id].w, s[id].b, 'rgba(13,148,136,0.16)')).join('');
         const lastId = ids[ids.length - 1];
         el.innerHTML = `<h3>${ids.length > 2 ? 'What each board says' : 'Board ' + ids.join(' and ')}</h3>
-          <table class="says"><tr><th>switches</th>${ids.map((id) => `<th>${id === 'C' ? 'C · final' : id}</th>`).join('')}</tr>${rows}</table>
+          ${ids.length > 2 ? `<table class="says"><tr><th>switches</th>${ids.map((id) => `<th>${id === 'C' ? 'C · final' : id}</th>`).join('')}</tr>${rows}</table>` : ''}
           ${square(areas, JOBS[lastId].t, (x, y) => got(lastId, [x, y]), s.x)}
-          <p class="desc" style="margin-bottom:0">${ids.length > 1 ? 'Dark teal: A and B both say yes.' : `Its job: ${JOBS[lastId].say}.`}</p>`;
+          <p class="desc" style="margin-bottom:0">${ids.length > 1 ? 'Dark teal: both say yes.' : ''}</p>`;
       },
     },
 
@@ -177,7 +171,7 @@ export function makePanels({ rig, world, ctx, sfx }) {
       paint(el) {
         const b = bowl(), [p, q] = b.slope(), z = Math.hypot(p, q);
         el.innerHTML = `<h3>Under the ball</h3><div class="readout">
-          ${row('knob 1', f2(b.s.a))}${row('knob 2', f2(b.s.b))}${row('how wrong', f2(b.err()), b.err() < 0.27 ? 'good' : '')}
+          ${row('how wrong', f2(b.err()), b.err() < 0.27 ? 'good' : '')}
           ${row('slope', z < 1e-6 ? '0.00 (flat)' : f2(z), z < 1e-6 && b.err() > 0.3 ? 'bad' : '')}${row('steps taken', b.s.steps)}</div>`;
       },
     },
@@ -187,12 +181,10 @@ export function makePanels({ rig, world, ctx, sfx }) {
         const rows = CORNERS.map(([x, y], k) => ({ x, y, e: W[k] - (a * x + b * y + 0.5) }));
         const m1 = rows.reduce((s, r) => s + r.e * r.x, 0) / 2, m2 = rows.reduce((s, r) => s + r.e * r.y, 0) / 2;
         const [p, q] = bowl().slope();
-        el.innerHTML = `<h3>Two ways to find downhill</h3>
-          <table class="says num"><tr><th>switches</th><th>miss</th><th>× sw 1</th><th>× sw 2</th></tr>
-          ${rows.map((r) => `<tr><td>${sign(r.x)}, ${sign(r.y)}</td><td>${f2(r.e)}</td><td>${f2(r.e * r.x)}</td><td>${f2(r.e * r.y)}</td></tr>`).join('')}
-          <tr class="now"><td colspan="2">blackboard</td><td>${f2(m1)}</td><td>${f2(m2)}</td></tr>
-          <tr><td colspan="2">measured</td><td>${f2(-p)}</td><td>${f2(-q)}</td></tr></table>
-          <p class="desc" style="margin-bottom:0">Blackboard is twice the average of each column. Measured means nudging the knob and reading the error again. How wrong now: <b>${f2(bowl().err())}</b></p>`;
+        el.innerHTML = `<h3>Which way is down?</h3>
+          <table class="says num"><tr><th></th><th>knob 1</th><th>knob 2</th></tr>
+          <tr><td>testing</td><td>${f2(-p)}</td><td>${f2(-q)}</td></tr>
+          <tr class="now"><td>shortcut</td><td>${f2(m1)}</td><td>${f2(m2)}</td></tr></table>`;
       },
     },
     soft: {
@@ -223,7 +215,7 @@ export function makePanels({ rig, world, ctx, sfx }) {
       paint(el) {
         const n = world.tower.count;
         el.innerHTML = `<h3>Your network</h3><div class="big-read">${n}<small>layers</small></div>
-          <div class="readout">${row('neurons in one layer', num(GPT3.perLayer))}${row('neurons so far', num(n * GPT3.perLayer))}</div>
+          <div class="readout">${row('tiny machines', num(n * GPT3.perLayer))}</div>
           <div class="meter-bar"><div style="width:${(n / GPT3.layers) * 100}%"></div></div><p class="desc" style="margin-bottom:0">${n >= GPT3.layers ? 'That is GPT-3.' : 'GPT-3 has 96.'}</p>`;
       },
     },

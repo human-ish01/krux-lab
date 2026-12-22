@@ -8,17 +8,21 @@
 // perceptron block).
 
 import * as THREE from 'three';
-import { add, INK, M, SANS, tex, V, lerp } from '../kit.js';
+import { FOV, M, SANS, tex, V, lerp } from '../kit.js';
 import { CHATGPT } from '../logo.js';
 import { ANSWER } from '../screens.js';
 
+export const DIVE = 2600; // how long the fall into a dot takes, in ms
 export const GPT3 = { layers: 96, attention: 49152, mlp: 61440, perLayer: 110592, weights: 175e9 };
 const COLS = 384, ROWS = 288, W = 48, D = 36, PITCH = 0.92;
 const ATT = (128 / ROWS) * D;
+const DOT = 0.03; // radius of one dot
+// three.js sizes points without looking at the lens, so correct for it: a flat dot and a real ball then match.
+const SPRITE = (2 * DOT) / Math.tan((FOV * Math.PI) / 360);
 
 const REPLY = ANSWER.join('').split(' ');
 
-export function towerSet(scene) {
+export function towerSet(scene, { changed = () => {} } = {}) {
   const G = new THREE.Group();
   scene.add(G);
   const MAXC = 10;
@@ -33,31 +37,58 @@ export function towerSet(scene) {
   const top = new THREE.Group();
   G.add(top);
 
-  // every neuron of the top layer, one point each
+  // Every neuron of the top layer, all the same size and colour. Far away each one
+  // is a flat sprite of a ball. Near the camera real balls stand in the same places
+  // with the same shading, so you can fly right up to any of them.
   const pos = new Float32Array(COLS * ROWS * 3), col = new Float32Array(COLS * ROWS * 3);
   const cA = new THREE.Color(0x3f3f46), cM = new THREE.Color(0x064e48);
   for (let r = 0, k = 0; r < ROWS; r++)
     for (let c = 0; c < COLS; c++, k++) {
       pos[k * 3] = ((c + 0.5) / COLS - 0.5) * (W - 0.4);
-      pos[k * 3 + 1] = 0.27;
+      pos[k * 3 + 1] = 0.21 + DOT * 0.94;
       pos[k * 3 + 2] = ((r + 0.5) / ROWS - 0.5) * (D - 0.4);
       (r < 128 ? cA : cM).toArray(col, k * 3);
     }
   const pg = new THREE.BufferGeometry();
   pg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   pg.setAttribute('color', new THREE.BufferAttribute(col, 3));
-  const dotTex = tex(64, 64, (g) => {
-    g.fillStyle = '#fff';
+  const ball = tex(256, 256, (g) => {
+    const c = g.createRadialGradient(104, 88, 6, 128, 128, 128);
+    c.addColorStop(0, '#ffffff');
+    c.addColorStop(0.3, '#d9d9d9');
+    c.addColorStop(0.75, '#a6a6a6');
+    c.addColorStop(1, '#7d7d7d');
+    g.fillStyle = c;
     g.beginPath();
-    g.arc(32, 32, 28, 0, 7);
+    g.arc(128, 128, 127, 0, 7);
     g.fill();
   });
-  const pts = new THREE.Points(pg, new THREE.PointsMaterial({ size: 0.085, map: dotTex, alphaTest: 0.05, transparent: true, vertexColors: true, sizeAttenuation: true }));
+  const pts = new THREE.Points(pg, new THREE.PointsMaterial({ size: SPRITE, map: ball, alphaTest: 0.05, transparent: true, vertexColors: true, sizeAttenuation: true, toneMapped: false }));
   pts.frustumCulled = false;
   top.add(pts);
-  // the one we visit
-  const pick = V(pos[(220 * COLS + 250) * 3], 0.3, pos[(220 * COLS + 250) * 3 + 2]);
-  add(top, new THREE.SphereGeometry(0.075, 24, 16), M({ color: INK, roughness: 0.3 }), pick.x, pick.y, pick.z, false);
+  const NC = 17, NR = 13;
+  const near = new THREE.InstancedMesh(new THREE.SphereGeometry(DOT, 36, 24), new THREE.MeshMatcapMaterial({ matcap: ball, toneMapped: false }), NC * NR);
+  near.frustumCulled = false;
+  top.add(near);
+  // A thin ring lies around the dot under the pointer. The dot itself never changes size.
+  const ring = new THREE.Mesh(new THREE.RingGeometry(DOT * 1.3, DOT * 1.5, 48).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, toneMapped: false }));
+  ring.visible = false;
+  top.add(ring);
+  const dotAt = (c, r) => V(pos[(r * COLS + c) * 3], pos[1], pos[(r * COLS + c) * 3 + 2]);
+  const m0 = new THREE.Matrix4(), HOME = [250, 220];
+  let pick = dotAt(...HOME), picked = false, asked = false;
+  function gather([c, r]) {
+    pick = dotAt(c, r);
+    for (let y = 0, k = 0; y < NR; y++)
+      for (let x = 0; x < NC; x++, k++) {
+        const cc = c + x - (NC >> 1), rr = r + y - (NR >> 1), on = cc >= 0 && rr >= 0 && cc < COLS && rr < ROWS;
+        near.setMatrixAt(k, on ? m0.makeTranslation(...dotAt(cc, rr).toArray()) : m0.makeScale(0, 0, 0));
+        near.setColorAt(k, rr < 128 ? cA : cM);
+      }
+    near.instanceMatrix.needsUpdate = near.instanceColor.needsUpdate = true;
+  }
+  gather(HOME);
+  const floor = new THREE.Plane(new THREE.Vector3(0, 1, 0)), hitAt = new THREE.Vector3();
 
   // the chat window
   let words = 0, ghost = 0, ghostT = 0, typing = false, typeT = 0;
@@ -161,16 +192,15 @@ export function towerSet(scene) {
     far: 1400,
     tags: [
       ['96 layers', () => V(-W / 2 - 2, GPT3.layers * PITCH * 0.5, D / 2), 'layers'],
-      ['Attention block', () => V(-12, topY() + 2, -D / 2 + ATT / 2), 'attention'],
-      ['Perceptron block', () => V(-12, topY() + 2, D / 2 - (D - ATT) / 2), 'mlp'],
     ],
     shots: {
       chat: () => ({ t: V(0, 60, 74), p: V(0, 60, 129), fit: 50 }),
       ghost: () => ({ t: V(0, 56, 40), p: V(16, 66, 158), fit: 60 }),
       tower: () => ({ t: V(0, 46, 0), p: V(88, 106, 206), fit: 74 }),
-      layer: () => ({ t: V(0, topY(), 0), p: V(6, topY() + 34, 44), fit: 50 }),
-      dots: () => ({ t: V(pick.x, topY(), pick.z), p: V(pick.x + 1.2, topY() + 5.2, pick.z + 6.2) }),
-      neuron: () => ({ t: V(pick.x, topY() + 0.3, pick.z), p: V(pick.x + 0.04, topY() + 0.72, pick.z + 0.42), ms: 3200 }),
+      layer: () => ({ t: V(0, topY(), 0), p: V(6, topY() + 34, 44), fit: 50, zoom: true, ms: 2400 }),
+      dots: () => ({ t: V(pick.x, topY(), pick.z), p: V(pick.x + 0.5, topY() + 2.3, pick.z + 2.1), zoom: true, ms: 3000 }),
+      // Straight at the chosen dot, until it fills the screen.
+      dive: () => ({ t: V(pick.x, top.position.y + pick.y, pick.z), p: V(pick.x + 0.003, top.position.y + pick.y + 0.031, pick.z + 0.027), zoom: true, ms: DIVE }),
       low: () => ({ t: V(0, topY() * 0.52, 0), p: V(58 + topY() * 0.4, topY() * 0.6 + 40, 96 + topY() * 1.35), fit: 66 }),
       city: () => ({ t: V(0, 24, -70), p: V(40, 190, 290), fit: 260 }),
     },
@@ -196,6 +226,34 @@ export function towerSet(scene) {
       ghostT = see;
       face.redraw(draw);
     },
+    // Ask the reader to choose a dot, any dot.
+    choose() {
+      asked = true;
+      picked = ring.visible = false;
+      gather(HOME);
+    },
+    get picked() {
+      return picked;
+    },
+    // What is under the pointer: the nearest dot on the top floor.
+    touch(ray) {
+      if (!asked || picked) return null;
+      floor.constant = -(top.position.y + pos[1]);
+      if (!ray.ray.intersectPlane(floor, hitAt)) return null;
+      const c = Math.floor((hitAt.x / (W - 0.4) + 0.5) * COLS), r = Math.floor((hitAt.z / (D - 0.4) + 0.5) * ROWS);
+      return c >= 0 && r >= 0 && c < COLS && r < ROWS ? { kind: 'dot', c, r } : null;
+    },
+    hover(u) {
+      ring.visible = !!u;
+      if (u) ring.position.copy(dotAt(u.c, u.r)).setY(0.215);
+    },
+    click(u) {
+      ring.visible = false;
+      gather([u.c, u.r]);
+      picked = true;
+      changed();
+      return 'dive';
+    },
     snap() {
       shown = target;
       copies = copiesT;
@@ -205,7 +263,10 @@ export function towerSet(scene) {
     },
     tick(dt, reduce, cam) {
       // From far away the dots would blend into black: fade them until you are close enough to see one.
-      if (cam) pts.material.opacity = Math.max(0.12, Math.min(1, 26 / Math.hypot(cam.position.x, cam.position.y - top.position.y, cam.position.z)));
+      if (cam) {
+        pts.material.opacity = Math.max(0.12, Math.min(1, 26 / Math.hypot(cam.position.x, cam.position.y - top.position.y, cam.position.z)));
+        near.visible = cam.position.y - top.position.y < 6;
+      }
       if (shown !== target || copies !== copiesT) {
         const sp = Math.max(6, Math.abs(target - shown) * 2.2);
         shown = Math.abs(target - shown) < sp * dt ? target : shown + Math.sign(target - shown) * sp * dt;

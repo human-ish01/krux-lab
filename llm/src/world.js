@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { ease } from './kit.js';
+import { ease, FOV } from './kit.js';
 import { towerSet } from './sets/tower.js';
 import { cubesSet } from './sets/cubes.js';
 import { mark1Set } from './sets/mark1.js';
@@ -12,7 +12,6 @@ import { trioSet } from './sets/trio.js';
 import { bowlSet } from './sets/bowl.js';
 
 const MAKE = { tower: towerSet, cubes: cubesSet, mark1: mark1Set, trio: trioSet, bowl: bowlSet };
-const FOV = 36;
 
 export function createWorld(host, { onChange = () => {} } = {}) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -78,7 +77,7 @@ export function createWorld(host, { onChange = () => {} } = {}) {
       const need = s.fit / 2 / (Math.tan((FOV * Math.PI) / 360) * cam.aspect);
       if (d.length() < need) d.setLength(need);
     }
-    return { t: s.t, p: s.t.clone().add(d), ms: s.ms || 1700 };
+    return { t: s.t, p: s.t.clone().add(d), ms: s.ms || 1700, zoom: s.zoom };
   }
   function shot(id, instant = false) {
     if (!cur) return;
@@ -90,7 +89,20 @@ export function createWorld(host, { onChange = () => {} } = {}) {
       move = null;
       return;
     }
-    move = { t0: performance.now(), ms: g.ms, p0: cam.position.clone(), q0: ctl.target.clone(), p1: g.p, q1: g.t };
+    move = { t0: performance.now(), ms: g.ms, p0: cam.position.clone(), q0: ctl.target.clone(), p1: g.p, q1: g.t, zoom: g.zoom };
+  }
+
+  // A zoom shrinks the distance by the same share every moment, so things grow at an
+  // even pace however far you travel.
+  const dir0 = new THREE.Vector3(), dir1 = new THREE.Vector3();
+  function fly(m, e) {
+    dir0.copy(m.p0).sub(m.q0);
+    dir1.copy(m.p1).sub(m.q1);
+    const d0 = dir0.length(), d1 = dir1.length(), d = d0 * Math.pow(d1 / d0, e);
+    const s = Math.abs(d0 - d1) < 1e-6 ? e : (d0 - d) / (d0 - d1);
+    ctl.target.lerpVectors(m.q0, m.q1, s);
+    dir0.normalize().lerp(dir1.normalize(), e).normalize();
+    cam.position.copy(ctl.target).addScaledVector(dir0, d);
   }
 
   // A cut: start a little further out and push in, like a camera operator would.
@@ -114,7 +126,7 @@ export function createWorld(host, { onChange = () => {} } = {}) {
     cam.near = cur.near;
     cam.far = cur.far;
     cam.updateProjectionMatrix();
-    ctl.minDistance = 0.05;
+    ctl.minDistance = 0.04;
     ctl.maxDistance = cur.far * 0.5;
     fit();
     if (!running) {
@@ -128,10 +140,11 @@ export function createWorld(host, { onChange = () => {} } = {}) {
   // ---------- touching things ----------
   const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(), cv = R.domElement;
   const hit = (e) => {
-    if (!cur?.pick) return null;
+    if (!cur?.pick && !cur?.touch) return null;
     const r = cv.getBoundingClientRect();
     ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, (-(e.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(ptr, cam);
+    if (cur.touch) return cur.touch(ray);
     for (const h of ray.intersectObjects(cur.pick, true)) {
       let o = h.object, vis = true;
       while (o && !o.userData.kind) o = o.parent;
@@ -152,10 +165,16 @@ export function createWorld(host, { onChange = () => {} } = {}) {
   });
   cv.addEventListener('pointermove', (e) => {
     if (drag) return cur.grab(drag.u, drag.y - e.clientY, drag.v);
-    if (e.pointerType === 'mouse') cv.style.cursor = hit(e) ? 'pointer' : 'grab';
+    if (e.pointerType !== 'mouse') return;
+    const u = hit(e);
+    cv.style.cursor = u ? 'pointer' : 'grab';
+    cur?.hover?.(u);
   });
   cv.addEventListener('pointerup', (e) => {
-    if (!drag && down?.[2] && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 6) cur.click?.(down[2]);
+    if (!drag && down?.[2] && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 6) {
+      const go = cur.click?.(down[2]);
+      if (go) shot(go);
+    }
     drag = down = null;
     ctl.enabled = true;
   });
@@ -179,8 +198,11 @@ export function createWorld(host, { onChange = () => {} } = {}) {
     cur.tick(dt, reduce, cam);
     if (move) {
       const k = Math.min(1, (now - move.t0) / move.ms), e = ease(k);
-      cam.position.lerpVectors(move.p0, move.p1, e);
-      ctl.target.lerpVectors(move.q0, move.q1, e);
+      if (move.zoom) fly(move, e);
+      else {
+        cam.position.lerpVectors(move.p0, move.p1, e);
+        ctl.target.lerpVectors(move.q0, move.q1, e);
+      }
       if (k >= 1) move = null;
     }
     ctl.update();

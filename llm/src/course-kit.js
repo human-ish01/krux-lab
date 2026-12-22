@@ -19,8 +19,6 @@ export const CORNERS = [[1, 1], [1, -1], [-1, 1], [-1, -1]];
 
 export const pix = (rows, big = false) =>
   `<span class="pix${big ? ' big' : ''}">${rows.map((r) => [...r].map((c) => `<i class="${c === 'X' ? 'on' : ''}"></i>`).join('')).join('')}</span>`;
-export const pinned = (v) => (Math.abs(v) > 100 ? ' The meter only reaches 100, so the needle pins at the end.' : '');
-export const article = (p) => (p.name === 'T' ? 'a T' : 'a J');
 
 // Train a gate on the 2-switch board without animation (used when replaying).
 export function trainGateNow(rig, ctx, g) {

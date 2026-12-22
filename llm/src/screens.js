@@ -1,9 +1,10 @@
 // Full-screen layers that sit over the 3D stage:
-//   photo  a real photograph, slowly moving, with a line, a number, a quote or posts
+//   photo  a real photograph, slowly moving, with one line, and sometimes a number, a quote or a post from X
 //   chat   our drawing of ChatGPT's screen
 //   reel   a list the film walks through, one photograph for each word
 
 import { photo, preload } from './photos.js';
+import { tweet } from './tweets.js';
 import { chatgptSvg } from './logo.js';
 
 const $ = (s) => document.querySelector(s);
@@ -17,7 +18,7 @@ export const ANSWER = ['Because', ' air', ' scat', 'ters', ' blue', ' light', ' 
 
 export function makeScreens({ sfx, onSend }) {
   // ------------------------------------------------------------ photographs
-  const ph = $('#photo'), shots = ph.querySelector('.ph-shots'), text = ph.querySelector('.ph-text'), src = ph.querySelector('.ph-src');
+  const ph = $('#photo'), shots = ph.querySelector('.ph-shots'), text = ph.querySelector('.ph-text');
   let key = '', cutTimer = 0, offTimer = 0, moves = 0;
 
   function lay(ids) {
@@ -29,7 +30,7 @@ export function makeScreens({ sfx, onSend }) {
     const els = list.map((p) => {
       const el = document.createElement('div');
       el.className = `shot${p.side ? ' side' : ''} m${moves++ % 4}`;
-      el.style.cssText = `--at:${p.at};--side:${p.side}%;--dim:${p.dim}`;
+      el.style.cssText = `--at:${p.at};--side:${p.side}%;--dim:${p.dim};--zoom:${p.zoom}`;
       el.innerHTML = p.side ? `<img class="blur" src="${p.src}" alt=""><div class="half"><img class="pic" src="${p.src}" alt=""></div>` : `<img class="pic" src="${p.src}" alt="">`;
       el.querySelector('.pic').alt = p.what || '';
       shots.appendChild(el);
@@ -66,24 +67,22 @@ export function makeScreens({ sfx, onSend }) {
   }
 
   function paint(o, fwd) {
-    const chip = o.when ? `<div class="ph-chip ${o.when}"><i></i>${o.when === 'now' ? 'Now' : 'Then'}${o.place ? `<span>${o.place}</span>` : ''}</div>` : '';
-    const posts = o.posts
-      ? `<div class="posts">${o.posts
-          .map((p, k) => {
-            const face = p.img && photo(p.img);
-            return `<div class="post" style="animation-delay:${0.7 + k * 1.1}s"><div class="p-head"><span class="face"${face ? ` style="background-image:url('${face.src}');background-position:${p.focus || '50% 20%'}"` : ''}>${face ? '' : p.who[0]}</span><div><b>${p.who}</b><small>${p.role}</small></div></div><p>${p.text}</p><a href="${p.link}" target="_blank" rel="noopener">${p.where}</a></div>`;
-          })
-          .join('')}</div>`
-      : '';
-    text.innerHTML = `${chip}
+    const lead = o.quote || o.tweets;
+    text.innerHTML = `${o.date ? `<div class="ph-date">${o.date}</div>` : ''}
+      ${o.name ? `<div class="ph-line small">${o.name}</div>` : ''}
       ${o.big ? `<div class="ph-big${o.big.length > 11 ? ' long' : ''}">${o.big}</div>` : ''}
-      ${o.line ? `<div class="ph-line${o.quote || o.big || o.posts ? ' small' : ''}">${words(o.line, 0.25)}</div>` : ''}
-      ${o.quote ? `<blockquote class="ph-quote">${words('“' + o.quote + '”', 0.9, 0.08)}</blockquote><div class="ph-who"><b>${o.who}</b><span>${o.role}</span></div>` : ''}
-      ${posts}
-      ${o.sub ? `<p class="ph-sub" style="animation-delay:${o.quote ? 2 : 1.1}s">${o.sub}</p>` : ''}`;
+      ${o.line ? `<div class="ph-line${lead || o.big ? ' small' : ''}">${words(o.line, 0.25)}</div>` : ''}
+      ${o.quote ? `<blockquote class="ph-quote">${words('“' + o.quote + '”', o.line ? 0.9 : 0.25, 0.08)}</blockquote>` : ''}
+      ${o.sub ? `<p class="ph-sub">${o.sub}</p>` : ''}
+      ${o.who ? `<div class="ph-who">${o.who}</div>` : ''}
+      ${o.tweets ? `<div class="tweets n${o.tweets.length}">${o.tweets.map(tweet).join('')}</div>` : ''}`;
+    ph.classList.toggle('has-tweets', !!o.tweets);
     const big = text.querySelector('.ph-big');
     if (big) count(big);
-    if (fwd && o.posts) o.posts.forEach((_, k) => setTimeout(() => text.contains(text.querySelector('.post')) && sfx('step', 0.6), 700 + k * 1100));
+    if (fwd && o.tweets) {
+      const card = text.querySelector('.tw');
+      o.tweets.forEach((_, k) => setTimeout(() => text.contains(card) && sfx('step', 0.6), 700 + k * 1300));
+    }
   }
 
   function setPhoto(o, fwd) {
@@ -105,15 +104,13 @@ export function makeScreens({ sfx, onSend }) {
     ph.classList.add('on');
     ph.classList.toggle('then', o.when === 'then');
     const ids = [].concat(o.img || []), k = 'p:' + ids.join();
-    let list = ids.map(photo).filter(Boolean);
     if (k !== key) {
-      list = lay(ids);
+      lay(ids);
       if (fwd) sfx(o.when === 'then' ? 'shutter' : 'whoosh', 0.5);
     }
     key = k;
     paint(o, fwd);
     if (fwd && o.big) sfx('impact', 0.5);
-    src.innerHTML = [o.src, ...list.map((p) => (p.cap ? `In the photo: ${p.cap}` : '') + ` (${p.credit})`)].filter(Boolean).join(' · ');
   }
 
   // ------------------------------------------------------------ ChatGPT's screen
@@ -125,7 +122,7 @@ export function makeScreens({ sfx, onSend }) {
       <ul class="cg-nav"><li>✎ New chat</li><li>⌕ Search chats</li><li>▤ Library</li></ul>
       <div class="cg-label">Your chats</div><ul class="cg-old">${[78, 54, 66, 42, 71].map(bar).join('')}</ul></aside>
     <section>
-      <header><b>ChatGPT <small>⌄</small></b><em>Our drawing of ChatGPT's screen. Not the real one.</em></header>
+      <header><b>ChatGPT <small>⌄</small></b><em>A drawing, not the real app</em></header>
       <div class="cg-talk"><div class="cg-me"></div><div class="cg-it">${chatgptSvg('cg-mark')}<div class="cg-words"></div></div></div>
       <h2>What's on your mind today?</h2>
       <div class="cg-box"><span class="cg-plus">+</span><span class="cg-type"></span><button class="cg-send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>
@@ -211,24 +208,14 @@ export function makeScreens({ sfx, onSend }) {
   // ------------------------------------------------------------ a walk through a list
   let reel = null;
   function setReel(b) {
-    const el = $('#reel');
     reel = b ? { b, k: -1 } : null;
-    el.classList.toggle('hidden', !b);
-    if (!b) return;
-    el.innerHTML = `<div class="r-title">${b.place}</div><ol>${b.items.map((it, k) => `<li><button data-k="${k}"><i></i>${it.word}</button></li>`).join('')}</ol>`;
-    preload(b.items.map((it) => it.img));
+    if (b) preload(b.items.map((it) => it.img));
   }
   function reelTo(k, fwd = true) {
-    const { b } = reel;
+    const { b } = reel, it = b.items[k];
     reel.k = k;
-    const it = b.items[k];
-    $('#reel').querySelectorAll('li').forEach((li, j) => {
-      li.className = `${j === k ? 'now' : ''} ${j <= k ? 'seen ' + (b.items[j].state || 'yes') : ''}`;
-    });
-    // The opening words of a list can sit at the top, so the list waits its turn.
-    $('#reel').classList.toggle('wait', !it && !!photo(b.img)?.low);
-    if (!it) return setPhoto({ img: b.img, when: b.when, place: b.date, line: b.lead, src: b.src }, fwd);
-    setPhoto({ img: it.img, big: it.big, line: it.head, sub: it.body, src: it.src, when: 'now' }, fwd);
+    if (!it) return setPhoto({ img: b.img, when: b.when, date: b.date, line: b.lead }, fwd);
+    setPhoto({ img: it.img, name: it.word, line: it.head, sub: it.sub, when: 'now' }, fwd);
   }
 
   return {
@@ -242,7 +229,7 @@ export function makeScreens({ sfx, onSend }) {
       const p = title ? photoOf(prev) : photoOf(b);
       if (title && p) {
         setPhoto({ img: p.img, when: p.when, line: '' }, false);
-        text.innerHTML = src.innerHTML = '';
+        text.innerHTML = '';
       } else setPhoto(p, fwd);
       return !!(p || b.chat);
     },
@@ -254,7 +241,6 @@ export function makeScreens({ sfx, onSend }) {
       reelTo(k);
       return true;
     },
-    reelTo: (k) => reel && reelTo(k),
     get reelAt() {
       return reel ? [reel.k + 2, reel.b.items.length + 1] : null;
     },

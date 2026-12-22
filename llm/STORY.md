@@ -2,7 +2,7 @@
 
 A film you can touch, about how language models work. It opens on a ChatGPT screen,
 falls down to one small machine from 1958, and builds back up one layer at a time.
-Between the ideas it cuts to the real world, like a documentary.
+Now and then it cuts to the real world, like a documentary.
 Nine chapters, following *The Welch Labs Illustrated Guide to AI*. The order of
 ideas is the book's. The words, drawings and 3D sets are ours.
 
@@ -21,11 +21,22 @@ understanding, and asks again at the end. It never answers for them.
    too and finds out why they are bad.
 4. **Do it.** They turn, press, walk or stack. No idea is only told.
 5. **Name it last.** The proper word comes after the thing it names.
-6. **Now, in the middle.** As soon as the reader has felt an idea with their hands,
-   cut to where it is happening today. Not after the chapter, not after the scene:
-   between two steps. Then cut back. Each cut must be the same idea at full size,
-   or it does not belong. (A board that only hears "wrong" → an AI that hacked a
-   company to pass a test.)
+6. **Now, in the middle, rarely.** Once a scene at most, cut to today, right after the
+   reader has felt the idea with their hands. Only the few moments everybody is
+   talking about, the ones that make a person say "wait, what?". It must be the same
+   idea at full size, or it does not belong. When in doubt, leave it out. (The last
+   scene is the exception: it is about today.)
+
+## How much is on a screen
+
+- As little as possible. One thought, one or two short lines, about 20 words at the
+  very most. If a screen works without a sentence, delete the sentence.
+- No links, no web addresses, no sources, no footnotes. Sources live in
+  `src/facts.js`.
+- The book is credited once, in the closed "Credits" line of the menu. Nowhere else.
+- Never say what a later chapter will cover. The reader should not see it coming.
+- Things that are the same look the same. All 110,592 dots are one size. To show one
+  of them, move the camera closer. Never blow one up.
 
 ## How scenes join
 
@@ -42,12 +53,22 @@ understanding, and asks again at the end. It never answers for them.
 - Anything from the real world is shown with a real photograph, full screen, slowly
   moving. No cards to turn over, no stock drawings, no AI pictures (except one that
   is about AI pictures, and says so).
-- One thought per photograph: a line, a number, or a quote. Never a paragraph.
-- History is black and white and marked "Then". Today is in colour, marked "Now".
-- Only free licences. Every photo carries its credit on screen. Who took it, when,
-  the licence and the page are in `src/photos.json`; the files are in `public/photos`.
+- A full-screen photograph and one line, a number or a quote. Nothing else on it.
+- History is black and white. Today is in colour.
+- Only free licences. Who took it, when, the licence and the page are in
+  `src/photos.json`; the files are in `public/photos`. The licences ask for credit, so
+  the names are in the "Credits" line of the menu, as plain text.
 - Crop and tone only. Never change a person's face, or put anyone somewhere they
-  were not. The caption must be true of the photo that is up.
+  were not. The line on a photo must be true of the photo that is up.
+
+## Posts from X
+
+- Real posts only, word for word, drawn as X draws them: the person's own picture,
+  name, handle, blue tick, time and counts. They are in `src/tweets.json`, copied from
+  X's public embed; the pictures are in `public/tweets`.
+- A post X shows cut short is shown cut short, with the dots.
+- Never write a post, a like count or a reply ourselves. If we can't get the real one,
+  we don't show one.
 
 ## The ChatGPT screen
 
@@ -60,7 +81,7 @@ an example we wrote.
 ## Voice
 
 Talk like you would to a friend across a kitchen table who has never been into
-this. Contractions. Short sentences, under 25 words. "You", "we", "look at that".
+this. Contractions. Short sentences, under 18 words. "You", "we", "look at that".
 A small joke is fine. If a word needs explaining, use a different word, and give the
 proper name last. The banned words in [`film/STORY.md`](../film/STORY.md) apply.
 
@@ -68,29 +89,27 @@ proper name last. The banned words in [`film/STORY.md`](../film/STORY.md) apply.
 
 - Every number on a board, panel or landscape is computed live. None is typed in.
 - Facts about the world live in `src/facts.js` with a source and the date they were
-  checked. If a figure is reported and not confirmed, the screen says so.
-- History comes from the book unless another source is linked.
+  checked. If a figure is only reported and not confirmed, don't use it.
+- History comes from the book unless `facts.js` names another source.
 - Simplified models say so in the code: the Mark I here has one answer lamp, not
   eight, and shows only some of its wires.
-- Quotes are word for word from the linked page, short, with who, when and where.
-  Alarm gets an answer from somebody who disagrees.
-- The course is written with Claude, which Anthropic makes. Say so where Anthropic
-  or its rivals are discussed.
-- Short quotes from the book only, always credited. No pages, figures or long passages copied.
+- Quotes are word for word, short, with who said it.
+- The course is written with Claude, which Anthropic makes. The credits say so.
+- No pages, figures or long passages copied from the book.
 
 ## Chapter 1 · The Perceptron (made)
 
 | Scene | The wall it hits | What the reader does | Where it cuts to today |
 |---|---|---|---|
-| 1 The next word | Where do the words come from? | Presses send, watches it answer piece by piece, falls to one of 110,592 dots | The data centre. 1.2 billion people. "We don't know how they work, right?" |
-| 2 The machine | No program. So how? | Flips switches, turns a knob, sees the needle add | One Nvidia chip: 208 billion switches, same sum |
-| 3 Teach it | Nobody can search 61¹⁶ settings | Trains T and J, tests, decides if it "knows" a T | The AI that hacked a company to pass its test. "Like growing a plant" |
-| 4 The promise | Turning knobs by hand is slow | Shows cards to the Mark I until its motors stop | AI that writes its maker's code. The 1958 promises, one by one |
-| 5 The wall | Two switches beat it | Watches a line fail at XOR | Sutskever: they still learn worse than people |
-| 6 Three boards | One line is not enough | Teaches three boards, then can't say who is to blame | Who decides? The washing machine. The researcher who quit |
-| 7 One weekend | "Wrong" is not enough. How wrong? | Finds the bottom of a valley in fog, then for free | The proof that is right and teaches nobody anything |
-| 8 The brick wall | The ground is flat. Down is nowhere | Swaps a snap switch for a dimmer and watches cliffs melt | Hinton, then and now |
-| 9 Stack it | Two layers learn. Why stop? | Stacks 96 layers and arrives back at the ChatGPT screen | A city's worth of power. The strange Saturday. Five bets |
+| 1 The next word | Where do the words come from? | Presses send, watches it answer piece by piece, clicks one of 110,592 dots and falls into it | The data centre. "We don't know how they work, right?" |
+| 2 The machine | No program. So how? | Flips switches, turns a knob, sees the needle add | One Nvidia chip: 208 billion switches |
+| 3 Teach it | Nobody can search 61¹⁶ settings | Trains T and J, tests, decides if it "knows" a T | The AI that hacked a company instead of doing its test |
+| 4 The promise | Turning knobs by hand is slow | Shows cards to the Mark I until its motors stop | The 1958 promises, one by one |
+| 5 The wall | Two switches beat it | Watches a line fail at XOR | None. The history is enough |
+| 6 Three boards | One line is not enough | Teaches three boards, then can't say who is to blame | The washing machine has more rules |
+| 7 One weekend | "Wrong" is not enough. How wrong? | Finds the bottom of a valley in fog, then for free | AI cracks a maths problem about water |
+| 8 The brick wall | The ground is flat. Down is nowhere | Swaps a snap switch for a dimmer and watches cliffs melt | Hinton: 27 years for one small change |
+| 9 Stack it | Two layers learn. Why stop? | Stacks 96 layers and arrives back at the ChatGPT screen | What "please" costs. A city's worth of power. A builder quits. Five bets |
 
 ## The rest of the film (planned, not made)
 

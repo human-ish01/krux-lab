@@ -3,6 +3,7 @@
 
 import * as THREE from 'three';
 
+export const FOV = 36; // the lens of the shared camera, in degrees
 export const TEAL = 0x0d9488;
 export const INK = 0x18181b;
 export const RED = 0xdc2626;

@@ -1,4 +1,4 @@
-// The blackboard pages for chapter 1. Everyday picture first, then a drawing,
+// The blackboard pages for chapter 1, for readers who want more. Optional: the film never needs them. Everyday picture first, then a drawing,
 // then the formula with every symbol explained, then the numbers on the board.
 // Every number here is exact arithmetic on the rig: 1 notch × 1 switch = 1 µA.
 
@@ -8,7 +8,7 @@ const J1 = ['.X..', '.X..', '.X..', 'XX..'];
 export const LESSONS = {
   input: {
     title: 'Input',
-    eyebrow: 'Chapter 1 · page 1',
+    eyebrow: 'Blackboard',
     big: 'An input is the question you put to the machine. Here it is a picture made of sixteen switches.',
     diagram(d) {
       d.pixels(120, 40, T1, 40);
@@ -27,7 +27,7 @@ export const LESSONS = {
 
   weight: {
     title: 'Weight',
-    eyebrow: 'Chapter 1 · page 2',
+    eyebrow: 'Blackboard',
     big: 'A weight is a knob that decides how much one input matters, and in which direction.',
     diagram(d) {
       d.circle(110, 120, 32);
@@ -50,7 +50,7 @@ export const LESSONS = {
 
   signs: {
     title: 'Multiplying signs',
-    eyebrow: 'Chapter 1 · page 3',
+    eyebrow: 'Blackboard',
     big: 'Same signs give plus. Different signs give minus. The whole machine runs on this one school rule.',
     diagram(d) {
       const rows = [['+', '+', '+'], ['−', '−', '+'], ['+', '−', '−'], ['−', '+', '−']];
@@ -75,7 +75,7 @@ export const LESSONS = {
 
   'weighted-sum': {
     title: 'Weighted sum',
-    eyebrow: 'Chapter 1 · page 4',
+    eyebrow: 'Blackboard',
     big: 'Multiply every input by its weight, add the results, and add the bias. That total is what the needle shows.',
     diagram(d) {
       for (let i = 0; i < 4; i++) {
@@ -105,12 +105,11 @@ export const LESSONS = {
 
   bias: {
     title: 'Bias',
-    eyebrow: 'Chapter 1 · page 5',
+    eyebrow: 'Blackboard',
     big: 'The bias is a knob with no switch. It always adds the same push, so it moves the point where the answer flips.',
     body: [
       'The bias knob is wired to a fixed +V instead of a switch. Think of it as a seventeenth switch that is always up.',
       'Turn it up and the needle leans right for every picture. Turn it down and it leans left. With two switches you will see it slide the decision line without tilting it.',
-      'In the book\'s T and J training the bias is left at zero. With two switches it trains like any other knob.',
     ],
     formulas: [{ expr: 'output = Σ wᵢxᵢ + b', legend: [['b', 'the bias, added every time']] }],
     seeAlso: ['weighted-sum', 'decision-line'],
@@ -118,7 +117,7 @@ export const LESSONS = {
 
   'learning-rule': {
     title: 'The perceptron learning rule',
-    eyebrow: 'Chapter 1 · page 6',
+    eyebrow: 'Blackboard',
     big: 'Compare the answer you wanted with the answer you got. If they differ, turn every knob toward its own switch. If they match, touch nothing.',
     diagram(d) {
       d.rect(40, 20, 270, 100);
@@ -154,10 +153,10 @@ export const LESSONS = {
 
   'learning-rate': {
     title: 'Learning rate',
-    eyebrow: 'Chapter 1 · page 7',
+    eyebrow: 'Blackboard',
     big: 'The learning rate is how far each knob turns on a correction. It is a number you choose before training.',
     body: [
-      'The book turns every knob by 10 notches. Each correction then moves the needle for that picture by 10 × 16 = 160 µA, because all sixteen pushes change by 10 in the same direction.',
+      'Here every knob turns by 10 notches. Each correction then moves the needle for that picture by 10 × 16 = 160 µA, because all sixteen pushes change by 10 in the same direction.',
       'Too small, and training takes many corrections. Too large, and the knobs slam to their ends and the machine overreacts to every picture. On this board a knob stops at ±30.',
     ],
     formulas: [{ expr: 'needle change = lr × 16', legend: [['lr', 'learning rate, in notches'], ['16', 'the number of switches']] }],
@@ -166,7 +165,7 @@ export const LESSONS = {
 
   'decision-line': {
     title: 'The decision line',
-    eyebrow: 'Chapter 1 · page 8',
+    eyebrow: 'Blackboard',
     big: 'With two switches, the perceptron answers "+" on one side of a straight line and "−" on the other.',
     diagram(d) {
       d.line(320, 20, 320, 240, { color: '#a1a1aa', w: 1 });
@@ -192,7 +191,7 @@ export const LESSONS = {
 
   'dot-product': {
     title: 'Dot product',
-    eyebrow: 'Chapter 1 · page 9',
+    eyebrow: 'Blackboard',
     big: 'Multiply two lists pair by pair and add the results. The answer measures how much the two lists agree.',
     body: [
       'The switches are one list of sixteen numbers. The knobs are another. Multiplying pair by pair and adding is called a dot product. It is exactly what the summing circuit does.',
@@ -200,13 +199,13 @@ export const LESSONS = {
       'Large language models run this same operation billions of times for every word they write.',
     ],
     formulas: [{ expr: 'x · w = x₁w₁ + x₂w₂ + … + xₙwₙ' }],
-    example: '<p>After training on one T, the knobs are 10 × the T. Show that T: all 16 signs agree, 16 × 10 = <b>+160</b>. Show the book\'s first J: it agrees with the T on 13 dots and disagrees on 3, so (13 − 3) × 10 = <b>+100</b>.</p>',
+    example: '<p>After training on one T, the knobs are 10 × the T. Show that T: all 16 signs agree, 16 × 10 = <b>+160</b>. Show the first J: it agrees with the T on 13 dots and disagrees on 3, so (13 − 3) × 10 = <b>+100</b>.</p>',
     seeAlso: ['signs', 'neuron'],
   },
 
   inference: {
     title: 'Training and inference',
-    eyebrow: 'Chapter 1 · page 10',
+    eyebrow: 'Blackboard',
     big: 'Training turns the knobs. Inference leaves them frozen and only reads the needle.',
     body: [
       'The knob angles are the memory. A knob turned to +10 stays at +10 until someone turns it again. Write the seventeen numbers down and you have saved the trained model. Set them on another board and that board knows the same thing, without any training.',
@@ -218,7 +217,7 @@ export const LESSONS = {
 
   layer: {
     title: 'Layer',
-    eyebrow: 'Chapter 1 · page 11',
+    eyebrow: 'Blackboard',
     big: 'Several perceptrons that read the same inputs, side by side, form a layer. Each one answers its own yes-or-no question.',
     diagram(d) {
       for (let i = 0; i < 4; i++) d.circle(90, 50 + i * 50, 14);
@@ -242,7 +241,7 @@ export const LESSONS = {
 
   neuron: {
     title: 'Artificial neuron',
-    eyebrow: 'Chapter 1 · page 12',
+    eyebrow: 'Blackboard',
     big: 'Draw the board as a diagram and you get an artificial neuron: inputs, a weight on each wire, a node that adds, one output.',
     diagram(d) {
       for (let i = 0; i < 5; i++) {
@@ -258,7 +257,7 @@ export const LESSONS = {
     },
     body: [
       'The switches are the inputs. The knobs are the weights. The summing circuit is the node. The needle is the output. Rosenblatt\'s Mark I perceptron did the same with a 20 by 20 grid of light sensors and motors that turned its own knobs.',
-      'One difference from a real neuron: a brain cell fires or it does not, while our needle can stop anywhere. Later chapters add one small piece of maths for that.',
+      'One difference from a real neuron: a brain cell fires or it does not, while our needle can stop anywhere.',
     ],
     formulas: [{ expr: 'output = w₁x₁ + … + w₁₆x₁₆ + b' }],
     seeAlso: ['weighted-sum', 'layer'],
@@ -266,7 +265,7 @@ export const LESSONS = {
 
   xor: {
     title: 'Why one line is not enough',
-    eyebrow: 'Chapter 1 · page 13',
+    eyebrow: 'Blackboard',
     big: 'One board draws one straight line. Some jobs need two. So use more boards, and let one board read the others.',
     diagram(d) {
       const at = (x, y) => [200 + x * 80, 125 - y * 70];
@@ -287,7 +286,7 @@ export const LESSONS = {
 
   blame: {
     title: 'The blame problem',
-    eyebrow: 'Chapter 1 · page 14',
+    eyebrow: 'Blackboard',
     big: 'When a network is wrong, you know the last answer is wrong. You don\'t know which board in the middle caused it.',
     diagram(d) {
       d.circle(90, 125, 26);
@@ -312,7 +311,7 @@ export const LESSONS = {
 
   error: {
     title: 'Squared error',
-    eyebrow: 'Chapter 1 · page 15',
+    eyebrow: 'Blackboard',
     big: 'Don\'t ask "right or wrong?". Ask "how wrong?". Take the miss, and multiply it by itself.',
     diagram(d) {
       const pts = [];
@@ -335,7 +334,7 @@ export const LESSONS = {
 
   slope: {
     title: 'Slope',
-    eyebrow: 'Chapter 1 · page 16',
+    eyebrow: 'Blackboard',
     big: 'The slope says how much the error changes when you turn one knob a tiny bit. It points uphill, so walk the other way.',
     diagram(d) {
       const y = (x) => 215 - ((x - 340) / 210) ** 2 * 170;
@@ -351,13 +350,13 @@ export const LESSONS = {
       'If the slope is zero, a small turn changes nothing. At the bottom of a valley that is good news: you have arrived. On a flat roof it is bad news: you are lost.',
     ],
     formulas: [{ expr: 'new knob = old knob − rate × slope', legend: [['slope', 'change in error ÷ change in knob'], ['rate', 'how big a step you take']] }],
-    notes: ['This walk is called gradient descent. A gradient is the list of slopes, one for each knob. It is the subject of chapter 2.'],
+    notes: ['This walk is called gradient descent. A gradient is the list of slopes, one for each knob.'],
     seeAlso: ['error', 'lms', 'learning-rate'],
   },
 
   lms: {
     title: 'Error times input',
-    eyebrow: 'Chapter 1 · page 17',
+    eyebrow: 'Blackboard',
     big: 'You don\'t have to nudge every knob to find its slope. It is already on the table: the miss, times what came in on that wire.',
     diagram(d) {
       d.text(110, 60, 'input x', { size: 20 });
@@ -387,7 +386,7 @@ export const LESSONS = {
 
   activation: {
     title: 'Activation function',
-    eyebrow: 'Chapter 1 · page 18',
+    eyebrow: 'Blackboard',
     big: 'Before a board speaks, its needle passes through a switch. If the switch snaps, nobody can learn through it. If it glides, everybody can.',
     diagram(d) {
       d.line(60, 190, 160, 190, { w: 2.6 });

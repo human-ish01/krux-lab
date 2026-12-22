@@ -46,7 +46,7 @@ export function createRig(host, { onChange = () => {} } = {}) {
   ctl.enableDamping = true;
   ctl.maxPolarAngle = 1.35;
   ctl.minDistance = 35;
-  ctl.maxDistance = 260;
+  ctl.maxDistance = 420;
   scene.add(new THREE.HemisphereLight(0xffffff, 0x3a2a1a, 0.7));
   const sun = new THREE.DirectionalLight(0xfff4e6, 2.2);
   sun.position.set(-40, 90, 50);
@@ -531,7 +531,8 @@ export function createRig(host, { onChange = () => {} } = {}) {
     sum: { t: V(40, 0, -14), dir: V(0, 80, 60), dist: 85 },
   };
   function baseDist() {
-    return Math.max(130, 72 / (Math.tan((18 * Math.PI) / 180) * cam.aspect));
+    // On a phone the board fills the width, edge to edge.
+    return Math.max(130, (cam.aspect < 0.8 ? 64 : 72) / (Math.tan((18 * Math.PI) / 180) * cam.aspect));
   }
   let lastShot = 'wide';
   function shot(name = 'wide', instant = false) {

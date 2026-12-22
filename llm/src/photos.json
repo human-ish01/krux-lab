@@ -87,17 +87,6 @@
     "w": 1600,
     "h": 1103
   },
-  "intel4004": {
-    "title": "File:Intel C4004 mounted.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Intel_C4004_mounted.jpg",
-    "author": "Simon Claessen",
-    "licence": "CC BY-SA 2.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "date": "2015-01-27",
-    "what": "A gold and white Intel C4004 chip, one of the first microprocessors, mounted on a circuit board.",
-    "w": 1600,
-    "h": 899
-  },
   "hinton": {
     "title": "File:Geoffrey Hinton at the 2024 Nobel Lectures 3.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Geoffrey_Hinton_at_the_2024_Nobel_Lectures_3.jpg",
@@ -108,17 +97,6 @@
     "what": "Geoffrey Hinton speaks at the podium during the 2024 Nobel Lectures at Stockholm University.",
     "w": 1600,
     "h": 1067
-  },
-  "altman": {
-    "title": "File:Sam Altman speaking at TED.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Sam_Altman_speaking_at_TED.jpg",
-    "author": "Steve Jurvetson",
-    "licence": "CC BY 2.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
-    "date": "2025-04-11",
-    "what": "Sam Altman sits in an armchair on stage at TED in April 2025.",
-    "w": 1327,
-    "h": 1600
   },
   "amodei": {
     "title": "File:Dario Amodei at TechCrunch Disrupt 2023 01.jpg",
@@ -141,17 +119,6 @@
     "what": "Naveen Rao and Ilya Sutskever sit side by side at a deep learning panel at Stanford University in 2014.",
     "w": 755,
     "h": 635
-  },
-  "huang": {
-    "title": "File:Jensen Huang - RTX Blackwell - Nvidia Keynote - CES 2025 Las Vegas (3).jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Jensen_Huang_-_RTX_Blackwell_-_Nvidia_Keynote_-_CES_2025_Las_Vegas_(3).jpg",
-    "author": "Pronoia",
-    "licence": "CC0",
-    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "date": "2025-01-06",
-    "what": "Jensen Huang stands on stage under a giant picture of an Nvidia RTX Blackwell chip at the CES 2025 keynote in Las Vegas.",
-    "w": 1600,
-    "h": 1200
   },
   "dc_outside": {
     "title": "File:Google Data Center, Council Bluffs Iowa (49062863796).jpg",
@@ -196,17 +163,6 @@
     "what": "An Nvidia GeForce GTX 580 graphics card made by EVGA, from late 2010, lying on a wooden table.",
     "w": 1600,
     "h": 758
-  },
-  "memory": {
-    "title": "File:SK hynix 16GB DDR5-5600 UDIMM HMCG78AGBUA084N BA.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:SK_hynix_16GB_DDR5-5600_UDIMM_HMCG78AGBUA084N_BA.jpg",
-    "author": "ITEagle Europe - Sebastiaan Broekhoven",
-    "licence": "CC BY-SA 4.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "date": "2026-06-25",
-    "what": "Front and back of an SK hynix 16 GB DDR5 computer memory module, with its black memory chips showing.",
-    "w": 1600,
-    "h": 894
   },
   "waymo": {
     "title": "File:Waymo Jaguar I-Pace in San Francisco January 2026.jpg",
@@ -271,28 +227,6 @@
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "date": "2018-08-23",
     "what": "Close-up of the head of an Airedale Terrier in Josselin, France.",
-    "w": 1600,
-    "h": 1200
-  },
-  "protest": {
-    "title": "File:Stop ai protest sf 2025-09-26 016.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Stop_ai_protest_sf_2025-09-26_016.jpg",
-    "author": "Anderseidesvik",
-    "licence": "CC BY-SA 4.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "date": "2025-09-26",
-    "what": "Stop AI protesters hold signs and a banner reading \"AI will kill us all\" outside the offices of OpenAI in San Francisco on 26 September 2025.",
-    "w": 1600,
-    "h": 1200
-  },
-  "dcprotest": {
-    "title": "File:Milano, piazza della Scala, 10 ottobre 2026, manifestazione di protesta contro il proliferare incontrollato di nuovi data center sul territorio nazionale (2).jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Milano,_piazza_della_Scala,_10_ottobre_2026,_manifestazione_di_protesta_contro_il_proliferare_incontrollato_di_nuovi_data_center_sul_territorio_nazionale_(2).jpg",
-    "author": "Lapalmauz",
-    "licence": "CC BY-SA 4.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "date": "2026-10-10",
-    "what": "A crowd in Piazza della Scala, Milan, holds a banner saying \"Milan says no to AI data centers\" (in Italian) on 10 October 2026.",
     "w": 1600,
     "h": 1200
   },
@@ -373,28 +307,6 @@
     "w": 1600,
     "h": 1068
   },
-  "equations": {
-    "title": "File:Einsteini tahvel.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Einsteini_tahvel.jpg",
-    "author": "Phfyysik",
-    "licence": "CC BY-SA 3.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "date": "2013-05-04",
-    "what": "A blackboard with equations in Albert Einstein's own handwriting, from a lecture at Oxford in 1931 about the expanding universe.",
-    "w": 1600,
-    "h": 1072
-  },
-  "code": {
-    "title": "File:Colorful lines of code (Unsplash).jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Colorful_lines_of_code_(Unsplash).jpg",
-    "author": "Ilya Pavlov",
-    "licence": "CC0",
-    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "date": "2016-04-27",
-    "what": "Close-up of colourful lines of web page code on a dark computer screen.",
-    "w": 1600,
-    "h": 1068
-  },
   "washing": {
     "title": "File:32545359081 - Flickr - Thomas Leuthard.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:32545359081_-_Flickr_-_Thomas_Leuthard.jpg",
@@ -449,17 +361,6 @@
     "what": "Microscope picture of four-week-old neurons, glowing white with long branches among blue-stained cells.",
     "w": 1600,
     "h": 1600
-  },
-  "solder": {
-    "title": "File:Scope soldering iron (early model).jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Scope_soldering_iron_(early_model).jpg",
-    "author": "Doug butler",
-    "licence": "CC BY-SA 4.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "date": "2022-07-15",
-    "what": "A technician uses an early model Scope soldering iron to melt solder into a small metal connector contact, over a wooden table.",
-    "w": 1600,
-    "h": 1067
   },
   "classroom": {
     "title": "File:At Long Island Museum 2025 185.jpg",
