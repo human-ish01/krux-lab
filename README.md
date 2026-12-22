@@ -5,3 +5,8 @@
 The lab behind Krux, a public learning journal about physical AI, learned from the problem up. Each folder in `attempts/` is one try at the mission. Each wall hit along the way is a question in [BOTTLENECKS.md](BOTTLENECKS.md).
 
 **Current bottleneck:** none logged yet. Day one, step 1: load a standard humanoid in the simulator and press play.
+
+## Courses for other learners
+
+- [`film/`](film/): *The Hero Jump*, an interactive film about physical AI.
+- [`llm/`](llm/): *LLM from scratch*, an interactive course. Chapter 1, the perceptron, is a nine-scene film; the plan for all nine chapters is in `llm/STORY.md`.

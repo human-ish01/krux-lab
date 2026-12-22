@@ -1,0 +1,209 @@
+# LLM from scratch: story bible
+
+A film you can touch, about how language models work. It opens on a ChatGPT screen,
+falls down to one small machine from 1958, and builds back up one layer at a time.
+Now and then it cuts to the real world, like a documentary.
+Nine chapters, following *The Welch Labs Illustrated Guide to AI*. The order of
+ideas is the book's. The words, drawings and 3D sets are ours.
+
+**Reader:** has never been near any of this. Uses ChatGPT, has no idea what happens
+after pressing send. Likes films.
+
+**The question under everything:** what is intelligence? The film asks the reader
+at the start, reminds them while they train a machine that is right without
+understanding, and asks again at the end. It never answers for them.
+
+## How every idea is told
+
+1. **The wall.** Something fails, in front of the reader, with their hands on it.
+2. **Your guess.** They commit to an answer before anything is explained.
+3. **What would you try?** Two or three ways out. The reader tries the bad ones
+   too and finds out why they are bad.
+4. **Do it.** They turn, press, walk or stack. No idea is only told.
+5. **Name it last.** The proper word comes after the thing it names.
+6. **Now, in the middle, rarely.** Once a scene at most, cut to today, right after the
+   reader has felt the idea with their hands. Only the few moments everybody is
+   talking about, the ones that make a person say "wait, what?". It must be the same
+   idea at full size, or it does not belong. When in doubt, leave it out. (The last
+   scene is the exception: it is about today.)
+
+## How much is on a screen
+
+- As little as possible. One thought, one or two short lines, about 20 words at the
+  very most. If a screen works without a sentence, delete the sentence.
+- No links, no web addresses, no sources, no footnotes. Sources live in
+  `src/facts.js`.
+- The book is credited once, in the closed "Credits" line of the menu. Nowhere else.
+- Never say what a later chapter will cover while a chapter is running. Only its last
+  scene opens the next wall, and even that never explains it (see "How a chapter ends").
+- Things that are the same look the same. All 110,592 dots are one size. To show one
+  of them, move the camera closer. Never blow one up.
+
+## How scenes join
+
+- A scene opens on the last frame of the one before it. The title card is laid
+  over that frame.
+- A scene ends on a question the next scene answers.
+- Near its end a chapter comes back to its first frame. It looks different because the
+  reader is different.
+- What the reader built stays. The board becomes three boards, then a layer, then
+  a tower.
+
+## How a chapter ends
+
+Like an episode, not like a lesson. About two minutes, in this order:
+
+1. **Eyes shut.** The reader presses "Close your eyes". The lids get heavy, open once
+   more, and close.
+2. **Back.** Everything they did, newest first, faster and faster, down to the very first
+   thing they touched. No words.
+3. **Forward.** The same story once more in about twenty seconds. One live shot and two to
+   five words for each idea.
+4. **Eyes open**, on the frame they closed them on. "But I left something out."
+5. **The next wall.** The lights go out. The reader runs into it with their own hands:
+   where the machine falls short, who got stuck there, what people tried. They try
+   those things too, and they fail.
+6. **The impossible thing happens**, for real, and the film cuts to black before saying
+   why. Three or four short lines, then the number of the next chapter.
+
+Never explain the ending. The next chapter opens on that question.
+
+What rushes past is drawn live from the real sets, never a video. The set in step 5 is
+computed, never animated by hand: if it can't really happen, it isn't in the ending. No
+flashing: the flashback stays dark and moves without hard cuts, and a reader who asked
+their system for less motion gets the forward part only.
+
+## Real photographs
+
+- Anything from the real world is shown with a real photograph, full screen, slowly
+  moving. No cards to turn over, no stock drawings, no AI pictures (except one that
+  is about AI pictures, and says so).
+- A full-screen photograph and one line, a number or a quote. Nothing else on it.
+- History is black and white. Today is in colour.
+- Only free licences. Who took it, when, the licence and the page are in
+  `src/photos.json`; the files are in `public/photos`. The licences ask for credit, so
+  the names are in the "Credits" line of the menu, as plain text.
+- Crop and tone only. Never change a person's face, or put anyone somewhere they
+  were not. The line on a photo must be true of the photo that is up.
+
+## Posts from X
+
+- Real posts only, word for word, drawn as X draws them: the person's own picture,
+  name, handle, blue tick, time and counts. They are in `src/tweets.json`, copied from
+  X's public embed; the pictures are in `public/tweets`.
+- A post X shows cut short is shown cut short, with the dots.
+- Never write a post, a like count or a reply ourselves. If we can't get the real one,
+  we don't show one.
+
+## The ChatGPT screen
+
+The film opens and closes on our own drawing of ChatGPT's screen, so the reader
+starts from something they know. It is always labelled as a drawing. It takes no
+typing and asks for nothing. The pieces it is cut into are real: the question and
+the answer split the way GPT-4o's tokenizer (o200k_base) splits them. The answer is
+an example we wrote.
+
+## Voice
+
+Talk like you would to a friend across a kitchen table who has never been into
+this. Contractions. Short sentences, under 18 words. "You", "we", "look at that".
+A small joke is fine. If a word needs explaining, use a different word, and give the
+proper name last. The banned words in [`film/STORY.md`](../film/STORY.md) apply.
+
+## Honesty
+
+- Every number on a board, panel or landscape is computed live. None is typed in.
+- Facts about the world live in `src/facts.js` with a source and the date they were
+  checked. If a figure is only reported and not confirmed, don't use it.
+- History comes from the book unless `facts.js` names another source.
+- Simplified models say so in the code: the Mark I here has one answer lamp, not
+  eight, and shows only some of its wires.
+- Quotes are word for word, short, with who said it.
+- The course is written with Claude, which Anthropic makes. The credits say so.
+- No pages, figures or long passages copied from the book.
+
+## Chapter 1 · The Perceptron (made)
+
+| Scene | The wall it hits | What the reader does | What they write | Where it cuts to today |
+|---|---|---|---|---|
+| 1 The next word | Where do the words come from? | Presses send, watches it answer piece by piece, clicks one of 110,592 dots and falls into it | | The data centre. "We don't know how they work, right?" |
+| 2 Up or down | It only sees up and down. So does your computer | Flips switches, opens a laptop, makes a 5 out of eight switches | One switch | A chip, up close |
+| 3 The machine | No program. So how? | Turns a knob, sees the needle add, sets "add" by hand on sixteen switches | Switch × knob, a T as a list, the loop | One Nvidia chip: 208 billion switches |
+| 4 Teach it | Nobody can search 61¹⁶ settings | Tells it right or wrong, sees which knobs stay turned | The nudge, which way, the answer | The AI that hacked a company instead of doing its test |
+| 5 Does it know? | It passes. Does it know? | Tests it, draws new letters, decides if it "knows" a T | The whole lesson, then the whole program, free to change | None |
+| 6 The promise | Turning knobs by hand is slow. 5,500 years slow | Shows cards to the Mark I until its motors stop, then gives their own code one second | | The 1958 promises, one by one |
+| 7 The wall | Two switches beat it | Watches a line fail at XOR | A thousand rounds, still 3 out of 4 | None. The history is enough |
+| 8 Three boards | One line is not enough | Teaches three boards, finds them inside every plus, then can't say who is to blame | A and B, then C | The washing machine has more rules |
+| 9 One weekend | "Wrong" is not enough. How wrong? | Finds the bottom of a valley in fog, then for free | Turn by the size of the mistake | AI cracks a maths problem about water |
+| 10 The brick wall | The ground is flat. Down is nowhere | Swaps a snap switch for a dimmer and watches cliffs melt | | Hinton: 27 years for one small change |
+| 11 Stack it | Two layers learn. Why stop? | Stacks 96 layers and arrives back at the ChatGPT screen | | What "please" costs. A city's worth of power. A builder quits. Five bets. "The hottest new programming language is English" |
+| 12 The trap | More knobs, more traps. None of this should work | Closes their eyes for the flashback, drops balls on a slice of a 529-knob land, tries three ways out, then lets every knob go downhill at once | | GPT-3: how many traps is that? Then black |
+
+## Code, in the same breath
+
+The reader builds the machine in Python while they build it by hand. They know a
+variable, an `if` and a `for`, and nothing more. There is no separate practice part.
+
+- **Hands first, then code.** Right after an idea has been done on the board, the next
+  screen says "write it". Same scene, same board, same voice, same limits on words.
+- **Follow it down.** Now and then the camera goes under the code: a variable is a row
+  of switches with a name, a plus is sixteen ups and downs, an `if` looks at one switch.
+- **One gap at a time.** The program is already on the screen with a hole in it. The
+  first one is a single number. Typing works, and so does tapping the pieces under it.
+- **Nobody gets stuck.** Two hints: look (where to look) and try (what to do). Solution
+  is always there: the finished line, one sentence on why, and "Use this". After two
+  misses it glows. Skip is there too. Tasks on the board have "show me" where the film
+  can do them.
+- **Wrong code runs too.** The board acts out what the reader really wrote, and one
+  sentence says what happened ("20? You added up the knobs. The switches never got a
+  say."). Every likely mistake has its own sentence.
+- **Real Python only.** Nothing pretends to run. Numbers in the messages come from the
+  reader's own run.
+
+## The rest of the film (planned, not made)
+
+Each chapter gets its own close reading of the book and its own fact check when it
+is made. The links to today below are starting points.
+
+**2 · Downhill.** *Opens on:* what opened the ground at the end of chapter 1? *Wall:* with a billion knobs there are valleys everywhere, and
+Hinton expected learning to get stuck in the first one. *Do:* roll balls on ground
+with many valleys; then add a third knob and watch a trap open into a way out.
+*Name:* gradient descent, loss. *Today:* what a training run costs and what the
+falling curve looks like. *Last frame:* the ball needs a slope for every knob, and
+there are a billion.
+
+**3 · Blame.** *Wall:* the answer is wrong and a million knobs are suspects. *Do:*
+pass a mistake backwards by hand through two layers, one multiply at a time.
+*Name:* the chain rule, backpropagation. *History:* Werbos, whom Minsky sent away;
+1986. *Today:* the same backward pass runs on every training chip sold. *Last
+frame:* it learns to put cities on a map. Then the map gets a strange border.
+
+**4 · Folds.** *Wall:* 100,000 neurons in one wide layer fail at the border of
+Baarle-Hertog, where 130 neurons in five layers get it right. *Do:* fold paper;
+count the pieces a cut makes. *Name:* depth, ReLU. *Today:* why models are tall.
+*Last frame:* a deep network, and nothing to feed it.
+
+**5 · AlexNet.** *Wall:* the idea is old and still nobody uses it. *Do:* slide a
+small window over a photo and find edges, then eyes. *Name:* convolution,
+embedding. *Today:* the people from that team and where they went. *Last frame:*
+photos that mean the same thing sit side by side. Can words?
+
+**6 · Bigger.** *Wall:* should you spend ten times more? *Do:* plot small models,
+draw the line, predict the big one. *Name:* scaling laws. *Today:* the giant data
+centres, and whether the line is bending. *Last frame:* it works, and nobody can
+say what it learned.
+
+**7 · Looking inside.** *Wall:* you own every number and can read none of them.
+*Do:* turn one neuron up and watch the text change. *Name:* features,
+superposition. *Today:* the labs trying to read their own models. *Last frame:* a
+word whose meaning depends on the word before it.
+
+**8 · Attention.** *Wall:* "bank" means nothing alone. *Do:* wire each word to the
+words it needs; then run out of memory. *Name:* queries, keys, values, the KV
+cache. *Today:* DeepSeek's 57 times smaller cache, and the memory chip shortage.
+*Last frame:* it writes. Can it draw?
+
+**9 · Pictures from noise.** *Wall:* how do you predict a picture that has no next
+word? *Do:* shake an image into static, then learn to walk it back. *Name:*
+diffusion. *Today:* image and video models. *Last frame:* the chat window from
+chapter 1, and the reader knows every part of it.

@@ -1,0 +1,309 @@
+// The film's other 3D sets share one camera and one renderer. Only one set is
+// lit at a time; `show` cuts to it and `shot` moves the camera.
+
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { ease, FOV, inside } from './kit.js';
+import { towerSet } from './sets/tower.js';
+import { cubesSet } from './sets/cubes.js';
+import { mark1Set } from './sets/mark1.js';
+import { trioSet } from './sets/trio.js';
+import { bowlSet } from './sets/bowl.js';
+import { chipSet } from './sets/chip.js';
+import { peaksSet } from './sets/peaks.js';
+
+const MAKE = { tower: towerSet, cubes: cubesSet, mark1: mark1Set, trio: trioSet, bowl: bowlSet, chip: chipSet, peaks: peaksSet };
+
+export function createWorld(host, { onChange = () => {} } = {}) {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const R = new THREE.WebGLRenderer({ antialias: true, alpha: true, logarithmicDepthBuffer: true });
+  R.setPixelRatio(Math.min(devicePixelRatio, 2));
+  R.shadowMap.enabled = true;
+  R.shadowMap.type = THREE.PCFSoftShadowMap;
+  R.toneMapping = THREE.ACESFilmicToneMapping;
+  R.outputColorSpace = THREE.SRGBColorSpace;
+  host.appendChild(R.domElement);
+  const env = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), 0.04).texture;
+  const cam = new THREE.PerspectiveCamera(FOV, 1, 1, 600);
+  const ctl = new OrbitControls(cam, R.domElement);
+  ctl.enableDamping = true;
+  ctl.maxPolarAngle = Math.PI / 2;
+
+  const layer = document.createElement('div');
+  layer.className = 'rig-tags';
+  host.appendChild(layer);
+  const tip = document.createElement('div');
+  tip.className = 'rig-tip';
+  host.appendChild(tip);
+
+  const stats = { flips: 0, turns: 0 };
+  const changed = () => onChange();
+  const sets = {};
+  let cur = null, name = null, move = null, running = false, last = 0, raf = 0, lastShot = null, hot = [], only = null;
+
+  // A set is built the first time it is needed.
+  function get(k) {
+    if (sets[k]) return sets[k];
+    const scene = new THREE.Scene();
+    scene.environment = env;
+    scene.environmentIntensity = 0.42;
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8178, 0.55));
+    const sun = new THREE.DirectionalLight(0xfff4e6, 1.9);
+    sun.position.set(-50, 110, 70);
+    if (k !== 'cubes') {
+      sun.castShadow = true;
+      sun.shadow.mapSize.set(2048, 2048);
+      Object.assign(sun.shadow.camera, { left: -95, right: 95, top: 95, bottom: -70, near: 10, far: 330 });
+      sun.shadow.bias = -0.0006;
+    }
+    scene.add(sun);
+    const s = MAKE[k](scene, { changed, stats });
+    s.scene = scene;
+    s.els = s.tags.map(([text, at, id]) => {
+      const el = document.createElement('div');
+      el.className = 'rig-tag';
+      el.textContent = text;
+      el.style.display = 'none';
+      layer.appendChild(el);
+      return { el, at, id };
+    });
+    return (sets[k] = s);
+  }
+
+  function goal(id) {
+    const s = cur.shots[id] ? cur.shots[id]() : Object.values(cur.shots)[0]();
+    const d = s.p.clone().sub(s.t);
+    if (s.fit) {
+      // Pull back until `fit` units of width are in frame, whatever the window shape.
+      const need = s.fit / 2 / (Math.tan((FOV * Math.PI) / 360) * cam.aspect);
+      if (d.length() < need) d.setLength(need);
+    }
+    return { t: s.t, p: s.t.clone().add(d), ms: s.ms || 1700, zoom: s.zoom };
+  }
+  function shot(id, instant = false) {
+    if (!cur) return;
+    lastShot = id;
+    const g = goal(id);
+    if (instant || reduce) {
+      cam.position.copy(g.p);
+      ctl.target.copy(g.t);
+      move = null;
+      return;
+    }
+    move = { t0: performance.now(), ms: g.ms, p0: cam.position.clone(), q0: ctl.target.clone(), p1: g.p, q1: g.t, zoom: g.zoom };
+  }
+
+  // A zoom shrinks the distance by the same share every moment, so things grow at an
+  // even pace however far you travel.
+  const up = new THREE.Vector3(0, 1, 0), dir0 = new THREE.Vector3(), dir1 = new THREE.Vector3();
+  function fly(m, e) {
+    dir0.copy(m.p0).sub(m.q0);
+    dir1.copy(m.p1).sub(m.q1);
+    const d0 = dir0.length(), d1 = dir1.length(), d = d0 * Math.pow(d1 / d0, e);
+    const s = Math.abs(d0 - d1) < 1e-6 ? e : (d0 - d) / (d0 - d1);
+    ctl.target.lerpVectors(m.q0, m.q1, s);
+    dir0.normalize().lerp(dir1.normalize(), e).normalize();
+    cam.position.copy(ctl.target).addScaledVector(dir0, d);
+  }
+
+  // A cut: start a little further out and push in, like a camera operator would.
+  function cut(id) {
+    if (!cur) return;
+    shot(id, true);
+    if (reduce) return;
+    const g = goal(id), from = g.t.clone().add(g.p.clone().sub(g.t).multiplyScalar(1.16));
+    cam.position.copy(from);
+    move = { t0: performance.now(), ms: 2600, p0: from.clone(), q0: g.t.clone(), p1: g.p, q1: g.t };
+  }
+
+  function show(k) {
+    if (k === name) return;
+    if (cur) cur.els.forEach((e) => (e.el.style.display = 'none'));
+    name = k;
+    cur = k ? get(k) : null;
+    move = null;
+    tip.classList.remove('on');
+    if (!cur) return (running = false);
+    cam.near = cur.near;
+    cam.far = cur.far;
+    cam.updateProjectionMatrix();
+    ctl.minDistance = 0.04;
+    ctl.maxDistance = cur.far * 0.5;
+    fit();
+    if (!running) {
+      running = true;
+      last = performance.now();
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(frame);
+    }
+  }
+
+  // ---------- touching things ----------
+  const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(), cv = R.domElement;
+  const hit = (e) => {
+    if (!cur?.pick && !cur?.touch) return null;
+    const r = cv.getBoundingClientRect();
+    ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, (-(e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ptr, cam);
+    if (cur.touch) return cur.touch(ray);
+    for (const h of ray.intersectObjects(cur.pick, true)) {
+      let o = h.object, vis = true;
+      while (o && !o.userData.kind) o = o.parent;
+      for (let p = o; p; p = p.parent) vis = vis && p.visible;
+      if (o && vis) return o.userData;
+    }
+    return null;
+  };
+  let drag = null, down = null;
+  cv.addEventListener('pointerdown', (e) => {
+    const u = hit(e);
+    down = [e.clientX, e.clientY, u];
+    if (u?.kind === 'knob') {
+      drag = { u, y: e.clientY, v: cur.valueOf(u) };
+      ctl.enabled = false;
+      cv.setPointerCapture(e.pointerId);
+    }
+  });
+  cv.addEventListener('pointermove', (e) => {
+    if (drag) return cur.grab(drag.u, drag.y - e.clientY, drag.v);
+    if (e.pointerType !== 'mouse') return;
+    const u = hit(e);
+    cv.style.cursor = u ? 'pointer' : 'grab';
+    cur?.hover?.(u);
+  });
+  cv.addEventListener('pointerup', (e) => {
+    if (!drag && down?.[2] && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 6) {
+      const go = cur.click?.(down[2]);
+      if (go) shot(go);
+    }
+    drag = down = null;
+    ctl.enabled = true;
+  });
+  cv.addEventListener(
+    'wheel',
+    (e) => {
+      const u = hit(e);
+      if (u?.kind !== 'knob') return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      cur.grab(u, (e.deltaY < 0 ? 1 : -1) / 0.3, cur.valueOf(u));
+    },
+    { passive: false, capture: true },
+  );
+
+  // ---------- loop ----------
+  function frame(now) {
+    if (!running || !cur) return (running = false);
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    cur.tick(dt, reduce, cam);
+    if (move) {
+      const k = Math.min(1, (now - move.t0) / move.ms), e = ease(k);
+      if (move.zoom) fly(move, e);
+      else {
+        cam.position.lerpVectors(move.p0, move.p1, e);
+        ctl.target.lerpVectors(move.q0, move.q1, e);
+      }
+      if (k >= 1) move = null;
+    }
+    ctl.update();
+    R.render(cur.scene, cam);
+    const w = host.clientWidth, h = host.clientHeight;
+    for (const t of cur.els) {
+      const p = t.at();
+      if (!p || (only && !only.includes(t.id))) {
+        t.el.style.display = 'none';
+        continue;
+      }
+      p.project(cam);
+      const out = p.z > 1 || Math.abs(p.x) > 1.02 || Math.abs(p.y) > 1.02;
+      t.el.style.display = out ? 'none' : '';
+      t.el.style.left = inside(((p.x + 1) / 2) * w, w, t.el) + 'px';
+      t.el.style.top = ((1 - p.y) / 2) * h + 'px';
+      t.el.classList.toggle('hot', hot.includes(t.id));
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  function fit() {
+    const w = host.clientWidth, h = host.clientHeight;
+    if (!w || !h) return;
+    R.setSize(w, h, false);
+    const was = cam.aspect;
+    cam.aspect = w / h;
+    // The dialogue card covers the bottom of the picture, so aim everything a little higher.
+    const lift = Math.round(Math.min(90, h * 0.095));
+    cam.setViewOffset(w, h, 0, lift, w, h);
+    if (cur && lastShot && Math.abs(was - cam.aspect) > 0.02) shot(lastShot);
+  }
+  new ResizeObserver(fit).observe(host);
+  fit();
+
+  return {
+    stats,
+    show,
+    shot,
+    cut,
+    get name() {
+      return name;
+    },
+    get tower() {
+      return get('tower');
+    },
+    get cubes() {
+      return get('cubes');
+    },
+    get mark1() {
+      return get('mark1');
+    },
+    get trio() {
+      return get('trio');
+    },
+    get bowl() {
+      return get('bowl');
+    },
+    get peaks() {
+      return get('peaks');
+    },
+    get chip() {
+      return get('chip');
+    },
+    // ids to highlight, and optionally the only labels to show ([] shows none)
+    emphasize(ids = [], show = null) {
+      hot = ids;
+      only = show;
+    },
+    // Stop and start drawing without losing the picture.
+    pause(on) {
+      if (on) running = false;
+      else if (cur && !running) {
+        running = true;
+        last = performance.now();
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(frame);
+      }
+    },
+    labels(on) {
+      layer.classList.toggle('off', !on);
+    },
+    snap() {
+      cur?.snap();
+    },
+    // One frame, right now, whether or not the loop is running. Returns the canvas.
+    draw(dt = 0) {
+      if (!cur) return R.domElement;
+      if (dt) cur.tick(dt, true, cam);
+      ctl.update();
+      R.render(cur.scene, cam);
+      return R.domElement;
+    },
+    // Push in or pull out from a shot: 1 is the shot itself, 1.2 is a fifth further out.
+    dolly(id, far, turn = 0) {
+      if (!cur) return;
+      const g = goal(id), d = g.p.sub(g.t).multiplyScalar(far).applyAxisAngle(up, turn);
+      move = null;
+      ctl.target.copy(g.t);
+      cam.position.copy(g.t).add(d);
+    },
+  };
+}

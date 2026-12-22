@@ -1,0 +1,20 @@
+{
+  "name": "krux-llm-from-scratch",
+  "version": "1.0.0",
+  "description": "LLM from scratch: an interactive course that builds a language model one wall at a time, starting from a single perceptron.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "type": "module",
+  "private": "true",
+  "dependencies": {
+    "@micropython/micropython-webassembly-pyscript": "1.29.0-6",
+    "roughjs": "^4.6.6",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.0"
+  }
+}

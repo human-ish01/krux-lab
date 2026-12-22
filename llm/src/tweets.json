@@ -1,0 +1,75 @@
+{
+  "1912287012058722659": {
+    "name": "tomie",
+    "handle": "tomieinlove",
+    "verified": "blue",
+    "text": "I wonder how much money OpenAI has lost in electricity costs from people saying “please” and “thank you” to their models.",
+    "truncated": false,
+    "created_at": "2025-04-15T23:28:46.000Z",
+    "likes": 168726,
+    "replies": 1101,
+    "reply_to": null,
+    "fetched": "2026-12-23"
+  },
+  "1912646035979239430": {
+    "name": "Sam Altman",
+    "handle": "sama",
+    "verified": "blue",
+    "text": "tens of millions of dollars well spent--you never know",
+    "truncated": false,
+    "created_at": "2025-04-16T23:15:24.000Z",
+    "likes": 12888,
+    "replies": 434,
+    "reply_to": "1912287012058722659",
+    "fetched": "2026-12-23"
+  },
+  "2097476196791709843": {
+    "name": "Jacob Coxon",
+    "handle": "hilbertspaess",
+    "verified": "blue",
+    "text": "I resigned from Anthropic today. I spent the last three years doing pretraining research at both OpenAI and Anthropic. Neither company is acting responsibly. They are racing straight to self-improving superintelligence and gambling with our lives. More thoughts below.",
+    "truncated": false,
+    "created_at": "2026-09-09T00:04:29.000Z",
+    "likes": 796966,
+    "replies": 20174,
+    "reply_to": null,
+    "fetched": "2026-12-23"
+  },
+  "2098789109980332057": {
+    "name": "Elon Musk",
+    "handle": "elonmusk",
+    "verified": "blue",
+    "text": "Dario is right",
+    "truncated": false,
+    "created_at": "2026-09-12T15:01:32.000Z",
+    "likes": 57380,
+    "replies": 6202,
+    "reply_to": null,
+    "fetched": "2026-12-23",
+    "quotes": "2098773920774074715"
+  },
+  "2098773920774074715": {
+    "name": "Dario Amodei",
+    "handle": "DarioAmodei",
+    "verified": "blue",
+    "text": "We Must Pace the Frontier: I’ve written a new essay on why the AI industry should slow down, with a three-part plan for doing so.\n\nAnthropic is unilaterally committing to the first of these steps. We’ll provide third-party evaluators with permanent, employee-level access to our",
+    "truncated": true,
+    "created_at": "2026-09-12T14:01:10.000Z",
+    "likes": 87370,
+    "replies": 10484,
+    "reply_to": null,
+    "fetched": "2026-12-23"
+  },
+  "1617979122625712128": {
+    "name": "Andrej Karpathy",
+    "handle": "karpathy",
+    "verified": "blue",
+    "text": "The hottest new programming language is English",
+    "truncated": false,
+    "created_at": "2023-01-24T20:14:18.000Z",
+    "likes": 72722,
+    "replies": 2289,
+    "reply_to": null,
+    "fetched": "2026-12-23"
+  }
+}

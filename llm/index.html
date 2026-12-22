@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LLM from scratch</title>
+    <meta name="claude:search" content="An interactive 3D documentary that teaches how language models work, in very plain words. It opens on a ChatGPT screen, falls down to one 1958 perceptron, and builds back up to GPT-3: train a board of switches and knobs to tell a T from a J, hit the XOR wall, wire three boards, walk downhill in fog, stack 96 layers. Along the way you write each idea in real Python inside the page, one gap at a time, with hints and solutions, and follow the code down to machine code, bits and switches. It ends with a flashback through the whole chapter and a cliffhanger: a 529-knob error landscape full of traps, and the ground opening under the ball." />
+    <meta name="description" content="A film you can touch about how ChatGPT works, in plain words. Chapter 1: one small machine from 1958, and everything that was built on it." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Geist+Pixel&family=Architects+Daughter&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="stage"><div id="stage-rig" class="stage-layer"></div><div id="stage-world" class="stage-layer"></div></div>
+
+    <!-- Top bar: chapters, chapter stepper, restart -->
+    <header id="topbar" class="hidden">
+      <button id="menu-btn" class="btn-ghost" title="All scenes (M)"><span class="ico">▤</span><span class="lbl">Scenes</span></button>
+      <div class="chapter-stepper">
+        <button id="prev-chapter" class="btn-icon" title="Previous scene">‹</button>
+        <div class="where"><div id="act-label" class="eyebrow"></div><div id="strip" aria-hidden="true"></div></div>
+        <button id="next-chapter" class="btn-icon" title="Next scene">›</button>
+      </div>
+      <div class="spacer"></div>
+      <button id="sound-btn" class="btn-ghost" title="Music and sounds"><span class="ico">♪</span><span class="lbl">Sound on</span></button>
+      <button id="labels-btn" class="btn-ghost" title="Show or hide the part labels"><span class="ico">⌗</span><span class="lbl">Labels on</span></button>
+      <button id="restart-btn" class="btn-ghost" title="Play this scene again"><span class="ico">↺</span><span class="lbl">Replay</span></button>
+    </header>
+
+    <!-- ChatGPT's screen, drawn by us -->
+    <div id="chatgpt" class="hidden"></div>
+
+    <!-- A real photograph, full screen -->
+    <div id="photo" class="hidden">
+      <div class="ph-shots"></div>
+      <div class="ph-shade"></div>
+      <div class="ph-text"></div>
+    </div>
+
+    <!-- A small photograph beside the 3D picture -->
+    <figure id="pic" class="hidden"></figure>
+
+    <div id="panels"></div>
+
+    <!-- Story page (scenes without the board) -->
+    <div id="story-card" class="hidden">
+      <article class="page">
+        <div class="eyebrow place"></div>
+        <div class="body"></div>
+      </article>
+    </div>
+
+    <!-- Title card -->
+    <div id="title-card" class="hidden">
+      <div class="eyebrow kicker"></div>
+      <h1><span class="l1"></span><span class="l2 pixel"></span></h1>
+    </div>
+
+    <!-- The dialogue card: the line, optional buttons, and Back / Next -->
+    <div id="dialogue" class="hidden">
+      <div class="d-head">
+        <div class="who eyebrow"></div>
+        <div class="review-tag eyebrow hidden"></div>
+      </div>
+      <div class="line"></div>
+      <div class="d-acts hidden"></div>
+      <div class="d-foot">
+        <button class="btn-secondary nav-back" title="Back (←)"><span class="arrow-left">←</span> Back</button>
+        <div class="d-hint"></div>
+        <button class="btn-primary nav-next" title="Next (→ or space)">Next <span class="arrow">→</span></button>
+      </div>
+    </div>
+
+    <div id="choices" class="hidden"></div>
+
+    <!-- The last screen of a chapter -->
+    <div id="end" class="hidden"></div>
+
+    <!-- Eyes closed: the chapter runs back, then forward -->
+    <div id="flash" class="hidden">
+      <canvas></canvas>
+      <div class="fl-code"></div>
+      <div class="fl-vig"></div>
+      <div class="fl-lids"></div>
+      <div class="fl-word"></div>
+      <button class="fl-skip">Skip</button>
+    </div>
+
+    <!-- Blackboard: a roller shutter over a sheet of paper -->
+    <div id="lesson" class="hidden" role="dialog" aria-modal="true">
+      <div class="lesson-frame">
+        <div class="paper">
+          <button class="lesson-close" title="Close (Esc)">✕</button>
+          <div class="paper-inner"></div>
+        </div>
+        <div class="shutter"><div class="shutter-handle"></div></div>
+      </div>
+    </div>
+
+    <div id="menu" class="modal hidden"></div>
+
+    <!-- Title screen -->
+    <main id="home">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">Krux · Course</div>
+          <h1 class="display"><span>LLM from scratch.</span><span class="pixel">It starts with a knob.</span></h1>
+          <p class="lead">You type a question into ChatGPT. Words come back. Nobody wrote them. So what just happened?</p>
+          <div class="meta eyebrow" id="home-meta"></div>
+        </div>
+        <div class="hero-book" id="hero-book"></div>
+      </section>
+      <section class="card progress-card">
+        <div class="pc-left">
+          <div class="eyebrow" id="pc-eyebrow">Chapter 1</div>
+          <div class="pc-title" id="pc-title">The Perceptron</div>
+          <div class="pc-bar"><div></div></div>
+        </div>
+        <button id="start-btn" class="btn-primary">Begin <span class="arrow">→</span></button>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
