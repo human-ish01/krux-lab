@@ -29,7 +29,7 @@ export function makeScreens({ sfx, onSend }) {
     const els = list.map((p) => {
       const el = document.createElement('div');
       el.className = `shot${p.side ? ' side' : ''} m${moves++ % 4}`;
-      el.style.cssText = `--at:${p.at};--side:${p.side}%`;
+      el.style.cssText = `--at:${p.at};--side:${p.side}%;--dim:${p.dim}`;
       el.innerHTML = p.side ? `<img class="blur" src="${p.src}" alt=""><div class="half"><img class="pic" src="${p.src}" alt=""></div>` : `<img class="pic" src="${p.src}" alt="">`;
       el.querySelector('.pic').alt = p.what || '';
       shots.appendChild(el);
@@ -225,6 +225,8 @@ export function makeScreens({ sfx, onSend }) {
     $('#reel').querySelectorAll('li').forEach((li, j) => {
       li.className = `${j === k ? 'now' : ''} ${j <= k ? 'seen ' + (b.items[j].state || 'yes') : ''}`;
     });
+    // The opening words of a list can sit at the top, so the list waits its turn.
+    $('#reel').classList.toggle('wait', !it && !!photo(b.img)?.low);
     if (!it) return setPhoto({ img: b.img, when: b.when, place: b.date, line: b.lead, src: b.src }, fwd);
     setPhoto({ img: it.img, big: it.big, line: it.head, sub: it.body, src: it.src, when: 'now' }, fwd);
   }

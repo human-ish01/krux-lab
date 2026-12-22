@@ -6,7 +6,8 @@ import LIST from './photos.json';
 
 // How each photo is framed, and what is really in it. `side` stands the picture on
 // the right, that many percent wide, so nobody's face is under the words. `low` puts
-// the words at the top because the subject sits at the bottom. `at` is the part to keep.
+// the words at the top because the subject sits at the bottom. `at` is the part to keep, and
+// `dim` darkens a bright picture so the words stay easy to read.
 const LOOK = {
   dc_outside: { cap: 'a Google data centre in Iowa, from the air' },
   dc_inside: { cap: 'a server room in the UK' },
@@ -28,10 +29,9 @@ const LOOK = {
   dog: { side: 66, at: '45% 30%', cap: 'an Airedale terrier' },
   minsky: { side: 58, at: '75% 30%', cap: 'Marvin Minsky in 2012' },
   sutskever: { side: 74, at: '50% 0%', cap: 'Naveen Rao and Ilya Sutskever at Stanford in 2014' },
-  india_ai: { low: true, at: '50% 100%', cap: 'leaders and AI bosses at the India AI Impact Summit, New Delhi, February 2026' },
+  india_ai: { low: true, dim: 0.8, at: '50% 100%', cap: 'leaders and AI bosses at the India AI Impact Summit, New Delhi, February 2026' },
   protest: { low: true, at: '50% 80%', cap: 'protesters outside OpenAI, San Francisco, September 2025' },
   widrow: { side: 66, at: '30% 30%', cap: 'Bernard Widrow in 1963, with the machine he built' },
-  eniac_or_lab: { cap: 'wiring up another early computer, ENIAC, in 1946' },
   intel4004: { cap: 'an Intel 4004' },
   hinton: { side: 50, at: '40% 40%', cap: 'Geoffrey Hinton giving his Nobel lecture, December 2024' },
   mnist: { cap: 'digits from the MNIST collection' },
@@ -41,6 +41,16 @@ const LOOK = {
   memory: { cap: 'a computer memory module' },
   huang: { side: 62, at: '50% 100%', cap: 'Jensen Huang\'s keynote in January 2025. He\'s the tiny one under the chip' },
   altman: { side: 50, at: '50% 10%', cap: 'Sam Altman at TED, April 2025' },
+  classroom: { at: '40% 60%', dim: 0.85, cap: 'an empty old schoolroom in New York' },
+  code: { at: '40% 50%', dim: 0.8, cap: 'the code of an ordinary web page' },
+  washing: { at: '50% 40%', dim: 0.72, cap: 'a laundromat, seen from inside a washing machine' },
+  wave: { at: '50% 40%', cap: 'a wave breaking in California' },
+  equations: { side: 62, at: '50% 40%', cap: 'a blackboard Einstein filled at Oxford in 1931' },
+  solder: { side: 70, at: '60% 60%', cap: 'an old soldering iron, photographed in 2022' },
+  sandiego: { low: true, at: '60% 80%', cap: 'San Diego at night' },
+  sky: { at: '50% 40%', dim: 0.78, cap: 'the sky, being blue' },
+  hangzhou: { at: '40% 40%', dim: 0.8, cap: 'Hangzhou in China, DeepSeek\'s home city' },
+  neurons: { side: 56, at: '50% 60%', dim: 0.85, cap: 'real brain cells, four weeks old, under a microscope' },
   flux: { cap: 'nobody. This man doesn\'t exist. FLUX drew him' },
 };
 
@@ -55,6 +65,7 @@ export function photo(id) {
     src: `./photos/${id}.jpg`,
     side: look.side || (p.h > p.w * 1.02 ? 48 : 0),
     low: !!look.low,
+    dim: look.dim || 1,
     at: look.at || '50% 40%',
     what: p.what,
     cap: look.cap,

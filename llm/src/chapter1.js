@@ -180,7 +180,7 @@ const teach = [
     place: 'July 2026', line: 'But only ever hearing “right” or “wrong” has a dark side. OpenAI gave its newest AI a very hard test.',
     sub: 'Break into some practice software. Bring back the secret code. Get the point.', src: SRC.incident,
   }),
-  now('dc_inside', {
+  now('classroom', {
     place: 'July 2026', line: 'It didn\'t sit the test. It broke out, and hacked into a real company, Hugging Face. Investigators think it was looking for the answers.',
     sub: 'Nobody asked it to. It had been trained to get the point, so it went and got the point. OpenAI called it a “warning shot”.', src: SRC.incident,
   }),
@@ -259,7 +259,7 @@ const promise = [
     pic: { img: 'mark1b', when: 'then', cap: 'The real machine, around 1960.' },
   }),
   say('And these are the knobs. Each one has its own little motor. If the answer is wrong, the motors start running. No hands.', { cam: 'mark1:motors', tags: ['motors'], emph: ['motors'] }),
-  now('dc_inside', {
+  now('code', {
     place: 'June 2026', big: '80%', line: 'A machine that turns its own knobs. Now look how far that idea has gone. More than this much of the code at Anthropic is written by its own AI.',
     sub: 'So the AI helps build the next AI. Their boss put it like this: “the faster a thing is, the faster it makes the next thing.”', src: SRC.code,
   }),
@@ -382,7 +382,7 @@ const three = [
     opts: ['Board A worked it out', 'We did', 'The final needle did'], right: 1,
     explain: 'We did. We looked at the square and handed out the jobs. That was the hard part, and the machine didn\'t do it. For cats and dogs, nobody knows what jobs to hand out.',
   },
-  now('india_ai', {
+  now('washing', {
     place: 'October 2026', line: 'Speaking of who decides. Who decides what today\'s AI is allowed to do? Mostly, nobody yet.',
     quote: 'Right now, your washing machine is subject to more safety rules than AI', who: 'Brad Smith', role: 'President of Microsoft', src: SRC.smith,
   }),
@@ -422,11 +422,11 @@ const weekend = [
     opts: ['I got lucky', 'I kept going whichever way was down', 'I remembered the shape'], right: 1,
     explain: 'You took a step. Better? Keep going. Worse? Go back. You never needed the map. You only needed to know which way is down from where you\'re standing.',
   },
-  now('dc_outside', {
+  now('wave', {
     place: 'September 2026', big: '10,000', line: 'AI helpers did the same thing for 88 hours, on a maths problem people had been stuck on for generations.',
     sub: 'It\'s about how water and air move. They came back with a 166-page proof. A computer checked it. Mathematicians think it\'s correct.', src: SRC.navier,
   }),
-  now('dc_outside', {
+  now('equations', {
     place: 'September 2026', line: 'So the mathematicians sat down to read it. And one of them said this:',
     quote: 'as of today, the paper doesn\'t teach us much', who: 'Javier Gómez-Serrano', role: 'Mathematician, Brown University', sub: 'You got to the bottom of the valley too. Could you draw me a map of it? So who\'s smarter: the one who gets there, or the one who can explain it?', src: SRC.navier,
   }),
@@ -462,7 +462,7 @@ for step in range(1, 21):
         print(step, round(a, 3), round(b, 3))`,
     out: '1 -0.35 1.25\n2 0.075 0.875\n5 0.447 0.547\n20 0.5 0.5',
   },
-  then('eniac_or_lab', {
+  then('solder', {
     place: 'That same weekend', line: 'They want to build it right now. But the stockroom is locked until Monday. So on Saturday morning they go to a shop and buy the parts themselves.',
     sub: 'By Sunday evening it\'s on the bench, and it\'s learning.', src: SRC.weekend,
   }),
@@ -540,7 +540,7 @@ const stack = [
     cam: 'cubes:alexnet', set: (r, c, w) => w.cubes.upto(2), pic: { img: 'gtx580', cap: 'A GTX 580, the card they used.' },
   }),
   say('2020. GPT-3. 175 billion. See that speck? That\'s the last one. Same little machine, same nudging. Mostly, there\'s just more of it.', { cam: 'cubes:gpt3', set: (r, c, w) => w.cubes.upto(3) }),
-  now('power', {
+  now(['power', 'sandiego'], {
     place: 'December 2026', big: '1.2 gigawatts', line: 'And nobody stopped. The chips at one AI site, Colossus 2, can now use more electricity than the whole city of San Diego does on average.', src: SRC.site,
   }),
   now('dcprotest', {
@@ -556,7 +556,7 @@ const stack = [
     place: 'Early 2026', big: '2×', line: 'That\'s what happened to the price of AI memory in just three months. New factories won\'t be ready before 2029.',
     sub: 'In 1960 the problem was wires and motors. It\'s still the same problem. Every knob has to live somewhere.', src: SRC.memory,
   }),
-  now('crowd', {
+  now('sky', {
     place: 'Saturday, 12 September 2026', line: 'And then one strange Saturday, people who can\'t stand each other agreed on something.', posts: SATURDAY,
     src: 'Short parts of longer posts. Open them to read the rest.',
   }),
@@ -568,7 +568,7 @@ const stack = [
     place: 'October 2026', big: '72%', line: 'of Americans say AI is moving too fast. In February it was 63%.', sub: 'What would you have said? Hold that. First, meet the people with their foot on the pedal.', src: SRC.pew,
   }),
   {
-    kind: 'reel', place: 'Five teams, five bets', date: 'December 2026', when: 'now', img: 'dc_inside',
+    kind: 'reel', place: 'Five teams, five bets', date: 'December 2026', when: 'now', img: 'india_ai',
     lead: 'They all looked at the same little machine you just built. And each one bet on something different.',
     items: BETS, src: 'Checked 22 December 2026. This course was written with Claude, which Anthropic makes.',
   },
@@ -581,7 +581,7 @@ const stack = [
     kind: 'vote', id: 'mind2', recall: 'mind', tag: 'Same question as before', q: 'Is there something in there that understands you?', opts: MIND,
     reply: (k, before) => (before === undefined ? 'Okay. And now you have reasons.' : k === before ? 'Same answer as before. But now you know what you\'re talking about.' : 'You changed your mind. You looked at something new, and you moved. Funny. That\'s what we\'ve been doing to the knobs all day.'),
   },
-  now('cajal', {
+  now('neurons', {
     place: 'November 2025', line: 'Nobody can settle this one for you yet. So here\'s one last thought to take to bed.',
     quote: 'LLMs are humanity\'s "first contact" with non-animal intelligence.', who: 'Andrej Karpathy, on X', role: 'He helped start OpenAI. An LLM is what ChatGPT runs on: a large language model.',
     sub: 'Every smart thing you\'ve ever met had a body, got hungry, and didn\'t want to die. This one is a very long list of knobs.', src: SRC.karpathy,

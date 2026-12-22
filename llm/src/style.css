@@ -509,6 +509,7 @@ svg.plane { width: 100%; aspect-ratio: 1; display: block; margin-top: 6px; borde
 .ph-shots .shot { opacity: 0; transition: opacity 1s ease; overflow: hidden; }
 .ph-shots .shot.on { opacity: 1; }
 .ph-shots img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--at, 50% 40%); }
+.ph-shots .pic { opacity: var(--dim, 1); }
 #photo.then .ph-shots img { filter: grayscale(1) contrast(1.06) brightness(0.94); }
 /* a slow camera: in, out, left, right */
 .shot.on .pic { animation: 16s ease-out forwards cam-in; }
@@ -526,7 +527,7 @@ svg.plane { width: 100%; aspect-ratio: 1; display: block; margin-top: 6px; borde
 .ph-shade { background: linear-gradient(180deg, rgba(11, 11, 13, 0.55) 0%, rgba(11, 11, 13, 0) 24%, rgba(11, 11, 13, 0.1) 40%, rgba(11, 11, 13, 0.9) 100%), linear-gradient(90deg, rgba(11, 11, 13, 0.55), rgba(11, 11, 13, 0) 62%); }
 #photo.side .ph-shade { background: linear-gradient(180deg, rgba(11, 11, 13, 0.5) 0%, rgba(11, 11, 13, 0) 22%, rgba(11, 11, 13, 0) 55%, rgba(11, 11, 13, 0.72) 100%), linear-gradient(90deg, rgba(11, 11, 13, 0.6), rgba(11, 11, 13, 0) 66%); }
 /* the subject is at the bottom, so the words go to the top */
-#photo.low .ph-shade { background: linear-gradient(180deg, rgba(11, 11, 13, 0.92) 0%, rgba(11, 11, 13, 0.76) 42%, rgba(11, 11, 13, 0.04) 76%, rgba(11, 11, 13, 0.7) 100%); }
+#photo.low .ph-shade { background: linear-gradient(180deg, rgba(11, 11, 13, 0.92) 0%, rgba(11, 11, 13, 0.76) 42%, rgba(11, 11, 13, 0.04) 74%, rgba(11, 11, 13, 0.8) 90%, rgba(11, 11, 13, 0.9) 100%); }
 #photo.low .ph-text { bottom: auto; top: 86px; }
 #photo .ph-big.long { font-size: clamp(44px, 9.2vw, 128px); }
 #photo.side .ph-big { font-size: clamp(56px, 7.6vw, 112px); white-space: nowrap; }
@@ -574,6 +575,8 @@ body.nav-photo #dialogue .d-hint { color: rgba(255, 255, 255, 0.6); }
 
 /* the list on the left while a reel plays */
 #reel { position: fixed; z-index: 21; left: clamp(20px, 6vw, 96px); top: 78px; color: #fff; }
+#reel { transition: opacity 0.4s; }
+#reel.wait { opacity: 0; visibility: hidden; }
 #reel .r-title { font-family: var(--mono); font-size: 11.5px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #d4d4d8; margin-bottom: 10px; }
 #reel ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
 #reel button { background: none; border: 0; padding: 3px 0; color: rgba(255, 255, 255, 0.55); font-family: var(--pixel); font-size: clamp(17px, 1.9vw, 24px); cursor: pointer; display: flex; align-items: center; gap: 10px; transition: color 0.3s; }
