@@ -10,7 +10,9 @@
 //   ways   { q, opts: [{ t, r, good? }] }              several fixes to try; one opens the way
 //   vote   { id, q, opts[], reply, recall? }           no right answer; remembered for later
 //   page   { place, body[] }                           a full page. Rare.
-//   a `say` with `code` is a coding step: see coder.js
+//   a `say` with `code` is a coding step: see programs.js and coder.js
+//
+// `task` is { hint, done, init?, solve?, then? }. `solve` does the task for a reader who asks.
 //
 // Photo ids are in photos.json, post ids in tweets.json. `pic: { img, cap }` puts a small photo beside the 3D
 // picture. `chat: 'ready' | 'reply' | 'done' | 'peek'` shows our ChatGPT screen.
@@ -21,18 +23,15 @@
 // must set up everything it uses. [[id]] or [[id|words]] links a blackboard page.
 
 import { SCENES } from './chapter1.js';
-import { PRACTICE } from './practice.js';
 
 const beats = [];
-// `part` groups scenes for the menu and the top bar; `no` counts inside the group.
-const ALL = [...SCENES.map((s, k) => ({ ...s, part: 'scene', no: k + 1, of: SCENES.length })), ...PRACTICE.map((s, k) => ({ ...s, part: 'practice', no: k + 1, of: PRACTICE.length }))];
-const scenes = ALL.map((s, k) => {
+const scenes = SCENES.map((s, k) => {
   const at = beats.length;
-  const title = { kind: 'title', kicker: s.part === 'practice' ? `Practice · ${s.no} of ${s.of}` : k ? `Scene ${s.no} of ${s.of}` : 'Chapter 1 · The Perceptron', l1: s.title, l2: s.line, sc: k };
+  const title = { kind: 'title', kicker: k ? `Scene ${k + 1} of ${SCENES.length}` : 'Chapter 1 · The Perceptron', l1: s.title, l2: s.line, sc: k };
   const list = s.beats.map((b) => ({ ...b, sc: k }));
   list.splice(s.cold || 0, 0, title);
   beats.push(...list);
-  return { ...s, beats: undefined, at, n: s.beats.length + 1 };
+  return { ...s, beats: undefined, at, n: s.beats.length + 1, codes: s.beats.some((b) => b.code) };
 });
 
 export const CHAPTERS = [
@@ -41,8 +40,7 @@ export const CHAPTERS = [
     numeral: '1',
     title: 'The Perceptron',
     logline: 'What is the smallest machine that can learn, and why did it take sixty years to answer you?',
-    minutes: 25,
-    practice: 15,
+    minutes: 40,
     scenes,
     beats,
   },

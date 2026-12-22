@@ -99,44 +99,40 @@ proper name last. The banned words in [`film/STORY.md`](../film/STORY.md) apply.
 
 ## Chapter 1 · The Perceptron (made)
 
-| Scene | The wall it hits | What the reader does | Where it cuts to today |
-|---|---|---|---|
-| 1 The next word | Where do the words come from? | Presses send, watches it answer piece by piece, clicks one of 110,592 dots and falls into it | The data centre. "We don't know how they work, right?" |
-| 2 The machine | No program. So how? | Flips switches, turns a knob, sees the needle add | One Nvidia chip: 208 billion switches |
-| 3 Teach it | Nobody can search 61¹⁶ settings | Trains T and J, tests, decides if it "knows" a T | The AI that hacked a company instead of doing its test |
-| 4 The promise | Turning knobs by hand is slow | Shows cards to the Mark I until its motors stop | The 1958 promises, one by one |
-| 5 The wall | Two switches beat it | Watches a line fail at XOR | None. The history is enough |
-| 6 Three boards | One line is not enough | Teaches three boards, then can't say who is to blame | The washing machine has more rules |
-| 7 One weekend | "Wrong" is not enough. How wrong? | Finds the bottom of a valley in fog, then for free | AI cracks a maths problem about water |
-| 8 The brick wall | The ground is flat. Down is nowhere | Swaps a snap switch for a dimmer and watches cliffs melt | Hinton: 27 years for one small change |
-| 9 Stack it | Two layers learn. Why stop? | Stacks 96 layers and arrives back at the ChatGPT screen | What "please" costs. A city's worth of power. A builder quits. Five bets |
+| Scene | The wall it hits | What the reader does | What they write | Where it cuts to today |
+|---|---|---|---|---|
+| 1 The next word | Where do the words come from? | Presses send, watches it answer piece by piece, clicks one of 110,592 dots and falls into it | | The data centre. "We don't know how they work, right?" |
+| 2 Up or down | It only sees up and down. So does your computer | Flips switches, opens a laptop, makes a 5 out of eight switches | One switch | A chip, up close |
+| 3 The machine | No program. So how? | Turns a knob, sees the needle add, sets "add" by hand on sixteen switches | Switch × knob, a T as a list, the loop | One Nvidia chip: 208 billion switches |
+| 4 Teach it | Nobody can search 61¹⁶ settings | Tells it right or wrong, sees which knobs stay turned | The nudge, which way, the answer | The AI that hacked a company instead of doing its test |
+| 5 Does it know? | It passes. Does it know? | Tests it, draws new letters, decides if it "knows" a T | The whole lesson, then the whole program, free to change | None |
+| 6 The promise | Turning knobs by hand is slow. 5,500 years slow | Shows cards to the Mark I until its motors stop, then gives their own code one second | | The 1958 promises, one by one |
+| 7 The wall | Two switches beat it | Watches a line fail at XOR | A thousand rounds, still 3 out of 4 | None. The history is enough |
+| 8 Three boards | One line is not enough | Teaches three boards, finds them inside every plus, then can't say who is to blame | A and B, then C | The washing machine has more rules |
+| 9 One weekend | "Wrong" is not enough. How wrong? | Finds the bottom of a valley in fog, then for free | Turn by the size of the mistake | AI cracks a maths problem about water |
+| 10 The brick wall | The ground is flat. Down is nowhere | Swaps a snap switch for a dimmer and watches cliffs melt | | Hinton: 27 years for one small change |
+| 11 Stack it | Two layers learn. Why stop? | Stacks 96 layers and arrives back at the ChatGPT screen | | What "please" costs. A city's worth of power. A builder quits. Five bets. "The hottest new programming language is English" |
 
-## The practice after a chapter
+## Code, in the same breath
 
-Chapter 1 has one. The reader builds the machine of the chapter in Python. They know a
-variable, an `if` and a `for`, and nothing more.
+The reader builds the machine in Python while they build it by hand. They know a
+variable, an `if` and a `for`, and nothing more. There is no separate practice part.
 
-- **It is still the film.** Same voice, same limits on words, same board. The camera
-  goes back and forth between the code and the switches: write a line, watch the board
-  do it, then go down and see where that line went.
+- **Hands first, then code.** Right after an idea has been done on the board, the next
+  screen says "write it". Same scene, same board, same voice, same limits on words.
+- **Follow it down.** Now and then the camera goes under the code: a variable is a row
+  of switches with a name, a plus is sixteen ups and downs, an `if` looks at one switch.
 - **One gap at a time.** The program is already on the screen with a hole in it. The
   first one is a single number. Typing works, and so does tapping the pieces under it.
+- **Nobody gets stuck.** Two hints: look (where to look) and try (what to do). Solution
+  is always there: the finished line, one sentence on why, and "Use this". After two
+  misses it glows. Skip is there too. Tasks on the board have "show me" where the film
+  can do them.
 - **Wrong code runs too.** The board acts out what the reader really wrote, and one
   sentence says what happened ("20? You added up the knobs. The switches never got a
   say."). Every likely mistake has its own sentence.
-- **Help comes in three steps:** Look (where to look), Try (what to do), Show me (the
-  answer). Skip is always there.
 - **Real Python only.** Nothing pretends to run. Numbers in the messages come from the
   reader's own run.
-- **Dots join at the bottom.** The last part must land on something the reader already
-  built with their hands.
-
-| Part | What the reader finds out | What they write |
-|---|---|---|
-| 1 What's a computer? | It only knows up and down. Eight switches make a number | Nothing yet. They set a 5 by hand |
-| 2 Write the machine | A variable is a row of switches with a name. A plus becomes sixteen ups and downs, and they set those by hand on their own board. An `if` looks at one switch | One switch, switch × knob, a T as a list, the loop, the answer |
-| 3 Make it learn | Their code learns from tens of thousands of letters in a second, and still can't do XOR | The nudge, which way, when to nudge, how many rounds |
-| 4 All the way down | 1 + 1 = 10. The last digit is XOR, so every plus they wrote was done by three boards | Anything. The whole program is theirs |
 
 ## The rest of the film (planned, not made)
 

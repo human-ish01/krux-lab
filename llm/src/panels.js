@@ -6,7 +6,7 @@ import { fmt } from './rig.js';
 import { BOOK, CORNERS } from './course-kit.js';
 import { JOBS } from './sets/trio.js';
 import { GPT3 } from './sets/tower.js';
-import { ADD_BITS } from './practice.js';
+import { ADD_BITS } from './programs.js';
 
 const MONO = 'Geist Mono, monospace';
 const num = (n) => Math.round(n).toLocaleString('en-US');
@@ -211,7 +211,7 @@ export function makePanels({ rig, world, ctx, sfx, coder }) {
       },
     },
 
-    // ---------- the practice ----------
+    // ---------- code, and the switches under it ----------
     code: coder,
     // The sixteen switches of “add”, and which ones are right so far.
     target: {

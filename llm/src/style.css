@@ -471,7 +471,7 @@ svg.plane { width: 100%; aspect-ratio: 1; display: block; margin-top: 6px; borde
 .scene-list button { display: flex; align-items: center; gap: 12px; text-align: left; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px; cursor: pointer; }
 .scene-list button:hover { border-color: var(--ink); }
 .scene-list button.current { border-color: var(--accent); background: var(--accent-soft); }
-.scene-list .n { font-family: var(--pixel); font-size: 22px; width: 22px; text-align: center; color: var(--ink); }
+.scene-list .n { font-family: var(--pixel); font-size: 22px; width: 28px; text-align: center; color: var(--ink); }
 .scene-list .t { flex: 1; font-weight: 600; font-size: 14.5px; letter-spacing: -0.01em; }
 .scene-list .t small { display: block; font-weight: 400; font-size: 12.5px; color: var(--muted); letter-spacing: 0; margin-top: 1px; }
 .scene-list .st { color: var(--accent-ink); font-weight: 600; }
@@ -674,7 +674,7 @@ body.nav-photo #strip i { background: linear-gradient(90deg, #fff calc(var(--p, 
 .credits summary { cursor: pointer; color: var(--ink-2); font-weight: 500; }
 .credits p { margin: 10px 0 0; }
 
-/* ---------- the practice: a coding card ---------- */
+/* ---------- the coding card ---------- */
 .panel.code { --fs: clamp(12px, calc((var(--code-w) - 80px) / var(--long, 50) / 0.605), 14.5px); --lh: calc(var(--fs) * 1.62); font: 400 14.5px/1.5 var(--sans); white-space: normal; background: #fff; padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 10px; overflow-wrap: normal; }
 .code-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: -2px; }
 .code-head .again { width: 28px; height: 28px; border: 0; background: none; border-radius: 7px; cursor: pointer; color: var(--muted); font-size: 16px; }
@@ -715,11 +715,18 @@ body.nav-photo #strip i { background: linear-gradient(90deg, #fff calc(var(--p, 
 .told.vars { font-family: var(--mono); font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 2px 14px; }
 .told.vars b { color: var(--ink); font-weight: 500; display: inline-block; min-width: 2.4em; }
 .told .out { display: block; font-family: var(--mono); font-size: 12px; font-weight: 400; line-height: 1.6; background: var(--hover); border-radius: 8px; padding: 8px 10px; color: var(--ink); }
+.sol:empty { display: none; }
+.sol { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px 12px; border: 1px solid var(--accent); background: var(--accent-soft); border-radius: 10px; padding: 10px 12px; }
+.sol pre { grid-column: 1 / -1; margin: 0; padding: 9px 11px; border-radius: 7px; background: #18181b; color: #d4d4d8; font: 400 min(var(--fs), 13.5px) / 1.6 var(--mono); font-variant-ligatures: none; overflow-x: auto; }
+.sol mark { background: rgba(45, 212, 191, 0.25); color: #ccfbf1; border-radius: 4px; padding: 1px 3px; margin: 0 -3px; }
+.sol p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--ink); }
+.code-foot .now { animation: now 1.4s ease-in-out infinite; }
+@keyframes now { 50% { box-shadow: 0 0 0 5px rgba(13, 148, 136, 0.28); } }
 .code-foot { display: flex; gap: 8px; }
 .code-foot .run { margin-left: auto; }
 .code-foot .run span { font-size: 10px; }
 .code.running .run { background: #fff; color: var(--ink); border-color: var(--border-strong); box-shadow: none; }
-.code.running .chips, .code.running .help { opacity: 0.4; pointer-events: none; }
+.code.running .chips, .code.running .help, .code.running .solve { opacity: 0.4; pointer-events: none; }
 body.has-code { --code-w: 500px; }
 @media (min-width: 1240px) { body.has-code { --code-w: 540px; } }
 body.has-code #panels { width: min(var(--code-w), calc(100vw - 24px)); }
@@ -741,8 +748,7 @@ body.has-code #panels { width: min(var(--code-w), calc(100vw - 24px)); }
 .tr .bits u { text-decoration: none; display: grid; place-items: center; width: clamp(12px, 4.3vw, 34px); height: clamp(28px, 7vw, 46px); border-radius: 7px; background: #18181b; color: #71717a; font: 600 clamp(13px, 3vw, 20px) var(--mono); }
 .tr .bits u.on { background: var(--accent); color: #fff; }
 .tr .bits s { width: clamp(4px, 1.6vw, 12px); }
-.progress-card #practice-btn { margin-left: auto; }
-#strip i.practice { border-radius: 99px; opacity: 0.75; }
+.scene-list .py { margin-left: auto; font: 500 11px/1 var(--mono); color: var(--accent-ink); background: var(--accent-soft); border-radius: 999px; padding: 4px 8px; }
 
 @media (min-width: 900px) {
   body.has-code #stage { right: calc(var(--code-w) + 16px); }
@@ -760,6 +766,7 @@ body.has-code #panels { width: min(var(--code-w), calc(100vw - 24px)); }
   body.has-code #panels { width: auto; max-height: 52vh; }
   body.has-code #stage { top: 54px; bottom: calc(var(--code-h, 46vh) + var(--card-h, 140px) + 28px); }
   .chips { gap: 5px; }
+  .panel.code.solved .chips { display: none; }
   .chips button { font-size: 12px; padding: 11px 8px; }
 }
 /* Safari zooms the page when a small text box gets the focus. Same size for both layers, so they stay lined up. */

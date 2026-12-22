@@ -15,7 +15,7 @@ import { makeScreens } from './screens.js';
 import { photo, photoCredits } from './photos.js';
 import { makeCoder } from './coder.js';
 import { race } from './python/index.js';
-import { RACE } from './practice.js';
+import { RACE } from './programs.js';
 
 const $ = (s) => document.querySelector(s);
 // Storage can be missing or refused (private windows, sandboxed frames): the course still runs.
@@ -33,7 +33,7 @@ const store = {
     } catch {}
   },
 };
-const POS = 'krux-llm:film-pos', SEEN = 'krux-llm:seen', DONE = 'krux-llm:scenes', SOUND = 'krux-llm:sound', VOTES = 'krux-llm:votes';
+const POS = 'krux-llm:place', SEEN = 'krux-llm:seen', DONE = 'krux-llm:scenes', SOUND = 'krux-llm:sound', VOTES = 'krux-llm:votes';
 
 // ---------- state ----------
 const chapter = CHAPTERS[0];
@@ -81,7 +81,7 @@ function changed() {
 const rig = createRig($('#stage-rig'), { onChange: changed });
 const world = createWorld($('#stage-world'), { onChange: changed });
 const coder = makeCoder({
-  rig, ctx: () => ctx, sfx, rich,
+  rig, world, ctx: () => ctx, sfx, rich,
   onSolved() {
     ctx.solved = i;
     checkTask();
@@ -207,8 +207,14 @@ function paintFoot() {
   next.disabled = !!blocked;
   hint.classList.toggle('task', !!blocked);
   if (blocked) {
-    hint.innerHTML = `${task.beat.task.hint}<button class="skip">skip</button>`;
-    hint.querySelector('.skip').onclick = () => ((task.done = true), paintFoot());
+    // Stuck? Where the film can do the task for you, it shows you how it's done.
+    const t = task.beat.task;
+    hint.innerHTML = `${t.hint}<button class="skip">${t.solve ? 'show me' : 'skip'}</button>`;
+    hint.querySelector('.skip').onclick = () => {
+      t.solve?.(rig, ctx, world);
+      task.done = true;
+      paintFoot();
+    };
   } else hint.textContent = task ? 'Done' : screens.reelAt ? screens.reelAt.join(' / ') : `${i - sc.at + 1} / ${sc.n}`;
   $('#dialogue .nav-back').disabled = i <= 0;
   next.innerHTML = `${i >= beats.length - 1 ? 'Finish' : 'Next'} <span class="arrow">→</span>`;
@@ -272,7 +278,7 @@ function show(b, fwd) {
   coder.leave();
   task = null;
   const d = $('#dialogue'), sc = sceneOf(i);
-  $('#act-label').textContent = `${sc.part === 'practice' ? 'Practice' : 'Scene'} ${sc.no}/${sc.of} · ${sc.title}`;
+  $('#act-label').textContent = `Scene ${b.sc + 1}/${scenes.length} · ${sc.title}`;
   $('#prev-chapter').disabled = i === 0;
   $('#next-chapter').disabled = b.sc >= scenes.length - 1;
   document.querySelectorAll('#strip i').forEach((el, k) => {
@@ -516,25 +522,22 @@ function back() {
 // ---------- menu ----------
 function openMenu() {
   const el = $('#menu'), finished = i >= beats.length - 1;
-  const list = (part) =>
-    scenes
-      .map((s, k) => (s.part !== part ? '' : `<button data-scene="${k}" class="${i >= 0 && beats[i].sc === k ? 'current' : ''}"><span class="n">${s.no}</span><span class="t">${s.title}<small>${s.line}</small></span><span class="st">${doneScenes.has(s.id) ? '✓' : ''}</span></button>`))
-      .join('');
+  const list = scenes
+    .map((s, k) => `<button data-scene="${k}" class="${i >= 0 && beats[i].sc === k ? 'current' : ''}"><span class="n">${k + 1}</span><span class="t">${s.title}<small>${s.line}</small></span>${s.codes ? '<span class="py">Python</span>' : ''}<span class="st">${doneScenes.has(s.id) ? '✓' : ''}</span></button>`)
+    .join('');
   el.innerHTML = `<div class="box">
     <div class="modal-head">
-      <div><div class="eyebrow">Chapter 1 · The Perceptron · about ${chapter.minutes} min</div><h2>${finished ? 'That was chapter 1' : 'Nine scenes'}</h2>
+      <div><div class="eyebrow">Chapter 1 · The Perceptron · about ${chapter.minutes} min</div><h2>${finished ? 'That was chapter 1' : 'Eleven scenes'}</h2>
 </div>
       <button class="btn-icon" data-close title="Close (Esc)">✕</button>
     </div>
-    <div class="scene-list">${list('scene')}</div>
-    <div class="eyebrow section-title">Practice · build it in Python · about ${chapter.practice} min</div>
-    <div class="scene-list">${list('practice')}</div>
+    <div class="scene-list">${list}</div>
     <div class="eyebrow section-title">Blackboard pages · ${[...seen].filter((s) => LESSONS[s]).length} of ${Object.keys(LESSONS).length} opened</div>
     <div class="glossary">${Object.entries(LESSONS)
       .map(([id, L]) => `<button data-lesson="${id}">${L.title}<small>${seen.has(id) ? 'read' : ''}</small></button>`)
       .join('')}</div>
     <details class="credits"><summary>Credits</summary>
-      <p>The lesson follows <i>The Welch Labs Illustrated Guide to AI</i>, in our own words and drawings. The posts are real, copied from X on 23 December 2026. ChatGPT and its logo belong to OpenAI. Python in the practice is MicroPython (MIT licence). Written with Claude, which Anthropic makes.</p>
+      <p>The lesson follows <i>The Welch Labs Illustrated Guide to AI</i>, in our own words and drawings. The posts are real, copied from X on 23 December 2026. ChatGPT and its logo belong to OpenAI. The Python is MicroPython (MIT licence). Written with Claude, which Anthropic makes.</p>
       <p>Photographs from Wikimedia Commons, cropped: ${photoCredits().map((p) => `${esc(p.what)} (${esc(p.author)}, ${esc(p.licence)})`).join('; ')}.</p>
     </details>
   </div>`;
@@ -574,18 +577,16 @@ function boot() {
   const measure = () => document.body.style.setProperty('--card-h', Math.max(...cards.map((c) => c.offsetHeight)) + 'px');
   cards.forEach((c) => new ResizeObserver(measure).observe(c));
   $('#hero-book').appendChild(bookCover({ title: 'LLM from scratch', tag: 'Krux', color: '#334155', num: '01', large: true }));
-  $('#home-meta').textContent = `Chapter 1 · ${scenes[0].of} scenes · about ${chapter.minutes} min · then you build it in Python`;
-  $('#strip').innerHTML = scenes.map((s) => `<i class="${s.part}" title="${s.title}"></i>`).join('');
+  $('#home-meta').textContent = `Chapter 1 · ${scenes.length} scenes · about ${chapter.minutes} min · you build it in Python`;
+  $('#strip').innerHTML = scenes.map((s) => `<i title="${s.title}"></i>`).join('');
   const saved = store.get(POS), at = Number.isInteger(saved) && saved > 0 && saved < beats.length ? saved : 0;
   $('.pc-bar > div').style.width = `${Math.round((at / beats.length) * 100)}%`;
   if (at) {
-    const s = sceneOf(at);
-    $('#pc-eyebrow').textContent = `Your place · ${s.part} ${s.no} of ${s.of}`;
+    $('#pc-eyebrow').textContent = `Your place · scene ${beats[at].sc + 1} of ${scenes.length}`;
     $('#pc-title').textContent = sceneOf(at).title;
     $('#start-btn').innerHTML = 'Continue <span class="arrow">→</span>';
   }
   $('#start-btn').onclick = () => begin(at);
-  $('#practice-btn').onclick = () => begin(scenes.find((s) => s.part === 'practice').at);
 
   $('#menu-btn').onclick = openMenu;
   $('#prev-chapter').onclick = () => {

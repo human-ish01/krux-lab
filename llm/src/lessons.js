@@ -411,7 +411,7 @@ export const LESSONS = {
     seeAlso: ['blame', 'slope'],
   },
 
-  // ---------- the practice ----------
+  // ---------- code, and the switches under it ----------
   bits: {
     title: 'Bits',
     eyebrow: 'Blackboard',
@@ -437,7 +437,7 @@ export const LESSONS = {
   python: {
     title: 'The Python you need',
     eyebrow: 'Blackboard',
-    big: 'Five little things. That is all the Python in this practice.',
+    big: 'Five little things. That is all the Python in this film.',
     body: [
       '<b>A name.</b> <code>knob = 20</code> puts 20 in a row of switches and calls it knob. Say <code>knob</code> later and you get 20 back.',
       '<b>A list.</b> <code>knobs = [10, -10, 5]</code> keeps many numbers under one name. <code>knobs[0]</code> is the first one, <code>knobs[1]</code> the second. Python starts counting at 0.',

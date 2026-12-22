@@ -63,7 +63,7 @@ const near = (a, b) => {
 const code = (s) => `<code>${s.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</code>`;
 
 export function explain(r, src, names = []) {
-  if (r.dead) return 'Python couldn\'t start in this browser. Tap Hint three times to see the answer, or skip.';
+  if (r.dead) return 'Python couldn\'t start in this browser. Tap Solution to see the answer, or skip.';
   if (r.forever) return 'It never stops. Something in there loops forever.';
   const { kind, msg, line } = r.err, text = src.split('\n')[line - 1] || '', at = `Line ${line}: `;
   if (kind === 'NameError') {

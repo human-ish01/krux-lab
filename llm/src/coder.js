@@ -3,17 +3,18 @@
 // acts out what happened, line by line, whether the code was right or wrong.
 //
 // A beat of kind 'say' becomes a coding step when it has `code`:
-//   { start, chips[], look, try, answer,          the program with its ___ gap, the pieces, three hints
+//   { start, chips[], look, try,                  the program with its ___ gap, the pieces, two hints
+//     answer, why,                                the solution, and one line on why it is right
 //     watch[],                                    variables to follow
-//     setup?(rig, ctx), before?(rig, ctx)         hidden lines run first; put the board back before a run
-//     act?(rig, vars, was, ctx)                   how the board shows the variables (there is a default)
+//     setup?(rig, ctx), before?(rig, ctx, world)  hidden lines run first; put the board back before a run
+//     act?(rig, vars, was, ctx, world)            how the board shows the variables (there is a default)
 //     check({ v, src, r, ev }, ctx),              true, or a sentence about what went wrong
 //     won?(v, ctx), mirror?, pace?, free? }       what to say when it works; code that follows the switches
 
 import { explain, run, warm } from './python/index.js';
 
 const GAP = '___';
-const KEY = 'krux-llm:code';
+const KEY = 'krux-llm:programs';
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const saved = (() => {
@@ -64,10 +65,26 @@ function show(rig, v, was) {
   if (typeof v.needle === 'number') rig.hold(v.needle);
   if (v.i !== undefined && v.i !== was.i) rig.point(v.i);
 }
-const word = (x) => (typeof x === 'string' ? `"${x}"` : typeof x === 'number' ? String(Math.round(x * 100) / 100).replace('-', '−') : '');
+// What goes in the gaps, worked out from the program with gaps and the finished one.
+// Gives the lines that had a gap, with the filled pieces marked.
+function solution(start, answer) {
+  const parts = start.split(GAP);
+  let rest = answer, html = '';
+  parts.forEach((p, k) => {
+    html += esc(p);
+    rest = rest.slice(p.length);
+    if (k === parts.length - 1) return;
+    const nx = parts[k + 1], at = nx ? rest.indexOf(nx) : rest.length;
+    html += `<mark>${esc(rest.slice(0, at))}</mark>`;
+    rest = rest.slice(at);
+  });
+  const lines = html.split('\n').filter((l) => l.includes('<mark>')), pad = Math.min(...lines.map((l) => l.match(/^ */)[0].length));
+  return lines.map((l) => l.slice(pad)).join('\n');
+}
+const word = (x) => (typeof x === 'boolean' ? (x ? 'yes' : 'no') : typeof x === 'string' ? `"${x}"` : typeof x === 'number' ? String(Math.round(x * 100) / 100).replace('-', '−') : '');
 
-export function makeCoder({ rig, ctx, sfx, rich, onSolved }) {
-  let el = null, beat = null, c = null, busy = 0, caret = 0, flips = 0, hint = 0, skipAhead = false, undo = [];
+export function makeCoder({ rig, world, ctx, sfx, rich, onSolved }) {
+  let el = null, beat = null, c = null, busy = 0, caret = 0, flips = 0, hint = 0, wrong = 0, skipAhead = false, undo = [];
   const $ = (s) => el.querySelector(s);
   const area = () => $('textarea');
 
@@ -137,12 +154,14 @@ export function makeCoder({ rig, ctx, sfx, rich, onSolved }) {
     busy = my;
     skipAhead = false;
     draw();
+    solve(false);
     el.classList.add('running');
+    $('.run').classList.remove('now');
     $('.run').innerHTML = 'Skip ahead';
     tell('');
     mark(0);
     rig.hold(null);
-    c.before?.(rig, ctx());
+    c.before?.(rig, ctx(), world);
     ctx().at = rig.state();
     const setup = (c.setup?.(rig, ctx()) || '') + '\n';
     const r = await run({ src, setup, watch: c.watch });
@@ -155,7 +174,7 @@ export function makeCoder({ rig, ctx, sfx, rich, onSolved }) {
     const t0 = performance.now();
     for (let k = 0; k < frames.length && !skipAhead; k++) {
       const [line, v] = frames[k];
-      act(rig, v, was, ctx());
+      act(rig, v, was, ctx(), world);
       was = v;
       // Stay on the clock. On a slow device, do a few lines at once.
       const due = (k + 1) * each - (performance.now() - t0);
@@ -166,24 +185,26 @@ export function makeCoder({ rig, ctx, sfx, rich, onSolved }) {
       await wait(due);
       if (my !== busy) return;
     }
-    if (r.end) act(rig, r.end, was, ctx());
+    if (r.end) act(rig, r.end, was, ctx(), world);
     done();
     if (!r.ok) {
       if (r.err) mark(r.err.line, 'bad');
-      sfx('thud', 0.6);
-      return tell(explain(r, src, c.watch), 'bad');
+      return miss(explain(r, src, c.watch));
     }
     mark(0);
     const v = r.end, says = c.check ? c.check({ v, src, r, ev }, ctx()) : true;
-    if (says !== true) {
-      sfx('thud', 0.6);
-      return tell(says, 'bad');
-    }
+    if (says !== true) return miss(says);
     ctx().out = r.out;
     const won = typeof c.won === 'function' ? c.won(v, ctx()) : c.won;
     tell(won || 'It works.', 'good');
     sfx('reveal', 0.7);
     if (!c.free) onSolved();
+  }
+  // It ran, but not the way it should. After two of those, point at the solution.
+  function miss(why) {
+    sfx('thud', 0.6);
+    if (++wrong >= 2) $('.solve')?.classList.add('now');
+    tell(why, 'bad');
   }
   let seq = 0;
   function done() {
@@ -195,21 +216,36 @@ export function makeCoder({ rig, ctx, sfx, rich, onSolved }) {
 
   function help() {
     if (busy) return;
-    hint = Math.min(3, hint + 1);
+    solve(false);
     sfx('pencil-tick');
-    if (hint === 1) return tell(rich(c.look), 'hint'), ($('.help').textContent = 'More');
-    if (hint === 2) return tell(rich(c.try), 'hint'), ($('.help').textContent = 'Show me');
-    hint = 0;
-    $('.help').textContent = 'Hint';
+    hint = hint === 1 ? 2 : 1;
+    tell(rich(hint === 1 ? c.look : c.try), 'hint');
+    $('.help').textContent = hint === 1 ? 'Another hint' : 'Hint';
+  }
+  // The solution: the finished line, why it is right, and a button to take it.
+  function solve(open) {
+    const box = $('.sol');
+    if (!box) return;
+    el.classList.toggle('solved', open);
+    box.innerHTML = open ? `<pre>${solution(c.start, c.answer)}</pre><p>${rich(c.why)}</p><button class="btn-secondary take">Use this</button>` : '';
+    if (open) tell(''), $('.solve').classList.remove('now');
+  }
+  function take() {
+    solve(false);
+    undo.push([area().value, caret]);
     area().value = c.answer;
     caret = c.answer.length;
+    mark(0);
     changed(c.answer);
-    tell('There. Read it once, then run it.', 'hint');
+    sfx('pencil-tick');
+    tell('It\'s in. Now press Run and watch the board.', 'hint');
+    $('.run').classList.add('now');
   }
   function reset(src = c.start) {
     if (busy) (busy = 0), done();
     rig.hold(null);
-    c.before?.(rig, ctx());
+    c.before?.(rig, ctx(), world);
+    solve(false);
     area().value = src;
     hint = 0;
     undo = [];
@@ -228,6 +264,7 @@ export function makeCoder({ rig, ctx, sfx, rich, onSolved }) {
       c = b.code;
       busy = 0;
       hint = 0;
+      wrong = 0;
       undo = [];
       flips = rig.stats.flips;
       warm();
@@ -236,8 +273,9 @@ export function makeCoder({ rig, ctx, sfx, rich, onSolved }) {
         <div class="ed"><div class="ln" aria-hidden="true"></div><div class="src"><div class="bar"></div><pre aria-hidden="true"></pre><textarea spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Your Python code"></textarea></div></div>
         ${c.presets ? `<div class="chips presets">${c.presets.map((p, k) => `<button data-preset="${k}">${p.label}</button>`).join('')}</div>` : ''}
         ${c.chips ? `<div class="chips">${c.chips.map((t) => `<button data-chip="${esc(t).replace(/"/g, '&quot;')}">${esc(t)}</button>`).join('')}<button class="undo" title="Take that back" aria-label="Take that back">⌫</button></div>` : ''}
+        ${c.why ? '<div class="sol" aria-live="polite"></div>' : ''}
         <div class="told" aria-live="polite"></div>
-        <div class="code-foot"><button class="btn-secondary help">Hint</button>${c.free ? '<button class="btn-secondary copy">Copy</button>' : ''}<button class="btn-primary run">Run <span>▶</span></button></div>`;
+        <div class="code-foot">${c.look ? '<button class="btn-secondary help">Hint</button>' : ''}${c.why ? '<button class="btn-secondary solve">Solution</button>' : ''}${c.free ? '<button class="btn-secondary copy">Copy</button>' : ''}<button class="btn-primary run">Run <span>▶</span></button></div>`;
       const a = area();
       a.value = saved[c.id] ?? c.start;
       // The longest line should fit, as long as the letters stay readable.
@@ -280,13 +318,14 @@ export function makeCoder({ rig, ctx, sfx, rich, onSolved }) {
         }
         if (t.matches('.run')) return go();
         if (t.matches('.help')) return help();
+        if (t.matches('.solve')) return busy ? undefined : solve(!el.classList.contains('solved'));
+        if (t.matches('.take')) return take();
         if (t.matches('.again')) return reset();
         if (t.matches('.copy')) {
           const say = (ok) => tell(ok ? 'Copied. It runs on any computer with Python.' : 'Could not copy here. Select the code and copy it by hand.', 'hint');
           navigator.clipboard?.writeText(a.value).then(() => say(true), () => say(false)) ?? say(false);
         }
       };
-      if (!c.help && !c.look) $('.help').remove();
       draw();
       // On a phone the picture gets whatever the card leaves, with room for one answer.
       document.body.style.setProperty('--code-h', Math.min(el.offsetHeight + 32, innerHeight * 0.5) + 'px');

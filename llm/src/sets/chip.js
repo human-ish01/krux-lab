@@ -1,4 +1,4 @@
-// The practice set: a laptop on the same table, and the inside of its chip.
+// A computer: a laptop on the same table, and the inside of its chip.
 //
 // The inside is a floor of thousands of switches, all alike, drawn as the ones on the
 // first board. Real ones are far too small to see and have no levers, but they do the
