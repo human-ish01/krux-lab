@@ -1,32 +1,51 @@
-// The course player. One beat per screen. Next moves one beat forward and runs
-// only that beat's board change; Back rebuilds the board from the start of the
-// chapter, so every screen always shows the same state however you got there.
+// The player. One beat per screen. Next moves one beat forward and runs only that
+// beat's change; Back replays the current scene from its first beat, so a screen
+// always shows the same state however you got there.
 
-import { createRig, fmt } from './rig.js';
+import { createRig } from './rig.js';
+import { createWorld } from './world.js';
+import { Score } from './score.js';
 import { Blackboard } from './blackboard.js';
 import { LESSONS } from './lessons.js';
 import { bookCover, CHAPTER_COLORS } from './book.js';
-import { CHAPTERS, BOOK, CORNERS, trainGateLive } from './course.js';
+import { CHAPTERS, PLAN } from './course.js';
+import { trainGateLive } from './course-kit.js';
+import { makePanels } from './panels.js';
 
 const $ = (s) => document.querySelector(s);
-const KEY = 'krux-llm:pos';
 // Storage can be missing or refused (private windows, sandboxed frames): the course still runs.
 const store = {
-  get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
-  set: (k, v) => { try { store.set(k, v); } catch {} },
+  get(k) {
+    try {
+      return JSON.parse(localStorage.getItem(k));
+    } catch {
+      return null;
+    }
+  },
+  set(k, v) {
+    try {
+      localStorage.setItem(k, JSON.stringify(v));
+    } catch {}
+  },
 };
-const SEEN = 'krux-llm:seen';
+const POS = 'krux-llm:film-pos', SEEN = 'krux-llm:seen', DONE = 'krux-llm:scenes', SOUND = 'krux-llm:sound';
 
 // ---------- state ----------
-let ch = 0;
+const chapter = CHAPTERS[0];
+const beats = chapter.beats, scenes = chapter.scenes;
 let i = -1;
 let ctx = {};
-let token = 0; // bumps on every screen change; cancels live training
+let token = 0; // bumps on every screen change; cancels anything still animating
 let task = null; // { beat, snap, done }
 let labelsOn = true;
-const seen = new Set((() => { try { return JSON.parse(store.get(SEEN) || '[]'); } catch { return []; } })());
-const chapter = () => CHAPTERS[ch];
-const beats = () => chapter().beats;
+const seen = new Set(store.get(SEEN) || []);
+const doneScenes = new Set(store.get(DONE) || []);
+const sceneOf = (k) => scenes[beats[k].sc];
+
+// ---------- sound ----------
+const score = new Score();
+score.enabled = store.get(SOUND) !== false;
+const sfx = (name, v = 1) => score.ctx && score.enabled && score.sfx(name, v);
 
 // ---------- text ----------
 // Course text is written in this repo, so it may contain HTML. [[id|words]] links a blackboard page.
@@ -34,26 +53,73 @@ const rich = (s) =>
   String(s)
     .replace(/\[\[([a-z0-9-]+)(?:\|(.+?))?\]\]/g, (_, id, label) => `<button class="term" data-lesson="${id}">${label || id.replace(/-/g, ' ')}</button>`)
     .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
-const textOf = (b) => (typeof b.text === 'function' ? b.text(rig, ctx) : b.text);
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
-// ---------- rig and blackboard ----------
-let panelQueued = false;
-const rig = createRig($('#stage'), {
-  onChange: () => {
-    if (panelQueued) return;
-    panelQueued = true;
-    requestAnimationFrame(() => {
-      panelQueued = false;
-      paintPanels();
-      checkTask();
-    });
-  },
-});
+// ---------- the stage: the first board, and the world of other sets ----------
+let queued = false;
+const heard = { flips: 0, turns: 0 };
+function changed() {
+  if (queued) return;
+  queued = true;
+  requestAnimationFrame(() => {
+    queued = false;
+    const f = rig.stats.flips + world.stats.flips, t = rig.stats.turns + world.stats.turns;
+    if (f > heard.flips) sfx('click', 0.7);
+    if (t > heard.turns) sfx('detent', 0.5);
+    heard.flips = f;
+    heard.turns = t;
+    paintPanels();
+    checkTask();
+  });
+}
+const rig = createRig($('#stage-rig'), { onChange: changed });
+const world = createWorld($('#stage-world'), { onChange: changed });
+const PANELS = makePanels({ rig, world, ctx: () => ctx, sfx });
+
+let onStage = null, hideTimer = 0;
+// Bring one set forward. The one behind it stops drawing once the fade is over.
+function stage(name) {
+  if (name === onStage) return;
+  onStage = name;
+  const isRig = name === 'rig';
+  $('#stage-rig').classList.toggle('on', isRig);
+  $('#stage-world').classList.toggle('on', !!name && !isRig);
+  clearTimeout(hideTimer);
+  if (isRig) rig.setRunning(true);
+  else if (name) world.show(name);
+  hideTimer = setTimeout(() => {
+    if (onStage !== 'rig') rig.setRunning(false);
+    if (onStage === 'rig' || !onStage) world.show(null);
+  }, 800);
+}
+function camera(b, still) {
+  if (!b.cam) return;
+  const [set, shot] = b.cam.split(':'), arrived = set !== onStage;
+  stage(set);
+  const cam = set === 'rig' ? rig : world;
+  if (still) return cam.shot(shot, true);
+  if (b.from) cam.shot(b.from, true);
+  else if (set !== 'rig' && (b.cut || arrived)) return cam.cut(shot);
+  else if (arrived) return cam.shot(shot, true);
+  cam.shot(shot);
+}
+
+// Labels stay as the last beat left them, until the set changes.
+function labelsFor(k) {
+  for (let j = k; j >= sceneOf(k).at; j--) {
+    if (beats[j].tags) return beats[j].tags;
+    if (beats[j].cut) return null;
+  }
+  return null;
+}
+
+// ---------- blackboard ----------
 const board = new Blackboard();
 function openLesson(id) {
   if (!LESSONS[id]) return;
   seen.add(id);
-  store.set(SEEN, JSON.stringify([...seen]));
+  store.set(SEEN, [...seen]);
+  sfx('shutter');
   board.open(id);
 }
 document.addEventListener('click', (e) => {
@@ -66,143 +132,60 @@ document.addEventListener('click', (e) => {
 });
 
 // ---------- panels ----------
-let shownPanels = [];
+let shownPanels = '';
 function setPanels(list = []) {
-  const host = $('#panels');
-  if (list.join() !== shownPanels.join()) {
+  const host = $('#panels'), key = list.join() && list.join() + (list.some((p) => PANELS[p].make) ? i : '');
+  if (key !== shownPanels) {
     host.innerHTML = '';
     for (const p of list) {
       const el = document.createElement('div');
       el.className = 'panel';
       el.dataset.p = p;
       host.appendChild(el);
+      PANELS[p].make?.(el);
     }
-    shownPanels = [...list];
+    shownPanels = key;
     document.body.classList.toggle('has-panels', list.length > 0);
   }
   paintPanels();
 }
 function paintPanels() {
-  for (const el of document.querySelectorAll('#panels .panel')) PANELS[el.dataset.p]?.(el);
-}
-
-const PANELS = {
-  meter(el) {
-    const s = rig.state();
-    const big = rig.mode === 'big';
-    const verdict = s.sum > 0 ? (big ? 'Right of zero: it says T' : 'Right of zero: positive') : s.sum < 0 ? (big ? 'Left of zero: it says J' : 'Left of zero: negative') : 'Exactly zero: no answer yet';
-    const pinned = Math.abs(s.sum) > 100 ? '<small>needle pinned at ' + fmt(Math.sign(s.sum) * 100) + '</small>' : '';
-    const cell = (v, tip) => `<span class="${v > 0 ? 'p' : v < 0 ? 'n' : ''}" title="${tip}">${fmt(v)}</span>`;
-    const pushes = s.x.map((x, k) => cell(x * s.w[k], `switch ${k + 1}: ${x > 0 ? 'up' : 'down'} (${fmt(x)}) × knob ${fmt(s.w[k])}`));
-    el.innerHTML = `<h3>The needle</h3>
-      <div class="big-read">${fmt(s.sum)}<small>µA</small>${pinned}</div>
-      <p class="desc" style="margin:0">${verdict}</p>
-      <p class="desc" style="margin:10px 0 0">Each box is one push: switch × knob.</p>
-      <div class="contrib" style="grid-template-columns:repeat(${s.cols},1fr)">${pushes.join('')}</div>
-      <div class="contrib" style="grid-template-columns:1fr"><span class="${s.b > 0 ? 'p' : s.b < 0 ? 'n' : ''}">bias ${fmt(s.b)}</span></div>`;
-  },
-  cases(el) {
-    const c = ctx.last?.c;
-    const row = (n, t) => `<div class="${c === n ? 'on' : ''}"><b>Case ${n}</b>${t}</div>`;
-    el.innerHTML = `<h3>The learning rule</h3>
-      <p class="desc">We hold the answer sheet. The rule compares it with the needle.</p>
-      <div class="cases-mini">
-        ${row(1, 'Wanted right, got 0 or left. Every knob turns 10 toward its switch.')}
-        ${row(2, 'Wanted left, got 0 or right. Every knob turns 10 away from its switch.')}
-        ${row(3, 'Wanted right, got right. Nothing moves.')}
-        ${row(4, 'Wanted left, got left. Nothing moves.')}
-      </div>`;
-  },
-  tests(el) {
-    const t = ctx.tests || [];
-    el.innerHTML = `<h3>Test · knobs frozen</h3>
-      <p class="desc">${t.filter(Boolean).length} of ${t.filter((v) => v !== undefined).length} shown so far are correct.</p>
-      <div class="tests-row">${BOOK.map((p, k) => {
-        const m = t[k] === undefined ? '<span class="mark">·</span>' : t[k] ? '<span class="mark ok">✓ ' + p.name + '</span>' : '<span class="mark bad">✗</span>';
-        return `<div class="t"><span class="pix">${p.rows.map((r) => [...r].map((c) => `<i class="${c === 'X' ? 'on' : ''}"></i>`).join('')).join('')}</span>${m}</div>`;
-      }).join('')}</div>`;
-  },
-  plane(el) {
-    el.innerHTML = `<h3>The two-switch square</h3><p class="desc">Each corner is one way to set the two switches. Teal side: needle right.</p>${planeSvg()}`;
-  },
-};
-
-// The square of four inputs, the line w₁x + w₂y + b = 0, and the side the needle calls positive.
-function planeSvg() {
-  if (rig.mode !== 'small') return '';
-  const { w, b } = rig.state();
-  const S = 240, R = 1.6;
-  const px = (x) => ((x + R) / (2 * R)) * S;
-  const py = (y) => S - ((y + R) / (2 * R)) * S;
-  const f = (x, y) => w[0] * x + w[1] * y + b;
-  // Clip the view square to the positive half-plane.
-  const sq = [[-R, -R], [R, -R], [R, R], [-R, R]];
-  const pos = [];
-  for (let k = 0; k < 4; k++) {
-    const a = sq[k], c = sq[(k + 1) % 4], fa = f(...a), fc = f(...c);
-    if (fa > 0) pos.push(a);
-    if ((fa > 0) !== (fc > 0) && fa !== fc) {
-      const t = fa / (fa - fc);
-      pos.push([a[0] + t * (c[0] - a[0]), a[1] + t * (c[1] - a[1])]);
-    }
-  }
-  let line = '';
-  if (w[0] || w[1]) {
-    const pts = [];
-    if (Math.abs(w[1]) > 1e-9) for (const x of [-R, R]) pts.push([x, -(w[0] * x + b) / w[1]]);
-    else for (const y of [-R, R]) pts.push([-b / w[0], y]);
-    line = `<line x1="${px(pts[0][0])}" y1="${py(pts[0][1])}" x2="${px(pts[1][0])}" y2="${py(pts[1][1])}" stroke="#18181b" stroke-width="2"/>`;
-  }
-  const tg = ctx.gateTargets || [];
-  const dots = CORNERS.map(([x, y], k) => {
-    const want = tg[k], got = f(x, y);
-    const ok = want === undefined ? null : got * want > 0;
-    const fill = want > 0 ? '#0d9488' : '#fff';
-    const mark = ok === null ? '' : `<text x="${px(x) + (x > 0 ? 16 : -16)}" y="${py(y) + 4}" text-anchor="middle" font-family="Geist Mono, monospace" font-size="12" fill="${ok ? '#0f766e' : '#dc2626'}">${ok ? '✓' : '✗'}</text>`;
-    return `<circle cx="${px(x)}" cy="${py(y)}" r="9" fill="${fill}" stroke="#18181b" stroke-width="1.5"/>${mark}
-      <text x="${px(x)}" y="${py(y) + (y > 0 ? -15 : 24)}" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="#71717a">${x > 0 ? 'up' : 'dn'},${y > 0 ? 'up' : 'dn'}</text>`;
-  }).join('');
-  return `<svg class="plane" viewBox="0 0 ${S} ${S}">
-    ${pos.length > 2 ? `<polygon points="${pos.map(([x, y]) => `${px(x)},${py(y)}`).join(' ')}" fill="rgba(13,148,136,0.14)"/>` : ''}
-    <line x1="${px(0)}" y1="6" x2="${px(0)}" y2="${S - 6}" stroke="#e4e4e7"/><line x1="6" y1="${py(0)}" x2="${S - 6}" y2="${py(0)}" stroke="#e4e4e7"/>
-    <text x="${S - 8}" y="${py(0) - 6}" text-anchor="end" font-family="Geist Mono, monospace" font-size="10" fill="#a1a1aa">switch 1</text>
-    <text x="${px(0) + 6}" y="14" font-family="Geist Mono, monospace" font-size="10" fill="#a1a1aa">switch 2</text>
-    ${line}${dots}</svg>`;
+  for (const el of document.querySelectorAll('#panels .panel')) PANELS[el.dataset.p].paint(el);
 }
 
 // ---------- tasks ----------
 function checkTask() {
   if (!task || task.done) return;
-  if (task.beat.task.done(rig, task.snap, ctx)) {
+  if (task.beat.task.done(rig, task.snap, ctx, world)) {
     task.done = true;
+    sfx('pencil-tick');
     paintFoot();
   }
 }
+function gate(hint, isDone) {
+  task = { beat: { task: { hint, done: isDone } }, done: false };
+}
 function paintFoot() {
-  const hint = $('#dialogue .d-hint');
-  const next = $('#dialogue .nav-next');
-  const blocked = task && !task.done;
+  const hint = $('#dialogue .d-hint'), next = $('#dialogue .nav-next');
+  const blocked = task && !task.done, sc = sceneOf(i);
   next.disabled = !!blocked;
   hint.classList.toggle('task', !!blocked);
   if (blocked) {
     hint.innerHTML = `${task.beat.task.hint}<button class="skip">skip</button>`;
     hint.querySelector('.skip').onclick = () => ((task.done = true), paintFoot());
-  } else hint.textContent = `${i + 1} / ${beats().length}`;
+  } else hint.textContent = task ? 'Done' : `${i - sc.at + 1} / ${sc.n}`;
   $('#dialogue .nav-back').disabled = i <= 0;
-  next.innerHTML = i >= beats().length - 1 ? 'Finish <span class="arrow">→</span>' : 'Next <span class="arrow">→</span>';
+  next.innerHTML = `${i >= beats.length - 1 ? 'Finish' : 'Next'} <span class="arrow">→</span>`;
 }
 
-// ---------- screens ----------
+// ---------- moving through the film ----------
 function hideAll() {
-  $('#story-card').classList.add('hidden');
-  $('#title-card').classList.add('hidden');
-  $('#choices').classList.add('hidden');
+  for (const id of ['#story-card', '#title-card', '#choices']) $(id).classList.add('hidden');
   const acts = $('#dialogue .d-acts');
   acts.innerHTML = '';
   acts.classList.add('hidden');
 }
-
-function resetBoard() {
+function clearStage() {
   ctx = {};
   rig.setMode('small');
   rig.zero();
@@ -211,78 +194,180 @@ function resetBoard() {
   rig.zero();
   rig.allDown();
 }
-
-function applyBeat(b) {
-  if (b.mode) rig.setMode(b.mode);
-  b.set?.(rig, ctx);
-}
+const applyBeat = (b) => b.set?.(rig, ctx, world);
 
 function go(k, fwd = false) {
-  const list = beats();
   if (k < 0) return;
-  if (k >= list.length) return openMenu();
+  if (k >= beats.length) {
+    doneScenes.add(sceneOf(i).id);
+    store.set(DONE, [...doneScenes]);
+    return openMenu();
+  }
   token++;
-  if (fwd && k === i + 1) applyBeat(list[k]);
+  const b = beats[k], step = fwd && k === i + 1;
+  if (step && b.sc !== beats[i].sc) {
+    doneScenes.add(sceneOf(i).id);
+    store.set(DONE, [...doneScenes]);
+  }
+  if (step) applyBeat(b);
   else {
-    resetBoard();
-    for (let j = 0; j <= k; j++) applyBeat(list[j]);
+    clearStage();
+    let cam = null;
+    // A title card sits on the last frame of the scene before it, so replay that one too.
+    const from = b.kind === 'title' && b.sc ? scenes[b.sc - 1].at : sceneOf(k).at;
+    for (let j = from; j <= k; j++) {
+      applyBeat(beats[j]);
+      if (beats[j].cam) cam = beats[j];
+    }
     rig.snapSettle();
+    if (cam && cam !== b) {
+      camera(cam, true);
+    } else if (!cam) stage(null);
+    if (onStage && onStage !== 'rig') world.snap();
   }
   i = k;
-  store.set(KEY, JSON.stringify({ ch, i }));
-  show(list[k], fwd);
+  store.set(POS, i);
+  show(b, step);
 }
 
 function show(b, fwd) {
   hideAll();
   task = null;
-  const d = $('#dialogue');
-  $('#act-label').textContent = `Chapter ${chapter().numeral} · ${chapter().title} · ${i + 1}/${beats().length}`;
+  const d = $('#dialogue'), sc = sceneOf(i);
+  $('#act-label').textContent = `Scene ${b.sc + 1}/${scenes.length} · ${sc.title}`;
+  $('#prev-chapter').disabled = i === 0;
+  $('#next-chapter').disabled = b.sc >= scenes.length - 1;
+  document.querySelectorAll('#strip i').forEach((el, k) => {
+    el.classList.toggle('done', k < b.sc);
+    el.style.setProperty('--p', k === b.sc ? (i - sc.at + 1) / sc.n : k < b.sc ? 1 : 0);
+  });
+  score.cue(sc.cue, 3);
   rig.emphasize(b.emph || []);
-  if (b.kind === 'say' || b.kind === 'ask') setPanels(b.panels || []);
-  if (b.shot) rig.shot(b.shot);
+  world.emphasize(b.emph || [], b.kind === 'title' ? [] : labelsFor(i));
+  camera(b, false);
 
+  const nav = (only) => {
+    d.classList.remove('hidden');
+    d.classList.toggle('nav-only', only);
+  };
   if (b.kind === 'title') {
     const el = $('#title-card');
-    el.querySelector('.kicker').textContent = b.kicker || '';
-    el.querySelector('.l1').textContent = b.l1 || '';
-    el.querySelector('.l2').textContent = b.l2 || '';
-    el.classList.remove('hidden', 'out');
-    for (const c of el.querySelectorAll('.kicker, .l1, .l2')) {
-      c.style.animation = 'none';
-      void c.offsetWidth;
-      c.style.animation = '';
+    for (const [q, t] of [['.kicker', b.kicker], ['.l1', b.l1], ['.l2', b.l2]]) {
+      const x = el.querySelector(q);
+      x.textContent = t || '';
+      x.style.animation = 'none';
+      void x.offsetWidth;
+      x.style.animation = '';
     }
+    el.classList.remove('hidden');
     setPanels([]);
-    d.classList.remove('hidden');
-    d.classList.add('nav-only');
-  } else if (b.kind === 'page') {
-    const card = $('#story-card');
-    card.querySelector('.place').textContent = b.place || '';
-    card.querySelector('.body').innerHTML = b.body.map((p, k) => `<p style="animation-delay:${k * 0.35}s">${rich(p)}</p>`).join('');
-    card.querySelector('.src').innerHTML = b.src || '';
-    card.classList.remove('hidden');
-    card.scrollTop = 0;
+    nav(true);
+    if (fwd) sfx('title', 0.8);
+  } else if (b.kind === 'page' || b.kind === 'cards' || b.kind === 'code') {
+    page(b);
     setPanels([]);
-    d.classList.remove('hidden');
-    d.classList.add('nav-only');
+    nav(true);
+    if (fwd) sfx('page', 0.8);
   } else if (b.kind === 'say') {
-    d.classList.remove('hidden', 'nav-only');
-    d.querySelector('.line').innerHTML = rich(textOf(b));
-    setPanels(b.panels || []);
+    nav(false);
+    d.querySelector('.line').innerHTML = rich(typeof b.text === 'function' ? b.text(rig, ctx, world) : b.text);
+    setPanels(b.panels);
     if (b.buttons) buttons(b);
     if (b.task) {
-      task = { beat: b, snap: b.task.init?.(rig), done: false };
+      task = { beat: b, snap: b.task.init?.(rig, ctx, world), done: false };
       checkTask();
     }
-    if (b.lesson && fwd) setTimeout(() => beats()[i] === b && openLesson(b.lesson), 500);
-  } else if (b.kind === 'ask') {
+    if (b.lesson && fwd && !seen.has(b.lesson)) setTimeout(() => beats[i] === b && openLesson(b.lesson), 900);
+  } else {
     d.classList.add('hidden');
-    setPanels(b.panels || []);
-    ask(b);
+    setPanels(b.panels);
+    b.kind === 'ways' ? ways(b) : ask(b);
   }
   paintFoot();
 }
+
+// ---------- full pages: story, cards to turn over, code ----------
+function page(b) {
+  const card = $('#story-card'), body = card.querySelector('.body');
+  card.dataset.kind = b.kind;
+  card.querySelector('.place').textContent = b.place || '';
+  card.querySelector('.src').innerHTML = b.src || '';
+  const paras = b.lead ? [b.lead] : b.body || [];
+  body.innerHTML = paras.map((p, k) => `<p style="animation-delay:${k * 0.35}s">${rich(p)}</p>`).join('');
+  if (b.kind === 'code') {
+    body.insertAdjacentHTML('beforeend', `<div class="code-page"><button class="btn-secondary copy">Copy</button><pre class="code">${esc(b.code)}</pre><div class="eyebrow">It prints</div><pre class="code out">${esc(b.out)}</pre></div>`);
+    const btn = body.querySelector('.copy');
+    btn.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(b.code);
+        btn.textContent = 'Copied';
+      } catch {
+        // No clipboard permission: select the text so the reader can copy it by hand.
+        getSelection().selectAllChildren(body.querySelector('.code'));
+        btn.textContent = 'Selected. Press Ctrl C';
+      }
+    };
+  }
+  if (b.kind === 'cards') {
+    const wrap = document.createElement('div'), open = new Set();
+    wrap.className = 'flips';
+    b.cards.forEach((c, k) => {
+      const el = document.createElement('div');
+      el.className = `flip ${c.state || ''}`;
+      el.innerHTML = `<button class="front" aria-expanded="false">${c.word}<small>turn over</small></button><div class="back"><div class="eyebrow">${c.word}</div><b class="h">${c.head}</b><p>${c.body}</p>${c.next ? `<div class="next-ch">${c.next}</div>` : ''}<div class="s">${c.src}</div></div>`;
+      el.querySelector('.front').onclick = (e) => {
+        el.classList.add('open');
+        e.currentTarget.setAttribute('aria-expanded', 'true');
+        open.add(k);
+        sfx('page', 0.6);
+        checkTask();
+      };
+      wrap.appendChild(el);
+    });
+    body.appendChild(wrap);
+    gate(`Turn over ${b.min} cards`, () => open.size >= b.min);
+  }
+  card.classList.remove('hidden');
+  card.scrollTop = 0;
+}
+
+// ---------- buttons that do something on the stage ----------
+const ACTS = {
+  card1: async () => sfx(world.mark1.one().ok ? 'step' : 'type', 0.7),
+  async card10(wait) {
+    for (let k = 0; k < 10; k++) {
+      sfx(world.mark1.one().ok ? 'step' : 'type', 0.7);
+      changed();
+      if (!(await wait(260))) return;
+    }
+  },
+  step: async () => sfx(world.bowl.step(0.25) > 1e-6 ? 'step' : 'thud', 0.8),
+  async roll(wait) {
+    for (let k = 0; k < 60 && world.bowl.err() >= 0.12; k++) {
+      world.bowl.step(0.5);
+      if (k % 3 === 0) sfx('step', 0.5);
+      if (!(await wait(110))) return;
+    }
+  },
+  async grow() {
+    const n = world.tower.count;
+    world.tower.layers(n >= 64 ? 96 : n * 2);
+    world.shot('low');
+    sfx('impact', 0.4);
+    changed();
+  },
+};
+for (const id of ['A', 'B', 'C'])
+  ACTS['teach' + id] = async (wait) => {
+    for (let round = 0; round < 12; round++) {
+      let wrong = 0;
+      for (let k = 0; k < 4; k++) {
+        if (world.trio.learn(id, k)) wrong++, sfx('detent', 0.8);
+        if (!(await wait(420))) return;
+      }
+      if (!wrong) return;
+    }
+  };
 
 function buttons(b) {
   const acts = $('#dialogue .d-acts');
@@ -292,116 +377,125 @@ function buttons(b) {
     btn.className = 'btn-secondary';
     btn.textContent = spec.label;
     btn.onclick = async () => {
-      if (spec.run) {
-        spec.run(rig, ctx);
-        paintPanels();
-        return;
-      }
-      if (spec.live) {
-        const my = token;
-        const wait = (ms) => new Promise((r) => setTimeout(() => r(my === token), ms));
-        acts.querySelectorAll('button').forEach((x) => (x.disabled = true));
-        btn.textContent = 'Training…';
-        await trainGateLive(rig, ctx, spec.live, wait);
+      if (spec.run) spec.run(rig, ctx, world);
+      else {
+        const my = token, wait = (ms) => new Promise((r) => setTimeout(() => r(my === token), ms));
+        const all = acts.querySelectorAll('button');
+        all.forEach((x) => (x.disabled = true));
+        if (spec.live) await trainGateLive(rig, ctx, spec.live, wait);
+        else await ACTS[spec.act](wait);
         if (my !== token) return;
-        btn.textContent = spec.label;
-        acts.querySelectorAll('button').forEach((x) => (x.disabled = false));
-        paintPanels();
-        checkTask();
+        all.forEach((x) => (x.disabled = false));
       }
+      paintPanels();
+      checkTask();
     };
     acts.appendChild(btn);
   }
 }
 
-function ask(b) {
+// ---------- questions ----------
+function choices(b, tag, onPick) {
   const el = $('#choices');
-  el.innerHTML = `<div class="eyebrow tag">${b.tag || 'Predict'}</div><div class="q">${rich(b.q)}</div><div class="opts"></div>`;
+  el.innerHTML = `<div class="eyebrow tag">${tag}</div><div class="q">${rich(b.q)}</div><div class="opts"></div>`;
   el.classList.remove('hidden');
-  const opts = el.querySelector('.opts');
   const btns = b.opts.map((o, k) => {
     const x = document.createElement('button');
     x.className = 'opt';
-    x.innerHTML = `<span class="k">${k + 1}</span><span>${rich(o)}</span>`;
+    x.innerHTML = `<span class="k">${k + 1}</span><span>${rich(o.t || o)}</span>`;
     x.onclick = () => pick(k);
-    opts.appendChild(x);
+    el.querySelector('.opts').appendChild(x);
     return x;
   });
-  let picked = false;
-  function pick(k) {
-    if (picked) return;
-    picked = true;
+  const say = (html, open) => {
+    el.querySelector('.explain')?.remove();
+    const e = document.createElement('div');
+    e.className = 'explain';
+    e.innerHTML = `<div>${html}</div>`;
+    if (open) {
+      const nb = document.createElement('button');
+      nb.className = 'btn-primary';
+      nb.innerHTML = 'Next <span class="arrow">→</span>';
+      nb.onclick = () => go(i + 1, true);
+      e.appendChild(nb);
+    }
+    el.appendChild(e);
+  };
+  const pick = (k) => b.opts[k] !== undefined && onPick(k, btns, say);
+  el.pick = pick;
+  el.open = false;
+  return el;
+}
+// One guess, then the answer.
+function ask(b) {
+  const el = choices(b, b.tag || 'Predict', (k, btns, say) => {
+    if (el.open) return;
+    el.open = true;
     btns.forEach((x, j) => {
-      x.onclick = null;
       x.classList.toggle('picked', j === k);
       x.classList.toggle('right', j === b.right);
       x.classList.toggle('dim', j !== b.right && j !== k);
     });
-    const e = document.createElement('div');
-    e.className = 'explain';
-    e.innerHTML = `<div>${k === b.right ? '<b>You got it.</b> ' : `<b>The answer is ${b.right + 1}.</b> `}${rich(b.explain)}</div>`;
-    const nb = document.createElement('button');
-    nb.className = 'btn-primary';
-    nb.innerHTML = 'Next <span class="arrow">→</span>';
-    nb.onclick = () => go(i + 1, true);
-    e.appendChild(nb);
-    el.appendChild(e);
-  }
-  el.pick = pick;
-  el.picked = () => picked;
+    const ok = k === b.right;
+    sfx(ok ? 'reveal' : 'click', 0.7);
+    say(`<b>${ok ? 'Right.' : b.replies?.[k] || 'Not quite.'}</b> ${rich(b.explain)}`, true);
+  });
+}
+// Several fixes. Try any of them; the one that works opens the way on.
+function ways(b) {
+  const el = choices(b, 'What would you try?', (k, btns, say) => {
+    btns.forEach((x, j) => x.classList.toggle('picked', j === k));
+    btns[k].classList.add(b.opts[k].good ? 'right' : 'tried');
+    if (b.opts[k].good) el.open = true;
+    sfx(b.opts[k].good ? 'reveal' : 'thud', 0.6);
+    say(rich(b.opts[k].r), el.open);
+  });
 }
 
 function next() {
-  const b = beats()[i];
-  if (b?.kind === 'ask' && !$('#choices').picked?.()) return;
+  const b = beats[i];
+  if ((b.kind === 'ask' || b.kind === 'ways') && !$('#choices').open) return;
   if (task && !task.done) return;
   go(i + 1, true);
 }
 
 // ---------- menu ----------
 function openMenu() {
-  const el = $('#menu');
-  const total = CHAPTERS.reduce((s, a) => s + (a.minutes || 0), 0);
+  const el = $('#menu'), finished = i >= beats.length - 1;
   el.innerHTML = `<div class="box">
     <div class="modal-head">
-      <div><div class="eyebrow">${CHAPTERS.length} chapter${CHAPTERS.length === 1 ? '' : 's'} so far · about ${total} min</div><h2>LLM from scratch</h2>
-      <p class="lead">Each chapter starts where the last one hit a wall. New chapters are added as the course gets to them.</p></div>
+      <div><div class="eyebrow">Chapter 1 · The Perceptron · about ${chapter.minutes} min</div><h2>${finished ? 'That was chapter 1' : 'Nine scenes'}</h2>
+      <p class="lead">Every scene starts on the last frame of the one before it.</p></div>
       <button class="btn-icon" data-close title="Close (Esc)">✕</button>
     </div>
+    <div class="scene-list">${scenes
+      .map((s, k) => `<button data-scene="${k}" class="${i >= 0 && beats[i].sc === k ? 'current' : ''}"><span class="n">${k + 1}</span><span class="t">${s.title}<small>${s.line}</small></span><span class="st">${doneScenes.has(s.id) ? '✓' : ''}</span></button>`)
+      .join('')}</div>
+    <div class="eyebrow section-title">The whole story · nine chapters</div>
     <div class="shelf"></div>
-    <div class="eyebrow section-title">The blackboard pages · ${[...seen].filter((s) => LESSONS[s]).length} of ${Object.keys(LESSONS).length} opened</div>
+    <div class="eyebrow section-title">Blackboard pages · ${[...seen].filter((s) => LESSONS[s]).length} of ${Object.keys(LESSONS).length} opened</div>
     <div class="glossary">${Object.entries(LESSONS)
       .map(([id, L]) => `<button data-lesson="${id}">${L.title}<small>${seen.has(id) ? 'read' : ''}</small></button>`)
       .join('')}</div>
   </div>`;
   const shelf = el.querySelector('.shelf');
-  CHAPTERS.forEach((a, k) => {
-    const item = document.createElement('button');
-    item.className = 'shelf-item' + (k === ch ? ' current' : '');
+  [chapter, ...PLAN].forEach((a, k) => {
+    const item = document.createElement('div');
+    item.className = 'shelf-item soon' + (k ? '' : ' current');
     item.appendChild(bookCover({ title: a.title, tag: `Ch ${a.numeral}`, color: CHAPTER_COLORS[k % CHAPTER_COLORS.length], num: a.numeral }));
-    const meta = document.createElement('div');
-    meta.innerHTML = `<div class="s-title">${a.title}</div><div class="eyebrow s-meta">~${a.minutes} min${k === ch && i >= 0 ? ` · screen ${i + 1} of ${a.beats.length}` : ''}</div><div class="s-log">${a.logline}</div>`;
-    item.appendChild(meta);
-    item.onclick = () => {
-      el.classList.add('hidden');
-      begin(k === ch && i >= 0 && i < a.beats.length - 1 ? i : 0);
-    };
+    item.insertAdjacentHTML('beforeend', `<div><div class="s-title">${a.title}</div><div class="eyebrow s-meta">${k ? 'not made yet' : 'you are here'}</div><div class="s-log">${a.logline}</div></div>`);
     shelf.appendChild(item);
   });
-  const soon = document.createElement('div');
-  soon.className = 'shelf-item soon';
-  soon.appendChild(bookCover({ title: 'Next wall', tag: 'Ch 2', color: CHAPTER_COLORS[1], num: '2' }));
-  const sm = document.createElement('div');
-  sm.innerHTML = '<div class="s-title">Not written yet</div><div class="eyebrow s-meta">comes after the book does</div><div class="s-log">One line cannot solve XOR. The next chapter wires neurons together.</div>';
-  soon.appendChild(sm);
-  shelf.appendChild(soon);
   el.classList.remove('hidden');
+  el.scrollTop = 0;
   el.onclick = (e) => {
-    if (e.target === el || e.target.closest('[data-close]')) el.classList.add('hidden');
+    const s = e.target.closest('[data-scene]');
+    if (s) begin(scenes[+s.dataset.scene].at);
+    if (s || e.target === el || e.target.closest('[data-close]')) el.classList.add('hidden');
   };
 }
 
-// ---------- home ----------
+// ---------- start ----------
 let started = false;
 function begin(k) {
   if (!started) {
@@ -410,39 +504,52 @@ function begin(k) {
     $('#topbar').classList.remove('hidden');
     setTimeout(() => $('#home')?.remove(), 800);
   }
-  i = -1;
+  // Browsers only allow sound after a click, and every way in here is one.
+  try {
+    score.start();
+  } catch {}
   go(k, false);
+}
+function paintSound() {
+  $('#sound-btn .lbl').textContent = score.enabled ? 'Sound on' : 'Sound off';
+  $('#sound-btn .ico').textContent = score.enabled ? '♪' : '♩';
+  $('#sound-btn').setAttribute('aria-pressed', score.enabled);
 }
 
 function boot() {
   $('#hero-book').appendChild(bookCover({ title: 'LLM from scratch', tag: 'Krux', color: '#334155', num: '01', large: true }));
-  const c = CHAPTERS[0];
-  $('#home-meta').textContent = `${CHAPTERS.length} chapter so far · about ${c.minutes} min · ${Object.keys(LESSONS).length} blackboard pages`;
-  let saved = null;
-  try {
-    saved = JSON.parse(store.get(KEY));
-  } catch {}
-  const at = saved && saved.ch === 0 && saved.i > 0 && saved.i < c.beats.length ? saved.i : 0;
-  const start = $('#start-btn');
-  $('.pc-bar > div').style.width = `${Math.round((at / c.beats.length) * 100)}%`;
-  if (at > 0) {
-    $('#pc-eyebrow').textContent = `Your place · screen ${at + 1} of ${c.beats.length}`;
-    $('#pc-title').textContent = `Chapter 1 · ${c.title}`;
-    start.innerHTML = 'Continue <span class="arrow">→</span>';
+  $('#home-meta').textContent = `Chapter 1 · ${scenes.length} scenes · about ${chapter.minutes} min · sound on is better`;
+  $('#strip').innerHTML = scenes.map((s) => `<i title="${s.title}"></i>`).join('');
+  const saved = store.get(POS), at = Number.isInteger(saved) && saved > 0 && saved < beats.length ? saved : 0;
+  $('.pc-bar > div').style.width = `${Math.round((at / beats.length) * 100)}%`;
+  if (at) {
+    $('#pc-eyebrow').textContent = `Your place · scene ${beats[at].sc + 1} of ${scenes.length}`;
+    $('#pc-title').textContent = sceneOf(at).title;
+    $('#start-btn').innerHTML = 'Continue <span class="arrow">→</span>';
   }
-  start.onclick = () => begin(at);
+  $('#start-btn').onclick = () => begin(at);
 
   $('#menu-btn').onclick = openMenu;
-  $('#prev-chapter').disabled = true;
-  $('#next-chapter').disabled = true;
-  $('#restart-btn').onclick = () => go(0, false);
+  $('#prev-chapter').onclick = () => {
+    const sc = sceneOf(i), k = beats[i].sc;
+    go(i > sc.at || !k ? sc.at : scenes[k - 1].at);
+  };
+  $('#next-chapter').onclick = () => go(scenes[beats[i].sc + 1].at);
+  $('#restart-btn').onclick = () => go(sceneOf(i).at);
   $('#labels-btn').onclick = () => {
     labelsOn = !labelsOn;
     rig.labels(labelsOn);
+    world.labels(labelsOn);
     $('#labels-btn .lbl').textContent = labelsOn ? 'Labels on' : 'Labels off';
   };
+  $('#sound-btn').onclick = () => {
+    score.setEnabled(!score.enabled);
+    store.set(SOUND, score.enabled);
+    paintSound();
+  };
+  paintSound();
   $('#dialogue .nav-next').onclick = next;
-  $('#dialogue .nav-back').onclick = () => go(i - 1, false);
+  $('#dialogue .nav-back').onclick = () => go(i - 1);
 
   window.addEventListener('keydown', (e) => {
     if (!started || e.target?.matches?.('input, textarea, select')) return;
@@ -452,22 +559,23 @@ function boot() {
       return;
     }
     if (board.isOpen || !$('#menu').classList.contains('hidden')) return;
-    const b = beats()[i];
-    if (b?.kind === 'ask' && /^[1-9]$/.test(e.key)) return $('#choices').pick?.(parseInt(e.key, 10) - 1);
+    const asking = beats[i].kind === 'ask' || beats[i].kind === 'ways';
+    if (asking && /^[1-9]$/.test(e.key)) return $('#choices').pick(parseInt(e.key, 10) - 1);
     if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') {
       if (e.target?.matches?.('button') && e.key !== 'ArrowRight') return;
       e.preventDefault();
       next();
     } else if (e.key === 'ArrowLeft' || e.key === 'Backspace') {
       e.preventDefault();
-      go(i - 1, false);
+      go(i - 1);
     } else if (e.key === 'm' || e.key === 'M') openMenu();
   });
 
-  // Development shortcut: ?beat=N opens that screen directly.
+  // Development shortcuts: ?beat=N or ?scene=N opens that screen directly.
   const q = new URLSearchParams(location.search);
-  if (q.has('beat')) begin(Math.max(0, Math.min(c.beats.length - 1, parseInt(q.get('beat'), 10) || 0)));
-  window.course = { go: (k) => go(k, false), rig, get i() { return i; }, get ctx() { return ctx; } };
+  if (q.has('beat')) begin(Math.max(0, Math.min(beats.length - 1, parseInt(q.get('beat'), 10) || 0)));
+  else if (q.has('scene')) begin(scenes[Math.max(1, Math.min(scenes.length, parseInt(q.get('scene'), 10) || 1)) - 1].at);
+  window.course = { go, next, rig, world, beats, scenes, get i() { return i; }, get ctx() { return ctx; }, get task() { return task; } };
 }
 
 boot();

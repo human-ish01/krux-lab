@@ -665,6 +665,15 @@ export function createRig(host, { onChange = () => {} } = {}) {
       changed();
       return { c, d, before, after: sum() };
     },
+    // Stop drawing while another set is on stage.
+    setRunning(on) {
+      if (on === running) return;
+      running = on;
+      if (on) {
+        last = performance.now();
+        requestAnimationFrame(frame);
+      }
+    },
     setInteractive(on) {
       interactive = on;
     },

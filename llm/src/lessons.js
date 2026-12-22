@@ -263,4 +263,152 @@ export const LESSONS = {
     formulas: [{ expr: 'output = w₁x₁ + … + w₁₆x₁₆ + b' }],
     seeAlso: ['weighted-sum', 'layer'],
   },
+
+  xor: {
+    title: 'Why one line is not enough',
+    eyebrow: 'Chapter 1 · page 13',
+    big: 'One board draws one straight line. Some jobs need two. So use more boards, and let one board read the others.',
+    diagram(d) {
+      const at = (x, y) => [200 + x * 80, 125 - y * 70];
+      d.line(...at(-1.9, 0.9), ...at(0.9, -1.7), { color: d.TEAL, w: 2.4 });
+      d.line(...at(-0.9, 1.6), ...at(1.9, -1), { color: d.TEAL, w: 2.4 });
+      for (const [x, y, yes] of [[1, 1, 0], [1, -1, 1], [-1, 1, 1], [-1, -1, 0]]) d.circle(...at(x, y), 11, yes ? { fill: d.TEAL, fillStyle: 'solid' } : {});
+      d.text(480, 90, 'line A cuts off "both down"', { size: 17 });
+      d.text(480, 125, 'line B cuts off "both up"', { size: 17 });
+      d.text(480, 160, 'C keeps what is in between', { size: 17, color: d.TEAL });
+    },
+    body: [
+      'The job is called exclusive or, XOR for short. Say yes when exactly one switch is up. The two yes corners sit across from each other, so no single straight line can put both of them on one side.',
+      'Boards A and B each cut off one bad corner. Board C reads their two answers and says yes only when both say yes. That is a network with two layers.',
+    ],
+    formulas: [{ expr: 'C = yes, when A = yes and B = yes', legend: [['A', 'yes, unless both switches are down'], ['B', 'yes, unless both switches are up']] }],
+    seeAlso: ['decision-line', 'blame'],
+  },
+
+  blame: {
+    title: 'The blame problem',
+    eyebrow: 'Chapter 1 · page 14',
+    big: 'When a network is wrong, you know the last answer is wrong. You don\'t know which board in the middle caused it.',
+    diagram(d) {
+      d.circle(90, 125, 26);
+      d.text(90, 132, 'in', { size: 18 });
+      for (const [y, t] of [[65, 'A?'], [185, 'B?']]) {
+        d.arrow(120, 125, 235, y);
+        d.circle(270, y, 32);
+        d.text(270, y + 7, t, { size: 22 });
+        d.arrow(305, y, 420, 125);
+      }
+      d.circle(458, 125, 34);
+      d.text(458, 132, 'C?', { size: 22 });
+      d.arrow(496, 125, 560, 125);
+      d.text(600, 131, 'wrong', { size: 20 });
+    },
+    body: [
+      'Rosenblatt\'s rule needs to know what a board should have said. For the last board we know: it is written on the answer sheet. For the boards in the middle nobody has an answer sheet.',
+      'The way out is to ask a different question for every knob. If I turn this one a tiny bit, does the final error go up or down? That works for knobs in the middle too, as long as a tiny turn makes a tiny difference.',
+    ],
+    seeAlso: ['slope', 'activation'],
+  },
+
+  error: {
+    title: 'Squared error',
+    eyebrow: 'Chapter 1 · page 15',
+    big: 'Don\'t ask "right or wrong?". Ask "how wrong?". Take the miss, and multiply it by itself.',
+    diagram(d) {
+      const pts = [];
+      for (let k = -20; k <= 20; k++) pts.push([320 + k * 11, 215 - (k / 20) ** 2 * 175]);
+      for (let k = 1; k < pts.length; k++) d.line(...pts[k - 1], ...pts[k], { w: 2.2 });
+      d.line(80, 218, 560, 218, { w: 1.2 });
+      d.circle(320, 205, 9, { fill: d.TEAL, fillStyle: 'solid' });
+      d.text(320, 246, 'exactly right', { size: 16, color: d.TEAL });
+      d.text(120, 246, 'too low', { size: 16, color: d.SOFT });
+      d.text(520, 246, 'too high', { size: 16, color: d.SOFT });
+    },
+    body: [
+      'Right or wrong gives you two values. That is no help when you want to know if a small turn made things a little better.',
+      'The squared error gives you a smooth valley. A miss of 2 and a miss of −2 both cost 4. A miss of 0.1 costs almost nothing. The bottom of the valley is the best this machine can do.',
+    ],
+    formulas: [{ expr: 'error = (want − needle)²', legend: [['want', 'the answer on the sheet'], ['needle', 'what the machine said'], ['²', 'times itself, so it is never negative']] }],
+    example: '<p>Want +1, needle at −1. The miss is 2. Error = 2 × 2 = <b>4</b>. With the needle at 0.9 the miss is 0.1, and the error is <b>0.01</b>.</p>',
+    seeAlso: ['slope', 'lms'],
+  },
+
+  slope: {
+    title: 'Slope',
+    eyebrow: 'Chapter 1 · page 16',
+    big: 'The slope says how much the error changes when you turn one knob a tiny bit. It points uphill, so walk the other way.',
+    diagram(d) {
+      const y = (x) => 215 - ((x - 340) / 210) ** 2 * 170;
+      for (let x = 130; x < 550; x += 12) d.line(x, y(x), x + 12, y(x + 12), { w: 2.2 });
+      const x0 = 205;
+      d.circle(x0, y(x0) - 9, 9, { fill: d.INK, fillStyle: 'solid' });
+      d.arrow(x0 + 14, y(x0) - 2, x0 + 74, y(x0 + 74) - 14, { color: d.TEAL, w: 3 });
+      d.text(320, 60, 'steep here: big step', { size: 17, color: d.TEAL, anchor: 'start' });
+      d.text(340, 242, 'flat here: stop', { size: 16, color: d.SOFT });
+    },
+    body: [
+      'You don\'t need to see the valley. You need to know which way is down from where you stand. Take a small step that way. Look again.',
+      'If the slope is zero, a small turn changes nothing. At the bottom of a valley that is good news: you have arrived. On a flat roof it is bad news: you are lost.',
+    ],
+    formulas: [{ expr: 'new knob = old knob − rate × slope', legend: [['slope', 'change in error ÷ change in knob'], ['rate', 'how big a step you take']] }],
+    notes: ['This walk is called gradient descent. A gradient is the list of slopes, one for each knob. It is the subject of chapter 2.'],
+    seeAlso: ['error', 'lms', 'learning-rate'],
+  },
+
+  lms: {
+    title: 'Error times input',
+    eyebrow: 'Chapter 1 · page 17',
+    big: 'You don\'t have to nudge every knob to find its slope. It is already on the table: the miss, times what came in on that wire.',
+    diagram(d) {
+      d.text(110, 60, 'input x', { size: 20 });
+      d.arrow(110, 75, 230, 120);
+      d.text(110, 205, 'the miss', { size: 20 });
+      d.arrow(120, 188, 230, 135);
+      d.circle(275, 127, 38);
+      d.text(275, 136, '×', { size: 32 });
+      d.arrow(318, 127, 430, 127, { color: d.TEAL });
+      d.text(530, 122, 'how much to', { size: 19, color: d.TEAL });
+      d.text(530, 146, 'turn this knob', { size: 19, color: d.TEAL });
+    },
+    body: [
+      'A knob only matters through its input. If the input is big, a small turn moves the needle a lot. If the input is zero, the knob does nothing. So the knob\'s share of the blame is the miss, times its input.',
+      'Compare it with Rosenblatt\'s rule. He turned every knob by the same amount, but only when the answer was wrong. Widrow and Hoff turn a lot when the miss is big and a little when it is small. Near the bottom they slow down by themselves.',
+    ],
+    formulas: [
+      {
+        expr: 'new w = old w + rate × miss × x',
+        legend: [['miss', 'want − needle'], ['x', 'what came in on this knob\'s wire'], ['rate', 'how big a step you take']],
+      },
+    ],
+    example: '<p>Want +1, needle at 0.4, switch up. The miss is 0.6. With a rate of 0.5 the knob turns by 0.5 × 0.6 × 1 = <b>+0.3</b>.</p>',
+    notes: ['The exact slope of the squared error is −2 × miss × x. The panel shows the 2. Most people hide it inside the rate.', 'Its full name is least mean squares, LMS.'],
+    seeAlso: ['slope', 'error', 'learning-rule'],
+  },
+
+  activation: {
+    title: 'Activation function',
+    eyebrow: 'Chapter 1 · page 18',
+    big: 'Before a board speaks, its needle passes through a switch. If the switch snaps, nobody can learn through it. If it glides, everybody can.',
+    diagram(d) {
+      d.line(60, 190, 160, 190, { w: 2.6 });
+      d.line(160, 190, 160, 70, { w: 2.6 });
+      d.line(160, 70, 260, 70, { w: 2.6 });
+      d.text(160, 230, 'snaps: slope is 0', { size: 17, color: d.SOFT });
+      let p = null;
+      for (let k = 0; k <= 24; k++) {
+        const z = (k / 24) * 6 - 3, q = [380 + (k / 24) * 200, 130 - Math.tanh(z) * 60];
+        if (p) d.line(...p, ...q, { color: d.TEAL, w: 2.6 });
+        p = q;
+      }
+      d.text(480, 230, 'glides: always a slope', { size: 17, color: d.TEAL });
+    },
+    body: [
+      'The snap switch says yes or no. Turn a knob a little and it says exactly the same thing, so the final error does not move. The slope is zero and the learning stops.',
+      'The smooth one gives every value in between. A tiny turn makes a tiny change, and that change travels all the way to the final error. Now a knob in the first layer can feel the mistake in the last one.',
+      'You can\'t leave the switch out. Boards that only multiply and add, stacked on each other, can still only draw one straight line. The bend is what makes depth worth having.',
+    ],
+    formulas: [{ expr: 'answer = tanh(needle)', legend: [['tanh', 'a curve that glides from −1 to +1'], ['needle', 'the board\'s total before the switch']] }],
+    notes: ['The 1986 paper used a close cousin that glides from 0 to 1, called the sigmoid. Today\'s language models mostly use other smooth or bent curves.'],
+    seeAlso: ['blame', 'slope'],
+  },
 };

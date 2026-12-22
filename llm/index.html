@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>LLM from scratch</title>
-    <meta name="claude:search" content="An interactive course that builds toward a language model one idea at a time. Chapter 1 is the perceptron: a 3D wooden board of switches, knobs and a meter that you flip and turn, then train to tell a T from a J. Story pages, predict-first questions and hand-drawn blackboard pages, in a clean light design." />
-    <meta name="description" content="An interactive course that builds a large language model from scratch, one wall at a time. Chapter 1: the perceptron, on a 3D board of switches, knobs and a meter." />
+    <meta name="claude:search" content="An interactive 3D film that teaches how language models work, from one 1958 perceptron up to GPT-3. Chapter 1 has nine scenes: dive into a chatbot down to one neuron, train a board of switches and knobs to tell a T from a J, run the Mark I, hit the XOR wall, wire three boards, walk downhill in fog, melt the step function, and stack 96 layers. Predict-first questions, sound, live arithmetic and today's AI companies." />
+    <meta name="description" content="A film you can touch about how language models work. Chapter 1: one small machine from 1958, and everything that was built on it." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -15,19 +15,20 @@
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
-    <div id="stage"></div>
+    <div id="stage"><div id="stage-rig" class="stage-layer"></div><div id="stage-world" class="stage-layer"></div></div>
 
     <!-- Top bar: chapters, chapter stepper, restart -->
     <header id="topbar" class="hidden">
-      <button id="menu-btn" class="btn-ghost" title="All chapters (M)"><span class="ico">▤</span><span class="lbl">Chapters</span></button>
+      <button id="menu-btn" class="btn-ghost" title="All scenes (M)"><span class="ico">▤</span><span class="lbl">Scenes</span></button>
       <div class="chapter-stepper">
-        <button id="prev-chapter" class="btn-icon" title="Previous chapter">‹</button>
-        <div id="act-label" class="eyebrow"></div>
-        <button id="next-chapter" class="btn-icon" title="Next chapter">›</button>
+        <button id="prev-chapter" class="btn-icon" title="Previous scene">‹</button>
+        <div class="where"><div id="act-label" class="eyebrow"></div><div id="strip" aria-hidden="true"></div></div>
+        <button id="next-chapter" class="btn-icon" title="Next scene">›</button>
       </div>
       <div class="spacer"></div>
+      <button id="sound-btn" class="btn-ghost" title="Music and sounds"><span class="ico">♪</span><span class="lbl">Sound on</span></button>
       <button id="labels-btn" class="btn-ghost" title="Show or hide the part labels"><span class="ico">⌗</span><span class="lbl">Labels on</span></button>
-      <button id="restart-btn" class="btn-ghost" title="Restart this chapter"><span class="ico">↺</span><span class="lbl">Restart</span></button>
+      <button id="restart-btn" class="btn-ghost" title="Play this scene again"><span class="ico">↺</span><span class="lbl">Replay</span></button>
     </header>
 
     <div id="panels"></div>
@@ -82,21 +83,21 @@
       <section class="hero">
         <div class="hero-copy">
           <div class="eyebrow">Krux · Course</div>
-          <h1 class="display"><span>LLM from scratch.</span><span class="pixel">One neuron first.</span></h1>
-          <p class="lead">A large language model is built from billions of one small unit. This course starts with that unit, a 1958 machine made of switches, knobs and a meter, and builds up from there one wall at a time. Every board on screen runs the real arithmetic in your browser.</p>
+          <h1 class="display"><span>LLM from scratch.</span><span class="pixel">It starts with a knob.</span></h1>
+          <p class="lead">You type a question. Words come back. Nobody wrote them. This is a film you can touch, about where those words come from. It goes from today's chatbots down to one small machine from 1958, then builds back up with your hands on it.</p>
           <div class="meta eyebrow" id="home-meta"></div>
         </div>
         <div class="hero-book" id="hero-book"></div>
       </section>
       <section class="card progress-card">
         <div class="pc-left">
-          <div class="eyebrow" id="pc-eyebrow">Chapter 1</div>
+          <div class="eyebrow" id="pc-eyebrow">Chapter 1 of 9</div>
           <div class="pc-title" id="pc-title">The Perceptron</div>
           <div class="pc-bar"><div></div></div>
         </div>
         <button id="start-btn" class="btn-primary">Begin <span class="arrow">→</span></button>
       </section>
-      <p class="fineprint">Follows <i>The Welch Labs Illustrated Guide to AI</i>. New chapters are added as the course reaches them. Your place is saved in this browser.</p>
+      <p class="fineprint">You need school maths and a little patience. No coding needed; there are two short Python pages if you like them. The story follows <i>The Welch Labs Illustrated Guide to AI</i>, in our own words and drawings. Every number on the boards is worked out live in your browser.</p>
     </main>
 
     <script type="module" src="/src/main.js"></script>

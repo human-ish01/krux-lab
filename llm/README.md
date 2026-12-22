@@ -1,20 +1,12 @@
 # LLM from scratch
 
-An interactive course that builds a large language model from scratch, one wall at a time. It follows *The Welch Labs Illustrated Guide to AI* and uses the same design as `film/` (Geist, Geist Mono, Geist Pixel, Architects Daughter; teal accent; story pages, a dialogue card, predict-first questions and blackboard pages).
+A film you can touch, about how language models work. It follows *The Welch Labs Illustrated Guide to AI*, one wall at a time, and uses the same design as [`film/`](../film/).
 
-Only chapters already studied are written. Right now that is chapter 1.
+The plan for all nine chapters, and the rules for writing them, are in [`STORY.md`](STORY.md). Chapter 1 is made.
 
-## Chapter 1 · The Perceptron (58 screens, about 35 minutes)
+## Chapter 1 · The Perceptron (nine scenes, about 45 minutes)
 
-1. 1958: the Navy's machine that learned left from right.
-2. The board: 16 switches (inputs, ±1), 16 knobs (weights, −30..+30), a bias knob, a summing circuit and a meter (−100..+100 µA). You flip and turn the real 3D board.
-3. The problem: tell T from J. The learning rule's four cases, learning rate 10.
-4. Training on the book's four pictures T, J, J, T gives cases 1, 2, 2, 3. Testing all four gives 4 of 4 (+60, −40, −140, +20 µA).
-5. Memory lives in the knobs. Inference with frozen knobs. A sandbox to draw and teach your own letters.
-6. Two switches: the decision line. AND trains in 3 corrections; XOR never settles (6 passes, 24 corrections). Minsky and Papert, 1969.
-7. A layer of boards for more letters, the artificial neuron and the dot product. The next wall is chapter 2.
-
-Every number on screen is computed live by the simulation; none is typed in.
+A chatbot types an answer. You fall through GPT-3's 96 layers to one of its neurons, and land on a wooden board with switches, knobs and a needle. You teach it to tell a T from a J, run the 1960 Mark I, hit the XOR wall, wire three boards together, find the bottom of a valley in fog, melt a cliff, and stack 96 layers back up to the chat window you started from.
 
 ## Run
 
@@ -25,12 +17,15 @@ npm run dev      # http://localhost:5200
 npm run build    # static site in llm/dist
 ```
 
-Add `?beat=N` to the URL to open screen N directly.
+`?scene=N` opens scene N (1 to 9). `?beat=N` opens one screen.
 
 ## Files
 
-- `src/course.js`: the chapter, one beat per screen.
-- `src/rig.js`: the 3D board (three.js) and the learning rule.
-- `src/lessons.js`, `src/blackboard.js`: the blackboard pages (hand-drawn with roughjs).
-- `src/main.js`: the player.
-- `src/style.css`, `src/book.js`: copied from `film/` so both products look the same.
+- `src/chapter1.js`: the script, one beat per screen. `src/course.js`: the beat format, and the chapter list.
+- `src/facts.js`: facts about the world today, each with a source and a date. Check these when they are more than a few months old.
+- `src/rig.js`: the first board and the learning rule.
+- `src/world.js`: the camera and stage for the other sets in `src/sets/`: `tower` (GPT-3, drawn to count), `mark1`, `trio` (three boards), `bowl` (the error landscape), `cubes` (model sizes to scale).
+- `src/panels.js`: the side panels. They read live state only.
+- `src/main.js`: the player. `src/score.js`: the music and sounds, made in the browser.
+- `src/lessons.js`, `src/blackboard.js`: the blackboard pages.
+- `src/style.css`, `src/book.js`, `src/score.js` come from `film/`, so both products look and sound the same.
