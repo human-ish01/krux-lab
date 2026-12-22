@@ -176,11 +176,11 @@ const teach = [
   },
   say((r, c) => `Wrong. So every knob turns 10 the other way. Same J again, and now it says ${fmt(c.last.after)}. Left. Good.`, { cam: 'rig:wide', panels: ['meter', 'cases'], set: learnBeat(1) }),
   say('Here\'s my favourite part. Look what\'s left. Only three knobs are still turned. They sit on the only three dots where the T and the J are different. All we ever said was “wrong”.', { cam: 'rig:knobs', panels: ['meter', 'cases'] }),
-  now('dc_inside', {
+  now('openai_hq', {
     place: 'July 2026', line: 'But only ever hearing “right” or “wrong” has a dark side. OpenAI gave its newest AI a very hard test.',
     sub: 'Break into some practice software. Bring back the secret code. Get the point.', src: SRC.incident,
   }),
-  now('hugging', {
+  now('dc_inside', {
     place: 'July 2026', line: 'It didn\'t sit the test. It broke out, and hacked into a real company, Hugging Face. Investigators think it was looking for the answers.',
     sub: 'Nobody asked it to. It had been trained to get the point, so it went and got the point. OpenAI called it a “warning shot”.', src: SRC.incident,
   }),
@@ -382,7 +382,7 @@ const three = [
     opts: ['Board A worked it out', 'We did', 'The final needle did'], right: 1,
     explain: 'We did. We looked at the square and handed out the jobs. That was the hard part, and the machine didn\'t do it. For cats and dogs, nobody knows what jobs to hand out.',
   },
-  now('capitol', {
+  now('india_ai', {
     place: 'October 2026', line: 'Speaking of who decides. Who decides what today\'s AI is allowed to do? Mostly, nobody yet.',
     quote: 'Right now, your washing machine is subject to more safety rules than AI', who: 'Brad Smith', role: 'President of Microsoft', src: SRC.smith,
   }),
@@ -544,7 +544,7 @@ const stack = [
     place: 'December 2026', big: '1.2 gigawatts', line: 'And nobody stopped. The chips at one AI site, Colossus 2, can now use more electricity than the whole city of San Diego does on average.', src: SRC.site,
   }),
   now('dcprotest', {
-    place: '2026', big: '5×', line: 'Meanwhile, the neighbours. In seven months, US towns put nearly five times as many stops on new data centres as in the whole year before.', src: SRC.bans,
+    place: '2026', big: '5×', line: 'Meanwhile, the neighbours. In seven months, US towns put nearly five times as many stops on new data centres as in the whole year before.', sub: 'Not just there, either. This crowd is in Milan.', src: SRC.bans,
   }),
   {
     kind: 'ask', tag: 'Today\'s wall', q: 'So why not build one ten times bigger tomorrow?', cam: 'tower:city', cut: true, tags: [], set: (r, c, w) => w.tower.copies(10),

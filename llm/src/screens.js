@@ -28,19 +28,21 @@ export function makeScreens({ sfx, onSend }) {
     setTimeout(() => old.forEach((el) => el.remove()), 1100);
     const els = list.map((p) => {
       const el = document.createElement('div');
-      el.className = `shot${p.tall ? ' tall' : ''} m${moves++ % 4}`;
-      el.innerHTML = p.tall ? `<img class="blur" src="${p.src}" alt=""><img class="pic" src="${p.src}" alt="">` : `<img class="pic" src="${p.src}" alt="">`;
+      el.className = `shot${p.side ? ' side' : ''} m${moves++ % 4}`;
+      el.style.cssText = `--at:${p.at};--side:${p.side}%`;
+      el.innerHTML = p.side ? `<img class="blur" src="${p.src}" alt=""><div class="half"><img class="pic" src="${p.src}" alt=""></div>` : `<img class="pic" src="${p.src}" alt="">`;
       el.querySelector('.pic').alt = p.what || '';
       shots.appendChild(el);
       return el;
     });
     ph.classList.toggle('bare', !els.length);
-    ph.classList.toggle('tall', !!list[0]?.tall);
+    if (!els.length) ph.classList.remove('side', 'low');
     if (!els.length) return list;
     let k = 0;
     const cut = () => {
       els.forEach((el, j) => el.classList.toggle('on', j === k));
-      ph.classList.toggle('tall', list[k].tall);
+      ph.classList.toggle('side', !!list[k].side);
+      ph.classList.toggle('low', list[k].low);
     };
     void els[0].offsetWidth;
     cut();
@@ -111,7 +113,7 @@ export function makeScreens({ sfx, onSend }) {
     key = k;
     paint(o, fwd);
     if (fwd && o.big) sfx('impact', 0.5);
-    src.innerHTML = [o.src, ...new Set(list.map((p) => p.credit))].filter(Boolean).join(' · ');
+    src.innerHTML = [o.src, ...list.map((p) => (p.cap ? `In the photo: ${p.cap}` : '') + ` (${p.credit})`)].filter(Boolean).join(' · ');
   }
 
   // ------------------------------------------------------------ ChatGPT's screen

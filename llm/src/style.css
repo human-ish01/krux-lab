@@ -508,7 +508,7 @@ svg.plane { width: 100%; aspect-ratio: 1; display: block; margin-top: 6px; borde
 .ph-shots, .ph-shots .shot, .ph-shade { position: absolute; inset: 0; }
 .ph-shots .shot { opacity: 0; transition: opacity 1s ease; overflow: hidden; }
 .ph-shots .shot.on { opacity: 1; }
-.ph-shots img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%; }
+.ph-shots img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--at, 50% 40%); }
 #photo.then .ph-shots img { filter: grayscale(1) contrast(1.06) brightness(0.94); }
 /* a slow camera: in, out, left, right */
 .shot.on .pic { animation: 16s ease-out forwards cam-in; }
@@ -519,16 +519,22 @@ svg.plane { width: 100%; aspect-ratio: 1; display: block; margin-top: 6px; borde
 @keyframes cam-out { from { transform: scale(1.15); } to { transform: scale(1.03); } }
 @keyframes cam-left { from { transform: scale(1.1) translateX(2%); } to { transform: scale(1.1) translateX(-2%); } }
 @keyframes cam-right { from { transform: scale(1.1) translateX(-2%); } to { transform: scale(1.1) translateX(2%); } }
-/* a tall picture (a portrait) keeps its face: it stands on the right, over a blurred copy of itself */
-.shot.tall .blur { filter: blur(38px) brightness(0.42) saturate(0.8); transform: scale(1.2); }
-#photo.then .shot.tall .blur { filter: grayscale(1) blur(38px) brightness(0.42); }
-.shot.tall .pic { left: auto; right: 0; width: min(48%, 88vh); -webkit-mask-image: linear-gradient(90deg, transparent, #000 26%); mask-image: linear-gradient(90deg, transparent, #000 26%); }
+/* a face stands on the right, over a blurred copy of the same picture */
+.shot.side .blur { filter: blur(38px) brightness(0.4) saturate(0.8); transform: scale(1.2); }
+#photo.then .shot.side .blur { filter: grayscale(1) blur(38px) brightness(0.4); }
+.shot .half { position: absolute; top: 0; bottom: 0; right: 0; width: var(--side, 50%); overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 34%); mask-image: linear-gradient(90deg, transparent, #000 34%); }
 .ph-shade { background: linear-gradient(180deg, rgba(11, 11, 13, 0.55) 0%, rgba(11, 11, 13, 0) 24%, rgba(11, 11, 13, 0.1) 40%, rgba(11, 11, 13, 0.9) 100%), linear-gradient(90deg, rgba(11, 11, 13, 0.55), rgba(11, 11, 13, 0) 62%); }
+#photo.side .ph-shade { background: linear-gradient(180deg, rgba(11, 11, 13, 0.5) 0%, rgba(11, 11, 13, 0) 22%, rgba(11, 11, 13, 0) 55%, rgba(11, 11, 13, 0.72) 100%), linear-gradient(90deg, rgba(11, 11, 13, 0.6), rgba(11, 11, 13, 0) 66%); }
+/* the subject is at the bottom, so the words go to the top */
+#photo.low .ph-shade { background: linear-gradient(180deg, rgba(11, 11, 13, 0.92) 0%, rgba(11, 11, 13, 0.76) 42%, rgba(11, 11, 13, 0.04) 76%, rgba(11, 11, 13, 0.7) 100%); }
+#photo.low .ph-text { bottom: auto; top: 86px; }
 #photo .ph-big.long { font-size: clamp(44px, 9.2vw, 128px); }
+#photo.side .ph-big { font-size: clamp(56px, 7.6vw, 112px); white-space: nowrap; }
+#photo.side .ph-big.long { font-size: clamp(44px, 6vw, 88px); }
 #photo.bare .ph-shade { background: radial-gradient(ellipse at 30% 40%, #232327, #0b0b0d 70%); }
 
 .ph-text { position: absolute; left: clamp(20px, 6vw, 96px); right: clamp(20px, 6vw, 96px); bottom: 118px; max-width: 900px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
-#photo.tall .ph-text { max-width: min(900px, 54vw); }
+#photo.side .ph-text { max-width: min(860px, 56vw); }
 .ph-chip { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 11.5px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; }
 .ph-chip i { width: 8px; height: 8px; border-radius: 50%; background: #2dd4bf; animation: blink 1.6s infinite; }
 .ph-chip.then i { background: none; border: 1.5px solid #d4d4d8; animation: none; }
@@ -655,15 +661,20 @@ body.nav-photo #dialogue .d-hint { color: rgba(255, 255, 255, 0.6); }
   #pic { width: 128px; padding: 5px 5px 6px; }
   #pic figcaption { font-size: 10.5px; padding-top: 4px; }
   #pic figcaption small { display: none; }
-  .shot.tall .pic { width: 100%; height: 62%; bottom: auto; -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent); }
-  #photo.tall .ph-text { max-width: none; }
+  .shot .half { width: 100%; bottom: 38%; -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent); mask-image: linear-gradient(180deg, #000 62%, transparent); }
+  #photo.side .ph-text { max-width: none; }
+  #photo.side .ph-shade { background: linear-gradient(180deg, rgba(11, 11, 13, 0.5) 0%, rgba(11, 11, 13, 0) 20%, rgba(11, 11, 13, 0.1) 36%, rgba(11, 11, 13, 0.92) 78%); }
+  #photo.low .ph-text { top: 74px; }
   .ph-text { bottom: 154px; gap: 11px; }
   .ph-src { bottom: 88px; font-size: 10px; }
   .posts { grid-template-columns: 1fr; gap: 8px; }
   .post { padding: 10px 13px; gap: 6px; }
   .post p { font-size: 15px; }
-  #reel { top: 62px; }
-  #reel button { font-size: 15px; padding: 1px 0; }
+  #reel { top: 60px; right: 20px; }
+  #reel .r-title { margin-bottom: 4px; }
+  #reel ol { display: flex; flex-wrap: wrap; gap: 0 14px; }
+  #reel button { font-size: 14px; padding: 1px 0; gap: 3px; }
+  #reel i { width: auto; }
   body.on-photo:not(.nav-photo) .ph-text { bottom: 330px; }
   body.on-photo:not(.nav-photo) .ph-src { left: 20px; }
 }
@@ -672,3 +683,4 @@ body.nav-photo #dialogue .d-hint { color: rgba(255, 255, 255, 0.6); }
   #chatgpt { transition: opacity 0.3s; }
 }
 #choices .q small { display: block; font-size: 14px; font-weight: 400; color: var(--accent-ink); letter-spacing: 0; margin-top: 6px; }
+#photo:has(+ #reel:not(.hidden)) .ph-shade { background: linear-gradient(180deg, rgba(11, 11, 13, 0.5) 0%, rgba(11, 11, 13, 0.1) 40%, rgba(11, 11, 13, 0.88) 100%), linear-gradient(90deg, rgba(11, 11, 13, 0.82), rgba(11, 11, 13, 0) 48%); }
