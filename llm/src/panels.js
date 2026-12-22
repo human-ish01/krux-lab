@@ -6,6 +6,7 @@ import { fmt } from './rig.js';
 import { BOOK, CORNERS } from './course-kit.js';
 import { JOBS } from './sets/trio.js';
 import { GPT3 } from './sets/tower.js';
+import { ADD_BITS } from './practice.js';
 
 const MONO = 'Geist Mono, monospace';
 const num = (n) => Math.round(n).toLocaleString('en-US');
@@ -54,7 +55,7 @@ const square = (areas, targets, got, now) => {
 // How sharp the switch is: slider position 0 is a snap, 1 is a soft dimmer.
 const softOf = (t) => (t < 0.02 ? Infinity : Math.pow(20, 1 - t));
 
-export function makePanels({ rig, world, ctx, sfx }) {
+export function makePanels({ rig, world, ctx, sfx, coder }) {
   const bowl = () => world.bowl;
   const range = (label, min, max, step, value) =>
     `<div class="ctl"><div class="row"><span>${label}</span><span class="v"></span></div><input type="range" min="${min}" max="${max}" step="${step}" value="${value}" aria-label="${label}"></div>`;
@@ -207,6 +208,43 @@ export function makePanels({ rig, world, ctx, sfx }) {
         el.querySelector('.ctl .v').textContent = s === Infinity ? 'snaps' : s > 5 ? 'sharp' : s > 1.6 ? 'softer' : 'glides';
         const [p, q] = bowl().slope(), z = Math.hypot(p, q);
         el.querySelector('.readout').innerHTML = row('slope under the ball', z < 1e-6 ? '0.00' : z < 0.005 ? 'almost 0' : f2(z), z < 0.005 ? 'bad' : 'good');
+      },
+    },
+
+    // ---------- the practice ----------
+    code: coder,
+    // The sixteen switches of “add”, and which ones are right so far.
+    target: {
+      paint(el) {
+        const x = rig.state().x, left = ADD_BITS.filter((b, k) => b !== x[k]).length;
+        el.innerHTML = `<h3>The word “add”</h3>
+          <div class="target">${ADD_BITS.map((b, k) => `<span class="${b > 0 ? 'up' : ''} ${b === x[k] ? 'ok' : ''}">${b > 0 ? 1 : 0}</span>`).join('')}</div>
+          <p class="desc" style="margin-bottom:0">${left ? '1 is up, 0 is down.' : 'That\'s it.'}</p>`;
+      },
+    },
+    slide: {
+      make(el) {
+        el.innerHTML = `<h3>The needle</h3>${range('slide me', -100, 100, 1, world.chip.value)}`;
+        el.querySelector('input').oninput = (e) => world.chip.put(+e.target.value);
+      },
+      paint(el) {
+        el.querySelector('.ctl .v').textContent = fmt(world.chip.value) || '0';
+        el.querySelector('input').value = world.chip.value;
+      },
+    },
+    // 1 + 1 with switches. The last digit is board C; the carry is board B going dark.
+    adder: {
+      paint(el) {
+        const t = world.trio, s = t.state(), bit = (v) => (v > 0 ? 1 : 0);
+        el.innerHTML = `<h3>Adding with switches</h3><table class="sums">${[[-1, -1], [-1, 1], [1, -1], [1, 1]]
+          .map((x) => `<tr class="${x[0] === s.x[0] && x[1] === s.x[1] ? 'now' : ''}"><td>${bit(x[0])} + ${bit(x[1])}</td><td>=</td><td><span>${bit(-t.out('B', x))}</span><b>${bit(t.out('C', x))}</b></td></tr>`)
+          .join('')}</table>`;
+      },
+    },
+    race: {
+      paint(el) {
+        const r = ctx().race;
+        el.innerHTML = `<h3>Letters learned from</h3><div class="big-read">${num(r?.n || 0)}</div><p class="desc" style="margin-bottom:0">${!r ? 'Ready.' : r.failed ? 'Python couldn\'t start here.' : r.done ? 'in one second, on this device' : 'Go, go, go.'}</p>`;
       },
     },
 

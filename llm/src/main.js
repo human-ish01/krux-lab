@@ -13,6 +13,9 @@ import { trainGateLive } from './course-kit.js';
 import { makePanels } from './panels.js';
 import { makeScreens } from './screens.js';
 import { photo, photoCredits } from './photos.js';
+import { makeCoder } from './coder.js';
+import { race } from './python/index.js';
+import { RACE } from './practice.js';
 
 const $ = (s) => document.querySelector(s);
 // Storage can be missing or refused (private windows, sandboxed frames): the course still runs.
@@ -77,7 +80,14 @@ function changed() {
 }
 const rig = createRig($('#stage-rig'), { onChange: changed });
 const world = createWorld($('#stage-world'), { onChange: changed });
-const PANELS = makePanels({ rig, world, ctx: () => ctx, sfx });
+const coder = makeCoder({
+  rig, ctx: () => ctx, sfx, rich,
+  onSolved() {
+    ctx.solved = i;
+    checkTask();
+  },
+});
+const PANELS = makePanels({ rig, world, ctx: () => ctx, sfx, coder: { make: (el) => coder.make(el, beats[i]), paint: () => coder.paint() } });
 const screens = makeScreens({
   sfx,
   // The reader pressed send on the ChatGPT screen. `gone` is true once the message has left.
@@ -169,6 +179,7 @@ function setPanels(list = []) {
     }
     shownPanels = key;
     document.body.classList.toggle('has-panels', list.length > 0);
+    document.body.classList.toggle('has-code', list.includes('code'));
   }
   paintPanels();
 }
@@ -212,6 +223,7 @@ function hideAll() {
 }
 function clearStage() {
   ctx = {};
+  rig.hold(null);
   rig.setMode('small');
   rig.zero();
   rig.allDown();
@@ -257,9 +269,10 @@ function go(k, fwd = false) {
 
 function show(b, fwd) {
   hideAll();
+  coder.leave();
   task = null;
   const d = $('#dialogue'), sc = sceneOf(i);
-  $('#act-label').textContent = `Scene ${b.sc + 1}/${scenes.length} · ${sc.title}`;
+  $('#act-label').textContent = `${sc.part === 'practice' ? 'Practice' : 'Scene'} ${sc.no}/${sc.of} · ${sc.title}`;
   $('#prev-chapter').disabled = i === 0;
   $('#next-chapter').disabled = b.sc >= scenes.length - 1;
   document.querySelectorAll('#strip i').forEach((el, k) => {
@@ -304,10 +317,12 @@ function show(b, fwd) {
   } else if (b.kind === 'say') {
     nav(false);
     d.querySelector('.line').innerHTML = rich(typeof b.text === 'function' ? b.text(rig, ctx, world) : b.text);
-    setPanels(b.panels);
+    setPanels(b.code ? ['code'] : b.panels);
     if (b.buttons) buttons(b);
-    if (b.task) {
-      task = { beat: b, snap: b.task.init?.(rig, ctx, world), done: false };
+    // A coding step is done when Python ran it and it came out right.
+    const job = b.task || (b.code && !b.code.free ? { hint: 'Fill the gap and run it', done: () => ctx.solved === i } : null);
+    if (job) {
+      task = { beat: { ...b, task: job }, snap: job.init?.(rig, ctx, world), done: false };
       checkTask();
     }
   } else {
@@ -358,6 +373,16 @@ const ACTS = {
       if (k % 3 === 0) sfx('step', 0.5);
       if (!(await wait(110))) return;
     }
+  },
+  // How many letters can the reader's own code learn from in one second, here?
+  async race(wait) {
+    const show = (n) => ((ctx.race = { n }), paintPanels());
+    show(0);
+    const r = await race(RACE, 1000, show);
+    ctx.race = { n: r.times, done: true, failed: !r.times };
+    sfx('impact', 0.5);
+    changed();
+    await wait(200);
   },
   async grow() {
     const n = world.tower.count;
@@ -491,21 +516,25 @@ function back() {
 // ---------- menu ----------
 function openMenu() {
   const el = $('#menu'), finished = i >= beats.length - 1;
+  const list = (part) =>
+    scenes
+      .map((s, k) => (s.part !== part ? '' : `<button data-scene="${k}" class="${i >= 0 && beats[i].sc === k ? 'current' : ''}"><span class="n">${s.no}</span><span class="t">${s.title}<small>${s.line}</small></span><span class="st">${doneScenes.has(s.id) ? '✓' : ''}</span></button>`))
+      .join('');
   el.innerHTML = `<div class="box">
     <div class="modal-head">
       <div><div class="eyebrow">Chapter 1 · The Perceptron · about ${chapter.minutes} min</div><h2>${finished ? 'That was chapter 1' : 'Nine scenes'}</h2>
 </div>
       <button class="btn-icon" data-close title="Close (Esc)">✕</button>
     </div>
-    <div class="scene-list">${scenes
-      .map((s, k) => `<button data-scene="${k}" class="${i >= 0 && beats[i].sc === k ? 'current' : ''}"><span class="n">${k + 1}</span><span class="t">${s.title}<small>${s.line}</small></span><span class="st">${doneScenes.has(s.id) ? '✓' : ''}</span></button>`)
-      .join('')}</div>
+    <div class="scene-list">${list('scene')}</div>
+    <div class="eyebrow section-title">Practice · build it in Python · about ${chapter.practice} min</div>
+    <div class="scene-list">${list('practice')}</div>
     <div class="eyebrow section-title">Blackboard pages · ${[...seen].filter((s) => LESSONS[s]).length} of ${Object.keys(LESSONS).length} opened</div>
     <div class="glossary">${Object.entries(LESSONS)
       .map(([id, L]) => `<button data-lesson="${id}">${L.title}<small>${seen.has(id) ? 'read' : ''}</small></button>`)
       .join('')}</div>
     <details class="credits"><summary>Credits</summary>
-      <p>The lesson follows <i>The Welch Labs Illustrated Guide to AI</i>, in our own words and drawings. The posts are real, copied from X on 23 December 2026. ChatGPT and its logo belong to OpenAI. Written with Claude, which Anthropic makes.</p>
+      <p>The lesson follows <i>The Welch Labs Illustrated Guide to AI</i>, in our own words and drawings. The posts are real, copied from X on 23 December 2026. ChatGPT and its logo belong to OpenAI. Python in the practice is MicroPython (MIT licence). Written with Claude, which Anthropic makes.</p>
       <p>Photographs from Wikimedia Commons, cropped: ${photoCredits().map((p) => `${esc(p.what)} (${esc(p.author)}, ${esc(p.licence)})`).join('; ')}.</p>
     </details>
   </div>`;
@@ -545,16 +574,18 @@ function boot() {
   const measure = () => document.body.style.setProperty('--card-h', Math.max(...cards.map((c) => c.offsetHeight)) + 'px');
   cards.forEach((c) => new ResizeObserver(measure).observe(c));
   $('#hero-book').appendChild(bookCover({ title: 'LLM from scratch', tag: 'Krux', color: '#334155', num: '01', large: true }));
-  $('#home-meta').textContent = `Chapter 1 · ${scenes.length} scenes · about ${chapter.minutes} min · sound on is better`;
-  $('#strip').innerHTML = scenes.map((s) => `<i title="${s.title}"></i>`).join('');
+  $('#home-meta').textContent = `Chapter 1 · ${scenes[0].of} scenes · about ${chapter.minutes} min · then you build it in Python`;
+  $('#strip').innerHTML = scenes.map((s) => `<i class="${s.part}" title="${s.title}"></i>`).join('');
   const saved = store.get(POS), at = Number.isInteger(saved) && saved > 0 && saved < beats.length ? saved : 0;
   $('.pc-bar > div').style.width = `${Math.round((at / beats.length) * 100)}%`;
   if (at) {
-    $('#pc-eyebrow').textContent = `Your place · scene ${beats[at].sc + 1} of ${scenes.length}`;
+    const s = sceneOf(at);
+    $('#pc-eyebrow').textContent = `Your place · ${s.part} ${s.no} of ${s.of}`;
     $('#pc-title').textContent = sceneOf(at).title;
     $('#start-btn').innerHTML = 'Continue <span class="arrow">→</span>';
   }
   $('#start-btn').onclick = () => begin(at);
+  $('#practice-btn').onclick = () => begin(scenes.find((s) => s.part === 'practice').at);
 
   $('#menu-btn').onclick = openMenu;
   $('#prev-chapter').onclick = () => {

@@ -372,5 +372,38 @@
     "what": "Empty wooden desks and a stove inside the Nassakeag Schoolhouse, built in 1877, now at the Long Island Museum.",
     "w": 1600,
     "h": 1200
+  },
+  "altair": {
+    "title": "File:Living Computers - Altair 8800 (39802981903).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Living_Computers_-_Altair_8800_(39802981903).jpg",
+    "author": "Michael Dunn",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "date": "2018-10-24",
+    "what": "The front panel of a MITS Altair 8800 home computer, straight on: a row of metal toggle switches with rows of small red lights above them, many of them lit (photographed at the Living Computers museum).",
+    "w": 1600,
+    "h": 676
+  },
+  "eniac": {
+    "title": "File:Two women operating ENIAC (full resolution).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Two_women_operating_ENIAC_(full_resolution).jpg",
+    "author": "Unidentified U.S. Army photographer",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "date": "1946",
+    "what": "Betty Jennings (left) and Frances Bilas (right), two of the ENIAC programmers, setting the machine up by hand at panels full of switches and cables, February 1946 (U.S. Army photo).",
+    "w": 1600,
+    "h": 1098
+  },
+  "die": {
+    "title": "File:Nvidia@16nm@Pascal@GP100@Tesla P100@T Taiwan 1912A1 PN9G70.S6W GP100-897-A1 DSC07625-DSC07706.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Nvidia@16nm@Pascal@GP100@Tesla_P100@T_Taiwan_1912A1_PN9G70.S6W_GP100-897-A1_DSC07625-DSC07706.jpg",
+    "author": "FritzchensFritz",
+    "licence": "CC0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "date": "2024-01-13",
+    "what": "The bare silicon of an Nvidia GP100, the graphics chip inside the Tesla P100 data-centre card, glowing orange, yellow, green and blue under the light.",
+    "w": 1600,
+    "h": 1067
   }
 }

@@ -1,6 +1,7 @@
 // Real-world facts, quotes and news shown in the film, and where each one comes from.
 // Checked 2026-12-22 and 2026-12-23. The film itself shows no links, so this file is
-// the place to check a fact. When one goes stale, update it here and in chapter1.js.
+// the place to check a fact. When one goes stale, update it here and in chapter1.js
+// or practice.js.
 // Quotes are word for word, and short.
 //
 // Scene 1  "We don't know how they work, right?"
@@ -28,6 +29,16 @@
 //          The five teams: https://fortune.com/2026/12/16/openai-struggles-to-close-funding-round-investors-anthropic-ipo/
 //            https://techcrunch.com/2026/07/27/ilya-sutskevers-safe-superintelligence-partners-with-nvidia-to-scale-its-ai-research/
 //            https://bfl.ai/blog/our-300m-series-b
+// Practice 1  5,500 years: GPT-3's 175 billion weights at one a second is 5,545 years. Worked out in practice.js
+//          The Altair 8800, 1975, and its sixteen switches: count them in the photo, A15 to A0. How they were used:
+//            https://twobithistory.org/2018/07/22/dawn-of-the-microcomputer.html
+//          15 billion switches: the chip in the photo is Nvidia's GP100, 15.3 billion transistors,
+//            https://developer.nvidia.com/blog/parallelforall/inside-pascal/
+// Practice 2  "add ecx, edx" is 01 D1: gcc -O1 on this very loop, written in C, for an ordinary PC chip (x86). Run here.
+//          Python itself is a program that runs orders like this one. The blackboard page says so
+//          ENIAC, 1946: the US Army's own photo, see photos.json
+// Practice 4  Last digit = exactly one is up, carry = both are up: this is the half adder in any book on chips.
+//          Real chips build it from other small gates too, and chain many of them for bigger numbers
 //
 // This film was written with Claude, which Anthropic makes. Say so wherever Anthropic is shown (the credits do).
 

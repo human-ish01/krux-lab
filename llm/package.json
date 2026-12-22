@@ -10,6 +10,7 @@
   "type": "module",
   "private": "true",
   "dependencies": {
+    "@micropython/micropython-webassembly-pyscript": "1.29.0-6",
     "roughjs": "^4.6.6",
     "three": "^0.187.0"
   },

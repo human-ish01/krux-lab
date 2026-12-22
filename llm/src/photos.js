@@ -44,6 +44,9 @@ const LOOK = {
   sky: { at: '50% 40%', dim: 0.78, cap: 'the sky, being blue' },
   hangzhou: { at: '40% 40%', dim: 0.8, cap: 'Hangzhou in China, DeepSeek\'s home city' },
   neurons: { side: 56, at: '50% 60%', dim: 0.85, cap: 'real brain cells, four weeks old, under a microscope' },
+  altair: { at: '50% 40%', cap: 'the front of an Altair 8800' },
+  eniac: { at: '50% 35%', cap: 'Betty Jennings and Frances Bilas setting up ENIAC, 1946' },
+  die: { at: '40% 50%', cap: 'an Nvidia GP100 chip with its lid off' },
   flux: { at: '6% 40%', cap: 'nobody. This man doesn\'t exist. FLUX drew him' },
 };
 

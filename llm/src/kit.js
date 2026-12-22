@@ -76,3 +76,10 @@ export function wire(parent, a, b, color, lift = 5, r = 0.2) {
 
 export const ease = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
 export const lerp = (a, b, k) => a + (b - a) * k;
+
+// Where to put a label so it isn't cut by the edge of the picture. If the thing itself
+// is out of the picture, its label stays out too.
+export function inside(x, w, el) {
+  const half = el.textContent.length * 3.35 + 14;
+  return x < 0 || x > w ? x : Math.max(half, Math.min(w - half, x));
+}

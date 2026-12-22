@@ -111,6 +111,33 @@ proper name last. The banned words in [`film/STORY.md`](../film/STORY.md) apply.
 | 8 The brick wall | The ground is flat. Down is nowhere | Swaps a snap switch for a dimmer and watches cliffs melt | Hinton: 27 years for one small change |
 | 9 Stack it | Two layers learn. Why stop? | Stacks 96 layers and arrives back at the ChatGPT screen | What "please" costs. A city's worth of power. A builder quits. Five bets |
 
+## The practice after a chapter
+
+Chapter 1 has one. The reader builds the machine of the chapter in Python. They know a
+variable, an `if` and a `for`, and nothing more.
+
+- **It is still the film.** Same voice, same limits on words, same board. The camera
+  goes back and forth between the code and the switches: write a line, watch the board
+  do it, then go down and see where that line went.
+- **One gap at a time.** The program is already on the screen with a hole in it. The
+  first one is a single number. Typing works, and so does tapping the pieces under it.
+- **Wrong code runs too.** The board acts out what the reader really wrote, and one
+  sentence says what happened ("20? You added up the knobs. The switches never got a
+  say."). Every likely mistake has its own sentence.
+- **Help comes in three steps:** Look (where to look), Try (what to do), Show me (the
+  answer). Skip is always there.
+- **Real Python only.** Nothing pretends to run. Numbers in the messages come from the
+  reader's own run.
+- **Dots join at the bottom.** The last part must land on something the reader already
+  built with their hands.
+
+| Part | What the reader finds out | What they write |
+|---|---|---|
+| 1 What's a computer? | It only knows up and down. Eight switches make a number | Nothing yet. They set a 5 by hand |
+| 2 Write the machine | A variable is a row of switches with a name. A plus becomes sixteen ups and downs, and they set those by hand on their own board. An `if` looks at one switch | One switch, switch × knob, a T as a list, the loop, the answer |
+| 3 Make it learn | Their code learns from tens of thousands of letters in a second, and still can't do XOR | The nudge, which way, when to nudge, how many rounds |
+| 4 All the way down | 1 + 1 = 10. The last digit is XOR, so every plus they wrote was done by three boards | Anything. The whole program is theirs |
+
 ## The rest of the film (planned, not made)
 
 Each chapter gets its own close reading of the book and its own fact check when it

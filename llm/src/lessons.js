@@ -410,4 +410,92 @@ export const LESSONS = {
     notes: ['The 1986 paper used a close cousin that glides from 0 to 1, called the sigmoid. Today\'s language models mostly use other smooth or bent curves.'],
     seeAlso: ['blame', 'slope'],
   },
+
+  // ---------- the practice ----------
+  bits: {
+    title: 'Bits',
+    eyebrow: 'Blackboard',
+    big: 'A bit is one switch: up is 1, down is 0. Put eight in a row and you can write any number from 0 to 255.',
+    diagram(d) {
+      [128, 64, 32, 16, 8, 4, 2, 1].forEach((v, k) => {
+        const x = 95 + k * 64, on = v === 4 || v === 1;
+        d.circle(x, 110, 20, on ? { fill: d.TEAL, fillStyle: 'solid' } : {});
+        d.text(x, 62, on ? '1' : '0', { size: 24, color: on ? d.TEAL : d.SOFT });
+        d.text(x, 165, String(v), { size: 17, color: on ? d.TEAL : d.SOFT });
+      });
+      d.text(320, 220, '4 + 1 = 5', { size: 24 });
+    },
+    body: [
+      'You already know this trick. In 352, the 3 is worth 3 hundreds and the 5 is worth 5 tens. Each place is worth ten times the one on its right. With switches, each place is worth two times the one on its right.',
+      'To read the number, add up the places whose switch is up. For numbers below zero, the first switch is worth −128. If it is up, the number is a minus.',
+      'The real switches are called transistors. They have no lever and they are far too small to see. A small voltage pushes them on or off, and that voltage comes from other switches.',
+    ],
+    example: '<p>00000101 = 4 + 1 = <b>5</b>. 00000110 = 4 + 2 = <b>6</b>. 11111111 = <b>255</b>.</p>',
+    seeAlso: ['machine-code', 'adder', 'python'],
+  },
+
+  python: {
+    title: 'The Python you need',
+    eyebrow: 'Blackboard',
+    big: 'Five little things. That is all the Python in this practice.',
+    body: [
+      '<b>A name.</b> <code>knob = 20</code> puts 20 in a row of switches and calls it knob. Say <code>knob</code> later and you get 20 back.',
+      '<b>A list.</b> <code>knobs = [10, -10, 5]</code> keeps many numbers under one name. <code>knobs[0]</code> is the first one, <code>knobs[1]</code> the second. Python starts counting at 0.',
+      '<b>Again and again.</b> <code>for i in range(16):</code> runs the lines below it sixteen times. The first time <code>i</code> is 0, the last time it is 15.',
+      '<b>Only if.</b> <code>if needle > 0:</code> runs the lines below it when that is true. <code>else:</code> is for when it isn\'t.',
+      '<b>Spaces matter.</b> Lines that belong to a <code>for</code> or an <code>if</code> start four spaces further in. That is how Python knows where they end.',
+    ],
+    example: '<p><code>=</code> puts a number in a name. <code>==</code> asks if two things are the same. <code>!=</code> asks if they are different.</p>',
+    seeAlso: ['bits', 'machine-code'],
+  },
+
+  'machine-code': {
+    title: 'Machine code',
+    eyebrow: 'Blackboard',
+    big: 'A chip only knows tiny orders: add these, copy that, jump there. Each order is a pattern of ups and downs.',
+    diagram(d) {
+      ['your Python', 'small steps', 'the chip\'s orders', 'ups and downs'].forEach((t, k) => {
+        d.text(320, 40 + k * 62, t, { size: 21, color: k === 3 ? d.TEAL : d.INK });
+        if (k < 3) d.arrow(320, 52 + k * 62, 320, 80 + k * 62);
+      });
+    },
+    h: 260,
+    body: [
+      'Python is a program itself. It reads your line, breaks it into small steps, and for each step it runs orders the chip knows. Other languages, like C, are translated all the way down before they run.',
+      'The pattern on your board is a real one. We gave this same loop to a C compiler for a PC, and <code>add ecx, edx</code> came out as 00000001 11010001. The first half says “add”. The second half says which two numbers.',
+      'A phone has a different kind of chip, so it spells “add” with a different pattern. The idea is the same.',
+    ],
+    notes: ['The short words, like <code>add</code>, are called assembly language. They are the same orders, spelled so people can read them.'],
+    seeAlso: ['bits', 'adder', 'python'],
+  },
+
+  adder: {
+    title: 'How switches add',
+    eyebrow: 'Blackboard',
+    big: 'To add two switches you need two answers. The last digit: is exactly one of them up? The carry: are both up?',
+    diagram(d) {
+      d.text(90, 90, 'switch 1', { size: 18 });
+      d.text(90, 180, 'switch 2', { size: 18 });
+      for (const [y, t] of [[85, 'A'], [185, 'B']]) {
+        d.arrow(140, 90, 235, y);
+        d.arrow(140, 180, 235, y);
+        d.circle(265, y, 26);
+        d.text(265, y + 7, t, { size: 22 });
+        d.arrow(293, y, 385, 135);
+      }
+      d.circle(415, 135, 26);
+      d.text(415, 142, 'C', { size: 22 });
+      d.arrow(443, 135, 500, 135, { color: d.TEAL });
+      d.text(555, 141, 'last digit', { size: 18, color: d.TEAL });
+      d.text(385, 222, 'B says no: carry the 1', { size: 17, color: d.SOFT });
+    },
+    body: [
+      '“Exactly one is up” is the puzzle that broke the perceptron. Board A says yes unless both are down. Board B says yes unless both are up. Board C says yes when A and B both do. That is the last digit.',
+      'The carry comes free. When both switches are up, board B goes dark. That is the signal to put a 1 in the next place.',
+      'Put 32 of these side by side, each passing its carry to the next, and you can add numbers in the billions.',
+    ],
+    example: '<p>0 + 0 = <b>00</b>. 0 + 1 = <b>01</b>. 1 + 0 = <b>01</b>. 1 + 1 = <b>10</b>.</p>',
+    notes: ['A chip doesn\'t build these from boards with knobs. It wires a handful of transistors for each yes or no. The logic is the same: “at least one”, “not both”, and then “both of those”.', 'The circuit for one digit is called a half adder. With room for a carry coming in, it is a full adder.'],
+    seeAlso: ['xor', 'bits', 'machine-code'],
+  },
 };

@@ -11,6 +11,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { inside } from './kit.js';
 
 const TEAL = 0x0d9488;
 const CHARCOAL = 0x3f3f46;
@@ -525,20 +526,21 @@ export function createRig(host, { onChange = () => {} } = {}) {
   let shotT = null;
   const SHOTS = {
     wide: { t: V(0, 0, 8), dir: V(0, 105, 92) },
+    code: { t: V(0, 0, 9), dir: V(0, 120, 74), fit: 64 }, // beside the coding card: closer, and from higher up
     switches: { t: V(-36, 0, 6), dir: V(0, 80, 60), dist: 85 },
     knobs: { t: V(10, 0, 2), dir: V(0, 85, 60), dist: 95 },
     meter: { t: V(46, 2, 4), dir: V(0, 80, 60), dist: 70 },
     sum: { t: V(40, 0, -14), dir: V(0, 80, 60), dist: 85 },
   };
-  function baseDist() {
+  function baseDist(fit = 72) {
     // On a phone the board fills the width, edge to edge.
-    return Math.max(130, (cam.aspect < 0.8 ? 64 : 72) / (Math.tan((18 * Math.PI) / 180) * cam.aspect));
+    return Math.max(130, (cam.aspect < 0.8 ? 64 : fit) / (Math.tan((18 * Math.PI) / 180) * cam.aspect));
   }
   let lastShot = 'wide';
   function shot(name = 'wide', instant = false) {
     lastShot = name;
     const s = SHOTS[name] || SHOTS.wide;
-    const dist = s.dist ? Math.max(s.dist, s.dist * (1.4 / Math.max(0.5, Math.min(1.4, cam.aspect)))) : baseDist();
+    const dist = s.dist ? Math.max(s.dist, s.dist * (1.4 / Math.max(0.5, Math.min(1.4, cam.aspect)))) : baseDist(s.fit);
     const to = s.t.clone().add(s.dir.clone().normalize().multiplyScalar(dist));
     if (instant || reduce) {
       ctl.target.copy(s.t);
@@ -550,6 +552,8 @@ export function createRig(host, { onChange = () => {} } = {}) {
   }
 
   // ---------- loop ----------
+  let held = null; // a number the needle shows instead of the board's own total
+  const pulse = Array(16).fill(0); // wires that just carried something
   let needle = 0, nv = 0, last = performance.now(), running = true, raf = 0;
   const tmp = new THREE.Vector3();
   function frame(now) {
@@ -562,6 +566,10 @@ export function createRig(host, { onChange = () => {} } = {}) {
       B.levers[i].rotation.x += ((up ? -0.42 : 0.42) - B.levers[i].rotation.x) * Math.min(1, dt * 18);
       B.leds[i].emissiveIntensity += ((up ? 3.2 : 0) - B.leds[i].emissiveIntensity) * Math.min(1, dt * 14);
       B.glows[i].material.opacity = (B.leds[i].emissiveIntensity / 3.2) * 0.95;
+      if (pulse[i] > 0) {
+        pulse[i] = Math.max(0, pulse[i] - dt * 2.2);
+        for (const m of B.wires[i]) m.emissiveIntensity = (up ? 0.35 : 0) + pulse[i] * 1.6;
+      }
     }
     for (let i = 0; i <= C.n; i++) {
       const tv = i < C.n ? C.w[i] : C.b;
@@ -575,7 +583,7 @@ export function createRig(host, { onChange = () => {} } = {}) {
       }
     }
     // the needle follows the knobs' actual positions, with a little spring
-    const live = C.x.reduce((s, x, i) => s + x * B.wd[i], 0) + B.wd[C.n];
+    const live = held ?? C.x.reduce((s, x, i) => s + x * B.wd[i], 0) + B.wd[C.n];
     const tgt = Math.max(-1.06, Math.min(1.06, live / 100)) * 0.873;
     if (reduce) needle = tgt;
     else {
@@ -598,7 +606,7 @@ export function createRig(host, { onChange = () => {} } = {}) {
         continue;
       }
       tmp.copy(p).project(cam);
-      d.style.left = ((tmp.x + 1) / 2) * w + 'px';
+      d.style.left = inside(((tmp.x + 1) / 2) * w, w, d) + 'px';
       d.style.top = ((1 - tmp.y) / 2) * h + 'px';
       d.style.display = tmp.z < 1 ? '' : 'none';
     }
@@ -685,6 +693,16 @@ export function createRig(host, { onChange = () => {} } = {}) {
     },
     emphasize(ids = []) {
       for (const [, , , id, d] of tags) d.classList.toggle('hot', ids.includes(id));
+    },
+    // For code that drives the board: show a half-finished total, and light up the
+    // switch and knob being read.
+    hold(v) {
+      held = v;
+    },
+    point(i) {
+      if (!C.B.rings[i]) return;
+      ring(i, 1);
+      pulse[i] = 1;
     },
     shot,
     snapSettle() {

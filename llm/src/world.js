@@ -4,14 +4,15 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { ease, FOV } from './kit.js';
+import { ease, FOV, inside } from './kit.js';
 import { towerSet } from './sets/tower.js';
 import { cubesSet } from './sets/cubes.js';
 import { mark1Set } from './sets/mark1.js';
 import { trioSet } from './sets/trio.js';
 import { bowlSet } from './sets/bowl.js';
+import { chipSet } from './sets/chip.js';
 
-const MAKE = { tower: towerSet, cubes: cubesSet, mark1: mark1Set, trio: trioSet, bowl: bowlSet };
+const MAKE = { tower: towerSet, cubes: cubesSet, mark1: mark1Set, trio: trioSet, bowl: bowlSet, chip: chipSet };
 
 export function createWorld(host, { onChange = () => {} } = {}) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -217,7 +218,7 @@ export function createWorld(host, { onChange = () => {} } = {}) {
       p.project(cam);
       const out = p.z > 1 || Math.abs(p.x) > 1.02 || Math.abs(p.y) > 1.02;
       t.el.style.display = out ? 'none' : '';
-      t.el.style.left = ((p.x + 1) / 2) * w + 'px';
+      t.el.style.left = inside(((p.x + 1) / 2) * w, w, t.el) + 'px';
       t.el.style.top = ((1 - p.y) / 2) * h + 'px';
       t.el.classList.toggle('hot', hot.includes(t.id));
     }
@@ -259,6 +260,9 @@ export function createWorld(host, { onChange = () => {} } = {}) {
     },
     get bowl() {
       return get('bowl');
+    },
+    get chip() {
+      return get('chip');
     },
     // ids to highlight, and optionally the only labels to show ([] shows none)
     emphasize(ids = [], show = null) {
