@@ -12,8 +12,16 @@ import { trioSet } from './sets/trio.js';
 import { bowlSet } from './sets/bowl.js';
 import { chipSet } from './sets/chip.js';
 import { peaksSet } from './sets/peaks.js';
+import { oddsSet } from './sets/odds.js';
+import { tinySet } from './sets/tiny.js';
+import { pairSet } from './sets/pair.js';
+import { forestSet } from './sets/forest.js';
+import { shadowSet } from './sets/shadow.js';
+import { wormSet } from './sets/worm.js';
+import { railSet } from './sets/rail.js';
+import { doorsSet } from './sets/doors.js';
 
-const MAKE = { tower: towerSet, cubes: cubesSet, mark1: mark1Set, trio: trioSet, bowl: bowlSet, chip: chipSet, peaks: peaksSet };
+const MAKE = { tower: towerSet, cubes: cubesSet, mark1: mark1Set, trio: trioSet, bowl: bowlSet, chip: chipSet, peaks: peaksSet, odds: oddsSet, tiny: tinySet, pair: pairSet, forest: forestSet, shadow: shadowSet, worm: wormSet, rail: railSet, doors: doorsSet };
 
 export function createWorld(host, { onChange = () => {} } = {}) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -23,6 +31,7 @@ export function createWorld(host, { onChange = () => {} } = {}) {
   R.shadowMap.type = THREE.PCFSoftShadowMap;
   R.toneMapping = THREE.ACESFilmicToneMapping;
   R.outputColorSpace = THREE.SRGBColorSpace;
+  R.localClippingEnabled = true;
   host.appendChild(R.domElement);
   const env = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), 0.04).texture;
   const cam = new THREE.PerspectiveCamera(FOV, 1, 1, 600);
@@ -195,7 +204,7 @@ export function createWorld(host, { onChange = () => {} } = {}) {
   // ---------- loop ----------
   function frame(now) {
     if (!running || !cur) return (running = false);
-    const dt = Math.min(0.05, (now - last) / 1000);
+    const dt = Math.max(0, Math.min(0.05, (now - last) / 1000));
     last = now;
     cur.tick(dt, reduce, cam);
     if (move) {
@@ -239,34 +248,13 @@ export function createWorld(host, { onChange = () => {} } = {}) {
   new ResizeObserver(fit).observe(host);
   fit();
 
-  return {
+  const api = {
     stats,
     show,
     shot,
     cut,
     get name() {
       return name;
-    },
-    get tower() {
-      return get('tower');
-    },
-    get cubes() {
-      return get('cubes');
-    },
-    get mark1() {
-      return get('mark1');
-    },
-    get trio() {
-      return get('trio');
-    },
-    get bowl() {
-      return get('bowl');
-    },
-    get peaks() {
-      return get('peaks');
-    },
-    get chip() {
-      return get('chip');
     },
     // ids to highlight, and optionally the only labels to show ([] shows none)
     emphasize(ids = [], show = null) {
@@ -306,4 +294,7 @@ export function createWorld(host, { onChange = () => {} } = {}) {
       cam.position.copy(g.t).add(d);
     },
   };
+  // world.tower, world.peaks and so on. A set is built the first time someone asks for it.
+  for (const k of Object.keys(MAKE)) Object.defineProperty(api, k, { get: () => get(k) });
+  return api;
 }

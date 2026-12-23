@@ -1,0 +1,129 @@
+// What flies past while the eyes are shut (flash.js). `back` runs from the newest picture to the
+// oldest, `on` is the same story forward, in a dozen breaths, and `code` scrolls by in between.
+// A picture is a set and a shot, or a photograph. Nothing is recorded: `set` puts the stage there.
+
+import { BOOK } from './course-kit.js';
+import { afterJ, CODE, J1, T1, trained } from './programs.js';
+import { CODE2, SIX } from './programs2.js';
+import { descend, FRANCE, lesson, TRAINED } from './tiny.js';
+
+const up1 = [1, ...Array(15).fill(-1)], down = Array(16).fill(-1), knob1 = (v) => Array.from({ length: 16 }, (_, k) => (k === 13 ? v : 0));
+const big = (r, x, w = down.map(() => 0)) => (r.setMode('big'), r.setW(w, 0), r.setX(x));
+
+// ---------- chapter 1 ----------
+// Going back, newest first. A picture is a set and a shot, or a photograph.
+const BACK1 = [
+  { cam: 'tower:chat', dim: 0.4, set: (r, w) => (w.tower.copies(1, true), w.tower.layers(96, true), w.tower.chat({ n: 17 })) },
+  { cam: 'cubes:gpt3', set: (r, w) => w.cubes.upto(3) },
+  { cam: 'cubes:alexnet', set: (r, w) => w.cubes.upto(2) },
+  { cam: 'tower:tower', set: (r, w) => w.tower.chat({ on: false }) },
+  { cam: 'tower:low', set: (r, w) => w.tower.layers(4, true) },
+  { img: 'hinton' },
+  { cam: 'bowl:wide', set: (r, w) => w.bowl.mode('xor', { a: 0.9, b: 0.9, soft: 1.2 }) },
+  { cam: 'bowl:low', set: (r, w) => w.bowl.mode('xor', { a: -1.6, b: 0.5 }) },
+  { img: 'widrow' },
+  { cam: 'bowl:close', set: (r, w) => w.bowl.mode('bowl', { a: -0.6, b: 1.4, fog: true }) },
+  { cam: 'bowl:front', set: (r, w) => w.bowl.mode('bowl', { a: -1.2, b: 2 }) },
+  { cam: 'trio:C', set: (r, w) => (w.trio.solve(), w.trio.setX([1, -1])) },
+  { cam: 'trio:wide', set: () => {} },
+  { img: 'minsky' },
+  { cam: 'rig:wide', set: (r) => (r.setMode('small'), r.setW([10, 10], -10), r.setX([1, 1])) },
+  { cam: 'mark1:hall', set: (r, w) => w.mark1.runTo(80) },
+  { cam: 'mark1:motors', set: () => {} },
+  { img: 'mark1' },
+  { cam: 'rig:knobs', set: (r) => big(r, T1.x, trained) },
+  { cam: 'rig:wide', set: (r) => big(r, J1.x, afterJ) },
+  { img: 'turing' },
+  { cam: 'chip:row', set: (r, w) => w.chip.row({ name: 'needle', v: 20 }) },
+  { cam: 'chip:sky', set: () => {} },
+  { img: 'altair' },
+  { cam: 'rig:meter', set: (r) => big(r, up1, knob1(30)) },
+  { cam: 'rig:turn', set: () => {} },
+  { img: 'rosenblatt' },
+  { img: 'ibm704' },
+  { cam: 'rig:switches', set: (r) => big(r, down) },
+  { cam: 'rig:one', set: () => {} },
+];
+
+// And forward: what it was all about, in a dozen breaths. `at` runs things part of the
+// way through a shot; `move` runs on every frame.
+const ON1 = [
+  { ms: 2300, cam: 'rig:one', word: 'One switch.', far: [1.25, 1], set: (r) => big(r, down), at: [[0.5, (r, w, s) => (r.setX(up1), s('click', 1))]] },
+  { ms: 1500, cam: 'rig:turn', word: 'One knob.', far: [1.15, 1], turn: [0.3, 0], set: (r) => big(r, up1), at: [[0.2, (r, w, s) => (r.setW(knob1(30)), s('detent', 1))]] },
+  { ms: 1300, cam: 'rig:meter', word: 'A needle.', far: [1.1, 0.95], set: (r) => big(r, T1.x), at: [[0.12, (r) => r.setW(trained)]] },
+  {
+    ms: 1700, cam: 'rig:wide', word: 'Wrong? Nudge.', far: [0.98, 0.86], set: (r) => big(r, BOOK[0].x),
+    at: BOOK.map((p, k) => [0.06 + k * 0.23, (r, w, s) => (r.setX(p.x), r.learn(p.t, 10, false), s('detent', 1))]),
+  },
+  { ms: 1500, word: 'You wrote it yourself.', code: true },
+  { ms: 1500, cam: 'mark1:motors', word: 'It nudged itself.', far: [1.3, 1], turn: [-0.25, 0.05], set: (r, w) => w.mark1.runTo(0), move: (k, r, w) => w.mark1.log.length < k * 16 && w.mark1.one() },
+  {
+    ms: 1500, cam: 'rig:wide', word: 'Two switches broke it.', far: [0.8, 0.95], set: (r) => (r.setMode('small'), r.zero(), r.setX([1, 1])),
+    at: [[1, 1], [1, -1], [-1, 1], [-1, -1], [1, 1]].map((x, k) => [0.05 + k * 0.18, (r, w, s) => (r.setX(x), r.learn(x[0] === x[1] ? -1 : 1, 10, true), s('thud', 0.35))]),
+  },
+  { ms: 1300, cam: 'trio:wide', word: 'Three boards fixed it.', far: [0.8, 1], turn: [-0.3, 0], set: (r, w) => (w.trio.solve(), w.trio.setX([-1, -1])), at: [[0.35, (r, w, s) => (w.trio.setX([1, -1]), s('click', 1))]] },
+  { ms: 1500, cam: 'bowl:low', word: 'How wrong? Walk down.', far: [1, 0.8], turn: [0.2, 0], set: (r, w) => w.bowl.mode('bowl', { a: -1.2, b: 2.2, fog: true }), at: [0.1, 0.22, 0.34, 0.46, 0.58, 0.7, 0.82].map((t) => [t, (r, w, s) => (w.bowl.step(0.25), s('step', 0.7))]) },
+  { ms: 1500, cam: 'bowl:wide', word: 'Melt the cliffs.', far: [1, 0.84], turn: [-0.2, 0.1], set: (r, w) => w.bowl.mode('xor', { a: -1.6, b: 0.5 }), at: [6, 4, 3, 2.2, 1.7, 1.2].map((v, k) => [0.25 + k * 0.08, (r, w) => w.bowl.soft(v)]) },
+  { ms: 1500, cam: 'tower:tower', word: 'Stack it.', far: [0.75, 1], turn: [0.5, 0], set: (r, w) => (w.tower.chat({ on: false }), w.tower.copies(1, true), w.tower.layers(2, true)), move: (k, r, w) => w.tower.layers(Math.round(2 + 94 * Math.min(1, k / 0.75) ** 2), true) },
+  { ms: 1400, cam: 'cubes:gpt3', word: '175 billion knobs.', far: [0.5, 1], turn: [0.35, 0], set: (r, w) => w.cubes.upto(3) },
+  { ms: 1500, cam: 'tower:chat', word: 'And it answers you.', far: [1.5, 0.95], turn: [0.35, 0], set: (r, w) => (w.tower.layers(96, true), w.tower.chat({ n: 17 })) },
+];
+
+// ---------- chapter 2 ----------
+const far = (it, n) => {
+  let w;
+  for (let k = 0; k < n; k++) w = it.next().value;
+  return w;
+};
+const lie = () => far(descend(TRAINED, [lesson(FRANCE, 'rome')], { most: 9 }), 1);
+const home = (w) => (w.forest.start({ fog: false }), w.forest.walk(w.forest.plan(0.6), true));
+const BACK2 = [
+  { cam: 'odds:row', set: (r, w) => w.odds.ask(lie(), FRANCE, 'rome', false, true) },
+  { cam: 'tiny:screen', set: (r, w) => w.tiny.trained() },
+  { cam: 'tiny:both', set: (r, w) => w.tiny.wipe() },
+  { cam: 'peaks:wide', set: (r, w) => (w.peaks.calm(), w.peaks.rise(true), w.peaks.rest()) },
+  { cam: 'doors:room', set: (r, w) => (w.doors.set(20), w.doors.flip()) },
+  { cam: 'doors:room', set: (r, w) => (w.doors.set(2), w.doors.flip()) },
+  { cam: 'pair:wide', set: (r, w) => (w.pair.slit(false), w.pair.cut(2.1)) },
+  { cam: 'rail:wide', set: (r, w) => w.rail.put('bird') },
+  { cam: 'rail:wide', set: (r, w) => w.rail.go('train', true) },
+  { cam: 'worm:two', set: (r, w) => w.worm.slide(1) },
+  { cam: 'worm:ball', set: (r, w) => w.worm.toss(true) },
+  { cam: 'worm:hole', set: (r, w) => w.worm.ready() },
+  { cam: 'shadow:both', set: (r, w) => w.shadow.show({ open: true, both: true, turn: 0.6 }) },
+  { cam: 'shadow:one', set: (r, w) => w.shadow.show() },
+  { cam: 'odds:row', set: (r, w) => w.odds.toy(SIX, [2.6, -0.5, -0.5, -0.5, -0.5, -0.5]) },
+  { cam: 'forest:home', set: (r, w) => home(w) },
+  { cam: 'forest:feet', set: (r, w) => w.forest.start({ east: true, north: true, both: true }) },
+  { cam: 'forest:me', set: (r, w) => w.forest.start() },
+  { img: 'sky' },
+  { cam: 'pair:cube', set: (r, w) => w.pair.pins(3) },
+  { cam: 'pair:low', set: (r, w) => w.pair.pins(2) },
+  { cam: 'pair:top', set: (r, w) => w.pair.path() },
+  { cam: 'odds:dials', set: (r, w) => w.odds.tiny(2.75, 1.35) },
+  { cam: 'tiny:body', set: (r, w) => w.tiny.meet() },
+  { cam: 'odds:row', set: (r, w) => w.odds.pull(0.04) },
+  { cam: 'odds:all', set: (r, w) => w.odds.all() },
+  { img: 'hinton' },
+  { cam: 'peaks:ball', set: (r, w) => (w.peaks.rise(true), w.peaks.rest()) },
+];
+const ON2 = [
+  { ms: 2200, cam: 'peaks:ball', word: 'It was stuck.', far: [1.3, 1], set: (r, w) => (w.peaks.rise(true), w.peaks.rest()) },
+  { ms: 1500, cam: 'odds:row', word: 'It doesn\'t answer. It bets.', far: [1.2, 1], turn: [0.3, 0], set: (r, w) => w.odds.llama() },
+  { ms: 1500, cam: 'odds:row', word: 'How wrong?', far: [1.1, 0.92], set: (r, w) => w.odds.pull(0.6), move: (k, r, w) => w.odds.pull(0.6 * (1 - k) + 0.01) },
+  { ms: 1500, cam: 'odds:dials', word: 'One knob spoils another.', far: [1.1, 0.9], set: (r, w) => w.odds.tiny(0, 0), move: (k, r, w) => w.odds.turn(k < 0.5 ? 'red' : 'blue', k < 0.5 ? k * 5.5 : (k - 0.5) * 2.7) },
+  { ms: 1300, cam: 'pair:cube', word: 'You can\'t try everything.', far: [0.6, 1.1], turn: [0.4, 0], set: (r, w) => w.pair.pins(3) },
+  { ms: 1900, cam: 'forest:feet', word: 'So feel the ground.', far: [1.2, 0.95], turn: [-0.2, 0], set: (r, w) => w.forest.start(), at: [[0.2, (r, w, s) => (w.forest.feel('east'), s('step', 1))], [0.42, (r, w, s) => (w.forest.feel('north'), s('step', 1))], [0.64, (r, w, s) => (w.forest.start({ east: true, north: true, both: true }), s('reveal', 0.5))]] },
+  { ms: 1700, cam: 'forest:far', word: 'And step down.', far: [0.9, 0.7], set: (r, w) => (w.forest.start({ fog: false }), w.forest.walk(w.forest.plan(0.6))) },
+  { ms: 1400, word: 'You wrote it yourself.', code: true },
+  { ms: 1300, cam: 'shadow:both', word: 'You only saw a shadow.', far: [1.2, 1], turn: [0.3, 0], set: (r, w) => w.shadow.show({ open: true, both: true, turn: -0.9 }), move: (k, r, w) => w.shadow.turn(-0.9 + k * 1.8) },
+  { ms: 2300, cam: 'worm:two', word: 'It went sideways.', far: [0.95, 0.72], turn: [0, 0.25], set: (r, w) => w.worm.slide(0), move: (k, r, w) => w.worm.slide(Math.min(1, k * 1.25)) },
+  { ms: 1300, cam: 'doors:room', word: 'Too many doors to trap it.', far: [0.7, 1], turn: [0.6, 0], set: (r, w) => (w.doors.set(30), w.doors.flip()) },
+  { ms: 1900, cam: 'tiny:screen', word: 'And it learned to talk.', far: [1.4, 0.95], turn: [0.3, 0], set: (r, w) => w.tiny.trained() },
+];
+
+export const REELS = {
+  perceptron: { back: BACK1, on: ON1, code: CODE.whole.answer, chat: true },
+  // `open` is what the eyes open on.
+  descent: { back: BACK2, on: ON2, code: CODE2.six.answer, open: (w, stage) => (w.forest.start({ east: true, north: true, both: true }), stage('forest'), w.snap(), w.shot('feet', true), w.pause(false)) },
+};

@@ -527,6 +527,8 @@ svg.plane { width: 100%; aspect-ratio: 1; display: block; margin-top: 6px; borde
 #photo.side .ph-text { max-width: min(760px, 52vw); }
 .ph-date { font-family: var(--mono); font-size: 13px; letter-spacing: 0.04em; color: rgba(255, 255, 255, 0.78); animation: rise 0.8s 0.1s var(--ease) both; }
 .ph-big { font-family: var(--pixel); font-size: clamp(64px, 12.5vw, 168px); line-height: 0.95; letter-spacing: -0.02em; -webkit-font-smoothing: none; font-variant-numeric: tabular-nums; }
+/* one long number: never wider than the screen */
+.ph-big.long.one { font-size: min(118px, calc((100vw - 2 * clamp(22px, 6vw, 96px)) / 6.3)); white-space: nowrap; }
 .ph-line { font-size: clamp(28px, 3.9vw, 54px); font-weight: 600; line-height: 1.14; letter-spacing: -0.03em; text-wrap: balance; }
 .ph-line.small { font-size: clamp(19px, 2vw, 27px); font-weight: 400; line-height: 1.35; letter-spacing: -0.012em; color: rgba(255, 255, 255, 0.88); }
 .ph-quote { margin: 0; font-size: clamp(28px, 4.1vw, 58px); font-weight: 600; line-height: 1.12; letter-spacing: -0.03em; text-wrap: balance; }
@@ -827,3 +829,20 @@ body:has(#end:not(.hidden)) #topbar { opacity: 0.0; pointer-events: none; }
 .scene-list .soon { display: flex; align-items: center; gap: 12px; margin: 0; background: #0b0b0d; color: #fff; border-radius: 10px; padding: 11px 13px; }
 .scene-list .soon .n { color: #5eead4; } .scene-list .soon .t small { color: rgba(255, 255, 255, 0.65); } .scene-list .soon .st { color: #5eead4; font: 500 11px/1 var(--mono); }
 @media (prefers-reduced-motion: reduce) { #end .en-line { animation: none; } #flash .fl-word span { animation: none; } }
+
+/* ---------- chapters ---------- */
+#home-chapters { max-width: 960px; margin: clamp(36px, 7vh, 64px) auto 0; display: grid; gap: 12px; }
+#home-chapters .progress-card { margin: 0; width: 100%; }
+.pc-title small { display: block; font-size: 14px; font-weight: 400; letter-spacing: 0; color: var(--muted); margin-top: 3px; }
+.chapters { display: flex; gap: 8px; margin: 0 0 14px; }
+.chapters button { flex: 1; text-align: left; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px 13px; cursor: pointer; font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
+.chapters button small { display: block; font: 500 10.5px/1.4 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.chapters button:hover { border-color: var(--ink); }
+.chapters button.current { background: var(--ink); border-color: var(--ink); color: #fff; }
+.chapters button.current small { color: rgba(255, 255, 255, 0.65); }
+
+/* the two dials */
+.ctl.red input::-webkit-slider-thumb { background: #dc2626; border-color: #b91c1c; }
+.ctl.red input::-moz-range-thumb { background: #dc2626; border-color: #b91c1c; }
+.ctl.blue input::-webkit-slider-thumb { background: #2563eb; border-color: #1d4ed8; }
+.ctl.blue input::-moz-range-thumb { background: #2563eb; border-color: #1d4ed8; }

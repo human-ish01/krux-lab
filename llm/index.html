@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>LLM from scratch</title>
-    <meta name="claude:search" content="An interactive 3D documentary that teaches how language models work, in very plain words. It opens on a ChatGPT screen, falls down to one 1958 perceptron, and builds back up to GPT-3: train a board of switches and knobs to tell a T from a J, hit the XOR wall, wire three boards, walk downhill in fog, stack 96 layers. Along the way you write each idea in real Python inside the page, one gap at a time, with hints and solutions, and follow the code down to machine code, bits and switches. It ends with a flashback through the whole chapter and a cliffhanger: a 529-knob error landscape full of traps, and the ground opening under the ball." />
-    <meta name="description" content="A film you can touch about how ChatGPT works, in plain words. Chapter 1: one small machine from 1958, and everything that was built on it." />
+    <meta name="claude:search" content="An interactive 3D documentary that teaches how language models work, in very plain words. It opens on a ChatGPT screen, falls down to one 1958 perceptron, and builds back up to GPT-3: train a board of switches and knobs to tell a T from a J, hit the XOR wall, wire three boards, walk downhill in fog, stack 96 layers. Along the way you write each idea in real Python inside the page, one gap at a time, with hints and solutions, and follow the code down to machine code, bits and switches. It ends with a flashback through the whole chapter and a cliffhanger: a 529-knob error landscape full of traps, and the ground opening under the ball. Chapter 2, gradient descent, answers it: a real 5,771-knob language model runs in the page. Turn its knobs, get lost in a night forest and walk home by feeling the slope, train it until it talks, feed it one lie, throw it far away and watch a wormhole open, and find out why more knobs means more ways out." />
+    <meta name="description" content="A film you can touch about how ChatGPT works, in plain words. Chapter 1: one small machine from 1958. Chapter 2: how a machine finds its own way downhill, and learns to talk." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -114,14 +114,7 @@
         </div>
         <div class="hero-book" id="hero-book"></div>
       </section>
-      <section class="card progress-card">
-        <div class="pc-left">
-          <div class="eyebrow" id="pc-eyebrow">Chapter 1</div>
-          <div class="pc-title" id="pc-title">The Perceptron</div>
-          <div class="pc-bar"><div></div></div>
-        </div>
-        <button id="start-btn" class="btn-primary">Begin <span class="arrow">→</span></button>
-      </section>
+      <div id="home-chapters"></div>
     </main>
 
     <script type="module" src="/src/main.js"></script>

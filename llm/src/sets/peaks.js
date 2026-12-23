@@ -9,10 +9,13 @@
 //   sink()   all 529 knobs follow the slope together. The slice is drawn again at
 //            every moment of that walk, so what opens under the ball is what the
 //            arithmetic says opens there.
+//   rainAll()  the same hundred balls, but each may use all 529 knobs. A ball's height is
+//            how wrong it really is, so the ones that get out sink through this slice.
 
 import * as THREE from 'three';
-import { add, INK, lerp, M, TEAL, tex, V } from '../kit.js';
+import { add, INK, lerp, M, TEAL, V } from '../kit.js';
 import { makeNet } from '../net.js';
+import { makeGlow, makeLand } from './land.js';
 import { errXor } from './bowl.js';
 
 const SIZE = 74, SIDE = 121, HIGH = 15, FRAMES = 22;
@@ -27,32 +30,7 @@ export function peaksSet(scene, { changed, stats }) {
   let net = makeNet(NET);
   const G = new THREE.Group();
   scene.add(G);
-  add(G, new THREE.BoxGeometry(SIZE + 8, 1.4, SIZE + 8), M({ color: 0xffffff, roughness: 0.7 }), 0, -1.6, 0);
-
-  const geo = new THREE.PlaneGeometry(SIZE, SIZE, SIDE - 1, SIDE - 1).rotateX(-Math.PI / 2);
-  const pos = geo.attributes.position, count = pos.count;
-  geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(count * 3), 3));
-  const surf = add(G, geo, M({ vertexColors: true, roughness: 0.55, side: THREE.DoubleSide }), 0, 0, 0);
-  const lineAt = [];
-  for (let r = 0; r < SIDE; r += 8)
-    for (let q = 0; q < SIDE - 1; q++) lineAt.push(r * SIDE + q, r * SIDE + q + 1, q * SIDE + r, (q + 1) * SIDE + r);
-  const lines = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0x18181b, transparent: true, opacity: 0.17 }));
-  lines.geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(lineAt.length * 3), 3));
-  lines.frustumCulled = false;
-  G.add(lines);
-
-  // Four walls under the edges, so the land is a solid block and not a sheet.
-  const rim = [];
-  for (let k = 0; k < SIDE; k++) rim.push(k);
-  for (let k = 1; k < SIDE; k++) rim.push(k * SIDE + SIDE - 1);
-  for (let k = SIDE - 2; k >= 0; k--) rim.push((SIDE - 1) * SIDE + k);
-  for (let k = SIDE - 2; k >= 0; k--) rim.push(k * SIDE);
-  const wallGeo = new THREE.BufferGeometry(), wallIx = [];
-  wallGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(rim.length * 6), 3));
-  for (let k = 0; k < rim.length - 1; k++) wallIx.push(k * 2, k * 2 + 1, k * 2 + 2, k * 2 + 1, k * 2 + 3, k * 2 + 2);
-  wallGeo.setIndex(wallIx);
-  const wall = add(G, wallGeo, M({ color: 0x9fc4bf, roughness: 0.8, side: THREE.DoubleSide, flatShading: true }));
-  wall.frustumCulled = false;
+  const land = makeLand(G, { size: SIZE, side: SIDE }), { H, count, surf, pos, at, walk, keep } = land;
 
   const ballGeo = new THREE.SphereGeometry(1.5, 32, 24);
   const ball = add(G, ballGeo, M({ color: INK, roughness: 0.2, metalness: 0.2 }));
@@ -64,35 +42,10 @@ export function peaksSet(scene, { changed, stats }) {
   const trail = new THREE.Group(), dot = new THREE.SphereGeometry(0.42, 10, 8), dotMat = new THREE.MeshBasicMaterial({ color: TEAL });
   G.add(trail);
 
-  // When the ground opens the lights go down, and the only light left is in the hole.
-  const lamp = new THREE.PointLight(0x2dd4bf, 0, 60, 1.1);
-  G.add(lamp);
-  const ray = tex(128, 256, (g, w, h) => {
-    const img = g.createImageData(w, h);
-    for (let y = 0; y < h; y++)
-      for (let x = 0; x < w; x++) {
-        const up = 1 - y / h, u = (x / w - 0.5) * 2, wide = 0.16 + 0.34 * up;
-        const v = Math.exp(-((u / wide) ** 2)) * (1 - up) ** 1.4 * Math.min(1, (1 - Math.abs(u)) * 6) * 255;
-        img.data.set([v, v, v, 255], (y * w + x) * 4);
-      }
-    g.putImageData(img, 0, 0);
-  });
-  const beamMat = new THREE.MeshBasicMaterial({ color: 0x5eead4, map: ray, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide });
-  // Adds light and nothing else: the picture is see-through, so its alpha must stay as it is.
-  Object.assign(beamMat, { blending: THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor });
-  const beam = new THREE.Mesh(new THREE.PlaneGeometry(26, 70).translate(0, 35, 0), beamMat);
-  G.add(beam);
-  const lights = scene.children.filter((o) => o.isLight).map((o) => [o, o.intensity]), room = scene.environmentIntensity;
-  function glow(k) {
-    for (const [o, v] of lights) o.intensity = v * (1 - 0.86 * k);
-    scene.environmentIntensity = room * (1 - 0.8 * k);
-    lamp.intensity = 520 * k;
-    beamMat.opacity = 0.8 * k;
-    beam.visible = lamp.visible = k > 0;
-  }
+  const glow = makeGlow(scene, G);
 
   // ---------- the land ----------
-  const flat = new Float32Array(count), wild = new Float32Array(count), H = new Float32Array(count);
+  const flat = new Float32Array(count), wild = new Float32Array(count);
   for (let k = 0; k < count; k++) {
     const a = (pos.getX(k) / SIZE) * 5, b = (-pos.getZ(k) / SIZE) * 5;
     flat[k] = errXor(a, b, 1.2) * 9;
@@ -110,56 +63,12 @@ export function peaksSet(scene, { changed, stats }) {
     for (const it = net.slice(net.start, SIDE); !(r = it.next()).done; );
     toLand(r.value, wild);
   }
-  const low = new THREE.Color(0x0d9488), mid = new THREE.Color(0x7cc7be), high = new THREE.Color(0xd4d4d8), c = new THREE.Color();
-  const deep = new THREE.Color(0x04544d), peak = new THREE.Color(0xffffff), d = new THREE.Color();
-  
-  function paint() {
-    const col = geo.attributes.color, lp = lines.geometry.attributes.position;
-    for (let k = 0; k < count; k++) {
-      pos.setY(k, H[k]);
-      const t = Math.min(1, H[k] / 27), u = Math.min(1, H[k] / 29);
-      if (t < 0.3) c.lerpColors(low, mid, t / 0.3);
-      else c.lerpColors(mid, high, (t - 0.3) / 0.7);
-      if (S.up) {
-        // darker holes and whiter tops, so the shape reads from across the room
-        if (u < 0.3) d.lerpColors(deep, low, u / 0.3);
-        else if (u < 0.55) d.lerpColors(low, mid, (u - 0.3) / 0.25);
-        else d.lerpColors(mid, peak, (u - 0.55) / 0.45);
-        c.lerp(d, S.up);
-      }
-      col.setXYZ(k, c.r, c.g, c.b);
-    }
-    lineAt.forEach((k, j) => lp.setXYZ(j, pos.getX(k), H[k] + 0.07, pos.getZ(k)));
-    const wp = wallGeo.attributes.position;
-    rim.forEach((k, j) => (wp.setXYZ(j * 2, pos.getX(k), H[k], pos.getZ(k)), wp.setXYZ(j * 2 + 1, pos.getX(k), -0.9, pos.getZ(k))));
-    wp.needsUpdate = true;
-    pos.needsUpdate = col.needsUpdate = lp.needsUpdate = true;
-    geo.computeVertexNormals();
-  }
-  const E = SIZE / 2 - 0.4, keep = (v) => Math.max(-E, Math.min(E, v));
-  function at(x, z, h = H) {
-    const u = Math.min(SIDE - 1.001, Math.max(0, (x / SIZE + 0.5) * (SIDE - 1))), v = Math.min(SIDE - 1.001, Math.max(0, (z / SIZE + 0.5) * (SIDE - 1)));
-    const i = u | 0, j = v | 0, p = u - i, q = v - j, k = j * SIDE + i;
-    return (h[k] * (1 - p) + h[k + 1] * p) * (1 - q) + (h[k + SIDE] * (1 - p) + h[k + SIDE + 1] * p) * q;
-  }
-  // Downhill from here, one short step at a time, until every way is up.
-  function walk(x, z, land = wild) {
-    const path = [[x, z]];
-    let step = 0.5;
-    for (let k = 0; k < 600 && step > 0.03; k++) {
-      const d = 0.35, gx = at(x + d, z, land) - at(x - d, z, land), gz = at(x, z + d, land) - at(x, z - d, land), L = Math.hypot(gx, gz);
-      if (L < 1e-4) break;
-      const nx = keep(x - (gx / L) * step), nz = keep(z - (gz / L) * step);
-      if (at(nx, nz, land) < at(x, z, land) - 1e-4) path.push([(x = nx), (z = nz)]);
-      else step *= 0.6;
-    }
-    return path;
-  }
+  const c = new THREE.Color(), paint = () => land.paint(S.up);
   const missAt = (x, z) => at(x, z, wild) / HIGH;
 
   // ---------- state ----------
-  const S = { open: false, up: 0, upT: 0, tries: [], drops: 0, shakes: 0, rained: null, busy: false, sunk: 0, sinking: false, hit: false };
-  let me = [0, 0], air = 0, play = null, rainT = -1, rains = [];
+  const S = { open: false, up: 0, upT: 0, tries: [], drops: 0, shakes: 0, rained: null, freed: null, busy: false, sunk: 0, sinking: false, hit: false };
+  let me = [0, 0], air = 0, play = null, rainT = -1, rains = [], all = null;
   let film = null; // the frames of the walk with every knob
 
   const setLand = () => {
@@ -170,11 +79,19 @@ export function peaksSet(scene, { changed, stats }) {
     play = null;
     S.busy = false;
     rainT = -1;
+    all = null;
+    see(1);
     crowd.visible = false;
     trail.clear();
     air = 0;
-    glow(0);
+    glow.level(0);
   };
+  // See through the land, to what has sunk below it.
+  function see(o) {
+    surf.material.transparent = o < 1;
+    surf.material.opacity = o;
+    surf.material.depthWrite = o === 1;
+  }
   function mark(x, z) {
     const m = new THREE.Mesh(dot, dotMat);
     m.position.set(x, at(x, z) + 0.35, z);
@@ -189,7 +106,7 @@ export function peaksSet(scene, { changed, stats }) {
 
   // The walk with all 529 knobs, cut into frames with an even drop between them.
   // It starts from the bottom of one dip near the middle.
-  const trap = () => (make(), walk(...TRAP).at(-1));
+  const trap = () => (make(), walk(...TRAP, wild).at(-1));
   function* roll() {
     const home = trap(), u = (v) => (v / SIZE) * 2 * net.reach, a = u(home[0]), b = u(home[1]);
     let w = net.spot(net.start, a, b);
@@ -258,7 +175,7 @@ export function peaksSet(scene, { changed, stats }) {
       S.tries = [];
       S.sunk = 0;
       S.sinking = S.hit = false;
-      S.rained = null;
+      S.rained = S.freed = null;
       me = walk((-1.6 / 5) * SIZE, (-0.5 / 5) * SIZE, flat).at(-1);
       setLand();
     },
@@ -280,19 +197,19 @@ export function peaksSet(scene, { changed, stats }) {
     // Put the ball back in a spot and leave it there. With no spot, in the trap.
     rest(x, z) {
       still();
-      me = x === undefined ? trap() : walk(x, z).at(-1);
+      me = x === undefined ? trap() : walk(x, z, wild).at(-1);
     },
     // The same as a drop, without the wait.
     put(x, z) {
       still();
       make();
-      me = walk(x, z).at(-1);
+      me = walk(x, z, wild).at(-1);
       S.drops++;
       finish('drop');
     },
     drop(x, z) {
       still();
-      const path = walk(x, z);
+      const path = walk(x, z, wild);
       me = [x, z];
       S.busy = true;
       S.drops++;
@@ -311,7 +228,7 @@ export function peaksSet(scene, { changed, stats }) {
         const a = Math.random() * 6.283, d = 11 * (1 - k / 11) * (0.5 + Math.random() * 0.7);
         const tx = keep(x + Math.cos(a) * d), tz = keep(z + Math.sin(a) * d);
         for (let j = 1; j <= 7; j++) path.push([lerp(x, tx, j / 7), lerp(z, tz, j / 7), Math.sin((j / 7) * Math.PI) * 7 * (1 - k / 14)]);
-        const down = walk(tx, tz);
+        const down = walk(tx, tz, wild);
         const part = k < 8 ? down.slice(0, 14) : down;
         path.push(...part);
         [x, z] = path.at(-1);
@@ -323,13 +240,31 @@ export function peaksSet(scene, { changed, stats }) {
       still();
       S.busy = true;
       rains = Array.from({ length: BALLS }, (_, k) => {
-        const path = walk((Math.random() - 0.5) * SIZE * 0.96, (Math.random() - 0.5) * SIZE * 0.96);
-        return { path, wait: (k / BALLS) * 1.5 + Math.random() * 0.2, ok: missAt(...path.at(-1)) < DEEP };
+        const path = walk((Math.random() - 0.5) * SIZE * 0.96, (Math.random() - 0.5) * SIZE * 0.96, wild);
+        return { from: path[0], path, wait: (k / BALLS) * 1.5 + Math.random() * 0.2, ok: missAt(...path.at(-1)) < DEEP };
       });
       rains.forEach((r, k) => crowd.setColorAt(k, c.set(INK)));
       crowd.instanceColor.needsUpdate = true;
       rainT = 0;
       crowd.visible = true;
+      changed();
+    },
+    // Where the hundred balls ended up, without the wait.
+    rained() {
+      api.rain();
+      rains.forEach((r) => (r.wait = -60));
+    },
+    rainAll() {
+      const starts = rains.length ? rains.map((r) => r.from) : Array.from({ length: BALLS }, () => [(Math.random() - 0.5) * SIZE * 0.96, (Math.random() - 0.5) * SIZE * 0.96]);
+      still();
+      see(0.42);
+      S.busy = true;
+      S.freed = 0;
+      crowd.visible = true;
+      const u = (v) => (v / SIZE) * 2 * net.reach;
+      all = starts.map(([x, z], k) => ({ x, z, w: net.spot(net.start, u(x), u(z)), miss: Math.sqrt(net.wrong(net.spot(net.start, u(x), u(z)))), n: 0, y: at(x, z), k }));
+      for (const b of all) crowd.setColorAt(b.k, c.set(INK));
+      crowd.instanceColor.needsUpdate = true;
       changed();
     },
     prepare,
@@ -405,6 +340,38 @@ export function peaksSet(scene, { changed, stats }) {
           changed();
         }
       }
+      if (all) {
+        // Everyone takes a few steps downhill with every knob they have, a few milliseconds at a time.
+        const t0 = performance.now();
+        let busy = false;
+        for (let k = 0; k < all.length && performance.now() - t0 < 11; k++) {
+          const b = all[(all.i = ((all.i ?? -1) + 1) % all.length)];
+          if (b.done) continue;
+          for (let j = b.n < 320 ? 2 : 14; j && !b.done; j--) {
+            const s = net.slope(b.w);
+            let len = 0;
+            for (const v of s) len += v * v;
+            const lr = Math.min(0.02, 0.05 / Math.sqrt(len + 1e-12));
+            for (let i = 0; i < s.length; i++) b.w[i] -= lr * s[i];
+            b.n++;
+            if (b.n % 8 === 0) b.miss = Math.sqrt(net.wrong(b.w));
+            b.done = b.miss < DEEP * 0.4 || b.n >= 2400;
+          }
+          if (b.done && b.miss < DEEP) {
+            S.freed++;
+            crowd.setColorAt(b.k, c.set(TEAL));
+            crowd.instanceColor.needsUpdate = true;
+            changed();
+          }
+        }
+        for (const b of all) {
+          b.y = lerp(b.y, b.miss * HIGH, Math.min(1, dt * 5));
+          if (!b.done || Math.abs(b.y - b.miss * HIGH) > 0.05) busy = true;
+          crowd.setMatrixAt(b.k, m4.makeTranslation(b.x, b.y + 0.85, b.z));
+        }
+        crowd.instanceMatrix.needsUpdate = true;
+        if (!busy && S.busy) (S.busy = false), changed();
+      }
       let shift = 0;
       if (S.sinking) {
         if (!film) crunch(24);
@@ -419,13 +386,11 @@ export function peaksSet(scene, { changed, stats }) {
           changed();
         }
         const k = Math.max(0, (S.sunk - 0.3) / 0.7);
-        glow(k * k * (3 - 2 * k));
-        lamp.position.set(me[0], at(...me) + 5, me[1]);
-        beam.position.set(me[0], at(...me), me[1]);
-        beam.rotation.y = Math.atan2(cam.position.x - me[0], cam.position.z - me[1]);
+        glow.level(k * k * (3 - 2 * k));
+        glow.put(me[0], at(...me), me[1], cam);
         shift = reduce ? 0 : 0.12 * (1 - S.sunk);
       }
-      ball.visible = rainT < 0;
+      ball.visible = rainT < 0 && !all;
       ball.position.set(me[0] + (Math.random() - 0.5) * shift, at(...me) + 1.9 + air + (play?.hop || 0), me[1] + (Math.random() - 0.5) * shift);
     },
   };

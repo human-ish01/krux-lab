@@ -70,7 +70,7 @@ export function makeScreens({ sfx, onSend }) {
     const lead = o.quote || o.tweets;
     text.innerHTML = `${o.date ? `<div class="ph-date">${o.date}</div>` : ''}
       ${o.name ? `<div class="ph-line small">${o.name}</div>` : ''}
-      ${o.big ? `<div class="ph-big${o.big.length > 11 ? ' long' : ''}">${o.big}</div>` : ''}
+      ${o.big ? `<div class="ph-big${o.big.length > 11 ? (/\s/.test(o.big) ? ' long' : ' long one') : ''}">${o.big}</div>` : ''}
       ${o.line ? `<div class="ph-line${lead || o.big ? ' small' : ''}">${words(o.line, 0.25)}</div>` : ''}
       ${o.quote ? `<blockquote class="ph-quote">${words('“' + o.quote + '”', o.line ? 0.9 : 0.25, 0.08)}</blockquote>` : ''}
       ${o.sub ? `<p class="ph-sub">${o.sub}</p>` : ''}

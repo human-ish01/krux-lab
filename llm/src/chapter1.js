@@ -494,7 +494,7 @@ const dark = (b) => ({ night: true, ...b });
 const stuck = (w) => !w.peaks.s.tries.some((t) => t.miss < DEEP);
 const trap = [
   say('Bit by bit, like before. Only now you know why. Close your eyes for a second.', { chat: 'reply', tags: [], next: 'Close your eyes' }),
-  { kind: 'flash', chat: 'done', cue: 'silence', img: ['hinton', 'widrow', 'minsky', 'mark1', 'turing', 'altair', 'rosenblatt', 'ibm704'] },
+  { kind: 'flash', reel: 'perceptron', chat: 'done', cue: 'silence', img: ['hinton', 'widrow', 'minsky', 'mark1', 'turing', 'altair', 'rosenblatt', 'ibm704'] },
   say('From one switch to this. Great story. But I left something out.', { chat: 'done', cue: 'wonder' }),
   say('Remember this? You let go, and it rolled to the bottom. Easy.', { cam: 'peaks:wide', cut: true, tags: ['err'], cue: 'wonder', set: (r, c, w) => w.peaks.calm() }),
   // The title card comes in here, and the land buckles behind it.
@@ -519,7 +519,7 @@ const trap = [
     task: { hint: 'Press Run it', done: (r, s, c) => c.sunk, then: 1 },
   })),
   {
-    kind: 'end', cue: 'silence', then: 'Chapter 2', sub: 'soon',
+    kind: 'end', cue: 'silence', then: 'Chapter 2', sub: 'Downhill', next: 'Find out',
     lines: ['It didn\'t climb out.', 'It didn\'t jump.', 'Nearly every AI you\'ve used learned this way.', 'So what opened the ground?'],
   },
 ];

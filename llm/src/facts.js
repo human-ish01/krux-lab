@@ -1,6 +1,7 @@
 // Real-world facts, quotes and news shown in the film, and where each one comes from.
 // Checked 2026-12-22 and 2026-12-23. The film itself shows no links, so this file is
-// the place to check a fact. When one goes stale, update it here and in chapter1.js.
+// the place to check a fact. When one goes stale, update it here and in the chapter's script.
+// "The book" is The Welch Labs Illustrated Guide to AI.
 // Quotes are word for word, and short.
 //
 // Scene 1  "We don't know how they work, right?"
@@ -45,6 +46,29 @@
 //          "Nearly every AI learned this way": the same book, chapter 2, first page
 //          The land, the balls and the opening ground are computed in net.js and sets/peaks.js. Nothing is drawn by hand.
 //            In the book the same thing happens to a real language model, figure 2.21
+//
+// Chapter 2. Checked 2026-12-23.
+// Llama    Llama 3.2 1B. Its bets after "The capital of France is", its 128,256 words, and the two knobs that
+//            disturb each other (1.59, then 1.11): the book, chapter 2. We did not run Llama ourselves.
+//          "It can answer 45 times a second": the speed printed in the book's own notebook, page 89.
+//            1.2 billion knobs at 45 a second is 309 days. Worked out in chapter2.js
+//          80 knobs, ten positions each, is 10 to the 80. The usual rough count of atoms we can see is about the same
+// Tiny     A real language model with 5,771 knobs and 103 words, trained by tools/train-tiny.mjs on the 49 sentences in
+//            tiny.js. Every percentage, landscape, walk and lie about Tiny is computed in the page
+// Scene 1  Hinton did not expect it to work, and scene 10, "about 50 knobs", and his shock when it did: the book, pages 66
+//            and 82, from Talking Nets. Told in our words, so it is not shown as a quote
+// Scene 2  "Loss misses a lot about what makes models capable." Jared Kaplan, 4 Dec 2026,
+//            https://anthropic.com/research/measuring-capabilities-pacing-frontier
+// Scene 5  "Gradient descent can write code better than you. I'm sorry." Andrej Karpathy, 4 Aug 2017,
+//            https://karpathy.ai/tweets.html
+// Scene 11 250 documents: Anthropic, the UK AI Security Institute and the Alan Turing Institute, 9 Oct 2025. The switch
+//            made the AI write nonsense when it saw a secret phrase. Tested up to 13 billion knobs.
+//            https://www.anthropic.com/research/small-samples-poison
+//          "In September we paused training and evaluation of our most capable models to undertake safety and security
+//            work": OpenAI, 30 Nov 2026, https://openai.com/index/people-must-remain-in-control-of-the-future/
+//          "We therefore delayed the pretraining of our next model by at least six weeks, from November to January":
+//            Dario Amodei, 30 Nov 2026, https://darioamodei.com/post/we-must-pace-the-frontier-part-2
+// Scene 12 Werbos and Minsky, early 1970s, and Minsky's words: the book, chapters 2 and 3, from Olazaran, 1996
 //
 // This film was written with Claude, which Anthropic makes. Say so wherever Anthropic is shown (the credits do).
 

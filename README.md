@@ -9,4 +9,4 @@ The lab behind Krux, a public learning journal about physical AI, learned from t
 ## Courses for other learners
 
 - [`film/`](film/): *The Hero Jump*, an interactive film about physical AI.
-- [`llm/`](llm/): *LLM from scratch*, an interactive course. Chapter 1, the perceptron, is a nine-scene film; the plan for all nine chapters is in `llm/STORY.md`.
+- [`llm/`](llm/): *LLM from scratch*, an interactive course. Chapters 1 (the perceptron) and 2 (gradient descent) are twelve-scene films; the plan for all nine chapters is in `llm/STORY.md`.

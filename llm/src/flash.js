@@ -8,74 +8,12 @@
 //
 //   shut -> look (draw the stills) -> back -> forward -> open
 
-import { BOOK } from './course-kit.js';
-import { afterJ, CODE, J1, T1, trained } from './programs.js';
 import { paintCode } from './coder.js';
+import { REELS } from './reels.js';
 import { photo } from './photos.js';
 import { ease } from './kit.js';
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const up1 = [1, ...Array(15).fill(-1)], down = Array(16).fill(-1), knob1 = (v) => Array.from({ length: 16 }, (_, k) => (k === 13 ? v : 0));
-const big = (r, x, w = down.map(() => 0)) => (r.setMode('big'), r.setW(w, 0), r.setX(x));
-
-// Going back, newest first. A picture is a set and a shot, or a photograph.
-const BACK = [
-  { cam: 'tower:chat', dim: 0.4, set: (r, w) => (w.tower.copies(1, true), w.tower.layers(96, true), w.tower.chat({ n: 17 })) },
-  { cam: 'cubes:gpt3', set: (r, w) => w.cubes.upto(3) },
-  { cam: 'cubes:alexnet', set: (r, w) => w.cubes.upto(2) },
-  { cam: 'tower:tower', set: (r, w) => w.tower.chat({ on: false }) },
-  { cam: 'tower:low', set: (r, w) => w.tower.layers(4, true) },
-  { img: 'hinton' },
-  { cam: 'bowl:wide', set: (r, w) => w.bowl.mode('xor', { a: 0.9, b: 0.9, soft: 1.2 }) },
-  { cam: 'bowl:low', set: (r, w) => w.bowl.mode('xor', { a: -1.6, b: 0.5 }) },
-  { img: 'widrow' },
-  { cam: 'bowl:close', set: (r, w) => w.bowl.mode('bowl', { a: -0.6, b: 1.4, fog: true }) },
-  { cam: 'bowl:front', set: (r, w) => w.bowl.mode('bowl', { a: -1.2, b: 2 }) },
-  { cam: 'trio:C', set: (r, w) => (w.trio.solve(), w.trio.setX([1, -1])) },
-  { cam: 'trio:wide', set: () => {} },
-  { img: 'minsky' },
-  { cam: 'rig:wide', set: (r) => (r.setMode('small'), r.setW([10, 10], -10), r.setX([1, 1])) },
-  { cam: 'mark1:hall', set: (r, w) => w.mark1.runTo(80) },
-  { cam: 'mark1:motors', set: () => {} },
-  { img: 'mark1' },
-  { cam: 'rig:knobs', set: (r) => big(r, T1.x, trained) },
-  { cam: 'rig:wide', set: (r) => big(r, J1.x, afterJ) },
-  { img: 'turing' },
-  { cam: 'chip:row', set: (r, w) => w.chip.row({ name: 'needle', v: 20 }) },
-  { cam: 'chip:sky', set: () => {} },
-  { img: 'altair' },
-  { cam: 'rig:meter', set: (r) => big(r, up1, knob1(30)) },
-  { cam: 'rig:turn', set: () => {} },
-  { img: 'rosenblatt' },
-  { img: 'ibm704' },
-  { cam: 'rig:switches', set: (r) => big(r, down) },
-  { cam: 'rig:one', set: () => {} },
-];
-
-// And forward: what it was all about, in a dozen breaths. `at` runs things part of the
-// way through a shot; `move` runs on every frame.
-const ON = [
-  { ms: 2300, cam: 'rig:one', word: 'One switch.', far: [1.25, 1], set: (r) => big(r, down), at: [[0.5, (r, w, s) => (r.setX(up1), s('click', 1))]] },
-  { ms: 1500, cam: 'rig:turn', word: 'One knob.', far: [1.15, 1], turn: [0.3, 0], set: (r) => big(r, up1), at: [[0.2, (r, w, s) => (r.setW(knob1(30)), s('detent', 1))]] },
-  { ms: 1300, cam: 'rig:meter', word: 'A needle.', far: [1.1, 0.95], set: (r) => big(r, T1.x), at: [[0.12, (r) => r.setW(trained)]] },
-  {
-    ms: 1700, cam: 'rig:wide', word: 'Wrong? Nudge.', far: [0.98, 0.86], set: (r) => big(r, BOOK[0].x),
-    at: BOOK.map((p, k) => [0.06 + k * 0.23, (r, w, s) => (r.setX(p.x), r.learn(p.t, 10, false), s('detent', 1))]),
-  },
-  { ms: 1500, word: 'You wrote it yourself.', code: true },
-  { ms: 1500, cam: 'mark1:motors', word: 'It nudged itself.', far: [1.3, 1], turn: [-0.25, 0.05], set: (r, w) => w.mark1.runTo(0), move: (k, r, w) => w.mark1.log.length < k * 16 && w.mark1.one() },
-  {
-    ms: 1500, cam: 'rig:wide', word: 'Two switches broke it.', far: [0.8, 0.95], set: (r) => (r.setMode('small'), r.zero(), r.setX([1, 1])),
-    at: [[1, 1], [1, -1], [-1, 1], [-1, -1], [1, 1]].map((x, k) => [0.05 + k * 0.18, (r, w, s) => (r.setX(x), r.learn(x[0] === x[1] ? -1 : 1, 10, true), s('thud', 0.35))]),
-  },
-  { ms: 1300, cam: 'trio:wide', word: 'Three boards fixed it.', far: [0.8, 1], turn: [-0.3, 0], set: (r, w) => (w.trio.solve(), w.trio.setX([-1, -1])), at: [[0.35, (r, w, s) => (w.trio.setX([1, -1]), s('click', 1))]] },
-  { ms: 1500, cam: 'bowl:low', word: 'How wrong? Walk down.', far: [1, 0.8], turn: [0.2, 0], set: (r, w) => w.bowl.mode('bowl', { a: -1.2, b: 2.2, fog: true }), at: [0.1, 0.22, 0.34, 0.46, 0.58, 0.7, 0.82].map((t) => [t, (r, w, s) => (w.bowl.step(0.25), s('step', 0.7))]) },
-  { ms: 1500, cam: 'bowl:wide', word: 'Melt the cliffs.', far: [1, 0.84], turn: [-0.2, 0.1], set: (r, w) => w.bowl.mode('xor', { a: -1.6, b: 0.5 }), at: [6, 4, 3, 2.2, 1.7, 1.2].map((v, k) => [0.25 + k * 0.08, (r, w) => w.bowl.soft(v)]) },
-  { ms: 1500, cam: 'tower:tower', word: 'Stack it.', far: [0.75, 1], turn: [0.5, 0], set: (r, w) => (w.tower.chat({ on: false }), w.tower.copies(1, true), w.tower.layers(2, true)), move: (k, r, w) => w.tower.layers(Math.round(2 + 94 * Math.min(1, k / 0.75) ** 2), true) },
-  { ms: 1400, cam: 'cubes:gpt3', word: '175 billion knobs.', far: [0.5, 1], turn: [0.35, 0], set: (r, w) => w.cubes.upto(3) },
-  { ms: 1500, cam: 'tower:chat', word: 'And it answers you.', far: [1.5, 0.95], turn: [0.35, 0], set: (r, w) => (w.tower.layers(96, true), w.tower.chat({ n: 17 })) },
-];
-
 // Slow to leave, fast through the middle, slow to arrive.
 const fall = (t) => (t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 3 / 2);
 const mix = (a, b, k) => a + (b - a) * k;
@@ -90,7 +28,7 @@ const track = (T, t) => {
 export function makeFlash({ rig, world, stage, sfx, score, chat }) {
   const el = document.querySelector('#flash'), q = (s) => el.querySelector(s);
   const cv = q('canvas'), g = cv.getContext('2d'), lids = q('.fl-lids'), text = q('.fl-word'), code = q('.fl-code');
-  let run = 0, timer = 0, now = () => performance.now();
+  let run = 0, timer = 0, now = () => performance.now(), R = REELS.perceptron;
   const lid = (o) => {
     lids.style.setProperty('--open', o.toFixed(3));
     lids.classList.toggle('shut', o < 0.01);
@@ -198,7 +136,7 @@ export function makeFlash({ rig, world, stage, sfx, score, chat }) {
     const [name, shot] = (s.cam || '').split(':');
     code.classList.toggle('on', !!s.code);
     words(s.word);
-    sfx(s === ON[0] ? 'title' : 'step', 0.9);
+    sfx(s === R.on[0] ? 'title' : 'step', 0.9);
     s.ran = 0;
     if (!name) return;
     s.set(rig, world);
@@ -221,20 +159,20 @@ export function makeFlash({ rig, world, stage, sfx, score, chat }) {
     // shut
     size();
     words('');
-    code.innerHTML = `<pre>${paintCode(CODE.whole.answer)}</pre>`;
+    code.innerHTML = `<pre>${paintCode(R.code)}</pre>`;
     score.cue('silence', 1.4);
     sfx('heartbeat', 0.8);
     let t0 = yield;
     for (let t = 0; t < 2200; t = (yield) - t0) lid(track(SHUT, t));
     lid(0);
-    chat(false);
+    if (R.chat) chat(false);
     document.body.classList.add('night');
     // look
     words('Go back to the start.', 'slow');
     sfx('heartbeat', 1);
     t0 = yield;
     stills = [];
-    for (const s of calm ? [] : BACK) {
+    for (const s of calm ? [] : R.back) {
       let c = draw(s);
       if (c?.then) {
         let done = false;
@@ -262,9 +200,9 @@ export function makeFlash({ rig, world, stage, sfx, score, chat }) {
     lid(1.9);
     stills = [];
     // forward
-    for (const s of ON) {
+    for (const s of R.on) {
       enter(s);
-      if (s === ON[1]) score.cue('triumph', 1);
+      if (s === R.on[1]) score.cue('triumph', 1);
       cv.classList.remove('on');
       t0 = yield;
       for (let t = 0; t < s.ms; t = (yield) - t0) during(s, t / s.ms);
@@ -278,8 +216,8 @@ export function makeFlash({ rig, world, stage, sfx, score, chat }) {
     score.cue('silence', 0.6);
     t0 = yield;
     while ((yield) - t0 < 900);
-    document.body.classList.remove('night');
-    chat(true);
+    if (R.chat) document.body.classList.remove('night'), chat(true);
+    else R.open(world, stage);
     t0 = yield;
     for (let t = 0; t < 1700; t = (yield) - t0) lid(track(OPEN, t));
   }
@@ -301,12 +239,15 @@ export function makeFlash({ rig, world, stage, sfx, score, chat }) {
       return document.body.classList.contains('flashing');
     },
     // For checking the film frame by frame.
-    shots: ON,
+    get shots() {
+      return R.on;
+    },
     set clock(f) {
       now = f;
     },
-    play(done) {
+    play(name, done) {
       clean();
+      R = REELS[name];
       const my = run, it = reel();
       document.body.classList.add('flashing');
       el.classList.remove('hidden');

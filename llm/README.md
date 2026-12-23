@@ -2,7 +2,7 @@
 
 A film you can touch, about how language models work. It follows *The Welch Labs Illustrated Guide to AI*, one wall at a time, and uses the same design as [`film/`](../film/).
 
-The plan for all nine chapters, and the rules for writing them, are in [`STORY.md`](STORY.md). Chapter 1 is made.
+The plan for all nine chapters, and the rules for writing them, are in [`STORY.md`](STORY.md). Chapters 1 and 2 are made.
 
 ## Chapter 1 · The Perceptron (twelve scenes, about 45 minutes)
 
@@ -14,6 +14,14 @@ You also write it. Each time you have done something by hand, you write the same
 
 The Python is real. [MicroPython](https://micropython.org) (MIT licence) runs inside the page, so nothing is sent anywhere, and the final program also runs in ordinary Python.
 
+## Chapter 2 · Gradient Descent (twelve scenes, about 40 minutes)
+
+It opens on the ball chapter 1 left behind. The ground opened under it. Why?
+
+An AI doesn't answer, it bets, and one number says how wrong the bet was. You turn one knob of a real AI to push that number down, then a second one, and the second spoils the first. You try trying everything. You get lost in a forest at night and walk home by feeling the slope with your foot, then do the same with 5,771 knobs at once. You throw the AI far away from everything it knows, let go, and watch a wormhole open under it. A train, a rock and a bird tell you what really happened. Then you train it from nothing until it talks, and feed it one lie. It ends on the next wall: feeling every knob one by one takes ten months a step, and somebody found a way to do it all in one breath.
+
+The AI in it is called Tiny. It is a real language model, small enough to live in the page: 5,771 knobs, 103 words, 49 sentences. Nothing about it is faked, so every tower, landscape, walk and lie you see is computed on your own machine. Retrain it with `node tools/train-tiny.mjs`.
+
 ## Run
 
 ```
@@ -23,21 +31,23 @@ npm run dev      # http://localhost:5200
 npm run build    # static site in llm/dist
 ```
 
-`?scene=N` opens scene N (1 to 12). `?beat=N` opens one screen.
+`?scene=N` opens scene N (1 to 12). `?beat=N` opens one screen. Add `ch=2` for chapter 2.
 
 ## Files
 
-- `src/chapter1.js`: the script, one beat per screen. `src/course.js`: the beat format, and the chapter list.
-- `src/programs.js`: the Python the reader writes, with the hints, solutions and checks. `src/coder.js`: the coding card, and how a run is played back on the board.
+- `src/chapter1.js`, `src/chapter2.js`: the scripts, one beat per screen. `src/course.js`: the beat format, and the chapter list.
+- `src/programs.js`, `src/programs2.js`: the Python the reader writes, with the hints, solutions and checks. `src/coder.js`: the coding card, and how a run is played back on the board.
 - `src/python/`: real Python in a background worker. It notes every line as it runs, stops a loop that never ends, and puts mistakes in plain words. `vite.config.js` packs Python into the page.
-- `src/flash.js`: eyes shut, the chapter backwards and forwards. It draws every set live, at the size of your screen, so there is no video.
+- `src/flash.js`: eyes shut, the chapter backwards and forwards, from the shots in `src/reels.js`. It draws every set live, at the size of your screen, so there is no video.
 - `src/net.js`: a real network with 529 knobs, its slopes, and a slice of its error landscape. `src/sets/peaks.js` draws it for the last scene.
+- `src/tiny.js`: Tiny, the small language model: how it reads, bets, learns and talks. `src/tiny-knobs.js` holds its trained knobs, written by `tools/train-tiny.mjs`.
 - `src/facts.js`: where every fact, news item and quote comes from, with a date. The film shows no links, so this is the place to check one.
 - `src/screens.js`: the full-screen photographs and the ChatGPT screen. `src/photos.json` and `public/photos/`: the photographs, with author, licence and source for each. They keep their own licences.
 - `src/tweets.js`, `src/tweets.json` and `public/tweets/`: real posts, drawn the way X draws them.
 - `src/rig.js`: the first board and the learning rule.
-- `src/world.js`: the camera and stage for the other sets in `src/sets/`: `tower` (GPT-3, drawn to count), `mark1`, `trio` (three boards), `bowl` (the error landscape), `cubes` (model sizes to scale), `chip` (a laptop, and the switches inside it), `peaks` (the trap).
-- `src/panels.js`: the side panels. They read live state only.
+- `src/world.js`: the camera and stage for the other sets in `src/sets/`: `tower` (GPT-3, drawn to count), `mark1`, `trio` (three boards), `bowl` (the error landscape), `cubes` (model sizes to scale), `chip` (a laptop, and the switches inside it), `peaks` (the trap). Chapter 2 adds `odds` (the bets as towers, the dials, the red tube), `tiny` (its body and its screen), `pair` (two knobs as a land), `forest`, `shadow`, `worm` (Tiny's own landscape), `rail` and `doors`. `land.js` draws the ground for all of them.
+- `src/panels.js`, `src/panels2.js`: the side panels. They read live state only.
+- `src/acts.js`: what each button on the stage does.
 - `src/main.js`: the player. `src/score.js`: the music and sounds, made in the browser.
-- `src/lessons.js`, `src/blackboard.js`: the blackboard pages.
+- `src/lessons.js`, `src/lessons2.js`, `src/blackboard.js`: the blackboard pages.
 - `src/style.css`, `src/book.js`, `src/score.js` come from `film/`, so both products look and sound the same.

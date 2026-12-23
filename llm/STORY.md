@@ -139,6 +139,40 @@ proper name last. The banned words in [`film/STORY.md`](../film/STORY.md) apply.
 | 11 Stack it | Two layers learn. Why stop? | Stacks 96 layers and arrives back at the ChatGPT screen | | What "please" costs. A city's worth of power. A builder quits. Five bets. "The hottest new programming language is English" |
 | 12 The trap | More knobs, more traps. None of this should work | Closes their eyes for the flashback, drops balls on a slice of a 529-knob land, tries three ways out, then lets every knob go downhill at once | | GPT-3: how many traps is that? Then black |
 
+## Chapter 2 · Gradient Descent (made)
+
+One question from the first screen to the last act: what opened the ground? The reader
+votes on it at the start and again at the end, and the answer is the same picture seen
+from the side they could not see.
+
+| Scene | The wall it hits | What the reader does | What they write | Where it cuts to today |
+|---|---|---|---|---|
+| 1 Downhill | The ball was stuck. Then it wasn't | Watches it again, votes on why, finishes "The capital of France is" | | A chatbot that sounds sure is only the tallest tower |
+| 2 How wrong? | Right or wrong is not enough. Half sure is not the same as sure | Fires a weatherman, pulls Paris down until the red tube screams | The scream, −log | Loss doesn't see everything, says a man who builds these |
+| 3 One knob | Best red, best blue, still not the best | Turns two real knobs of a real AI. Each one spoils the other | | The same fight inside Llama |
+| 4 Try everything | Eighty knobs already need as many tries as there are atoms | Watches the dots go from 10 to 100 to 1,000 | Ten to the eighty | Llama has 1.2 billion knobs, and it is a small one |
+| 5 Lost in the forest | No map, fog, one lantern | Feels the ground with a foot, then walks home. Tiny steps never get there, huge ones fly past | How steep, then the walk | "Gradient descent can write code better than you. I'm sorry." |
+| 6 All at once | One knob at a time was the mistake | Teaches six knobs, then 5,771, to say Paris. 39% to 99% in fifteen steps | The whole of training, in thirteen lines | |
+| 7 The shadow | You can't look at 5,771 directions | Guesses what makes a shadow, turns the can, then shines a light on Tiny | | ChatGPT has one of these. Nobody has ever seen it |
+| 8 The wormhole | Tiny is thrown far away, into a dip | Lets it go. The ground opens under it, and the slider plays it back and forth | | |
+| 9 Sideways | So what opened it? | Is a train, a walker and a bird with the same rock. Then rides the red line while blue moves, and turns the lights on | | |
+| 10 Every door | Can it ever be truly stuck? | Flips a coin for each door, then frees a hundred balls from chapter 1's trap | One in a million | Hinton just tried it. About 50 knobs |
+| 11 It talks | It goes where it's downhill. It never asks what's down there | Wipes Tiny, trains it live until it talks, then feeds it one lie | | 250 documents. A pause at OpenAI. Six weeks at Anthropic |
+| 12 Too fast | One step, one knob at a time: ten months | Closes their eyes, nudges every knob, looks for a way out, then runs it backwards | | None. Minsky, and black |
+
+Rules this chapter added:
+
+- **Tiny is real.** When the film needs an AI to poke at, it pokes at Tiny, never at a
+  drawing of one. What only a big model can show comes from the book's printed numbers,
+  and says "Llama".
+- **Red and blue are the two knobs**, everywhere: the dials, the edges of the land, the
+  arrows in the forest. Teal is down, or right. Red on a tower means it learned a lie.
+- **Everyday thing first.** A weatherman before a loss. A shower before two knobs. A foot in
+  the dark before a slope. A can's shadow before a slice of a landscape. A train before a
+  saddle.
+- **A landscape is a shadow.** Never let the reader believe the picture is the whole thing.
+  That mistake is the chapter's twist.
+
 ## Code, in the same breath
 
 The reader builds the machine in Python while they build it by hand. They know a
@@ -165,14 +199,7 @@ variable, an `if` and a `for`, and nothing more. There is no separate practice p
 Each chapter gets its own close reading of the book and its own fact check when it
 is made. The links to today below are starting points.
 
-**2 · Downhill.** *Opens on:* what opened the ground at the end of chapter 1? *Wall:* with a billion knobs there are valleys everywhere, and
-Hinton expected learning to get stuck in the first one. *Do:* roll balls on ground
-with many valleys; then add a third knob and watch a trap open into a way out.
-*Name:* gradient descent, loss. *Today:* what a training run costs and what the
-falling curve looks like. *Last frame:* the ball needs a slope for every knob, and
-there are a billion.
-
-**3 · Blame.** *Wall:* the answer is wrong and a million knobs are suspects. *Do:*
+**3 · Blame.** *Opens on:* how do you run a mind backwards? *Wall:* the answer is wrong and a million knobs are suspects. *Do:*
 pass a mistake backwards by hand through two layers, one multiply at a time.
 *Name:* the chain rule, backpropagation. *History:* Werbos, whom Minsky sent away;
 1986. *Today:* the same backward pass runs on every training chip sold. *Last
