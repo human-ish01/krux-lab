@@ -307,7 +307,7 @@ const without = [
   dark(say('29 billion knobs. For the first row. All of AlexNet has 61 million.', { cam: 'wall:front', tags: [], cue: 'silence', set: board(knobs(true)) })),
   now('mammogram', { big: '29% more', line: 'And these wait for one pair of tired eyes. In Sweden, an AI looked too. It helped find 29% more cancers.' }),
   now('waymo', { line: 'This one parks itself. Without eyes, it just parks.' }),
-  dark({ kind: 'ask', cam: 'wall:chair', cut: true, tags: [], set: board(locks(2)), tag: 'Three keys', q: 'Take away one key. No pictures. Or no gaming cards. Or no Alex. What\'s left?', opts: ['A slower 2012', '1989', 'Half a cat'], right: 1, replies: ['A good idea, waiting for somebody.', 'A good idea in a drawer. For 23 years.'], explain: 'The idea was never the problem.' }),
+  dark({ kind: 'ask', cam: 'wall:front', cut: true, tags: [], set: board(locks(2)), tag: 'Three keys', q: 'Take away one key. No pictures. Or no gaming cards. Or no Alex. What\'s left?', opts: ['A slower 2012', '1989', 'Half a cat'], right: 1, replies: ['A good idea, waiting for somebody.', 'A good idea in a drawer. For 23 years.'], explain: 'The idea was never the problem.' }),
   now('microphone', { line: 'So was it luck? People still fight about that one.', tweets: ['1990501077800874116', '1971086529280999459'] }),
 ];
 

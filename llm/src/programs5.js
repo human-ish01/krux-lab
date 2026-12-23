@@ -51,8 +51,8 @@ export const CODE5 = {
 
   nearest: {
     id: 'c5-nearest',
-    start: 'def apart(a, b):\n    gaps = [(p - q) ** ___ for p, q in zip(a, b)]\n    return sum(gaps) ** 0.5\n\nd = {}\nfor name in photos:\n    d[name] = round(apart(cat, photos[name]))',
-    answer: 'def apart(a, b):\n    gaps = [(p - q) ** 2 for p, q in zip(a, b)]\n    return sum(gaps) ** 0.5\n\nd = {}\nfor name in photos:\n    d[name] = round(apart(cat, photos[name]))',
+    start: 'def apart(a, b):\n    g = [(p - q) ** ___ for p, q in zip(a, b)]\n    return sum(g) ** 0.5\n\nd = {}\nfor name in photos:\n    d[name] = round(apart(cat, photos[name]))',
+    answer: 'def apart(a, b):\n    g = [(p - q) ** 2 for p, q in zip(a, b)]\n    return sum(g) ** 0.5\n\nd = {}\nfor name in photos:\n    d[name] = round(apart(cat, photos[name]))',
     chips: ['1', '2', '0'],
     look: 'Look at the wall. What sat on top of the bracket?',
     try: 'Square the gap: <code>2</code>',
