@@ -13,11 +13,27 @@ seen, words = np.load(src / 'seen.npz'), json.load(open(src / 'seen.json'))
 at = {str(k): i for i, k in enumerate(seen['ids'])}
 
 # The window of the first row that is loudest where dark meets bright, and the one of the last row that finds faces.
-EDGE, FACE = 5, {'pane': 186, 'pic': 'hinton', 'box': [70, 40, 90, 110]}
-FIRST_LINE = 'x'
-CONTEST = [dict(pic='dog', q='q', opts=['A', 'B'], right=0, explain='x')]
-ALBUM = dict(pics=['cat'] * 9, cats=[1] * 9, rules=[dict(name=n, lets=[1] * 9) for n in ('Pointy ears', 'Fur', 'A face', 'Whiskers')])
-NEAR = dict(id='elephant-1', dotsLine='x', ask=['cat-2', 'dog-1', 'pizza-1'])
+# `loudest` is what that window says to the loudest of the six photos, all its 169 lamps together.
+EDGE = 5
+FACE = {'pane': 124, 'pic': 'feifei', 'box': [76, 0, 112, 150], 'show': ['pizza', 'castle', 'turing', 'dog', 'jensen', 'feifei'], 'level': 15, 'loudest': 428}
+CONTEST = [  # `photo` is its name in seen.json
+    dict(pic='dog', q='Easy one. What kind of dog?', opts=['Irish terrier', 'Airedale', 'Otterhound'], right=1, explain='It knows more than a hundred kinds of dog.'),
+    dict(pic='jaguar', q='Leopard, jaguar or cheetah?', opts=['Leopard', 'Jaguar', 'Cheetah'], right=1, explain='A jaguar has dots inside its rings. Did you know that?'),
+    dict(pic='catback', q='And this?', opts=['A cat', 'A hat', 'A wombat'], right=0, explain='No face, no ears. So it guessed.'),
+    dict(pic='sofacat', photo='cat-1', q='Last one. What is it?', opts=['A small black dog', 'A cat'], right=1, explain='A schipperke is a small black dog. Being sure is not being right.'),
+]
+ALBUM = dict(
+    pics=['cat', 'pug', 'fold', 'catback', 'fox', 'sphynx', 'husky', 'kitten', 'corgi'],
+    cats=[1, 0, 1, 1, 0, 1, 0, 1, 0],
+    rules=[
+        dict(name='Pointy ears', lets=[1, 0, 0, 0, 1, 1, 1, 1, 1]),
+        dict(name='Fur', lets=[1, 1, 1, 1, 1, 0, 1, 1, 1]),
+        dict(name='A face', lets=[1, 1, 1, 0, 1, 1, 1, 1, 1]),
+        dict(name='Whiskers', lets=[1, 0, 1, 0, 1, 0, 0, 1, 0]),
+    ],
+)
+# One photo to look at by its dots, one for Python, and three to measure against it.
+NEAR = dict(id='elephant-3', me='elephant-4', ask={'elephant': 'elephant-6', 'bird': 'birdofprey-4', 'ship': 'aircraftcarrier-5'})
 
 
 def lamps(name):
@@ -28,17 +44,16 @@ def lamps(name):
 
 TOP = np.percentile(np.stack([seen['seven'][at[i]] for i in near['ids']]).max(1).astype('f4'), 50)
 cat = seen['seven'][at['cat']].astype('f4')
-said = lambda n: (words[n][0][0], words[n][0][1])
-a = lamps('cat-1')
+a = lamps(NEAR['me'])
 res = {
     'edge': EDGE, 'face': FACE,
-    'first': {'says': [[w.upper(), f'{p:.0f}%'] for w, p in words['cat'][:3]], 'line': FIRST_LINE, 'lamps': np.clip(np.round(cat / cat.max() * 9), 0, 9).astype(int).tolist()},
+    'first': {'says': [[w.upper(), f'{p:.0f}%'] for w, p in words['cat'][:3]], 'lamps': np.clip(np.round(cat / cat.max() * 9), 0, 9).astype(int).tolist()},
     'near': {
-        'all': len(near['ids']), 'id': NEAR['id'], 'dotsLine': NEAR['dotsLine'], 'right': near['right_m'], 'rightDots': near['right_d'],
-        'ask': NEAR['ask'], 'askD': {k: int(round(float(np.sqrt(((a - lamps(k)) ** 2).sum())))) for k in NEAR['ask']},
-        'lamps': {k: ''.join(map(str, lamps(k))) for k in ['cat-1', *NEAR['ask']]},
+        'all': len(near['ids']), 'id': NEAR['id'], 'me': NEAR['me'], 'right': near['right_m'], 'rightDots': near['right_d'],
+        'ask': list(NEAR['ask']), 'askD': {k: int(round(float(np.sqrt(((a - lamps(p)) ** 2).sum())))) for k, p in NEAR['ask'].items()},
+        'lamps': {k: ''.join(map(str, lamps(p))) for k, p in {'me': NEAR['me'], **NEAR['ask']}.items()},
     },
-    'contest': [{**q, 'said': said(q['pic'])[0], 'sure': said(q['pic'])[1]} for q in CONTEST],
+    'contest': [{**{k: v for k, v in q.items() if k != 'photo'}, **dict(zip(('said', 'sure'), words[q.get('photo', q['pic'])][0]))} for q in CONTEST],
     'album': ALBUM,
 }
 res['near']['won'] = min(res['near']['askD'], key=res['near']['askD'].get)

@@ -144,7 +144,7 @@ const sixtyfour = [
     cam: 'wall:wide', cut: true, tags: [], cue: 'tension', set: (r, c, w) => (delete c.swept2, w.wall.put(cat({ slide: Math.max(0, w.slides.s.pick ?? EDGE), at: [6, 6] }))),
     ...press('Let it walk', 'sweepMine', 'Let it walk', 'swept2', (w) => w.wall.put(cat({ slide: Math.max(0, w.slides.s.pick ?? EDGE), at: [218, 218], seen: 1 }))),
   })),
-  then('hubelwiesel', { date: '1958', line: 'Now a strange story. Two men, one real cat, and a wire that listens to one cell in her brain.', who: 'David Hubel and Torsten Wiesel' }),
+  then('hubel', { date: '1958', line: 'Now a strange story. Two men, one real cat, and a wire that listens to one cell in her brain.', who: 'David Hubel and Torsten Wiesel' }),
   dark(say('They showed her dots. Black dots. White dots. For hours. The cell didn\'t care.', { cam: 'slides:rig', cut: true, tags: [], cue: 'silence', set: (r, c, w) => w.slides.put(DOTS) })),
   dark(say('So they changed the slide. Again.', {
     cam: 'slides:rig', tags: [], cue: 'tension', set: (r, c, w) => (delete c.pushed5, w.slides.put({ ...DOTS, angle: 58 })),
@@ -160,6 +160,8 @@ const sixtyfour = [
 ];
 
 // ---------------------------------------------------------------- scene 6
+// The window that wakes up for faces, looking at one photo. Its light always means the same: `level` is full.
+const faceOf = (pic) => ({ pic, upTo: 5, focus: [4, FACE.pane], level: FACE.level });
 const inside = [
   dark(say('Ready to walk into it? This is the real AlexNet. It\'s looking at the cat right now.', { cam: 'glass:photo', cut: true, tags: [], cue: 'silence', set: (r, c, w) => w.glass.put({ pic: 'cat', upTo: 0 }) })),
   dark(say('64 slides. So she comes out as 64 drawings.', {
@@ -177,19 +179,23 @@ const inside = [
     cam: 'glass:end', tags: [], cue: 'tension', set: (r, c, w) => (delete c.cut5, w.glass.put({ pic: 'cat', upTo: 5, lamps: 1, seven: FIRST.lamps })),
     ...press('Cut it', 'cutFive', 'Cut it', 'cut5', (w) => w.glass.put({ pic: 'cat', upTo: 5, lamps: 1, seven: FIRST.lamps, says: FIRST.says })),
   })),
-  dark(say(`“${FIRST.says[0][0]}.” ${FIRST.line}`, { cam: 'glass:end', tags: [], cue: 'triumph', set: (r, c, w) => w.glass.put({ pic: 'cat', upTo: 5, lamps: 1, seven: FIRST.lamps, says: FIRST.says }) })),
-  now('solvay', { date: '1927', line: 'Now something weird. Show it this. 29 very serious scientists.', who: 'Einstein is in there. So is Marie Curie' }),
-  dark(say(`Back to the last wall. This is window number ${FACE.pane}. Just one of 256.`, { cam: 'glass:one', cut: true, tags: [], cue: 'silence', set: (r, c, w) => w.glass.put({ pic: 'solvay', upTo: 5, focus: [4, FACE.pane] }) })),
-  dark(say('It lights up on every face.', { cam: 'glass:one', tags: [], panels: ['faces'], cue: 'wonder', set: (r, c, w) => w.glass.put({ pic: 'solvay', upTo: 5, focus: [4, FACE.pane] }) })),
-  dark(say('Is it really the face? Hold a card in front of one, and see.', {
-    cam: 'glass:one', cut: true, tags: [], panels: ['cover'], cue: 'tension', set: (r, c, w) => (delete c.covered, w.glass.put({ pic: FACE.pic, upTo: 5, focus: [4, FACE.pane] })),
-    box: FACE.box, ...press('Cover the face', 'coverFace', 'Cover the face', 'covered', (w) => w.glass.put({ pic: FACE.pic, upTo: 5, focus: [4, FACE.pane], cover: FACE.box })),
+  dark(say('Its three best guesses are all cats. And nobody ever wrote down what a cat is.', { cam: 'glass:end', tags: [], panels: ['says'], cue: 'triumph', set: (r, c, w) => w.glass.put({ pic: 'cat', upTo: 5, lamps: 1, seven: FIRST.lamps, says: FIRST.says }) })),
+  dark(say(`Now something weird. Go back to the last wall. Window number ${FACE.pane}. Just one of 256.`, { cam: 'glass:one', cut: true, tags: [], cue: 'silence', set: (r, c, w) => w.glass.put(faceOf('cat')) })),
+  dark(say('It sleeps almost all day. Then it sees one thing, and it\'s wide awake. Find out what.', {
+    cam: 'glass:one', tags: [], panels: ['faces'], cue: 'curious', set: (r, c, w) => ((c.face5 = 0), w.glass.put(faceOf(FACE.show[0]))),
+    buttons: [{ label: 'Next photo', act: 'nextFace' }],
+    task: { hint: 'Show it all six photos', done: (r, s, c, w) => c.face5 >= FACE.show.length - 1 && !busy(w) && !w.glass.s.thinking, solve: (r, c, w) => ((c.face5 = FACE.show.length - 1), w.glass.put(faceOf(FACE.show.at(-1)))) },
   })),
-  dark({ kind: 'ask', cam: 'glass:one', tags: [], panels: ['cover'], set: (r, c, w) => w.glass.put({ pic: FACE.pic, upTo: 5, focus: [4, FACE.pane], cover: FACE.box }), tag: 'Now it gets creepy', q: 'It learned a thousand words. Which one was “face”?', opts: ['Word 186', 'It was in there twice', 'None of them'], right: 2, replies: ['None. Nobody ever said the word.', 'Not one. Nobody ever said the word.'], explain: 'It needed faces. So it grew one.' }),
-  dark(say('Who put it there? Nobody. Where is it written down? Nowhere. It\'s just… in the knobs.', { cam: 'glass:high', cut: true, tags: [], cue: 'silence', set: (r, c, w) => w.glass.put({ pic: 'solvay', upTo: 5 }) })),
-  dark(say('This is the moment we stopped being able to read our own machines.', { cam: 'glass:walk3', tags: [], cue: 'silence', set: (r, c, w) => w.glass.put({ pic: 'solvay', upTo: 5 }) })),
+  dark({ kind: 'ask', cam: 'glass:one', tags: [], panels: ['faces'], set: (r, c, w) => w.glass.put(faceOf(FACE.pic)), tag: 'So?', q: 'What is window 124 waiting for?', opts: ['A suit', 'A face', 'A microphone'], right: 1, replies: ['Faces. All kinds of them.', 'Look again. It\'s the faces.'], explain: 'Old photo, new photo, glasses, no glasses.' }),
+  dark(say('Is it really the face? Hold a card in front of it, and see.', {
+    cam: 'glass:one', tags: [], panels: ['faces'], cue: 'tension', set: (r, c, w) => (delete c.covered, w.glass.put(faceOf(FACE.pic))),
+    box: FACE.box, ...press('Cover the face', 'coverFace', 'Cover the face', 'covered', (w) => w.glass.put({ ...faceOf(FACE.pic), cover: FACE.box })),
+  })),
+  dark({ kind: 'ask', cam: 'glass:one', tags: [], panels: ['faces'], set: (r, c, w) => w.glass.put({ ...faceOf(FACE.pic), cover: FACE.box }), tag: 'Now it gets creepy', q: 'It learned a thousand words. Which one was “face”?', opts: ['Word 124', 'It was in there twice', 'None of them'], right: 2, replies: ['None. Nobody ever said the word.', 'Not one. Nobody ever said the word.'], explain: 'It needed faces. So it grew one.' }),
+  dark(say('Who put it there? Nobody. Where is it written down? Nowhere. It\'s just… in the knobs.', { cam: 'glass:high', cut: true, tags: [], cue: 'silence', set: (r, c, w) => w.glass.put({ pic: 'cat', upTo: 5 }) })),
+  dark(say('This is the moment we stopped being able to read our own machines.', { cam: 'glass:walk3', tags: [], cue: 'silence', set: (r, c, w) => w.glass.put({ pic: 'cat', upTo: 5 }) })),
   now('ilya', { date: '2022', line: 'Ten years later, one of the three people who made it posted this. And somebody was not amused.', tweets: ['1491554478243258368', '1492604977260412928'], who: 'Ilya Sutskever' }),
-  dark({ kind: 'vote', id: 'creepy', cam: 'glass:one', cut: true, tags: [], set: (r, c, w) => w.glass.put({ pic: 'solvay', upTo: 5, focus: [4, FACE.pane] }), tag: 'Your gut feeling', q: 'It works. Nobody can say how. Do you use it?', opts: ['Sure. It works', 'Not until I know how', 'I already do, every day'], reply: ['So did everybody else.', 'Then don\'t think too much about your own brain.', 'Yes. You do.'] }),
+  dark({ kind: 'vote', id: 'creepy', cam: 'glass:one', cut: true, tags: [], set: (r, c, w) => w.glass.put(faceOf(FACE.pic)), tag: 'Your gut feeling', q: 'It works. Nobody can say how. Do you use it?', opts: ['Sure. It works', 'Not until I know how', 'I already do, every day'], reply: ['So did everybody else.', 'Then don\'t think too much about your own brain.', 'Yes. You do.'] }),
 ];
 
 // ---------------------------------------------------------------- scene 7
@@ -227,7 +233,7 @@ const pictures = [
 const toys = [
   then('pentium2', { date: '1998', big: '190 years', line: 'Key two. Train AlexNet on this, and you wait. To be done by 2012, start in 1820.' }),
   then('london1820', { date: '1820', line: 'Good luck finding a plug.' }),
-  then('lanparty', { date: '2000', line: 'Meanwhile, other people had a much more important problem. Their monsters looked ugly.' }),
+  then('lanparty', { date: 'Meanwhile', line: 'Other people had a much more important problem. Their monsters looked ugly.' }),
   now('gtx580', { line: 'So somebody built a chip for that. Multiply, add up. For every dot. Millions at once.' }),
   dark({ kind: 'ask', cam: 'wall:eye', cut: true, tags: [], set: wall({ slide: EDGE, at: [92, 84] }), tag: 'Wait a second', q: 'Multiply, add up, for every dot. Where have you seen that?', opts: ['In the slide', 'In my maths homework', 'In a monster'], right: 0, replies: ['It\'s the same sum. A monster and a cat.', 'It\'s the slide. The same sum, for a monster and a cat.'], explain: 'A toy for gamers was the perfect eye.' }),
   dark(say('Toronto, 2012. A student\'s bedroom. In his parents\' house. His name is Alex.', { cam: 'bedroom:wide', cut: true, tags: [], cue: 'warm', set: (r, c, w) => w.bedroom.put({ cards: 0, on: 0 }) })),
@@ -282,20 +288,20 @@ const sold = [
 // ---------------------------------------------------------------- scene 12
 const friends = [
   dark(say(`${NEAR.all} photos, on threads. Hung up by their dots. Photos with the same colours hang together.`, { cam: 'near:all', cut: true, tags: [], cue: 'curious', set: (r, c, w) => w.near.put({ by: 'dots' }) })),
-  dark(say(NEAR.dotsLine, { cam: 'near:pick', tags: [], cue: 'warm', set: (r, c, w) => w.near.put({ by: 'dots', pick: w.near.find(NEAR.id), links: true }) })),
+  dark(say('This elephant\'s best friend? A black cat. Because both are dark. That\'s all a dot knows.', { cam: 'near:pick', tags: [], cue: 'warm', set: (r, c, w) => w.near.put({ by: 'dots', pick: w.near.find(NEAR.id), links: true }) })),
   dark(say('Now forget the dots. Hang them up by those 4,096 lamps.', {
     cam: 'near:all', tags: [], panels: ['friends'], cue: 'tension', set: (r, c, w) => (delete c.flown, w.near.put({ by: 'dots' })),
     ...press('Let them fly', 'flyNear', 'Let them fly', 'flown', (w) => w.near.put({ by: 'meaning' })),
   })),
-  dark(say('Elephants found elephants. Boats found boats. Click one, and see who its friends are.', {
+  dark(say('Cars found cars. Pizza found pizza. Not always. But look. Click one, and see who its friends are.', {
     cam: 'near:all', tags: [], panels: ['friends'], cue: 'wonder', set: (r, c, w) => (delete c.met, w.near.put({ by: 'meaning' }), (w.near.open = true)),
-    task: { hint: 'Click a photo', done: (r, s, c, w) => w.near.s.pick >= 0, solve: (r, c, w) => w.near.choose(w.near.find(NEAR.id)) },
+    task: { hint: 'Click a photo', done: (r, s, c, w) => w.near.s.pick >= 0, solve: (r, c, w) => w.near.choose(w.near.find('sportscar-1')) },
   })),
   dark(say('How do you measure “friends”? You know this. From school.', { cam: 'wall:front', cut: true, tags: [], cue: 'curious', ...shorter((k) => apart(k), 2) })),
   dark(say('School did it with two numbers. This is the same thing, with 4,096.', { cam: 'wall:front', tags: [], cue: 'wonder', set: board(apart(2)) })),
-  dark(say('So ask Python: who\'s closest to the cat?', { cam: 'near:pick', cut: true, tags: [], set: (r, c, w) => w.near.put({ by: 'meaning', pick: w.near.find('cat-1') }), code: CODE5.nearest })),
+  dark(say('So ask Python: who\'s closest to the baby elephant?', { cam: 'near:pick', cut: true, tags: [], set: (r, c, w) => w.near.put({ by: 'meaning', pick: w.near.find(NEAR.me) }), code: CODE5.nearest })),
   dark(say('A thing becomes a place. Alike means close. People call it an [[embedding]].', { cam: 'near:in', tags: [], cue: 'wonder', set: (r, c, w) => w.near.put({ by: 'meaning' }) })),
-  now('faceunlock', { line: 'Your phone does it every morning. It doesn\'t know you. It checks: is this face close enough to yesterday\'s?' }),
+  now('faceunlock', { line: 'The airport does it. Your phone does it every morning. It just asks: is this face close enough to the one I know?' }),
 ];
 
 // ---------------------------------------------------------------- scene 13
@@ -308,7 +314,7 @@ const without = [
   now('mammogram', { big: '29% more', line: 'And these wait for one pair of tired eyes. In Sweden, an AI looked too. It helped find 29% more cancers.' }),
   now('waymo', { line: 'This one parks itself. Without eyes, it just parks.' }),
   dark({ kind: 'ask', cam: 'wall:front', cut: true, tags: [], set: board(locks(2)), tag: 'Three keys', q: 'Take away one key. No pictures. Or no gaming cards. Or no Alex. What\'s left?', opts: ['A slower 2012', '1989', 'Half a cat'], right: 1, replies: ['A good idea, waiting for somebody.', 'A good idea in a drawer. For 23 years.'], explain: 'The idea was never the problem.' }),
-  now('microphone', { line: 'So was it luck? People still fight about that one.', tweets: ['1990501077800874116', '1971086529280999459'] }),
+  now('microphone', { line: 'So was it luck? People still tell that year like a movie.', tweets: ['1971086529280999459'] }),
 ];
 
 // ---------------------------------------------------------------- scene 14
@@ -323,7 +329,7 @@ const yours = [
 const KNOBS5 = [['HOW MANY KNOBS', 'dim'], '1989       10 THOUSAND', ['2012       61 MILLION', 'teal'], '2019      1.5 BILLION', '2020      175 BILLION', ['2025        1 TRILLION', 'red']];
 const bigger = [
   dark(say('An eye that grew itself. Close yours for a second.', { cam: 'wall:wide', cut: true, tags: [], next: 'Close your eyes', set: wall() })),
-  { kind: 'flash', reel: 'eye', cue: 'silence', img: ['fold', 'papert', 'hubelwiesel', 'feifei', 'lanparty', 'florence', 'tahoe'] },
+  { kind: 'flash', reel: 'eye', cue: 'silence', img: ['fold', 'papert', 'hubel', 'feifei', 'lanparty', 'florence', 'tahoe'] },
   dark(say('But I left something out. Look again at what AlexNet really was.', { cam: 'glass:high', cut: true, tags: [], cue: 'silence', set: (r, c, w) => w.glass.put({ pic: 'cat', upTo: 5 }) })),
   dark(say('It was the 1989 machine. Just… bigger. So everybody had the same idea.', {
     cam: 'flap:front', cut: true, tags: [], cue: 'tension', set: (r, c, w) => (delete c.big, w.flap.put(KNOBS5.slice(0, 2))),

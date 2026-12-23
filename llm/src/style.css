@@ -223,6 +223,10 @@ body.reviewing #story-card, body.reviewing #choices, body.reviewing #actions { v
 .readout .v { font-family: var(--mono); font-size: 12px; text-align: right; color: var(--ink); }
 .readout .v.bad { color: var(--danger); }
 .numbers5 { margin: 6px 0 0; font: 500 10px/1.5 var(--mono); color: var(--muted); max-height: 92px; overflow: hidden; word-spacing: 2px; }
+.shot5 { position: relative; width: 132px; height: 132px; margin: 0 0 12px; border-radius: 8px; overflow: hidden; background: #0b0d0e; }
+.shot5 img { position: absolute; width: 114.3%; left: -7.14%; top: -7.14%; }
+.shot5 i { position: absolute; background: #cfc8b6; box-shadow: 0 2px 8px rgba(0,0,0,.35); }
+@media (max-width: 720px) { .shot5 { float: left; width: 84px; height: 84px; margin: 0 14px 0 0; } }
 .bar5 { height: 6px; border-radius: 3px; background: var(--line, #e4e4e7); overflow: hidden; margin-top: 8px; }
 .bar5 i { display: block; height: 100%; background: var(--teal, #0d9488); }
 .readout .v.good { color: var(--accent-ink); }

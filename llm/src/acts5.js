@@ -1,6 +1,6 @@
 // What the buttons of chapter 5 do. acts.js explains `wait`.
 import { album5, isCat, LABEL, rightBy } from './album5.js';
-import { FIRST } from './said.js';
+import { FACE, FIRST } from './said.js';
 import { knobs, match } from './sets/boards.js';
 
 export function makeActs5({ world, ctx, sfx, changed, until, beat }) {
@@ -138,6 +138,19 @@ export function makeActs5({ world, ctx, sfx, changed, until, beat }) {
       world.glass.put({ pic: 'cat', upTo: 5, lamps: 1, seven: FIRST.lamps, says: FIRST.says });
       sfx('title', 0.9);
       flag('cut5');
+    },
+    // One more photo in front of the window that wakes up for one thing only.
+    async nextFace(wait) {
+      const c = ctx();
+      if (c.face5 >= FACE.show.length - 1) return;
+      c.face5++;
+      sfx('shutter', 0.8);
+      world.glass.put({ pic: FACE.show[c.face5], upTo: 5, focus: [4, FACE.pane], level: FACE.level });
+      changed();
+      if (!(await until(wait, () => !world.glass.s.thinking && world.glass.s.pic === FACE.show[c.face5], 90))) return;
+      const loud = world.glass.sum(4, FACE.pane) / FACE.loudest;
+      sfx(loud > 0.5 ? 'ding' : 'thud', 0.4 + loud * 0.5);
+      changed();
     },
     async coverFace(wait) {
       const box = beat().box;

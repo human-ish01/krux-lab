@@ -25,7 +25,7 @@ export function glassSet(scene, { changed, R, sfx }) {
   scene.children.filter((o) => o.isLight).forEach((l) => ((l.intensity = 0), (l.castShadow = false)));
   scene.background = new THREE.Color(0x020404);
   scene.fog = new THREE.Fog(0x020404, 90, 330);
-  const G = new THREE.Group(), M = new THREE.Group(), S = { pic: '', upTo: 0, focus: null, cover: null, busy: false, thinking: false, ms: 0 };
+  const G = new THREE.Group(), M = new THREE.Group(), S = { pic: '', upTo: 0, focus: null, level: 0, cover: null, busy: false, thinking: false, ms: 0 };
   scene.add(G, M);
   M.scale.y = -1; // the floor is a mirror: everything is drawn once more, upside down
   let lit = [0, 0, 0, 0, 0], end = 0, run = null, token = 0, t = 0, dim = 0, answer = [], hold = null, cov = 0;
@@ -110,7 +110,7 @@ export function glassSet(scene, { changed, R, sfx }) {
       for (let i = 0; i < w.n; i++) {
         let top = 1e-6;
         for (let k = 0; k < one; k++) top = Math.max(top, y[i * one + k]);
-        const ref = Math.max(top, w.loud?.[i] || 0), cx = (i % w.across) * side, cy = (w.down - 1 - Math.floor(i / w.across)) * side;
+        const ref = S.level && S.focus?.[0] === r && S.focus[1] === i ? S.level : Math.max(top, w.loud?.[i] || 0), cx = (i % w.across) * side, cy = (w.down - 1 - Math.floor(i / w.across)) * side;
         for (let v = 0; v < side; v++) for (let u = 0; u < side; u++) {
           const c = glow((y[i * one + v * side + u] / ref) ** 1.15), at = ((cy + side - 1 - v) * W + cx + u) * 4;
           d[at] = c[0]; d[at + 1] = c[1]; d[at + 2] = c[2]; d[at + 3] = 255;
@@ -143,9 +143,9 @@ export function glassSet(scene, { changed, R, sfx }) {
   const api = {
     G, full: true, near: 0.6, far: 700, s: S, tags: [], shots: {}, ready: Promise.resolve(),
     floor: () => 1,
-    put({ pic: name = 'cat', upTo = 0, focus = null, cover = null, lamps: lp = 0, says = null, seven = null } = {}) {
+    put({ pic: name = 'cat', upTo = 0, focus = null, level = 0, cover = null, lamps: lp = 0, says = null, seven = null } = {}) {
       const same = S.pic === name && String(S.cover) === String(cover) && S.rows;
-      Object.assign(S, { pic: name, upTo, focus, cover, lamps: lp, busy: false });
+      Object.assign(S, { pic: name, upTo, focus, level, cover, lamps: lp, busy: false });
       run = null;
       patch.visible = false;
       if (seven) api.numbers(seven);
@@ -154,6 +154,7 @@ export function glassSet(scene, { changed, R, sfx }) {
         if (!cover) walls.forEach((w) => (w.keep = false));
         api.ready = pic(name).then((i) => ((img = i), think()));
       }
+      else if (S.rows && !S.thinking) paint(S.rows);
       settle(1);
     },
     // Lay a card on the photo, and look again.
@@ -181,6 +182,9 @@ export function glassSet(scene, { changed, R, sfx }) {
         g.fillText(list[0][1], w / 2, h * 0.68);
       });
     },
+    get src() { return img?.src; },
+    // How loud one window shouts, all its lamps together.
+    sum(r, i) { const q = S.rows?.[r]; let s = 0; if (q) for (let k = i * q.side ** 2; k < (i + 1) * q.side ** 2; k++) s += q.y[k]; return s; },
     focus(r, i) { S.focus = r === null ? null : [r, i]; changed(); },
     go(upTo, ms = 1400) { run = { a: S.upTo, b: upTo, t: 0, ms }; S.busy = true; },
     touch(ray) {
@@ -227,7 +231,7 @@ export function glassSet(scene, { changed, R, sfx }) {
     row1: face(0), row2: face(1), row3: face(2), row4: face(3), row5: face(4),
     walk1: S_([0, eyeY, zOf(1)], [0, eyeY, zOf(0) + 8], undefined, 3200), walk2: S_([0, eyeY, zOf(2)], [0, eyeY, zOf(1) + 10], undefined, 3200),
     walk3: S_([0, eyeY, zOf(3)], [0, eyeY, zOf(2) + 10], undefined, 3200), walk4: S_([0, eyeY, zOf(4)], [0, eyeY, zOf(3) + 10], undefined, 3200),
-    end: S_([0, BASE + 23, zE], [5, BASE + 20, zE + 50], [0, BASE + 21, zE + 58], 3600, 50),
+    end: S_([0, BASE + 21, zE], [4, BASE + 18, zE + 48], [0, BASE + 21, zE + 54], 3600),
     high: S_([0, 30, -150], [150, 120, 90], [70, 150, 190], 4200),
     one: (a) => { const f = S.focus || [0, 0], w = walls[f[0]], p = V(w.at[f[1] * 3], w.at[f[1] * 3 + 1], w.at[f[1] * 3 + 2]); return { t: p, p: p.clone().add(V(tall(a) ? 0 : 1.2, 0.3, 15)), ms: 2600, fit: 8 }; },
   });

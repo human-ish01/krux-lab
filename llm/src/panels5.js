@@ -1,6 +1,6 @@
 // The side panels of chapter 5. Same idea as panels.js: everything on them is read live.
 import { rightBy } from './album5.js';
-import { ALBUM, FACE, NEAR } from './said.js';
+import { ALBUM, FACE, FIRST, NEAR } from './said.js';
 
 const num = (n) => Math.round(n).toLocaleString('en-US');
 const pct = (p) => (p > 0.995 ? '99%+' : Math.floor(p * 100) + '%');
@@ -50,15 +50,13 @@ export function makePanels5({ world, ctx }) {
         el.querySelector('.readout').innerHTML = row('the cell', q > 0.85 ? 'fires!' : q > 0.3 ? 'a little' : 'silent', q > 0.85 ? 'good' : '');
       },
     },
-    faces: { paint: (el) => (el.innerHTML = big('Window', FACE.pane, 'of 256', row('faces in the photo', 29))) },
-    cover: {
+    says: { paint: (el) => (el.innerHTML = `<h3>What is it?</h3><div class="readout">${FIRST.says.map(([n, p], i) => row(n.toLowerCase(), p, i ? '' : 'good')).join('')}</div>`) },
+    // What the window at the end says about the photo in front of it. The photo hangs next to it.
+    faces: {
       paint(el) {
-        const g = world.glass, r = g.s.rows?.[4];
-        let top = 0;
-        if (r) for (let k = FACE.pane * 169; k < (FACE.pane + 1) * 169; k++) top = Math.max(top, r.y[k]);
-        if (!g.s.cover) g.loudest = top || g.loudest;
-        const now = g.s.thinking || !g.loudest ? null : top / g.loudest;
-        el.innerHTML = big(`Window ${FACE.pane} says`, now === null ? '…' : Math.round(now * 100) + '%', '', row('the face', g.s.cover ? 'covered' : 'there', g.s.cover ? 'bad' : 'good'));
+        const g = world.glass, now = g.s.thinking || !g.s.rows ? null : Math.min(1, g.sum(4, FACE.pane) / FACE.loudest), c = g.s.cover;
+        const at = c ? `<i style="left:${c[0] / 2.24}%;top:${c[1] / 2.24}%;width:${c[2] / 2.24}%;height:${c[3] / 2.24}%"></i>` : '';
+        el.innerHTML = `<div class="shot5">${g.src ? `<img src="${g.src}" alt="">` : ''}${at}</div>` + big(`Window ${FACE.pane} says`, now === null ? '…' : now < 0.15 ? 'nothing' : now < 0.5 ? 'not much' : 'there!') + `<div class="bar5"><i style="width:${Math.round((now || 0) * 100)}%"></i></div>`;
       },
     },
     reads: {

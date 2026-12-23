@@ -1,7 +1,7 @@
 // The Python in chapter 5. Same fields as programs.js: coder.js explains them.
 //
 //   score    a slide on a bit of photo      walk   the same slide, everywhere
-//   nearest  who hangs close to the cat     eye    a whole small eye, missing one word
+//   nearest  who hangs close to the baby elephant     eye    a whole small eye, missing one word
 
 import { DIGITS } from './eye/digits.js';
 import { NEAR } from './said.js';
@@ -51,15 +51,15 @@ export const CODE5 = {
 
   nearest: {
     id: 'c5-nearest',
-    start: 'def apart(a, b):\n    g = [(p - q) ** ___ for p, q in zip(a, b)]\n    return sum(g) ** 0.5\n\nd = {}\nfor name in photos:\n    d[name] = round(apart(cat, photos[name]))',
-    answer: 'def apart(a, b):\n    g = [(p - q) ** 2 for p, q in zip(a, b)]\n    return sum(g) ** 0.5\n\nd = {}\nfor name in photos:\n    d[name] = round(apart(cat, photos[name]))',
+    start: 'def apart(a, b):\n    g = [(p - q) ** ___ for p, q in zip(a, b)]\n    return sum(g) ** 0.5\n\nd = {}\nfor name in photos:\n    d[name] = round(apart(baby, photos[name]))',
+    answer: 'def apart(a, b):\n    g = [(p - q) ** 2 for p, q in zip(a, b)]\n    return sum(g) ** 0.5\n\nd = {}\nfor name in photos:\n    d[name] = round(apart(baby, photos[name]))',
     chips: ['1', '2', '0'],
     look: 'Look at the wall. What sat on top of the bracket?',
     try: 'Square the gap: <code>2</code>',
     why: 'Squared, so that minus 3 and plus 3 are both “3 away”. Then the root brings it back. It\'s the school formula, 4,096 times.',
     setup: () => `def _open(t):
     return [int(ch) for ch in t]
-cat = _open("${NEAR.lamps['cat-1']}")
+baby = _open("${NEAR.lamps.me}")
 photos = {${NEAR.ask.map((k) => `"${k}": _open("${NEAR.lamps[k]}")`).join(', ')}}`,
     watch: ['d'],
     check({ v }) {
