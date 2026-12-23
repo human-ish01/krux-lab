@@ -155,7 +155,7 @@ const student = [
 const busy = { winter: 0, ceil: 1, lamps: [1, 1, 1, 1], sky: 0.35 }, frozen = { winter: 1, ceil: 0, sky: 0 };
 const desk = (k, label) => ({ label, act: 'desk' + k });
 const winter = [
-  say('An AI lab, early 1970s. Money, machines, and very big promises.', { cam: 'winter:wide', cut: true, tags: [], cue: 'warm', set: (r, c, w) => (delete c.snowed, w.winter.put(busy)) }),
+  say('An AI lab, early 1970s. Money, machines, and very big promises.', { cam: 'winter:wide', cut: true, tags: [], cue: 'warm', set: (r, c, w) => (delete c.snowed, w.winter.put(busy), w.winter.snap()) }),
   say('Then Britain asks one man to check. Does any of this actually work? He says: not really.', {
     cam: 'winter:wide', tags: [], cue: 'tension', set: (r, c, w) => (delete c.snowed, w.winter.put(busy)),
     buttons: [{ label: 'Read his report', act: 'snowfall' }], task: { hint: 'Read his report', done: (r, s, c) => c.snowed, solve: (r, c, w) => ((c.snowed = true), w.winter.put({ ...frozen, lamps: [0, 0, 0, 0] })) },
