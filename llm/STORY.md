@@ -98,10 +98,10 @@ their system for less motion gets the forward part only.
 ## The ChatGPT screen
 
 The film opens and closes on our own drawing of ChatGPT's screen, so the reader
-starts from something they know. It is always labelled as a drawing. It takes no
-typing and asks for nothing. The pieces it is cut into are real: the question and
-the answer split the way GPT-4o's tokenizer (o200k_base) splits them. The answer is
-an example we wrote.
+starts from something they know. It carries no label (asked for on 23 December 2026);
+the credits say it is a drawing. So it takes no typing and asks for nothing. The
+pieces it is cut into are real: the question and the answer split the way GPT-4o's
+tokenizer (o200k_base) splits them. The answer is an example we wrote.
 
 ## Voice
 
@@ -181,6 +181,46 @@ Rules this chapter added:
 - **History is a person who is stuck.** Show what they were trying to do and why it was
   annoying, let the reader try it, and only then show the name and the page.
 
+## Chapter 3 · Backpropagation (made)
+
+A detective story. An AI says one wrong word at one in the morning, and somebody in there did
+it. The reader votes on who at the start, and again when they can see it.
+
+| Scene | The wall it hits | What the reader does | What they write | Where it cuts to today, or back |
+|---|---|---|---|---|
+| 1 Who did it? | "Madrid." It's wrong and it can't say why | Presses send, gives it a thumbs down, falls through the glass into 5,771 knobs | | ChatGPT, on your own bedside table |
+| 2 The usual suspects | One suspect a minute is 770,000 years for a big AI | Questions two knobs in a lamp-lit room | | 1961: who gets the credit? |
+| 3 The bicycle | Your foot never touches the road | Pushes a pedal, changes a gear, walks back from the road | Gear × wheel | An AI is a very long bicycle |
+| 4 Where am I? | Six knobs, three cities, and it thinks Paris is Madrid | Gives each city its blame, asks a knob two questions, lets the borders move | Guess minus truth, then the slope | It isn't how your phone finds you. It is how it finds your next word |
+| 5 Prove it | "I told you" is not proof | Turns the knob by a hair, shortens a sentence three times, tears a formula in half, multiplies two strings | The same slope twice, by nudging and by multiplying | 770,000 years, or one line |
+| 6 Pass it back | Nobody tells the ones in the middle | Hands the blame back wall by wall, then fixes all 5,771 | A knob's share, then chapter 1's wall, 4 of 4 | Widrow, stuck for years |
+| 7 Two lives | Fine, but when does this ever happen to me? | Goes round the four cards once, then 44 times, lets three of them fall, and presses send | | Training for months, then your chat. 15 trillion pieces of text |
+| 8 The student | The answer was there in the 1970s | Votes on why nobody used it | | Werbos, Freud, Harvard, Minsky, Finland |
+| 9 Winter | The money stops | Turns the lights off, then finds the four lamps that stayed on, and opens a file on each person | | 1974 and 1987 |
+| 10 Four pages | Found again, from zero. A friend proves it can't work | Tries it anyway, and the snow melts | | 1986, a van, cheques, a Nobel Prize |
+| 11 Take it out | What if we remove it completely? | Loses six apps, then waits: a day, a year, a desert, the end of the Sun | | Two months, with it |
+| 12 Start again? | Its own hero says throw it away | Votes on their own brain | | Hinton, Sakana AI, Karpathy's shoe |
+| 13 One line | A border that runs through houses | Closes their eyes, trains one straight line, then one row in the middle | | Baarle, and black |
+
+Rules this chapter added:
+
+- **One question carries it.** "Who did it?" is on the first screen and the answer is a picture:
+  the brighter the knob, the more it did it. When a scene doesn't move the case, cut it.
+- **Start with something they did today.** A phone, a thumbs down, a bicycle, a map.
+- **People are files.** A photo, a job, two lines about how they behave and a red stamp. What
+  they do says more than what they believed.
+- **Funny, never at someone's cost.** The joke is on the reader, the knob or the plant. Illness
+  and death are told straight.
+- **Show the price of not having it.** "Without it" is a wait the reader sits through, not a claim.
+- **Red is blame, everywhere**: a knob, a wire, a meter, a number.
+- **Maths is shorthand.** Say the sentence first, in words, about something the reader has just
+  moved. Then make it shorter, one swap at a time, until it is the formula. No symbol arrives
+  before the thing it stands for. Longer derivations go in the blackboard notes, one tap away.
+- **Every formula goes back to the two lives.** Training is when the knobs turn. Using it is when
+  they don't. After any maths, show which of the two it belongs to.
+- **Rooms are lit once, for real.** The light is worked out in Blender, one picture per lamp, and
+  the page only turns lamps up and down. See `tools/stage/README.md`.
+
 ## Code, in the same breath
 
 The reader builds the machine in Python while they build it by hand. They know a
@@ -207,13 +247,7 @@ variable, an `if` and a `for`, and nothing more. There is no separate practice p
 Each chapter gets its own close reading of the book and its own fact check when it
 is made. The links to today below are starting points.
 
-**3 · Blame.** *Opens on:* how do you run a mind backwards? *Wall:* the answer is wrong and a million knobs are suspects. *Do:*
-pass a mistake backwards by hand through two layers, one multiply at a time.
-*Name:* the chain rule, backpropagation. *History:* Werbos, whom Minsky sent away;
-1986. *Today:* the same backward pass runs on every training chip sold. *Last
-frame:* it learns to put cities on a map. Then the map gets a strange border.
-
-**4 · Folds.** *Wall:* 100,000 neurons in one wide layer fail at the border of
+**4 · Folds.** *Opens on:* every line was flat, so who folded them? *Wall:* 100,000 neurons in one wide layer fail at the border of
 Baarle-Hertog, where 130 neurons in five layers get it right. *Do:* fold paper;
 count the pieces a cut makes. *Name:* depth, ReLU. *Today:* why models are tall.
 *Last frame:* a deep network, and nothing to feed it.

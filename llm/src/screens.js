@@ -129,7 +129,7 @@ export function makeScreens({ sfx, onSend }) {
       <ul class="cg-nav"><li>✎ New chat</li><li>⌕ Search chats</li><li>▤ Library</li></ul>
       <div class="cg-label">Your chats</div><ul class="cg-old">${[78, 54, 66, 42, 71].map(bar).join('')}</ul></aside>
     <section>
-      <header><b>ChatGPT <small>⌄</small></b><em>A drawing, not the real app</em></header>
+      <header><b>ChatGPT <small>⌄</small></b></header>
       <div class="cg-talk"><div class="cg-me"></div><div class="cg-it">${chatgptSvg('cg-mark')}<div class="cg-words"></div></div></div>
       <h2>What's on your mind today?</h2>
       <div class="cg-box"><span class="cg-plus">+</span><span class="cg-type"></span><button class="cg-send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>
@@ -227,13 +227,13 @@ export function makeScreens({ sfx, onSend }) {
 
   return {
     set(b, prev, fwd) {
-      // A title card is laid over the last picture of the scene before it.
+      // A title card is laid over the last picture of the scene before it, unless it brings its own (`bare`).
       const photoOf = (x) => (x?.kind === 'photo' ? x : x?.photo) || null;
       const title = b.kind === 'title';
       setChat(b.chat || null);
       setReel(b.kind === 'reel' ? b : null);
       if (b.kind === 'reel') return reelTo(-1, fwd), true;
-      const p = title ? photoOf(prev) : photoOf(b);
+      const p = title ? (b.bare ? null : photoOf(prev)) : photoOf(b);
       if (title && p) {
         setPhoto({ img: p.img, when: p.when, line: '' }, false);
         text.innerHTML = '';

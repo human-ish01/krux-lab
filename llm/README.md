@@ -2,7 +2,7 @@
 
 A film you can touch, about how language models work. It follows *The Welch Labs Illustrated Guide to AI*, one wall at a time, and uses the same design as [`film/`](../film/).
 
-The plan for all nine chapters, and the rules for writing them, are in [`STORY.md`](STORY.md). Chapters 1 and 2 are made.
+The plan for all nine chapters, and the rules for writing them, are in [`STORY.md`](STORY.md). Chapters 1 to 3 are made.
 
 ## Chapter 1 · The Perceptron (twelve scenes, about 45 minutes)
 
@@ -22,6 +22,14 @@ An AI doesn't answer, it bets, and one number says how wrong the bet was. You tu
 
 The AI in it is called Tiny. It is a real language model, small enough to live in the page: 5,771 knobs, 103 words, 49 sentences. Nothing about it is faked, so every tower, landscape, walk and lie you see is computed on your own machine. Retrain it with `node tools/train-tiny.mjs`.
 
+## Chapter 3 · Backpropagation (thirteen scenes, about 60 minutes)
+
+It's one in the morning. You ask an AI for the capital of France, and it says Madrid. Somebody in there did it, and there are 5,771 suspects.
+
+You question two of them under a lamp and work out that asking everybody takes 770,000 years. A bicycle shows you the trick: walk back from the road and multiply. You use it on six knobs that can't tell Paris from Madrid. Then you prove it on a detective's wall: four cards and a red string, where one plain sentence gets shorter until it is a formula, and every symbol in it is something you just touched. You use it again inside a whole AI, handing the blame back one wall at a time until every knob knows its share. You write that in Python, and the wall that stopped chapter 1 falls. Then the two lives of an AI: training goes round all four cards for months, and your chat runs only the first one. Then the story of who found it: a student who got it from Freud, a professor who said no, a winter when the money ran out, four lamps that stayed on, and four pages in 1986. You take the idea out and wait for one word until the Sun is gone. It ends in a town where the border runs through the front doors, and one straight line is not enough.
+
+The training you see is real and runs in the page: the six knobs, every number on the wall, Tiny's own blame, and the border of Baarle.
+
 ## Run
 
 ```
@@ -31,25 +39,27 @@ npm run dev      # http://localhost:5200
 npm run build    # static site in llm/dist
 ```
 
-`?scene=N` opens scene N. `?beat=N` opens one screen. Add `ch=2` for chapter 2.
+`?scene=N` opens scene N. `?beat=N` opens one screen. Add `ch=2` or `ch=3` for the other chapters.
 
 ## Files
 
-- `src/chapter1.js`, `src/chapter2.js`: the scripts, one beat per screen. `src/course.js`: the beat format, and the chapter list.
-- `src/programs.js`, `src/programs2.js`: the Python the reader writes, with the hints, solutions and checks. `src/coder.js`: the coding card, and how a run is played back on the board.
+- `src/chapter1.js`, `src/chapter2.js`, `src/chapter3.js`: the scripts, one beat per screen. `src/course.js`: the beat format, and the chapter list.
+- `src/programs.js`, `src/programs2.js`, `src/programs3.js`: the Python the reader writes, with the hints, solutions and checks. `src/coder.js`: the coding card, and how a run is played back on the board.
 - `src/python/`: real Python in a background worker. It notes every line as it runs, stops a loop that never ends, and puts mistakes in plain words. `vite.config.js` packs Python into the page.
 - `src/flash.js`: eyes shut, the chapter backwards and forwards, from the shots in `src/reels.js`. It draws every set live, at the size of your screen, so there is no video.
 - `src/net.js`: a real network with 529 knobs, its slopes, and a slice of its error landscape. `src/sets/peaks.js` draws it for the last scene.
 - `src/tiny.js`: Tiny, the small language model: how it reads, bets, learns and talks. `src/tiny-knobs.js` holds its trained knobs, written by `tools/train-tiny.mjs`.
+- `src/blame.js`: Tiny on its first day, how much each of its knobs did, and how it is put right. `src/border.js`: a small network that learns which country a spot in Baarle is in.
 - `src/facts.js`: where every fact, news item and quote comes from, with a date. The film shows no links, so this is the place to check one.
 - `src/screens.js`: the full-screen photographs and the ChatGPT screen. `src/photos.json` and `public/photos/`: the photographs, with author, licence and source for each. They keep their own licences.
 - `src/tweets.js`, `src/tweets.json` and `public/tweets/`: real posts, drawn the way X draws them.
 - `src/rig.js`: the first board and the learning rule.
-- `src/world.js`: the camera and stage for the other sets in `src/sets/`: `tower` (GPT-3, drawn to count), `mark1`, `trio` (three boards), `bowl` (the error landscape), `cubes` (model sizes to scale), `chip` (a laptop, and the switches inside it), `peaks` (the trap). Chapter 2 adds `odds` (the bets as towers, the dials, the red tube), `tiny` (its body and its screen), `pair` (two knobs as a land), `forest` (a snowy valley at night), `orbit` (a comet and its six numbers), `city` (what goes dark without gradient descent), `duel` (two Tinys racing), `shadow`, `worm` (Tiny's own landscape), `rail` and `doors`. `land.js` draws the ground for most of them. `forest`, `orbit`, `city` and `duel` fill the whole window, with the cards on top.
+- `src/world.js`: the camera and stage for the other sets in `src/sets/`: `tower` (GPT-3, drawn to count), `mark1`, `trio` (three boards), `bowl` (the error landscape), `cubes` (model sizes to scale), `chip` (a laptop, and the switches inside it), `peaks` (the trap). Chapter 2 adds `odds` (the bets as towers, the dials, the red tube), `tiny` (its body and its screen), `pair` (two knobs as a land), `forest` (a snowy valley at night), `orbit` (a comet and its six numbers), `city` (what goes dark without gradient descent), `duel` (two Tinys racing), `shadow`, `worm` (Tiny's own landscape), `rail` and `doors`. `land.js` draws the ground for most of them. Chapter 3 adds `phone` (a bedside table, tonight and twenty billion years later), `room` (the suspects), `bike`, `earth` (Europe at night), `hall` (inside Tiny), `winter` (a lab that freezes and thaws) and `town` (Baarle at dusk). `forest`, `orbit`, `city`, `duel` and all of chapter 3's fill the whole window, with the cards on top.
 - `src/sets/wild/`: the models in the forest and how they are read. `tools/forest/` makes them.
+- `src/sets/stage.js`: rooms whose light was worked out in Blender. `tools/stage/` makes them, `tools/earth/` and `tools/town/` make the two maps.
 - `src/race.js`: the race, one Tiny feeling its slope and one guessing. `src/race-end.js` holds how it ends, written by `tools/race-tiny.mjs`.
-- `src/panels.js`, `src/panels2.js`: the side panels. They read live state only.
+- `src/panels.js`, `src/panels2.js`, `src/panels3.js`: the side panels. They read live state only.
 - `src/acts.js`: what each button on the stage does.
 - `src/main.js`: the player. `src/score.js`: the music and sounds, made in the browser.
-- `src/lessons.js`, `src/lessons2.js`, `src/blackboard.js`: the blackboard pages.
+- `src/lessons.js`, `src/lessons2.js`, `src/lessons3.js`, `src/blackboard.js`: the blackboard pages.
 - `src/style.css`, `src/book.js`, `src/score.js` come from `film/`, so both products look and sound the same.

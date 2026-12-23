@@ -137,6 +137,20 @@ export class Score {
       blip(ctx, out, now, 'triangle', 1400, 700, 0.03, 0.05 * intensity);
       return;
     }
+    if (name === 'twang') {
+      // a tight string, plucked: two notes a hair apart, dying away
+      blip(ctx, out, now, 'triangle', 196, 192, 0.5, 0.10 * intensity);
+      blip(ctx, out, now, 'sine', 393, 389, 0.3, 0.05 * intensity);
+      return;
+    }
+    if (name === 'tear') {
+      // paper, ripped by hand: a run of small cracks, getting quicker
+      for (let k = 0, at = 0; k < 16; k++) {
+        noiseBurst(ctx, out, now + at, 0.035 + Math.random() * 0.03, (0.05 + Math.random() * 0.07) * intensity, 2400 + k * 160 + Math.random() * 1200);
+        at += 0.045 - k * 0.0018;
+      }
+      return;
+    }
     if (name === 'detent') {
       blip(ctx, out, now, 'square', 2400, 2000, 0.012, 0.018 * intensity);
       return;

@@ -17,6 +17,11 @@ export function unpack(uri) {
     const c = read(Uint8Array, h.col, h.n * 4), l = new Float32Array(h.n * 4);
     for (let k = 0; k < l.length; k++) l[k] = k % 4 === 3 ? c[k] / 255 : (c[k] / 255) ** 2.2;
     g.setAttribute('color', new THREE.BufferAttribute(l, 4));
+    // Rooms (tools/stage) keep their colours in a picture. These four numbers then say how rough, how metal, and which thing it is.
+    if (h.uv !== undefined) {
+      g.setAttribute('aUv', new THREE.BufferAttribute(read(Uint16Array, h.uv, h.n * 2), 2, true));
+      g.setAttribute('aM', new THREE.BufferAttribute(c, 4, true));
+    }
     if (h.bi !== undefined) {
       g.setAttribute('skinIndex', new THREE.BufferAttribute(read(Uint8Array, h.bi, h.n * 4), 4));
       g.setAttribute('skinWeight', new THREE.BufferAttribute(read(Uint8Array, h.bw, h.n * 4), 4, true));

@@ -623,7 +623,6 @@ body.nav-photo #strip i { background: linear-gradient(90deg, #fff calc(var(--p, 
 #chatgpt header { position: absolute; top: 64px; left: 20px; right: 20px; display: flex; justify-content: space-between; align-items: center; font-size: 18px; z-index: 2; }
 #chatgpt header b { font-weight: 500; }
 #chatgpt header small { color: #8f8f8f; }
-#chatgpt header em { font-style: normal; font-size: 12px; color: #6e6e6e; border: 1px dashed #cfcfcf; border-radius: 999px; padding: 4px 11px; background: #fff; }
 #chatgpt h2 { position: absolute; left: 0; right: 0; top: calc(38% - 64px); text-align: center; font-size: clamp(22px, 2.4vw, 29px); font-weight: 400; margin: 0; transition: opacity 0.3s; }
 .cg-box { position: absolute; left: 50%; top: 38%; transform: translateX(-50%); width: min(740px, calc(100% - 32px)); min-height: 58px; border: 1px solid #dedede; border-radius: 30px; background: #fff; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.06); display: flex; align-items: center; gap: 12px; padding: 9px 10px 9px 18px; transition: top 0.7s var(--ease); }
 .cg-plus { font-size: 24px; font-weight: 300; color: #3d3d3d; line-height: 1; }
@@ -871,3 +870,26 @@ body:has(#end:not(.hidden)) #topbar { opacity: 0.0; pointer-events: none; }
 .ctl.red input::-moz-range-thumb { background: #dc2626; border-color: #b91c1c; }
 .ctl.blue input::-webkit-slider-thumb { background: #2563eb; border-color: #1d4ed8; }
 .ctl.blue input::-moz-range-thumb { background: #2563eb; border-color: #1d4ed8; }
+
+/* ---------- chapter 3 ---------- */
+.gears { display: flex; gap: 6px; margin: 6px 0 8px; }
+.gears button { flex: 1; padding: 9px 0; border: 1px solid var(--border); border-radius: 8px; background: var(--card); font: 600 15px var(--mono); color: var(--ink); cursor: pointer; }
+.gears button.on { background: var(--ink); color: var(--card); border-color: var(--ink); }
+/* A person, as a page out of a detective's file. */
+.panel[data-p='person'] { position: relative; background: linear-gradient(160deg, #f0e6cf, #dfd1b2); color: #221d15; border: 0; border-radius: 3px; padding: 18px 18px 58px; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6); transform: rotate(1.1deg); font-family: var(--mono); animation: dealt 0.55s var(--ease); }
+.panel[data-p='person'].gone { display: none; }
+.panel[data-p='person'] figure { margin: 0 0 14px; padding: 8px 8px 10px; background: #fbf7ec; box-shadow: 0 4px 14px rgba(40, 28, 8, 0.3); transform: rotate(-2.2deg); width: 74%; }
+.panel[data-p='person'] img { display: block; width: 100%; aspect-ratio: 1.08; object-fit: cover; filter: grayscale(1) contrast(1.08) sepia(0.16); }
+.panel[data-p='person'] b { display: block; font: 700 19px/1.2 var(--mono); letter-spacing: -0.02em; }
+.panel[data-p='person'] small { display: block; margin: 3px 0 10px; font-size: 12.5px; color: #6d5f47; }
+.panel[data-p='person'] p { margin: 7px 0 0; font-size: 14.5px; line-height: 1.42; }
+.panel[data-p='person'] i { position: absolute; right: 16px; bottom: 16px; padding: 4px 8px; border: 2.5px solid #b3261e; border-radius: 4px; color: #b3261e; font: 700 13px var(--mono); transform: rotate(9deg); opacity: 0.86; mix-blend-mode: multiply; animation: stamp 0.35s 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+@keyframes dealt { from { opacity: 0; transform: translate(60px, -40px) rotate(9deg); } }
+@keyframes stamp { from { opacity: 0; transform: rotate(9deg) scale(2.4); } }
+@media (max-width: 899px) {
+  .panel[data-p='person'] { padding: 10px 12px 12px; min-height: 146px; display: grid; grid-template-columns: 86px 1fr; column-gap: 12px; align-items: start; }
+  .panel[data-p='person'] figure { width: 100%; margin: 0; padding: 4px; grid-row: 1 / 9; }
+  .panel[data-p='person'] small { margin: 1px 0 2px; }
+  .panel[data-p='person'] p { font-size: 13px; margin-top: 3px; }
+  .panel[data-p='person'] i { right: auto; left: 10px; bottom: 12px; width: 88px; padding: 3px 4px; font-size: 11px; line-height: 1.15; text-align: center; }
+}

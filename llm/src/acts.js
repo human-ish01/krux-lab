@@ -3,6 +3,8 @@
 
 import { race } from './python/index.js';
 import { RACE } from './programs.js';
+import { nudge } from './blame.js';
+import { HAIR } from './proof.js';
 import { backAll, bets, descend, FRANCE, KNOBS, lesson, LESSONS, nudgeAll, PARIS, slope, TRAINED, WORDS } from './tiny.js';
 
 export function makeActs({ world, ctx, sfx, changed, paint }) {
@@ -309,6 +311,234 @@ export function makeActs({ world, ctx, sfx, changed, paint }) {
       c.raced = { ...c.raced, b, same };
       sfx('reveal', 0.8);
       changed();
+    },
+    // ---------- chapter 3 ----------
+    // Press send on the phone, and watch the answer arrive.
+    async send3(wait) {
+      const p = world.phone, who = ctx().first ? 'baby' : 'paris';
+      sfx('click', 1);
+      p.say('asked');
+      if (!(await wait(900))) return;
+      p.say(who, 0);
+      for (let k = 0; k <= 1.001; k += 0.05) {
+        p.typing(k);
+        sfx('type', 0.35);
+        if (!(await wait(62))) return;
+      }
+      p.typing(1);
+      sfx(who === 'baby' ? 'thud' : 'reveal', 0.8);
+      ctx().sent3 = true;
+      changed();
+    },
+    async thumbs(wait) {
+      sfx('click', 1);
+      world.phone.say('told');
+      ctx().told = true;
+      await wait(700);
+      sfx('thud', 0.6);
+    },
+    // Nudge the knob on the chair, for real, and ask Tiny again.
+    async nudge34(wait) {
+      const r = nudge(34);
+      world.room.nudge();
+      sfx('detent', 1);
+      if (!(await wait(650))) return;
+      world.room.meter(0.58, ['HOW WRONG', r.now.toFixed(2)]);
+      sfx('reveal', 0.6);
+      ctx().asked34 = true;
+      await wait(500);
+    },
+    async nudge3000(wait) {
+      const r = nudge(3000);
+      world.room.nudge();
+      sfx('detent', 1);
+      if (!(await wait(900))) return;
+      world.room.meter(0.8, ['HOW WRONG', r.now.toFixed(2)]);
+      sfx('thud', 0.4);
+      ctx().asked3000 = true;
+      await wait(400);
+    },
+    // One hair on the knob. The tug runs down the string to the far end.
+    async nudgeWall(wait) {
+      const b = world.board;
+      sfx('detent', 1);
+      sfx('twang', 1);
+      b.pull();
+      b.s.delta = true;
+      b.knob(HAIR, true);
+      for (let k = 0; k < 3; k++) {
+        if (!(await wait(240))) return;
+        sfx('step', 0.5);
+      }
+      b.tag('All');
+      ctx().nudgedWall = true;
+      sfx('reveal', 0.7);
+      await wait(700);
+    },
+    async shorter() {
+      sfx('pencil', 1);
+      world.board.shorter();
+      if (world.board.s.short === 3) sfx('reveal', 0.6);
+    },
+    // Training on the wall: the first lap card by card, then the rest quicker and quicker.
+    async oneLap(wait) {
+      const b = world.board;
+      for (let k = 0; k < 4; k++) {
+        b.lap(k);
+        sfx(k === 3 ? 'detent' : 'step', 0.8);
+        if (!(await wait(900))) return;
+      }
+      b.again();
+      ctx().lapped = true;
+      sfx('reveal', 0.6);
+    },
+    async manyLaps(wait) {
+      const b = world.board;
+      for (let n = b.s.run.n; n < 44; n++) {
+        const ms = Math.max(16, 150 - n * 14);
+        for (let k = 0; k < 4; k++) {
+          b.lap(k);
+          if (!(await wait(ms))) return;
+        }
+        sfx(n < 12 ? 'detent' : 'type', 0.45);
+      }
+      b.again();
+      ctx().trained3 = true;
+      sfx('title', 0.8);
+    },
+    async ship(wait) {
+      sfx('tear', 0.7);
+      world.board.keep();
+      if (!(await wait(700))) return;
+      sfx('thud', 0.8);
+      if (!(await wait(500))) return;
+      world.shot('card');
+      ctx().shipped = true;
+    },
+    async tearIt(wait) {
+      const b = world.board;
+      sfx('tear', 1);
+      b.tear();
+      world.shot('halves');
+      ctx().tore = true;
+      if (!(await wait(700))) return;
+      sfx('thud', 0.6);
+      await wait(600);
+    },
+    async multiply(wait) {
+      const b = world.board;
+      for (const id of ['A', 'D']) {
+        b.pluck(id);
+        sfx('twang', id === 'A' ? 0.8 : 1);
+        if (!(await wait(420))) return;
+      }
+      b.tag('All', ['−2.1', '∂L/∂w']);
+      b.pluck('All');
+      ctx().multiplied = true;
+      sfx('title', 0.8);
+      await wait(700);
+    },
+    async push(wait) {
+      const b = world.bike;
+      sfx('click', 0.7);
+      b.turn(1);
+      ctx().pushed = true;
+      await until(wait, () => !b.s.busy, 130, () => sfx('detent', 0.35));
+      sfx('reveal', 0.5);
+    },
+    async gpsRun(wait) {
+      const e = world.earth;
+      e.show({ blame: false, bets: !e.s.sheets });
+      e.run(e.enough);
+      await until(wait, () => !e.s.busy, 160, (k) => k % 2 === 0 && sfx('type', 0.35));
+      ctx().travelled = true;
+      sfx('reveal', 0.8);
+    },
+    async hallGo(wait) {
+      const h = world.hall;
+      sfx('riser', 0.8);
+      h.go();
+      world.shot('chase');
+      await until(wait, () => !h.s.busy, 400, () => sfx('step', 0.5));
+      sfx('impact', 0.7);
+      ctx().ran = true;
+    },
+    // One wall at a time, and the camera walks back with it.
+    async hallBack(wait) {
+      const h = world.hall, n = Math.min(4, h.s.back + 1);
+      sfx('thud', 0.8);
+      h.back(n);
+      world.shot(['last', 'last', 'face', 'close', 'long'][n]);
+      await until(wait, () => !h.s.busy, 100);
+      sfx(n === 4 ? 'title' : 'reveal', 0.6);
+    },
+    async hallFix(wait) {
+      const h = world.hall;
+      h.twist();
+      sfx('riser', 0.8);
+      for (let k = 0; k < 14; k++) {
+        sfx('detent', 0.4);
+        if (!(await wait(110))) return;
+      }
+      h.blamed(false);
+      h.meet({ sure: true });
+      if (!(await wait(500))) return;
+      h.go();
+      world.shot('end');
+      await until(wait, () => !h.s.busy, 400, () => sfx('step', 0.5));
+      ctx().mended = true;
+      sfx('title', 0.9);
+    },
+    async snowfall(wait) {
+      const w = world.winter;
+      sfx('thud', 1);
+      w.put({ ceil: 0, lamps: [0, 0, 0, 0] });
+      if (!(await wait(1500))) return;
+      w.put({ winter: 1, sky: 0 });
+      sfx('riser', 0.6);
+      ctx().snowed = true;
+      await wait(3000);
+    },
+    ...Object.fromEntries(
+      [0, 1, 2, 3].map((k) => [
+        'desk' + k,
+        async (wait) => {
+          const c = ctx();
+          (c.met ||= {})[k] = true;
+          c.desk = undefined;
+          paint();
+          world.shot('d' + k);
+          sfx('whoosh', 0.5);
+          if (!(await wait(1300))) return;
+          c.desk = k;
+          sfx('shutter', 0.7);
+          paint();
+          await wait(500);
+        },
+      ]),
+    ),
+    async takeOut(wait) {
+      for (let n = 1; n <= 6; n++) {
+        world.phone.drop(n);
+        sfx('thud', 0.6);
+        if (!(await wait(430))) return;
+      }
+      ctx().taken = true;
+    },
+    async oneLine(wait) {
+      const w = world.town;
+      w.train([], 420);
+      await until(wait, () => !w.s.busy, 160, (k) => k % 2 === 0 && sfx('type', 0.35));
+      ctx().lined = true;
+      sfx('thud', 0.7);
+    },
+    async bend(wait) {
+      const w = world.town;
+      w.train([64], 2000);
+      sfx('riser', 0.7);
+      await until(wait, () => !w.s.busy, 160, (k) => k % 3 === 0 && sfx('type', 0.3));
+      ctx().bent = true;
+      sfx('title', 1);
     },
     ...Object.fromEntries(
       ['A', 'B', 'C'].map((id) => [

@@ -1,8 +1,9 @@
-// The blackboard pages for chapter 1 (chapter 2's are in lessons2.js), for readers who want more. Optional: the film never needs them. Everyday picture first, then a drawing,
+// The blackboard pages for chapter 1 (chapters 2 and 3 are in lessons2.js and lessons3.js), for readers who want more. Optional: the film never needs them. Everyday picture first, then a drawing,
 // then the formula with every symbol explained, then the numbers on the board.
 // Every number here is exact arithmetic on the rig: 1 notch × 1 switch = 1 µA.
 
 import { LESSONS2 } from './lessons2.js';
+import { LESSONS3 } from './lessons3.js';
 
 const T1 = ['XXX.', '.X..', '.X..', '.X..'];
 const J1 = ['.X..', '.X..', '.X..', 'XX..'];
@@ -526,4 +527,5 @@ export const LESSONS = {
     seeAlso: ['error', 'slope'],
   },
   ...LESSONS2,
+  ...LESSONS3,
 };
