@@ -1,0 +1,4930 @@
+{
+ "accordion": [
+  [
+   "accordion",
+   99.53
+  ],
+  [
+   "pencil box",
+   0.09
+  ],
+  [
+   "mailbag",
+   0.08
+  ],
+  [
+   "wallet",
+   0.07
+  ],
+  [
+   "purse",
+   0.04
+  ]
+ ],
+ "acousticguitar": [
+  [
+   "acoustic guitar",
+   90.99
+  ],
+  [
+   "electric guitar",
+   8.99
+  ],
+  [
+   "banjo",
+   0.0
+  ],
+  [
+   "violin",
+   0.0
+  ],
+  [
+   "cello",
+   0.0
+  ]
+ ],
+ "aircraftcarrier-1": [
+  [
+   "aircraft carrier",
+   56.35
+  ],
+  [
+   "liner",
+   16.86
+  ],
+  [
+   "dock",
+   6.4
+  ],
+  [
+   "submarine",
+   5.12
+  ],
+  [
+   "drilling platform",
+   3.91
+  ]
+ ],
+ "aircraftcarrier-2": [
+  [
+   "aircraft carrier",
+   98.98
+  ],
+  [
+   "dock",
+   0.58
+  ],
+  [
+   "submarine",
+   0.27
+  ],
+  [
+   "fireboat",
+   0.06
+  ],
+  [
+   "liner",
+   0.04
+  ]
+ ],
+ "aircraftcarrier-3": [
+  [
+   "lakeside",
+   25.73
+  ],
+  [
+   "seashore",
+   21.35
+  ],
+  [
+   "promontory",
+   17.73
+  ],
+  [
+   "cliff",
+   10.93
+  ],
+  [
+   "valley",
+   4.23
+  ]
+ ],
+ "aircraftcarrier-4": [
+  [
+   "aircraft carrier",
+   94.4
+  ],
+  [
+   "submarine",
+   2.03
+  ],
+  [
+   "dock",
+   0.9
+  ],
+  [
+   "container ship",
+   0.68
+  ],
+  [
+   "breakwater",
+   0.64
+  ]
+ ],
+ "aircraftcarrier-5": [
+  [
+   "hammerhead",
+   13.95
+  ],
+  [
+   "tiger shark",
+   13.58
+  ],
+  [
+   "breakwater",
+   9.26
+  ],
+  [
+   "gar",
+   6.54
+  ],
+  [
+   "aircraft carrier",
+   4.5
+  ]
+ ],
+ "aircraftcarrier-6": [
+  [
+   "aircraft carrier",
+   97.27
+  ],
+  [
+   "liner",
+   1.37
+  ],
+  [
+   "submarine",
+   1.04
+  ],
+  [
+   "breakwater",
+   0.07
+  ],
+  [
+   "wreck",
+   0.06
+  ]
+ ],
+ "airedale": [
+  [
+   "Airedale",
+   81.31
+  ],
+  [
+   "Lakeland terrier",
+   10.71
+  ],
+  [
+   "otterhound",
+   4.19
+  ],
+  [
+   "wire-haired fox terrier",
+   2.98
+  ],
+  [
+   "Irish terrier",
+   0.49
+  ]
+ ],
+ "airliner-1": [
+  [
+   "airliner",
+   94.7
+  ],
+  [
+   "wing",
+   5.22
+  ],
+  [
+   "warplane",
+   0.06
+  ],
+  [
+   "space shuttle",
+   0.01
+  ],
+  [
+   "aircraft carrier",
+   0.0
+  ]
+ ],
+ "airliner-2": [
+  [
+   "lampshade",
+   32.79
+  ],
+  [
+   "candle",
+   13.11
+  ],
+  [
+   "table lamp",
+   9.49
+  ],
+  [
+   "spotlight",
+   8.51
+  ],
+  [
+   "pool table",
+   8.3
+  ]
+ ],
+ "airliner-3": [
+  [
+   "airship",
+   31.2
+  ],
+  [
+   "airliner",
+   26.11
+  ],
+  [
+   "warplane",
+   22.84
+  ],
+  [
+   "wing",
+   8.53
+  ],
+  [
+   "space shuttle",
+   2.4
+  ]
+ ],
+ "airliner-4": [
+  [
+   "airliner",
+   69.23
+  ],
+  [
+   "aircraft carrier",
+   18.87
+  ],
+  [
+   "wing",
+   5.53
+  ],
+  [
+   "warplane",
+   5.35
+  ],
+  [
+   "projectile",
+   0.32
+  ]
+ ],
+ "airliner-5": [
+  [
+   "airliner",
+   99.33
+  ],
+  [
+   "wing",
+   0.33
+  ],
+  [
+   "warplane",
+   0.11
+  ],
+  [
+   "airship",
+   0.1
+  ],
+  [
+   "missile",
+   0.03
+  ]
+ ],
+ "airliner-6": [
+  [
+   "airliner",
+   43.68
+  ],
+  [
+   "warplane",
+   24.13
+  ],
+  [
+   "wing",
+   9.81
+  ],
+  [
+   "projectile",
+   7.09
+  ],
+  [
+   "space shuttle",
+   4.09
+  ]
+ ],
+ "altair": [
+  [
+   "scoreboard",
+   39.75
+  ],
+  [
+   "radio",
+   37.7
+  ],
+  [
+   "web site",
+   6.82
+  ],
+  [
+   "tape player",
+   5.7
+  ],
+  [
+   "oscilloscope",
+   1.78
+  ]
+ ],
+ "amodei": [
+  [
+   "racket",
+   13.98
+  ],
+  [
+   "Windsor tie",
+   10.11
+  ],
+  [
+   "lab coat",
+   8.12
+  ],
+  [
+   "bow tie",
+   7.05
+  ],
+  [
+   "stage",
+   5.98
+  ]
+ ],
+ "birdofprey-1": [
+  [
+   "vulture",
+   54.53
+  ],
+  [
+   "European gallinule",
+   38.41
+  ],
+  [
+   "black grouse",
+   3.48
+  ],
+  [
+   "kite",
+   1.58
+  ],
+  [
+   "hornbill",
+   0.63
+  ]
+ ],
+ "birdofprey-2": [
+  [
+   "bald eagle",
+   95.0
+  ],
+  [
+   "kite",
+   3.48
+  ],
+  [
+   "vulture",
+   0.46
+  ],
+  [
+   "pelican",
+   0.32
+  ],
+  [
+   "magpie",
+   0.31
+  ]
+ ],
+ "birdofprey-3": [
+  [
+   "bald eagle",
+   99.78
+  ],
+  [
+   "kite",
+   0.21
+  ],
+  [
+   "vulture",
+   0.0
+  ],
+  [
+   "sulphur-crested cockatoo",
+   0.0
+  ],
+  [
+   "American egret",
+   0.0
+  ]
+ ],
+ "birdofprey-4": [
+  [
+   "prairie chicken",
+   25.58
+  ],
+  [
+   "dowitcher",
+   14.62
+  ],
+  [
+   "black grouse",
+   12.53
+  ],
+  [
+   "kite",
+   8.71
+  ],
+  [
+   "ruffed grouse",
+   7.55
+  ]
+ ],
+ "birdofprey-5": [
+  [
+   "ruffed grouse",
+   39.15
+  ],
+  [
+   "prairie chicken",
+   35.35
+  ],
+  [
+   "hen",
+   4.65
+  ],
+  [
+   "quail",
+   4.34
+  ],
+  [
+   "kite",
+   3.36
+  ]
+ ],
+ "birdofprey-6": [
+  [
+   "kite",
+   81.36
+  ],
+  [
+   "coucal",
+   18.32
+  ],
+  [
+   "vulture",
+   0.1
+  ],
+  [
+   "bustard",
+   0.05
+  ],
+  [
+   "bittern",
+   0.04
+  ]
+ ],
+ "blackcat": [
+  [
+   "tabby",
+   24.14
+  ],
+  [
+   "cougar",
+   15.02
+  ],
+  [
+   "kelpie",
+   10.06
+  ],
+  [
+   "groenendael",
+   7.09
+  ],
+  [
+   "American black bear",
+   4.3
+  ]
+ ],
+ "brain": [
+  [
+   "custard apple",
+   25.07
+  ],
+  [
+   "brain coral",
+   13.5
+  ],
+  [
+   "isopod",
+   12.37
+  ],
+  [
+   "shield",
+   6.38
+  ],
+  [
+   "fire screen",
+   4.13
+  ]
+ ],
+ "burj": [
+  [
+   "mosque",
+   51.94
+  ],
+  [
+   "obelisk",
+   4.5
+  ],
+  [
+   "drilling platform",
+   3.58
+  ],
+  [
+   "gondola",
+   3.47
+  ],
+  [
+   "pole",
+   2.46
+  ]
+ ],
+ "butterfly-1": [
+  [
+   "admiral",
+   48.06
+  ],
+  [
+   "lycaenid",
+   36.48
+  ],
+  [
+   "ringlet",
+   14.09
+  ],
+  [
+   "bulbul",
+   0.54
+  ],
+  [
+   "hummingbird",
+   0.15
+  ]
+ ],
+ "butterfly-2": [
+  [
+   "lycaenid",
+   99.33
+  ],
+  [
+   "sulphur butterfly",
+   0.56
+  ],
+  [
+   "ringlet",
+   0.1
+  ],
+  [
+   "cabbage butterfly",
+   0.0
+  ],
+  [
+   "apiary",
+   0.0
+  ]
+ ],
+ "butterfly-3": [
+  [
+   "lycaenid",
+   95.79
+  ],
+  [
+   "ringlet",
+   2.1
+  ],
+  [
+   "monarch",
+   1.27
+  ],
+  [
+   "admiral",
+   0.29
+  ],
+  [
+   "centipede",
+   0.1
+  ]
+ ],
+ "butterfly-4": [
+  [
+   "admiral",
+   98.4
+  ],
+  [
+   "lycaenid",
+   1.03
+  ],
+  [
+   "hummingbird",
+   0.27
+  ],
+  [
+   "ringlet",
+   0.14
+  ],
+  [
+   "monarch",
+   0.05
+  ]
+ ],
+ "butterfly-5": [
+  [
+   "lacewing",
+   51.37
+  ],
+  [
+   "sulphur butterfly",
+   19.48
+  ],
+  [
+   "ringlet",
+   17.1
+  ],
+  [
+   "long-horned beetle",
+   6.01
+  ],
+  [
+   "jaguar",
+   1.04
+  ]
+ ],
+ "butterfly-6": [
+  [
+   "lycaenid",
+   33.82
+  ],
+  [
+   "leatherback turtle",
+   17.31
+  ],
+  [
+   "sleeping bag",
+   7.34
+  ],
+  [
+   "sundial",
+   2.89
+  ],
+  [
+   "bonnet",
+   2.86
+  ]
+ ],
+ "cajal": [
+  [
+   "shower curtain",
+   15.25
+  ],
+  [
+   "stole",
+   4.32
+  ],
+  [
+   "honeycomb",
+   4.0
+  ],
+  [
+   "spider web",
+   2.82
+  ],
+  [
+   "jigsaw puzzle",
+   2.43
+  ]
+ ],
+ "casino": [
+  [
+   "slot",
+   50.88
+  ],
+  [
+   "restaurant",
+   17.9
+  ],
+  [
+   "pool table",
+   8.38
+  ],
+  [
+   "butcher shop",
+   2.87
+  ],
+  [
+   "pirate",
+   1.66
+  ]
+ ],
+ "castle-1": [
+  [
+   "castle",
+   61.62
+  ],
+  [
+   "monastery",
+   20.44
+  ],
+  [
+   "palace",
+   12.16
+  ],
+  [
+   "mosque",
+   1.88
+  ],
+  [
+   "church",
+   1.15
+  ]
+ ],
+ "castle-2": [
+  [
+   "castle",
+   91.17
+  ],
+  [
+   "barn",
+   4.69
+  ],
+  [
+   "church",
+   1.52
+  ],
+  [
+   "worm fence",
+   1.02
+  ],
+  [
+   "monastery",
+   0.46
+  ]
+ ],
+ "castle-3": [
+  [
+   "castle",
+   81.24
+  ],
+  [
+   "palace",
+   8.38
+  ],
+  [
+   "monastery",
+   4.78
+  ],
+  [
+   "mosque",
+   2.52
+  ],
+  [
+   "bell cote",
+   0.84
+  ]
+ ],
+ "castle-4": [
+  [
+   "castle",
+   81.65
+  ],
+  [
+   "church",
+   6.17
+  ],
+  [
+   "fountain",
+   5.69
+  ],
+  [
+   "palace",
+   2.27
+  ],
+  [
+   "mosque",
+   0.67
+  ]
+ ],
+ "castle-5": [
+  [
+   "church",
+   63.77
+  ],
+  [
+   "monastery",
+   17.22
+  ],
+  [
+   "castle",
+   7.89
+  ],
+  [
+   "bell cote",
+   4.83
+  ],
+  [
+   "dome",
+   4.03
+  ]
+ ],
+ "castle-6": [
+  [
+   "aircraft carrier",
+   41.49
+  ],
+  [
+   "submarine",
+   17.33
+  ],
+  [
+   "gondola",
+   7.17
+  ],
+  [
+   "dock",
+   5.71
+  ],
+  [
+   "container ship",
+   5.6
+  ]
+ ],
+ "cat-1": [
+  [
+   "schipperke",
+   97.24
+  ],
+  [
+   "Egyptian cat",
+   0.76
+  ],
+  [
+   "Pomeranian",
+   0.56
+  ],
+  [
+   "Chihuahua",
+   0.28
+  ],
+  [
+   "quilt",
+   0.14
+  ]
+ ],
+ "cat-2": [
+  [
+   "ear",
+   22.83
+  ],
+  [
+   "Chihuahua",
+   11.96
+  ],
+  [
+   "corn",
+   9.74
+  ],
+  [
+   "hamster",
+   9.26
+  ],
+  [
+   "hamper",
+   5.59
+  ]
+ ],
+ "cat-3": [
+  [
+   "Irish terrier",
+   59.9
+  ],
+  [
+   "Norwich terrier",
+   30.28
+  ],
+  [
+   "Australian terrier",
+   4.94
+  ],
+  [
+   "Norfolk terrier",
+   3.15
+  ],
+  [
+   "Lakeland terrier",
+   0.89
+  ]
+ ],
+ "cat-4": [
+  [
+   "wild boar",
+   45.39
+  ],
+  [
+   "hog",
+   27.59
+  ],
+  [
+   "red fox",
+   10.3
+  ],
+  [
+   "lynx",
+   10.08
+  ],
+  [
+   "timber wolf",
+   2.12
+  ]
+ ],
+ "cat-5": [
+  [
+   "kit fox",
+   35.99
+  ],
+  [
+   "Arctic fox",
+   20.13
+  ],
+  [
+   "cougar",
+   14.13
+  ],
+  [
+   "timber wolf",
+   6.5
+  ],
+  [
+   "Norwegian elkhound",
+   5.04
+  ]
+ ],
+ "cat-6": [
+  [
+   "tabby",
+   48.11
+  ],
+  [
+   "tiger cat",
+   11.59
+  ],
+  [
+   "doormat",
+   4.31
+  ],
+  [
+   "Cardigan",
+   4.26
+  ],
+  [
+   "collie",
+   3.74
+  ]
+ ],
+ "cat": [
+  [
+   "tabby",
+   43.8
+  ],
+  [
+   "Egyptian cat",
+   40.63
+  ],
+  [
+   "Persian cat",
+   6.97
+  ],
+  [
+   "Siamese cat",
+   5.79
+  ],
+  [
+   "tiger cat",
+   2.01
+  ]
+ ],
+ "catback": [
+  [
+   "wombat",
+   56.76
+  ],
+  [
+   "marmoset",
+   6.75
+  ],
+  [
+   "Sussex spaniel",
+   6.41
+  ],
+  [
+   "beaver",
+   4.72
+  ],
+  [
+   "black-footed ferret",
+   2.94
+  ]
+ ],
+ "catbox": [
+  [
+   "tabby",
+   48.48
+  ],
+  [
+   "tiger cat",
+   26.27
+  ],
+  [
+   "carton",
+   7.56
+  ],
+  [
+   "Egyptian cat",
+   2.98
+  ],
+  [
+   "paper towel",
+   2.21
+  ]
+ ],
+ "cauchy": [
+  [
+   "bikini",
+   13.41
+  ],
+  [
+   "military uniform",
+   8.64
+  ],
+  [
+   "suit",
+   8.45
+  ],
+  [
+   "bow tie",
+   7.51
+  ],
+  [
+   "sweatshirt",
+   4.57
+  ]
+ ],
+ "cauchy536": [
+  [
+   "web site",
+   45.42
+  ],
+  [
+   "menu",
+   26.98
+  ],
+  [
+   "crossword puzzle",
+   8.62
+  ],
+  [
+   "binder",
+   1.6
+  ],
+  [
+   "envelope",
+   1.37
+  ]
+ ],
+ "cauchy537": [
+  [
+   "web site",
+   51.27
+  ],
+  [
+   "menu",
+   16.79
+  ],
+  [
+   "crossword puzzle",
+   3.67
+  ],
+  [
+   "rifle",
+   2.46
+  ],
+  [
+   "book jacket",
+   1.48
+  ]
+ ],
+ "cheetah": [
+  [
+   "cheetah",
+   100.0
+  ],
+  [
+   "leopard",
+   0.0
+  ],
+  [
+   "jaguar",
+   0.0
+  ],
+  [
+   "snow leopard",
+   0.0
+  ],
+  [
+   "lynx",
+   0.0
+  ]
+ ],
+ "cheque": [
+  [
+   "envelope",
+   63.76
+  ],
+  [
+   "book jacket",
+   12.31
+  ],
+  [
+   "carton",
+   5.0
+  ],
+  [
+   "menu",
+   3.79
+  ],
+  [
+   "bath towel",
+   1.25
+  ]
+ ],
+ "classroom": [
+  [
+   "home theater",
+   84.34
+  ],
+  [
+   "microwave",
+   3.1
+  ],
+  [
+   "stove",
+   2.13
+  ],
+  [
+   "bakery",
+   0.93
+  ],
+  [
+   "lumbermill",
+   0.81
+  ]
+ ],
+ "comet": [
+  [
+   "volcano",
+   20.19
+  ],
+  [
+   "tiger shark",
+   14.8
+  ],
+  [
+   "dugong",
+   13.63
+  ],
+  [
+   "electric ray",
+   4.06
+  ],
+  [
+   "stingray",
+   3.81
+  ]
+ ],
+ "computer_room": [
+  [
+   "Polaroid camera",
+   26.24
+  ],
+  [
+   "barbershop",
+   8.88
+  ],
+  [
+   "barber chair",
+   5.01
+  ],
+  [
+   "turnstile",
+   4.47
+  ],
+  [
+   "gas pump",
+   3.83
+  ]
+ ],
+ "containership": [
+  [
+   "container ship",
+   98.72
+  ],
+  [
+   "carton",
+   0.13
+  ],
+  [
+   "wreck",
+   0.07
+  ],
+  [
+   "tray",
+   0.07
+  ],
+  [
+   "pencil box",
+   0.05
+  ]
+ ],
+ "corgi": [
+  [
+   "Pembroke",
+   83.23
+  ],
+  [
+   "Cardigan",
+   16.56
+  ],
+  [
+   "papillon",
+   0.12
+  ],
+  [
+   "Chihuahua",
+   0.02
+  ],
+  [
+   "soccer ball",
+   0.01
+  ]
+ ],
+ "crosses": [
+  [
+   "Greater Swiss Mountain dog",
+   9.78
+  ],
+  [
+   "Model T",
+   6.45
+  ],
+  [
+   "unicycle",
+   5.78
+  ],
+  [
+   "giant schnauzer",
+   3.8
+  ],
+  [
+   "park bench",
+   3.73
+  ]
+ ],
+ "crowd": [
+  [
+   "butcher shop",
+   5.35
+  ],
+  [
+   "accordion",
+   4.87
+  ],
+  [
+   "bakery",
+   4.83
+  ],
+  [
+   "shoe shop",
+   3.49
+  ],
+  [
+   "lumbermill",
+   3.24
+  ]
+ ],
+ "daguerre": [
+  [
+   "church",
+   15.34
+  ],
+  [
+   "dome",
+   13.56
+  ],
+  [
+   "palace",
+   7.75
+  ],
+  [
+   "streetcar",
+   6.38
+  ],
+  [
+   "monastery",
+   6.33
+  ]
+ ],
+ "darkroom": [
+  [
+   "pool table",
+   18.07
+  ],
+  [
+   "home theater",
+   8.38
+  ],
+  [
+   "grand piano",
+   5.47
+  ],
+  [
+   "joystick",
+   5.28
+  ],
+  [
+   "goblet",
+   4.28
+  ]
+ ],
+ "dc_inside": [
+  [
+   "streetcar",
+   32.11
+  ],
+  [
+   "window shade",
+   10.21
+  ],
+  [
+   "bannister",
+   5.17
+  ],
+  [
+   "turnstile",
+   4.25
+  ],
+  [
+   "prison",
+   3.9
+  ]
+ ],
+ "dc_outside": [
+  [
+   "seashore",
+   17.88
+  ],
+  [
+   "tub",
+   16.87
+  ],
+  [
+   "wing",
+   9.46
+  ],
+  [
+   "maze",
+   8.24
+  ],
+  [
+   "solar dish",
+   8.09
+  ]
+ ],
+ "demaine": [
+  [
+   "potter's wheel",
+   6.17
+  ],
+  [
+   "barbershop",
+   5.35
+  ],
+  [
+   "laptop",
+   4.24
+  ],
+  [
+   "plane",
+   3.81
+  ],
+  [
+   "hand-held computer",
+   3.46
+  ]
+ ],
+ "detector": [
+  [
+   "ski",
+   74.52
+  ],
+  [
+   "crutch",
+   15.19
+  ],
+  [
+   "shovel",
+   3.02
+  ],
+  [
+   "tripod",
+   2.24
+  ],
+  [
+   "paddle",
+   0.75
+  ]
+ ],
+ "die": [
+  [
+   "umbrella",
+   20.01
+  ],
+  [
+   "envelope",
+   8.15
+  ],
+  [
+   "strainer",
+   4.2
+  ],
+  [
+   "lemon",
+   3.06
+  ],
+  [
+   "chainlink fence",
+   2.47
+  ]
+ ],
+ "dog-1": [
+  [
+   "dingo",
+   21.65
+  ],
+  [
+   "white wolf",
+   21.15
+  ],
+  [
+   "Eskimo dog",
+   16.64
+  ],
+  [
+   "Siberian husky",
+   16.08
+  ],
+  [
+   "kuvasz",
+   5.21
+  ]
+ ],
+ "dog-2": [
+  [
+   "Tibetan terrier",
+   48.85
+  ],
+  [
+   "otterhound",
+   20.62
+  ],
+  [
+   "clumber",
+   13.0
+  ],
+  [
+   "cocker spaniel",
+   11.93
+  ],
+  [
+   "Sussex spaniel",
+   1.99
+  ]
+ ],
+ "dog-3": [
+  [
+   "kelpie",
+   16.99
+  ],
+  [
+   "Appenzeller",
+   13.05
+  ],
+  [
+   "Border collie",
+   12.77
+  ],
+  [
+   "Boston bull",
+   7.69
+  ],
+  [
+   "Greater Swiss Mountain dog",
+   6.38
+  ]
+ ],
+ "dog-4": [
+  [
+   "borzoi",
+   48.85
+  ],
+  [
+   "Saluki",
+   16.08
+  ],
+  [
+   "kuvasz",
+   15.09
+  ],
+  [
+   "ice bear",
+   11.28
+  ],
+  [
+   "Great Pyrenees",
+   5.5
+  ]
+ ],
+ "dog-5": [
+  [
+   "Border terrier",
+   18.4
+  ],
+  [
+   "pug",
+   8.96
+  ],
+  [
+   "malinois",
+   6.19
+  ],
+  [
+   "bull mastiff",
+   5.65
+  ],
+  [
+   "Norwegian elkhound",
+   4.16
+  ]
+ ],
+ "dog-6": [
+  [
+   "leatherback turtle",
+   22.79
+  ],
+  [
+   "common iguana",
+   21.88
+  ],
+  [
+   "sea lion",
+   11.17
+  ],
+  [
+   "African elephant",
+   3.77
+  ],
+  [
+   "Komodo dragon",
+   2.68
+  ]
+ ],
+ "dog": [
+  [
+   "Airedale",
+   98.71
+  ],
+  [
+   "Irish terrier",
+   0.43
+  ],
+  [
+   "wire-haired fox terrier",
+   0.43
+  ],
+  [
+   "Lakeland terrier",
+   0.38
+  ],
+  [
+   "otterhound",
+   0.03
+  ]
+ ],
+ "door_numbers": [
+  [
+   "doormat",
+   33.54
+  ],
+  [
+   "vending machine",
+   11.52
+  ],
+  [
+   "cash machine",
+   8.27
+  ],
+  [
+   "sliding door",
+   7.3
+  ],
+  [
+   "parking meter",
+   7.2
+  ]
+ ],
+ "elephant-1": [
+  [
+   "African elephant",
+   85.71
+  ],
+  [
+   "tusker",
+   7.98
+  ],
+  [
+   "Indian elephant",
+   6.27
+  ],
+  [
+   "Arabian camel",
+   0.02
+  ],
+  [
+   "military uniform",
+   0.0
+  ]
+ ],
+ "elephant-2": [
+  [
+   "Indian elephant",
+   77.71
+  ],
+  [
+   "tusker",
+   14.17
+  ],
+  [
+   "African elephant",
+   4.96
+  ],
+  [
+   "Arabian camel",
+   1.38
+  ],
+  [
+   "water buffalo",
+   0.36
+  ]
+ ],
+ "elephant-3": [
+  [
+   "Indian elephant",
+   24.84
+  ],
+  [
+   "African elephant",
+   15.84
+  ],
+  [
+   "tusker",
+   15.04
+  ],
+  [
+   "water buffalo",
+   11.72
+  ],
+  [
+   "ox",
+   2.76
+  ]
+ ],
+ "elephant-4": [
+  [
+   "African elephant",
+   33.54
+  ],
+  [
+   "warthog",
+   32.37
+  ],
+  [
+   "tusker",
+   30.71
+  ],
+  [
+   "Indian elephant",
+   2.96
+  ],
+  [
+   "water buffalo",
+   0.09
+  ]
+ ],
+ "elephant-5": [
+  [
+   "African elephant",
+   27.08
+  ],
+  [
+   "tusker",
+   22.16
+  ],
+  [
+   "Indian elephant",
+   5.82
+  ],
+  [
+   "accordion",
+   3.69
+  ],
+  [
+   "armadillo",
+   3.59
+  ]
+ ],
+ "elephant-6": [
+  [
+   "African elephant",
+   81.85
+  ],
+  [
+   "tusker",
+   15.61
+  ],
+  [
+   "Indian elephant",
+   2.53
+  ],
+  [
+   "water buffalo",
+   0.0
+  ],
+  [
+   "warthog",
+   0.0
+  ]
+ ],
+ "eniac": [
+  [
+   "hard disc",
+   12.64
+  ],
+  [
+   "turnstile",
+   6.67
+  ],
+  [
+   "oscilloscope",
+   5.87
+  ],
+  [
+   "prison",
+   3.93
+  ],
+  [
+   "tobacco shop",
+   3.2
+  ]
+ ],
+ "faceunlock": [
+  [
+   "turnstile",
+   45.01
+  ],
+  [
+   "bullet train",
+   8.13
+  ],
+  [
+   "lab coat",
+   7.07
+  ],
+  [
+   "cash machine",
+   5.92
+  ],
+  [
+   "barber chair",
+   5.61
+  ]
+ ],
+ "feifei": [
+  [
+   "apron",
+   12.52
+  ],
+  [
+   "notebook",
+   8.89
+  ],
+  [
+   "bulletproof vest",
+   7.64
+  ],
+  [
+   "projector",
+   6.65
+  ],
+  [
+   "drumstick",
+   4.04
+  ]
+ ],
+ "florence": [
+  [
+   "palace",
+   33.82
+  ],
+  [
+   "castle",
+   16.2
+  ],
+  [
+   "dock",
+   9.94
+  ],
+  [
+   "aircraft carrier",
+   4.61
+  ],
+  [
+   "drilling platform",
+   4.29
+  ]
+ ],
+ "flux": [
+  [
+   "jigsaw puzzle",
+   12.76
+  ],
+  [
+   "laptop",
+   8.5
+  ],
+  [
+   "marimba",
+   5.62
+  ],
+  [
+   "crossword puzzle",
+   3.51
+  ],
+  [
+   "television",
+   2.95
+  ]
+ ],
+ "fold": [
+  [
+   "Persian cat",
+   95.16
+  ],
+  [
+   "great grey owl",
+   2.7
+  ],
+  [
+   "tiger cat",
+   1.02
+  ],
+  [
+   "Egyptian cat",
+   0.84
+  ],
+  [
+   "tabby",
+   0.12
+  ]
+ ],
+ "fox": [
+  [
+   "red fox",
+   86.7
+  ],
+  [
+   "kit fox",
+   11.56
+  ],
+  [
+   "grey fox",
+   1.5
+  ],
+  [
+   "dhole",
+   0.12
+  ],
+  [
+   "coyote",
+   0.09
+  ]
+ ],
+ "freud": [
+  [
+   "suit",
+   79.6
+  ],
+  [
+   "bow tie",
+   5.06
+  ],
+  [
+   "Windsor tie",
+   3.75
+  ],
+  [
+   "military uniform",
+   2.2
+  ],
+  [
+   "stethoscope",
+   1.47
+  ]
+ ],
+ "goldfish": [
+  [
+   "goldfish",
+   99.69
+  ],
+  [
+   "pinwheel",
+   0.09
+  ],
+  [
+   "rock beauty",
+   0.04
+  ],
+  [
+   "axolotl",
+   0.03
+  ],
+  [
+   "piggy bank",
+   0.02
+  ]
+ ],
+ "gpu": [
+  [
+   "wall clock",
+   9.81
+  ],
+  [
+   "pay-phone",
+   9.71
+  ],
+  [
+   "Polaroid camera",
+   7.51
+  ],
+  [
+   "reflex camera",
+   5.65
+  ],
+  [
+   "switch",
+   4.95
+  ]
+ ],
+ "groupphoto": [
+  [
+   "lab coat",
+   19.78
+  ],
+  [
+   "sunglasses",
+   14.85
+  ],
+  [
+   "ballplayer",
+   7.95
+  ],
+  [
+   "jean",
+   6.48
+  ],
+  [
+   "Loafer",
+   3.96
+  ]
+ ],
+ "gtx580": [
+  [
+   "cassette",
+   13.08
+  ],
+  [
+   "odometer",
+   12.45
+  ],
+  [
+   "CD player",
+   10.17
+  ],
+  [
+   "pencil box",
+   7.92
+  ],
+  [
+   "radio",
+   6.74
+  ]
+ ],
+ "guncrew": [
+  [
+   "half track",
+   50.14
+  ],
+  [
+   "tank",
+   28.59
+  ],
+  [
+   "amphibian",
+   6.85
+  ],
+  [
+   "thresher",
+   3.44
+  ],
+  [
+   "cannon",
+   1.66
+  ]
+ ],
+ "hangzhou": [
+  [
+   "steel arch bridge",
+   28.64
+  ],
+  [
+   "liner",
+   17.02
+  ],
+  [
+   "pier",
+   14.62
+  ],
+  [
+   "dock",
+   11.87
+  ],
+  [
+   "drilling platform",
+   9.5
+  ]
+ ],
+ "harvard_snow": [
+  [
+   "park bench",
+   28.17
+  ],
+  [
+   "viaduct",
+   5.92
+  ],
+  [
+   "water tower",
+   5.72
+  ],
+  [
+   "boathouse",
+   4.81
+  ],
+  [
+   "flagpole",
+   3.0
+  ]
+ ],
+ "hinton": [
+  [
+   "web site",
+   6.52
+  ],
+  [
+   "racket",
+   6.25
+  ],
+  [
+   "kimono",
+   5.09
+  ],
+  [
+   "stage",
+   3.69
+  ],
+  [
+   "Irish terrier",
+   3.45
+  ]
+ ],
+ "hinton2012": [
+  [
+   "oboe",
+   33.25
+  ],
+  [
+   "bassoon",
+   9.81
+  ],
+  [
+   "acoustic guitar",
+   9.32
+  ],
+  [
+   "accordion",
+   7.92
+  ],
+  [
+   "flute",
+   3.41
+  ]
+ ],
+ "horse-1": [
+  [
+   "water buffalo",
+   40.98
+  ],
+  [
+   "flat-coated retriever",
+   14.05
+  ],
+  [
+   "tusker",
+   9.28
+  ],
+  [
+   "little blue heron",
+   4.43
+  ],
+  [
+   "beaver",
+   4.32
+  ]
+ ],
+ "horse-2": [
+  [
+   "hog",
+   44.38
+  ],
+  [
+   "Rottweiler",
+   7.15
+  ],
+  [
+   "water buffalo",
+   7.05
+  ],
+  [
+   "Greater Swiss Mountain dog",
+   5.17
+  ],
+  [
+   "kelpie",
+   4.26
+  ]
+ ],
+ "horse-3": [
+  [
+   "shield",
+   19.05
+  ],
+  [
+   "Great Dane",
+   6.61
+  ],
+  [
+   "chain mail",
+   5.25
+  ],
+  [
+   "bearskin",
+   4.07
+  ],
+  [
+   "king penguin",
+   2.82
+  ]
+ ],
+ "horse-4": [
+  [
+   "Mexican hairless",
+   12.4
+  ],
+  [
+   "Great Dane",
+   6.68
+  ],
+  [
+   "French bulldog",
+   3.92
+  ],
+  [
+   "rifle",
+   3.56
+  ],
+  [
+   "Doberman",
+   3.49
+  ]
+ ],
+ "horse-5": [
+  [
+   "llama",
+   47.78
+  ],
+  [
+   "ox",
+   7.53
+  ],
+  [
+   "Arabian camel",
+   5.54
+  ],
+  [
+   "carousel",
+   5.15
+  ],
+  [
+   "Shih-Tzu",
+   3.12
+  ]
+ ],
+ "horse-6": [
+  [
+   "pier",
+   71.56
+  ],
+  [
+   "dock",
+   8.78
+  ],
+  [
+   "seashore",
+   4.89
+  ],
+  [
+   "patio",
+   4.5
+  ],
+  [
+   "breakwater",
+   4.06
+  ]
+ ],
+ "hotdog": [
+  [
+   "hotdog",
+   99.34
+  ],
+  [
+   "French loaf",
+   0.53
+  ],
+  [
+   "mortar",
+   0.04
+  ],
+  [
+   "consomme",
+   0.03
+  ],
+  [
+   "butternut squash",
+   0.01
+  ]
+ ],
+ "houdini": [
+  [
+   "suit",
+   26.81
+  ],
+  [
+   "military uniform",
+   8.95
+  ],
+  [
+   "bow tie",
+   4.99
+  ],
+  [
+   "academic gown",
+   4.7
+  ],
+  [
+   "trench coat",
+   4.4
+  ]
+ ],
+ "hubel": [
+  [
+   "bow tie",
+   20.26
+  ],
+  [
+   "suit",
+   19.22
+  ],
+  [
+   "oboe",
+   7.43
+  ],
+  [
+   "microphone",
+   7.25
+  ],
+  [
+   "Windsor tie",
+   6.85
+  ]
+ ],
+ "humanoid": [
+  [
+   "sewing machine",
+   20.99
+  ],
+  [
+   "dumbbell",
+   14.36
+  ],
+  [
+   "safe",
+   8.89
+  ],
+  [
+   "switch",
+   6.39
+  ],
+  [
+   "pajama",
+   2.89
+  ]
+ ],
+ "husky": [
+  [
+   "malamute",
+   81.97
+  ],
+  [
+   "Eskimo dog",
+   14.6
+  ],
+  [
+   "Siberian husky",
+   2.45
+  ],
+  [
+   "Border collie",
+   0.32
+  ],
+  [
+   "timber wolf",
+   0.21
+  ]
+ ],
+ "ibm704": [
+  [
+   "barber chair",
+   15.24
+  ],
+  [
+   "laptop",
+   6.06
+  ],
+  [
+   "desk",
+   4.82
+  ],
+  [
+   "television",
+   4.28
+  ],
+  [
+   "mouse",
+   3.73
+  ]
+ ],
+ "ilya": [
+  [
+   "jigsaw puzzle",
+   11.92
+  ],
+  [
+   "wall clock",
+   9.35
+  ],
+  [
+   "shoe shop",
+   6.81
+  ],
+  [
+   "shower curtain",
+   6.64
+  ],
+  [
+   "laptop",
+   5.82
+  ]
+ ],
+ "india_ai": [
+  [
+   "stage",
+   90.67
+  ],
+  [
+   "ocarina",
+   2.82
+  ],
+  [
+   "bassoon",
+   1.6
+  ],
+  [
+   "accordion",
+   1.59
+  ],
+  [
+   "torch",
+   0.5
+  ]
+ ],
+ "jaguar": [
+  [
+   "jaguar",
+   71.95
+  ],
+  [
+   "leopard",
+   27.18
+  ],
+  [
+   "cheetah",
+   0.85
+  ],
+  [
+   "snow leopard",
+   0.02
+  ],
+  [
+   "lynx",
+   0.0
+  ]
+ ],
+ "jellyfish": [
+  [
+   "loggerhead",
+   53.02
+  ],
+  [
+   "scuba diver",
+   17.14
+  ],
+  [
+   "leatherback turtle",
+   7.89
+  ],
+  [
+   "jellyfish",
+   5.83
+  ],
+  [
+   "ice bear",
+   3.32
+  ]
+ ],
+ "jensen": [
+  [
+   "abaya",
+   7.27
+  ],
+  [
+   "barbell",
+   3.33
+  ],
+  [
+   "suit",
+   3.03
+  ],
+  [
+   "electric guitar",
+   3.0
+  ],
+  [
+   "bassoon",
+   2.76
+  ]
+ ],
+ "karpathy": [
+  [
+   "trench coat",
+   5.85
+  ],
+  [
+   "bulletproof vest",
+   4.87
+  ],
+  [
+   "sweatshirt",
+   4.1
+  ],
+  [
+   "marimba",
+   3.84
+  ],
+  [
+   "suit",
+   2.11
+  ]
+ ],
+ "keyhole": [
+  [
+   "spotlight",
+   54.49
+  ],
+  [
+   "candle",
+   14.98
+  ],
+  [
+   "lampshade",
+   3.97
+  ],
+  [
+   "car mirror",
+   2.47
+  ],
+  [
+   "projector",
+   2.14
+  ]
+ ],
+ "kitten": [
+  [
+   "Persian cat",
+   44.92
+  ],
+  [
+   "tabby",
+   18.97
+  ],
+  [
+   "lynx",
+   11.15
+  ],
+  [
+   "Egyptian cat",
+   6.89
+  ],
+  [
+   "tiger cat",
+   4.62
+  ]
+ ],
+ "kyiv": [
+  [
+   "academic gown",
+   24.32
+  ],
+  [
+   "pickelhaube",
+   12.03
+  ],
+  [
+   "military uniform",
+   4.86
+  ],
+  [
+   "accordion",
+   3.85
+  ],
+  [
+   "street sign",
+   3.43
+  ]
+ ],
+ "ladybug": [
+  [
+   "ladybug",
+   98.96
+  ],
+  [
+   "leaf beetle",
+   1.03
+  ],
+  [
+   "long-horned beetle",
+   0.0
+  ],
+  [
+   "leafhopper",
+   0.0
+  ],
+  [
+   "lacewing",
+   0.0
+  ]
+ ],
+ "lanparty": [
+  [
+   "grocery store",
+   32.66
+  ],
+  [
+   "toyshop",
+   11.03
+  ],
+  [
+   "confectionery",
+   8.68
+  ],
+  [
+   "tobacco shop",
+   8.41
+  ],
+  [
+   "oxcart",
+   3.65
+  ]
+ ],
+ "lecun": [
+  [
+   "ping-pong ball",
+   16.36
+  ],
+  [
+   "academic gown",
+   9.59
+  ],
+  [
+   "stage",
+   8.2
+  ],
+  [
+   "drumstick",
+   7.79
+  ],
+  [
+   "ballplayer",
+   3.38
+  ]
+ ],
+ "ledwall": [
+  [
+   "strainer",
+   13.12
+  ],
+  [
+   "window screen",
+   12.58
+  ],
+  [
+   "fire screen",
+   9.7
+  ],
+  [
+   "honeycomb",
+   5.43
+  ],
+  [
+   "space heater",
+   3.35
+  ]
+ ],
+ "lemon": [
+  [
+   "lemon",
+   65.32
+  ],
+  [
+   "orange",
+   34.45
+  ],
+  [
+   "jackfruit",
+   0.19
+  ],
+  [
+   "Granny Smith",
+   0.01
+  ],
+  [
+   "pomegranate",
+   0.01
+  ]
+ ],
+ "leopard": [
+  [
+   "leopard",
+   80.52
+  ],
+  [
+   "jaguar",
+   17.3
+  ],
+  [
+   "cheetah",
+   1.59
+  ],
+  [
+   "snow leopard",
+   0.51
+  ],
+  [
+   "lynx",
+   0.05
+  ]
+ ],
+ "lift_dial": [
+  [
+   "brass",
+   57.28
+  ],
+  [
+   "buckle",
+   18.04
+  ],
+  [
+   "manhole cover",
+   8.69
+  ],
+  [
+   "safe",
+   1.71
+  ],
+  [
+   "gong",
+   1.38
+  ]
+ ],
+ "lisp": [
+  [
+   "desktop computer",
+   22.3
+  ],
+  [
+   "microwave",
+   15.32
+  ],
+  [
+   "screen",
+   8.15
+  ],
+  [
+   "computer keyboard",
+   6.18
+  ],
+  [
+   "monitor",
+   5.09
+  ]
+ ],
+ "london1820": [
+  [
+   "greenhouse",
+   17.51
+  ],
+  [
+   "passenger car",
+   13.39
+  ],
+  [
+   "streetcar",
+   10.32
+  ],
+  [
+   "dam",
+   4.43
+  ],
+  [
+   "trolleybus",
+   4.3
+  ]
+ ],
+ "malamute": [
+  [
+   "malamute",
+   96.0
+  ],
+  [
+   "Eskimo dog",
+   2.4
+  ],
+  [
+   "Siberian husky",
+   1.33
+  ],
+  [
+   "Norwegian elkhound",
+   0.14
+  ],
+  [
+   "keeshond",
+   0.09
+  ]
+ ],
+ "mammogram": [
+  [
+   "nematode",
+   15.94
+  ],
+  [
+   "bluetick",
+   4.54
+  ],
+  [
+   "sax",
+   4.39
+  ],
+  [
+   "black-and-tan coonhound",
+   2.43
+  ],
+  [
+   "hourglass",
+   2.2
+  ]
+ ],
+ "mark1": [
+  [
+   "projector",
+   17.77
+  ],
+  [
+   "banjo",
+   15.27
+  ],
+  [
+   "sax",
+   10.94
+  ],
+  [
+   "microphone",
+   5.98
+  ],
+  [
+   "drum",
+   5.1
+  ]
+ ],
+ "mark1b": [
+  [
+   "coil",
+   28.81
+  ],
+  [
+   "bannister",
+   11.59
+  ],
+  [
+   "guillotine",
+   8.3
+  ],
+  [
+   "steel arch bridge",
+   3.82
+  ],
+  [
+   "forklift",
+   2.92
+  ]
+ ],
+ "microphone": [
+  [
+   "fountain pen",
+   13.36
+  ],
+  [
+   "sewing machine",
+   11.1
+  ],
+  [
+   "drumstick",
+   8.36
+  ],
+  [
+   "paintbrush",
+   7.88
+  ],
+  [
+   "binder",
+   7.17
+  ]
+ ],
+ "minsky": [
+  [
+   "barbershop",
+   7.74
+  ],
+  [
+   "harmonica",
+   5.45
+  ],
+  [
+   "stethoscope",
+   5.24
+  ],
+  [
+   "screwdriver",
+   5.08
+  ],
+  [
+   "military uniform",
+   3.67
+  ]
+ ],
+ "mnist": [
+  [
+   "shower curtain",
+   31.43
+  ],
+  [
+   "broom",
+   10.52
+  ],
+  [
+   "jigsaw puzzle",
+   10.5
+  ],
+  [
+   "cup",
+   3.15
+  ],
+  [
+   "dishrag",
+   2.52
+  ]
+ ],
+ "moon": [
+  [
+   "mixing bowl",
+   27.5
+  ],
+  [
+   "golf ball",
+   22.77
+  ],
+  [
+   "dough",
+   14.91
+  ],
+  [
+   "gong",
+   10.01
+  ],
+  [
+   "steel drum",
+   3.71
+  ]
+ ],
+ "motorscooter": [
+  [
+   "motor scooter",
+   42.53
+  ],
+  [
+   "moped",
+   20.38
+  ],
+  [
+   "golfcart",
+   3.82
+  ],
+  [
+   "go-kart",
+   2.92
+  ],
+  [
+   "crash helmet",
+   2.92
+  ]
+ ],
+ "mountain-1": [
+  [
+   "alp",
+   90.44
+  ],
+  [
+   "volcano",
+   3.6
+  ],
+  [
+   "mountain tent",
+   2.23
+  ],
+  [
+   "cliff",
+   1.03
+  ],
+  [
+   "megalith",
+   0.63
+  ]
+ ],
+ "mountain-2": [
+  [
+   "alp",
+   65.48
+  ],
+  [
+   "valley",
+   12.45
+  ],
+  [
+   "cliff",
+   8.73
+  ],
+  [
+   "mountain tent",
+   1.79
+  ],
+  [
+   "volcano",
+   1.24
+  ]
+ ],
+ "mountain-3": [
+  [
+   "alp",
+   78.85
+  ],
+  [
+   "mountain tent",
+   17.53
+  ],
+  [
+   "valley",
+   1.51
+  ],
+  [
+   "volcano",
+   0.78
+  ],
+  [
+   "geyser",
+   0.29
+  ]
+ ],
+ "mountain-4": [
+  [
+   "sandbar",
+   52.08
+  ],
+  [
+   "promontory",
+   14.67
+  ],
+  [
+   "seashore",
+   9.57
+  ],
+  [
+   "dam",
+   5.65
+  ],
+  [
+   "breakwater",
+   2.14
+  ]
+ ],
+ "mountain-5": [
+  [
+   "volcano",
+   91.97
+  ],
+  [
+   "promontory",
+   2.7
+  ],
+  [
+   "lakeside",
+   0.97
+  ],
+  [
+   "valley",
+   0.97
+  ],
+  [
+   "mountain tent",
+   0.91
+  ]
+ ],
+ "mountain-6": [
+  [
+   "alp",
+   79.76
+  ],
+  [
+   "valley",
+   13.96
+  ],
+  [
+   "volcano",
+   4.32
+  ],
+  [
+   "mountain tent",
+   0.93
+  ],
+  [
+   "cliff",
+   0.2
+  ]
+ ],
+ "mushroom": [
+  [
+   "agaric",
+   94.61
+  ],
+  [
+   "mushroom",
+   5.34
+  ],
+  [
+   "bolete",
+   0.05
+  ],
+  [
+   "stinkhorn",
+   0.0
+  ],
+  [
+   "earthstar",
+   0.0
+  ]
+ ],
+ "navlab": [
+  [
+   "tow truck",
+   44.11
+  ],
+  [
+   "golfcart",
+   16.8
+  ],
+  [
+   "half track",
+   10.67
+  ],
+  [
+   "recreational vehicle",
+   5.33
+  ],
+  [
+   "warplane",
+   3.84
+  ]
+ ],
+ "neurons": [
+  [
+   "jellyfish",
+   26.89
+  ],
+  [
+   "spider web",
+   8.39
+  ],
+  [
+   "lionfish",
+   7.94
+  ],
+  [
+   "velvet",
+   4.37
+  ],
+  [
+   "coil",
+   3.91
+  ]
+ ],
+ "nobelmedal": [
+  [
+   "strainer",
+   52.78
+  ],
+  [
+   "magnetic compass",
+   8.09
+  ],
+  [
+   "buckle",
+   6.81
+  ],
+  [
+   "French horn",
+   3.51
+  ],
+  [
+   "loupe",
+   3.02
+  ]
+ ],
+ "openai_hq": [
+  [
+   "greenhouse",
+   53.23
+  ],
+  [
+   "traffic light",
+   4.42
+  ],
+  [
+   "library",
+   3.92
+  ],
+  [
+   "palace",
+   2.34
+  ],
+  [
+   "cab",
+   2.31
+  ]
+ ],
+ "orange": [
+  [
+   "orange",
+   86.53
+  ],
+  [
+   "lemon",
+   12.16
+  ],
+  [
+   "acorn",
+   0.76
+  ],
+  [
+   "croquet ball",
+   0.19
+  ],
+  [
+   "buckeye",
+   0.09
+  ]
+ ],
+ "papert": [
+  [
+   "feather boa",
+   47.69
+  ],
+  [
+   "bow tie",
+   5.73
+  ],
+  [
+   "teddy",
+   4.9
+  ],
+  [
+   "wig",
+   3.46
+  ],
+  [
+   "fur coat",
+   3.14
+  ]
+ ],
+ "pdp6": [
+  [
+   "tape player",
+   37.86
+  ],
+  [
+   "cassette",
+   15.07
+  ],
+  [
+   "radio",
+   12.03
+  ],
+  [
+   "cassette player",
+   9.28
+  ],
+  [
+   "CD player",
+   5.92
+  ]
+ ],
+ "pentium2": [
+  [
+   "modem",
+   34.26
+  ],
+  [
+   "hard disc",
+   13.39
+  ],
+  [
+   "tape player",
+   8.16
+  ],
+  [
+   "cassette player",
+   5.56
+  ],
+  [
+   "radio",
+   5.34
+  ]
+ ],
+ "phone": [
+  [
+   "nail",
+   10.53
+  ],
+  [
+   "drumstick",
+   9.06
+  ],
+  [
+   "rubber eraser",
+   5.99
+  ],
+  [
+   "hammer",
+   5.97
+  ],
+  [
+   "screwdriver",
+   4.92
+  ]
+ ],
+ "pineapple": [
+  [
+   "pineapple",
+   100.0
+  ],
+  [
+   "custard apple",
+   0.0
+  ],
+  [
+   "banana",
+   0.0
+  ],
+  [
+   "cardoon",
+   0.0
+  ],
+  [
+   "artichoke",
+   0.0
+  ]
+ ],
+ "pizza-1": [
+  [
+   "pizza",
+   98.28
+  ],
+  [
+   "burrito",
+   0.83
+  ],
+  [
+   "meat loaf",
+   0.21
+  ],
+  [
+   "hotdog",
+   0.19
+  ],
+  [
+   "mashed potato",
+   0.14
+  ]
+ ],
+ "pizza-2": [
+  [
+   "tray",
+   45.17
+  ],
+  [
+   "pizza",
+   22.99
+  ],
+  [
+   "burrito",
+   9.66
+  ],
+  [
+   "purse",
+   3.61
+  ],
+  [
+   "plate",
+   2.81
+  ]
+ ],
+ "pizza-3": [
+  [
+   "pizza",
+   99.92
+  ],
+  [
+   "burrito",
+   0.03
+  ],
+  [
+   "hotdog",
+   0.02
+  ],
+  [
+   "plate",
+   0.01
+  ],
+  [
+   "crayfish",
+   0.0
+  ]
+ ],
+ "pizza-4": [
+  [
+   "pizza",
+   79.78
+  ],
+  [
+   "meat loaf",
+   9.24
+  ],
+  [
+   "spaghetti squash",
+   1.72
+  ],
+  [
+   "plate",
+   1.62
+  ],
+  [
+   "strawberry",
+   1.32
+  ]
+ ],
+ "pizza-5": [
+  [
+   "burrito",
+   28.13
+  ],
+  [
+   "pizza",
+   13.3
+  ],
+  [
+   "Dungeness crab",
+   11.74
+  ],
+  [
+   "king crab",
+   6.73
+  ],
+  [
+   "carbonara",
+   2.62
+  ]
+ ],
+ "pizza-6": [
+  [
+   "pizza",
+   18.26
+  ],
+  [
+   "Dutch oven",
+   11.1
+  ],
+  [
+   "frying pan",
+   6.51
+  ],
+  [
+   "ice cream",
+   6.2
+  ],
+  [
+   "wok",
+   5.53
+  ]
+ ],
+ "power": [
+  [
+   "beacon",
+   8.58
+  ],
+  [
+   "radio telescope",
+   5.62
+  ],
+  [
+   "seashore",
+   5.05
+  ],
+  [
+   "geyser",
+   4.83
+  ],
+  [
+   "megalith",
+   4.39
+  ]
+ ],
+ "pug": [
+  [
+   "pug",
+   99.81
+  ],
+  [
+   "bull mastiff",
+   0.16
+  ],
+  [
+   "tub",
+   0.02
+  ],
+  [
+   "Brabancon griffon",
+   0.0
+  ],
+  [
+   "shower cap",
+   0.0
+  ]
+ ],
+ "rocket": [
+  [
+   "horse cart",
+   18.31
+  ],
+  [
+   "half track",
+   13.32
+  ],
+  [
+   "zebra",
+   9.31
+  ],
+  [
+   "missile",
+   5.33
+  ],
+  [
+   "tank",
+   5.32
+  ]
+ ],
+ "rosenblatt": [
+  [
+   "bow tie",
+   14.58
+  ],
+  [
+   "oboe",
+   13.69
+  ],
+  [
+   "Band Aid",
+   13.12
+  ],
+  [
+   "suit",
+   4.8
+  ],
+  [
+   "bath towel",
+   4.26
+  ]
+ ],
+ "rumelhart": [
+  [
+   "neck brace",
+   16.85
+  ],
+  [
+   "Windsor tie",
+   15.94
+  ],
+  [
+   "suit",
+   9.84
+  ],
+  [
+   "bow tie",
+   5.21
+  ],
+  [
+   "crutch",
+   3.92
+  ]
+ ],
+ "sailboat-1": [
+  [
+   "trimaran",
+   40.12
+  ],
+  [
+   "yawl",
+   35.96
+  ],
+  [
+   "catamaran",
+   17.14
+  ],
+  [
+   "schooner",
+   5.75
+  ],
+  [
+   "fireboat",
+   0.55
+  ]
+ ],
+ "sailboat-2": [
+  [
+   "space shuttle",
+   22.93
+  ],
+  [
+   "trimaran",
+   12.28
+  ],
+  [
+   "steel arch bridge",
+   10.59
+  ],
+  [
+   "cab",
+   7.08
+  ],
+  [
+   "drilling platform",
+   6.84
+  ]
+ ],
+ "sailboat-3": [
+  [
+   "palace",
+   19.28
+  ],
+  [
+   "boathouse",
+   19.05
+  ],
+  [
+   "castle",
+   16.27
+  ],
+  [
+   "mosque",
+   8.18
+  ],
+  [
+   "dome",
+   3.2
+  ]
+ ],
+ "sailboat-4": [
+  [
+   "yawl",
+   43.0
+  ],
+  [
+   "catamaran",
+   26.99
+  ],
+  [
+   "schooner",
+   22.95
+  ],
+  [
+   "trimaran",
+   5.96
+  ],
+  [
+   "pirate",
+   1.05
+  ]
+ ],
+ "sailboat-5": [
+  [
+   "schooner",
+   24.74
+  ],
+  [
+   "trimaran",
+   20.18
+  ],
+  [
+   "submarine",
+   18.96
+  ],
+  [
+   "yawl",
+   9.88
+  ],
+  [
+   "pirate",
+   6.87
+  ]
+ ],
+ "sailboat-6": [
+  [
+   "catamaran",
+   90.22
+  ],
+  [
+   "dock",
+   4.67
+  ],
+  [
+   "schooner",
+   2.24
+  ],
+  [
+   "trimaran",
+   1.54
+  ],
+  [
+   "yawl",
+   0.43
+  ]
+ ],
+ "sandiego": [
+  [
+   "space shuttle",
+   22.61
+  ],
+  [
+   "suspension bridge",
+   17.11
+  ],
+  [
+   "liner",
+   10.98
+  ],
+  [
+   "pier",
+   6.85
+  ],
+  [
+   "airship",
+   5.66
+  ]
+ ],
+ "schoolbus": [
+  [
+   "school bus",
+   100.0
+  ],
+  [
+   "passenger car",
+   0.0
+  ],
+  [
+   "trolleybus",
+   0.0
+  ],
+  [
+   "minibus",
+   0.0
+  ],
+  [
+   "streetcar",
+   0.0
+  ]
+ ],
+ "sky": [
+  [
+   "trailer truck",
+   23.96
+  ],
+  [
+   "rapeseed",
+   8.2
+  ],
+  [
+   "hay",
+   7.62
+  ],
+  [
+   "geyser",
+   6.08
+  ],
+  [
+   "sandbar",
+   5.14
+  ]
+ ],
+ "slideprojector": [
+  [
+   "cocktail shaker",
+   20.47
+  ],
+  [
+   "sandal",
+   11.12
+  ],
+  [
+   "soap dispenser",
+   10.13
+  ],
+  [
+   "switch",
+   7.46
+  ],
+  [
+   "dial telephone",
+   5.03
+  ]
+ ],
+ "snail": [
+  [
+   "snail",
+   99.85
+  ],
+  [
+   "lycaenid",
+   0.03
+  ],
+  [
+   "mud turtle",
+   0.02
+  ],
+  [
+   "mushroom",
+   0.02
+  ],
+  [
+   "acorn",
+   0.01
+  ]
+ ],
+ "solvay": [
+  [
+   "tank",
+   7.31
+  ],
+  [
+   "military uniform",
+   6.5
+  ],
+  [
+   "cinema",
+   5.29
+  ],
+  [
+   "greenhouse",
+   4.16
+  ],
+  [
+   "shoe shop",
+   2.82
+  ]
+ ],
+ "sombrero": [
+  [
+   "sombrero",
+   87.94
+  ],
+  [
+   "teapot",
+   2.42
+  ],
+  [
+   "cowboy hat",
+   0.69
+  ],
+  [
+   "bib",
+   0.65
+  ],
+  [
+   "toilet tissue",
+   0.36
+  ]
+ ],
+ "sphynx": [
+  [
+   "Egyptian cat",
+   77.74
+  ],
+  [
+   "bath towel",
+   2.57
+  ],
+  [
+   "Chihuahua",
+   2.46
+  ],
+  [
+   "wood rabbit",
+   1.79
+  ],
+  [
+   "French bulldog",
+   1.74
+  ]
+ ],
+ "sportscar-1": [
+  [
+   "pickup",
+   30.62
+  ],
+  [
+   "sports car",
+   19.55
+  ],
+  [
+   "convertible",
+   13.39
+  ],
+  [
+   "minivan",
+   10.99
+  ],
+  [
+   "beach wagon",
+   9.31
+  ]
+ ],
+ "sportscar-2": [
+  [
+   "sports car",
+   29.37
+  ],
+  [
+   "grille",
+   25.15
+  ],
+  [
+   "convertible",
+   12.33
+  ],
+  [
+   "racer",
+   10.37
+  ],
+  [
+   "cab",
+   7.8
+  ]
+ ],
+ "sportscar-3": [
+  [
+   "racer",
+   64.96
+  ],
+  [
+   "go-kart",
+   21.27
+  ],
+  [
+   "sports car",
+   6.72
+  ],
+  [
+   "cab",
+   4.27
+  ],
+  [
+   "car wheel",
+   1.26
+  ]
+ ],
+ "sportscar-4": [
+  [
+   "sports car",
+   83.66
+  ],
+  [
+   "racer",
+   4.42
+  ],
+  [
+   "convertible",
+   4.39
+  ],
+  [
+   "car wheel",
+   2.98
+  ],
+  [
+   "cab",
+   2.09
+  ]
+ ],
+ "sportscar-5": [
+  [
+   "sports car",
+   67.81
+  ],
+  [
+   "cab",
+   12.08
+  ],
+  [
+   "racer",
+   7.96
+  ],
+  [
+   "grille",
+   6.16
+  ],
+  [
+   "convertible",
+   4.19
+  ]
+ ],
+ "sportscar-6": [
+  [
+   "sports car",
+   42.76
+  ],
+  [
+   "pickup",
+   19.95
+  ],
+  [
+   "convertible",
+   12.25
+  ],
+  [
+   "car wheel",
+   6.02
+  ],
+  [
+   "beach wagon",
+   4.48
+  ]
+ ],
+ "steamtrain-1": [
+  [
+   "steam locomotive",
+   94.9
+  ],
+  [
+   "viaduct",
+   1.83
+  ],
+  [
+   "geyser",
+   0.5
+  ],
+  [
+   "castle",
+   0.44
+  ],
+  [
+   "passenger car",
+   0.33
+  ]
+ ],
+ "steamtrain-2": [
+  [
+   "steam locomotive",
+   42.57
+  ],
+  [
+   "tank",
+   32.02
+  ],
+  [
+   "cannon",
+   10.91
+  ],
+  [
+   "thresher",
+   3.83
+  ],
+  [
+   "tractor",
+   2.68
+  ]
+ ],
+ "steamtrain-3": [
+  [
+   "steam locomotive",
+   94.32
+  ],
+  [
+   "passenger car",
+   2.57
+  ],
+  [
+   "electric locomotive",
+   1.52
+  ],
+  [
+   "garbage truck",
+   0.79
+  ],
+  [
+   "harvester",
+   0.36
+  ]
+ ],
+ "steamtrain-4": [
+  [
+   "safe",
+   25.94
+  ],
+  [
+   "steam locomotive",
+   11.67
+  ],
+  [
+   "projector",
+   8.79
+  ],
+  [
+   "dial telephone",
+   5.34
+  ],
+  [
+   "espresso maker",
+   4.94
+  ]
+ ],
+ "steamtrain-5": [
+  [
+   "steam locomotive",
+   99.97
+  ],
+  [
+   "freight car",
+   0.01
+  ],
+  [
+   "tank",
+   0.01
+  ],
+  [
+   "passenger car",
+   0.0
+  ],
+  [
+   "projectile",
+   0.0
+  ]
+ ],
+ "steamtrain-6": [
+  [
+   "steam locomotive",
+   98.96
+  ],
+  [
+   "electric locomotive",
+   0.68
+  ],
+  [
+   "thresher",
+   0.12
+  ],
+  [
+   "freight car",
+   0.05
+  ],
+  [
+   "harvester",
+   0.05
+  ]
+ ],
+ "strawberry": [
+  [
+   "strawberry",
+   99.82
+  ],
+  [
+   "pomegranate",
+   0.04
+  ],
+  [
+   "bell pepper",
+   0.03
+  ],
+  [
+   "confectionery",
+   0.03
+  ],
+  [
+   "grocery store",
+   0.01
+  ]
+ ],
+ "sunflower-1": [
+  [
+   "daisy",
+   96.67
+  ],
+  [
+   "bee",
+   2.23
+  ],
+  [
+   "admiral",
+   0.31
+  ],
+  [
+   "ant",
+   0.13
+  ],
+  [
+   "fly",
+   0.12
+  ]
+ ],
+ "sunflower-2": [
+  [
+   "daisy",
+   45.96
+  ],
+  [
+   "ant",
+   6.69
+  ],
+  [
+   "bee",
+   5.58
+  ],
+  [
+   "teddy",
+   3.55
+  ],
+  [
+   "fly",
+   3.49
+  ]
+ ],
+ "sunflower-3": [
+  [
+   "daisy",
+   53.09
+  ],
+  [
+   "acorn",
+   14.51
+  ],
+  [
+   "spotlight",
+   11.0
+  ],
+  [
+   "ladybug",
+   2.59
+  ],
+  [
+   "buckeye",
+   2.56
+  ]
+ ],
+ "sunflower-4": [
+  [
+   "bee",
+   72.84
+  ],
+  [
+   "fly",
+   6.72
+  ],
+  [
+   "long-horned beetle",
+   3.41
+  ],
+  [
+   "ringlet",
+   3.04
+  ],
+  [
+   "cabbage butterfly",
+   2.95
+  ]
+ ],
+ "sunflower-5": [
+  [
+   "daisy",
+   93.43
+  ],
+  [
+   "buckeye",
+   2.25
+  ],
+  [
+   "bee",
+   1.01
+  ],
+  [
+   "ant",
+   0.51
+  ],
+  [
+   "vase",
+   0.5
+  ]
+ ],
+ "sunflower-6": [
+  [
+   "honeycomb",
+   22.54
+  ],
+  [
+   "ladybug",
+   17.18
+  ],
+  [
+   "rapeseed",
+   12.53
+  ],
+  [
+   "dishrag",
+   9.51
+  ],
+  [
+   "doormat",
+   7.68
+  ]
+ ],
+ "suspensionbridge-1": [
+  [
+   "chainlink fence",
+   11.49
+  ],
+  [
+   "lakeside",
+   8.23
+  ],
+  [
+   "dock",
+   6.81
+  ],
+  [
+   "steel arch bridge",
+   4.97
+  ],
+  [
+   "pier",
+   3.78
+  ]
+ ],
+ "suspensionbridge-2": [
+  [
+   "suspension bridge",
+   89.43
+  ],
+  [
+   "viaduct",
+   4.58
+  ],
+  [
+   "castle",
+   1.82
+  ],
+  [
+   "dam",
+   0.58
+  ],
+  [
+   "passenger car",
+   0.38
+  ]
+ ],
+ "suspensionbridge-3": [
+  [
+   "pier",
+   76.21
+  ],
+  [
+   "container ship",
+   8.67
+  ],
+  [
+   "liner",
+   6.68
+  ],
+  [
+   "suspension bridge",
+   2.92
+  ],
+  [
+   "steel arch bridge",
+   2.51
+  ]
+ ],
+ "suspensionbridge-4": [
+  [
+   "container ship",
+   27.5
+  ],
+  [
+   "crane",
+   23.71
+  ],
+  [
+   "pier",
+   20.14
+  ],
+  [
+   "bannister",
+   14.31
+  ],
+  [
+   "suspension bridge",
+   2.8
+  ]
+ ],
+ "suspensionbridge-5": [
+  [
+   "container ship",
+   54.26
+  ],
+  [
+   "crane",
+   20.04
+  ],
+  [
+   "suspension bridge",
+   17.72
+  ],
+  [
+   "pier",
+   4.83
+  ],
+  [
+   "dock",
+   0.8
+  ]
+ ],
+ "suspensionbridge-6": [
+  [
+   "pier",
+   32.28
+  ],
+  [
+   "beacon",
+   3.99
+  ],
+  [
+   "mobile home",
+   3.76
+  ],
+  [
+   "breakwater",
+   3.5
+  ],
+  [
+   "seashore",
+   3.33
+  ]
+ ],
+ "sutskever": [
+  [
+   "basketball",
+   14.06
+  ],
+  [
+   "bulletproof vest",
+   9.85
+  ],
+  [
+   "stretcher",
+   3.76
+  ],
+  [
+   "volleyball",
+   2.54
+  ],
+  [
+   "dumbbell",
+   2.09
+  ]
+ ],
+ "tahoe": [
+  [
+   "cinema",
+   52.3
+  ],
+  [
+   "traffic light",
+   8.66
+  ],
+  [
+   "steel arch bridge",
+   2.71
+  ],
+  [
+   "moving van",
+   2.27
+  ],
+  [
+   "pier",
+   2.26
+  ]
+ ],
+ "teapot": [
+  [
+   "teapot",
+   88.08
+  ],
+  [
+   "vase",
+   5.63
+  ],
+  [
+   "soap dispenser",
+   1.49
+  ],
+  [
+   "coffeepot",
+   1.0
+  ],
+  [
+   "water jug",
+   0.95
+  ]
+ ],
+ "theatre": [
+  [
+   "steel arch bridge",
+   24.76
+  ],
+  [
+   "planetarium",
+   11.0
+  ],
+  [
+   "boathouse",
+   10.27
+  ],
+  [
+   "pier",
+   6.35
+  ],
+  [
+   "dam",
+   6.3
+  ]
+ ],
+ "toaster": [
+  [
+   "television",
+   34.82
+  ],
+  [
+   "hand-held computer",
+   8.67
+  ],
+  [
+   "lighter",
+   8.56
+  ],
+  [
+   "fire screen",
+   5.4
+  ],
+  [
+   "cellular telephone",
+   4.67
+  ]
+ ],
+ "toilet_paper": [
+  [
+   "rule",
+   71.51
+  ],
+  [
+   "slide rule",
+   22.22
+  ],
+  [
+   "jigsaw puzzle",
+   1.72
+  ],
+  [
+   "menu",
+   0.55
+  ],
+  [
+   "confectionery",
+   0.37
+  ]
+ ],
+ "toronto": [
+  [
+   "castle",
+   35.61
+  ],
+  [
+   "monastery",
+   24.35
+  ],
+  [
+   "bell cote",
+   12.92
+  ],
+  [
+   "palace",
+   7.47
+  ],
+  [
+   "triumphal arch",
+   5.94
+  ]
+ ],
+ "turing": [
+  [
+   "bow tie",
+   44.55
+  ],
+  [
+   "military uniform",
+   26.17
+  ],
+  [
+   "suit",
+   8.54
+  ],
+  [
+   "Windsor tie",
+   3.81
+  ],
+  [
+   "oboe",
+   1.26
+  ]
+ ],
+ "turk": [
+  [
+   "shopping cart",
+   11.75
+  ],
+  [
+   "accordion",
+   7.09
+  ],
+  [
+   "butcher shop",
+   3.15
+  ],
+  [
+   "mousetrap",
+   3.13
+  ],
+  [
+   "tricycle",
+   3.06
+  ]
+ ],
+ "umbrella": [
+  [
+   "umbrella",
+   6.03
+  ],
+  [
+   "pool table",
+   3.78
+  ],
+  [
+   "streetcar",
+   3.32
+  ],
+  [
+   "restaurant",
+   3.02
+  ],
+  [
+   "butcher shop",
+   3.01
+  ]
+ ],
+ "volcano": [
+  [
+   "volcano",
+   99.52
+  ],
+  [
+   "alp",
+   0.34
+  ],
+  [
+   "valley",
+   0.11
+  ],
+  [
+   "cliff",
+   0.02
+  ],
+  [
+   "mountain tent",
+   0.01
+  ]
+ ],
+ "washing": [
+  [
+   "car mirror",
+   24.15
+  ],
+  [
+   "washer",
+   15.39
+  ],
+  [
+   "steel drum",
+   7.73
+  ],
+  [
+   "bullet train",
+   7.14
+  ],
+  [
+   "sunglasses",
+   4.21
+  ]
+ ],
+ "wave": [
+  [
+   "great white shark",
+   41.35
+  ],
+  [
+   "grey whale",
+   14.7
+  ],
+  [
+   "volcano",
+   8.12
+  ],
+  [
+   "seashore",
+   5.84
+  ],
+  [
+   "coral reef",
+   4.57
+  ]
+ ],
+ "waymo": [
+  [
+   "limousine",
+   55.2
+  ],
+  [
+   "minivan",
+   11.89
+  ],
+  [
+   "sports car",
+   8.83
+  ],
+  [
+   "convertible",
+   6.32
+  ],
+  [
+   "beach wagon",
+   6.25
+  ]
+ ],
+ "webb": [
+  [
+   "ski",
+   79.68
+  ],
+  [
+   "catamaran",
+   2.96
+  ],
+  [
+   "shower curtain",
+   1.99
+  ],
+  [
+   "book jacket",
+   1.5
+  ],
+  [
+   "gasmask",
+   1.45
+  ]
+ ],
+ "werbos": [
+  [
+   "suit",
+   27.95
+  ],
+  [
+   "Windsor tie",
+   23.57
+  ],
+  [
+   "groom",
+   4.66
+  ],
+  [
+   "bow tie",
+   3.08
+  ],
+  [
+   "kimono",
+   2.76
+  ]
+ ],
+ "widrow": [
+  [
+   "shovel",
+   21.73
+  ],
+  [
+   "padlock",
+   17.28
+  ],
+  [
+   "picket fence",
+   2.94
+  ],
+  [
+   "crutch",
+   2.81
+  ],
+  [
+   "scale",
+   2.71
+  ]
+ ],
+ "wiesel": [
+  [
+   "suit",
+   27.45
+  ],
+  [
+   "Windsor tie",
+   16.17
+  ],
+  [
+   "neck brace",
+   10.35
+  ],
+  [
+   "bow tie",
+   7.83
+  ],
+  [
+   "poncho",
+   3.64
+  ]
+ ],
+ "zebra": [
+  [
+   "zebra",
+   99.99
+  ],
+  [
+   "impala",
+   0.0
+  ],
+  [
+   "hartebeest",
+   0.0
+  ],
+  [
+   "park bench",
+   0.0
+  ],
+  [
+   "tiger",
+   0.0
+  ]
+ ]
+}
