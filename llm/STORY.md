@@ -98,10 +98,10 @@ their system for less motion gets the forward part only.
 ## The ChatGPT screen
 
 The film opens and closes on our own drawing of ChatGPT's screen, so the reader
-starts from something they know. It is always labelled as a drawing. It takes no
-typing and asks for nothing. The pieces it is cut into are real: the question and
-the answer split the way GPT-4o's tokenizer (o200k_base) splits them. The answer is
-an example we wrote.
+starts from something they know. It carries no label (asked for on 23 December 2026);
+the credits say it is a drawing. So it takes no typing and asks for nothing. The
+pieces it is cut into are real: the question and the answer split the way GPT-4o's
+tokenizer (o200k_base) splits them. The answer is an example we wrote.
 
 ## Voice
 

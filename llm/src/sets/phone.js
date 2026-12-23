@@ -164,10 +164,10 @@ export function phoneSet(scene, { changed, R }) {
     g.textAlign = 'center';
     g.fillStyle = '#fafafa';
     g.font = F(38, 600);
-    g.fillText(title, W / 2, 158);
+    g.fillText(title, W / 2, note ? 158 : 172);
     g.fillStyle = '#8b8b94';
     g.font = F(23);
-    g.fillText(note, W / 2, 196);
+    if (note) g.fillText(note, W / 2, 196);
     g.textAlign = 'left';
   }
   const bubble = (g, text, y) => {
@@ -213,10 +213,10 @@ export function phoneSet(scene, { changed, R }) {
     g.fillStyle = '#0b0b0d';
     g.fillRect(0, 0, W, H);
     g.textBaseline = 'alphabetic';
-    const s = S.screen, note = 'a drawing, not the real app';
+    const s = S.screen;
     if (s === 'gone') return (g.fillStyle = '#000'), g.fillRect(0, 0, W, H);
     if (s === 'ready' || s === 'asked' || s === 'paris') {
-      bar(g, 'ChatGPT', note);
+      bar(g, 'ChatGPT');
       if (s === 'ready') (g.textAlign = 'center'), (g.font = F(44, 500)), (g.fillStyle = '#fafafa'), g.fillText('What can I help with?', W / 2, 660), (g.textAlign = 'left');
       else {
         const y = bubble(g, Q, 260);

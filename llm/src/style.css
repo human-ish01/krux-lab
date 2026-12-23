@@ -623,7 +623,6 @@ body.nav-photo #strip i { background: linear-gradient(90deg, #fff calc(var(--p, 
 #chatgpt header { position: absolute; top: 64px; left: 20px; right: 20px; display: flex; justify-content: space-between; align-items: center; font-size: 18px; z-index: 2; }
 #chatgpt header b { font-weight: 500; }
 #chatgpt header small { color: #8f8f8f; }
-#chatgpt header em { font-style: normal; font-size: 12px; color: #6e6e6e; border: 1px dashed #cfcfcf; border-radius: 999px; padding: 4px 11px; background: #fff; }
 #chatgpt h2 { position: absolute; left: 0; right: 0; top: calc(38% - 64px); text-align: center; font-size: clamp(22px, 2.4vw, 29px); font-weight: 400; margin: 0; transition: opacity 0.3s; }
 .cg-box { position: absolute; left: 50%; top: 38%; transform: translateX(-50%); width: min(740px, calc(100% - 32px)); min-height: 58px; border: 1px solid #dedede; border-radius: 30px; background: #fff; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.06); display: flex; align-items: center; gap: 12px; padding: 9px 10px 9px 18px; transition: top 0.7s var(--ease); }
 .cg-plus { font-size: 24px; font-weight: 300; color: #3d3d3d; line-height: 1; }

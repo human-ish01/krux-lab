@@ -129,7 +129,7 @@ export function makeScreens({ sfx, onSend }) {
       <ul class="cg-nav"><li>✎ New chat</li><li>⌕ Search chats</li><li>▤ Library</li></ul>
       <div class="cg-label">Your chats</div><ul class="cg-old">${[78, 54, 66, 42, 71].map(bar).join('')}</ul></aside>
     <section>
-      <header><b>ChatGPT <small>⌄</small></b><em>A drawing, not the real app</em></header>
+      <header><b>ChatGPT <small>⌄</small></b></header>
       <div class="cg-talk"><div class="cg-me"></div><div class="cg-it">${chatgptSvg('cg-mark')}<div class="cg-words"></div></div></div>
       <h2>What's on your mind today?</h2>
       <div class="cg-box"><span class="cg-plus">+</span><span class="cg-type"></span><button class="cg-send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>
