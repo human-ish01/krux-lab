@@ -22,7 +22,7 @@ const name = (t) => `<b>${esc(t.name)}</b>${t.verified ? icon('tick', 'tw-tick')
 // The film shows no links, so a post ends before the line with its short link. If words came after, it gets the dots.
 const body = (t) => {
   // Some posts spell a link out. There the dots stand in for it.
-  const line = t.text.replace(/ (?!https:)[\w.-]+\.\w{2,}\/\S+/g, ' …').split(/\n[^\n]*https:\/\/t\.co\/\w+/), text = line[0].replace(/\s*https:\/\/t\.co\/\w+\s*$/, '').trimEnd();
+  const line = t.text.replace(/\s(?!https:)[\w.-]+\.\w{2,}\/\S+/g, ' …').split(/\n[^\n]*https:\/\/t\.co\/\w+/), text = line[0].replace(/\s*https:\/\/t\.co\/\w+\s*$/, '').trimEnd();
   return esc(text) + (t.truncated || line.slice(1).join('').trim() ? (/[.!?]$/.test(text) ? ' …' : '…') : '');
 };
 

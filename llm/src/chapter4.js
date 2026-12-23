@@ -300,7 +300,7 @@ const curtain = [
   now('classroom', { date: '2011', line: 'The biggest picture contest in the world. The winner? People chose what to look at. Then it made one straight cut.' }),
   dark({ kind: 'vote', id: 'waiting', cam: 'theatre:wide', cut: true, tags: [], set: (r, c, w) => w.theatre.put({ on: 'plain' }), tag: 'Your gut feeling', q: 'Twenty-two years. The trick was ready. What was it waiting for?', opts: ['Faster computers', 'More pictures', 'One stubborn student'], reply: Array(3).fill('Hold that thought.') }),
   {
-    kind: 'end', cue: 'silence', then: 'Chapter 5', sub: 'soon',
+    kind: 'end', cue: 'silence', then: 'Chapter 5', sub: 'AlexNet', next: 'Find out',
     lines: ['It can fold anything.', 'It has never seen a thing.', 'Then somebody showed it a cat.'],
   },
 ];

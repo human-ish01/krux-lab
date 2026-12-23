@@ -34,10 +34,17 @@ import { townSet } from './sets/town.js';
 import { theatreSet } from './sets/theatre.js';
 import { moonSet } from './sets/moon.js';
 import { liftSet } from './sets/lift.js';
+import { wallSet } from './sets/wall.js';
+import { slidesSet } from './sets/slides.js';
+import { bedroomSet } from './sets/bedroom.js';
+import { hotelSet } from './sets/hotel.js';
+import { flapSet } from './sets/flap.js';
+import { glassSet } from './sets/glass.js';
+import { nearSet } from './sets/near.js';
 
-const MAKE = { tower: towerSet, cubes: cubesSet, mark1: mark1Set, trio: trioSet, bowl: bowlSet, chip: chipSet, peaks: peaksSet, odds: oddsSet, tiny: tinySet, pair: pairSet, forest: forestSet, orbit: orbitSet, city: citySet, duel: duelSet, shadow: shadowSet, worm: wormSet, rail: railSet, doors: doorsSet, phone: phoneSet, room: roomSet, board: boardSet, earth: earthSet, bike: bikeSet, hall: hallSet, winter: winterSet, town: townSet, theatre: theatreSet, moon: moonSet, lift: liftSet };
+const MAKE = { tower: towerSet, cubes: cubesSet, mark1: mark1Set, trio: trioSet, bowl: bowlSet, chip: chipSet, peaks: peaksSet, odds: oddsSet, tiny: tinySet, pair: pairSet, forest: forestSet, orbit: orbitSet, city: citySet, duel: duelSet, shadow: shadowSet, worm: wormSet, rail: railSet, doors: doorsSet, phone: phoneSet, room: roomSet, board: boardSet, earth: earthSet, bike: bikeSet, hall: hallSet, winter: winterSet, town: townSet, theatre: theatreSet, moon: moonSet, lift: liftSet, wall: wallSet, slides: slidesSet, bedroom: bedroomSet, hotel: hotelSet, flap: flapSet, glass: glassSet, near: nearSet };
 
-export function createWorld(host, { onChange = () => {} } = {}) {
+export function createWorld(host, { onChange = () => {}, sfx = () => {} } = {}) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const R = new THREE.WebGLRenderer({ antialias: true, alpha: true, logarithmicDepthBuffer: true });
   R.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -81,7 +88,7 @@ export function createWorld(host, { onChange = () => {} } = {}) {
       sun.shadow.bias = -0.0006;
     }
     scene.add(sun);
-    const s = MAKE[k](scene, { changed, stats, R });
+    const s = MAKE[k](scene, { changed, stats, R, sfx });
     s.scene = scene;
     s.els = s.tags.map(([text, at, id]) => {
       const el = document.createElement('div');
@@ -187,6 +194,13 @@ export function createWorld(host, { onChange = () => {} } = {}) {
   cv.addEventListener('pointerdown', (e) => {
     const u = hit(e);
     down = [e.clientX, e.clientY, u];
+    // Something that slides along under the finger, or under the mouse.
+    if (u?.kind === 'slide') {
+      drag = { slide: true };
+      ctl.enabled = false;
+      cv.setPointerCapture(e.pointerId);
+      return cur.slide(u.at, 'down');
+    }
     if (u?.kind === 'knob') {
       drag = { u, y: e.clientY, v: cur.valueOf(u) };
       ctl.enabled = false;
@@ -194,9 +208,14 @@ export function createWorld(host, { onChange = () => {} } = {}) {
     }
   });
   cv.addEventListener('pointermove', (e) => {
+    if (drag?.slide) {
+      const u = hit(e);
+      return u?.kind === 'slide' && cur.slide(u.at, 'drag');
+    }
     if (drag) return cur.grab(drag.u, drag.y - e.clientY, drag.v);
     if (e.pointerType !== 'mouse') return;
     const u = hit(e);
+    if (u?.kind === 'slide') cur.slide(u.at, 'over');
     cv.style.cursor = u ? 'pointer' : 'grab';
     cur?.hover?.(u);
   });

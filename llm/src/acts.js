@@ -4,11 +4,12 @@
 import { race } from './python/index.js';
 import { RACE } from './programs.js';
 import { makeActs4 } from './acts4.js';
+import { makeActs5 } from './acts5.js';
 import { nudge } from './blame.js';
 import { HAIR } from './proof.js';
 import { backAll, bets, descend, FRANCE, KNOBS, lesson, LESSONS, nudgeAll, PARIS, slope, TRAINED, WORDS } from './tiny.js';
 
-export function makeActs({ world, ctx, sfx, changed, paint }) {
+export function makeActs({ world, ctx, sfx, changed, paint, beat }) {
   // Wait for something on the stage to finish, making a sound now and then.
   const until = async (wait, over, every = 120, sound) => {
     for (let k = 0; !over(); k++) {
@@ -557,5 +558,6 @@ export function makeActs({ world, ctx, sfx, changed, paint }) {
       ]),
     ),
     ...makeActs4({ world, ctx, sfx, changed, until }),
+    ...makeActs5({ world, ctx, sfx, changed, until, beat }),
   };
 }
