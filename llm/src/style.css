@@ -680,6 +680,7 @@ body.nav-photo #strip i { background: linear-gradient(90deg, #fff calc(var(--p, 
   body.nav-photo #dialogue .d-foot { justify-content: space-between; }
   .tweets { padding-right: 8px; }
   .tw p { font-size: 17px; }
+  .tweets:has(.tw + .tw) { zoom: 0.88; }
   .clip { padding: 22px 20px 20px; }
   .sheet { --z: 1.5; height: 38vh; }
   #photo.side .ph-big.long:not(.one) { white-space: normal; }

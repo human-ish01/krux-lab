@@ -3,6 +3,7 @@
 //
 //   put({ two, bets, blame, sheets })   start again from the book's first guess
 //   step(n)   n steps, right now        run(n)   n steps, one after another, so you can watch
+//   tower(km) a tower of paper in Baarle   (put({ only: true }) hides the four cities)
 //   look(k)   the pin: 0 Madrid, 1 Paris, 2 Berlin, 3 Barcelona
 
 import * as THREE from 'three';
@@ -197,6 +198,28 @@ export function earthSet(scene, { changed }) {
     return s;
   });
 
+  // A tower of folded paper, standing in Baarle. One step of this world is 63.7 km.
+  const TOWN = on(51.44, 4.93), towerUp = TOWN.clone().add(V(0, RAD, 0)).normalize(), tower = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 24, 1, true).translate(0, 0.5, 0), new THREE.ShaderMaterial({
+    uniforms: U,
+    vertexShader: '#include <common>\n#include <logdepthbuf_pars_vertex>\nvarying vec3 vW, vN; varying float vY; void main() { vec4 w = modelMatrix * vec4(position, 1.); vW = w.xyz; vN = normalize(mat3(modelMatrix) * normal); vY = position.y; gl_Position = projectionMatrix * viewMatrix * w;\n#include <logdepthbuf_vertex>\n}',
+    fragmentShader: `#include <common>
+      #include <logdepthbuf_pars_fragment>
+      varying vec3 vW, vN; varying float vY; uniform float uIn; ${NOISE}
+      void main() {
+        #include <logdepthbuf_fragment>
+        float h = length(vW + vec3(0., ${RAD}., 0.)) - ${RAD}., sun = max(0., dot(vN, normalize(vec3(.96, .10, -.28)))), band = .74 + .34 * sN(vec3(h * 26., 1., 1.)) + .12 * sN(vec3(h * 140., 5., 1.));
+        vec3 c = vec3(.92, .87, .76) * band * (vec3(.10, .13, .22) + vec3(1.25, 1.2, 1.1) * max(0., dot(vN, normalize(vec3(-.75, .1, .66)))) + vec3(1.5, .95, .55) * sun * smoothstep(-.1, .9, h) + vec3(1., .62, .30) * .5 * exp(-h * 9.));
+        gl_FragColor = vec4(c * uIn, 1.);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`,
+  }));
+  let tall = 0;
+  tower.position.copy(TOWN);
+  tower.quaternion.setFromUnitVectors(V(0, 1, 0), towerUp);
+  tower.frustumCulled = false;
+  G.add(tower);
+
   const ready = loadEarth().then(([e, q]) => {
     for (const [k, i] of [['uE', e], ['uR', q]]) {
       const x = new THREE.Texture(i);
@@ -240,10 +263,21 @@ export function earthSet(scene, { changed }) {
       orbit: (a) => (a < 1 ? { t: V(2, 0, -12), p: V(-22, 40, 92), ms: 3200 } : { t: V(3, 1, -10), p: V(-30, 23, 64), ms: 3200 }),
       top: (a) => (a < 1 ? { t: V(0, 0, 1), p: V(-1, 92, 18), fit: 42, ms: 2400 } : { t: V(0, 0, 0), p: V(-2, 50, 20), ms: 2400 }),
       paris: (a) => (a < 1 ? { t: V(-5, 1, 3), p: V(-15, 24, 40), fit: 26, ms: 2200 } : { t: V(-6, 1, 7), p: V(-15, 20, 35), ms: 2200 }),
+      // Low over the ground, so the edge of the world is behind it.
+      tower: (a) => {
+        const h = Math.max(0.5, (S.tower || 0) / 63.7), b = Math.max(1, 1.2 / a), c = TOWN.clone().addScaledVector(towerUp, h * 0.52), r2 = h * 2.1 * b;
+        return { t: c, p: c.clone().add(V(-r2 * 0.50, r2 * 0.10 + 0.1, r2 * 0.88)), ms: 2800 };
+      },
       sheets: (a) => (a < 1 ? { t: V(0, 4, 0), p: V(-34, 44, 62), fit: 46, ms: 2600 } : { t: V(0, 4, -1), p: V(-28, 25, 40), ms: 2600 }),
     },
-    put({ two = false, bets = true, blame = false, sheets: sh = false, tint: ti = true, pin: k = 1, steps = 0 } = {}) {
+    // Only the ground at night, and a tower of paper this many kilometres tall.
+    tower(km) {
+      S.tower = km;
+    },
+    put({ two = false, bets = true, blame = false, sheets: sh = false, tint: ti = true, pin: k = 1, steps = 0, only = false } = {}) {
       model = gps(two);
+      S.only = only;
+      S.tower = 0;
       Object.assign(S, { steps: 0, busy: false, two, bets, blame, sheets: +sh, tint: +ti, pin: k, right: false });
       left = 0;
       hop = null;
@@ -282,6 +316,7 @@ export function earthSet(scene, { changed }) {
       for (let k = 0; k < 4; k++) (shown[k] = p[k] || 0), (blamed[k] = (p[k] || 0) - (k === S.pin ? 1 : 0));
       lift = S.sheets;
       tint = S.tint;
+      tall = S.tower;
     },
     tick(dt, reduce) {
       t += reduce ? 0 : dt;
@@ -300,10 +335,15 @@ export function earthSet(scene, { changed }) {
       lift = lerp(lift, S.sheets, Math.min(1, dt * 2.4));
       tint = lerp(tint, S.tint, Math.min(1, dt * 2.4));
       U.uTint.value = tint;
+      if (U.uE.value) U.uIn.value = S.only ? 0.42 : 1;
+      tall = lerp(tall, S.tower, reduce ? 1 : Math.min(1, dt * 3.2));
+      const high = tall / 63.7;
+      tower.visible = high > 0.001;
+      tower.scale.set(Math.max(0.010, high * 0.022), Math.max(1e-4, high), Math.max(0.010, high * 0.022));
       grow.value = lift;
       sheets.forEach((s, k) => ((s.visible = lift > 0.01 && k < model.n), (s.material.uniforms.uMb.value = U.uB.value[k])));
       cities.forEach((c, k) => {
-        c.g.visible = k < model.n;
+        c.g.visible = k < model.n && !S.only;
         shown[k] = lerp(shown[k], p[k] || 0, k1);
         blamed[k] = lerp(blamed[k], (p[k] || 0) - (k === S.pin ? 1 : 0), k1);
         const h = Math.max(0.02, S.bets && !S.sheets ? shown[k] * 9 : 0.02);
@@ -323,7 +363,7 @@ export function earthSet(scene, { changed }) {
         tip.position.y = b > 0 ? 0.95 : len - 0.55;
       });
       pin.children[2].material.opacity = 0.55 + 0.2 * Math.sin(t * 4);
-      pin.visible = !S.sheets;
+      pin.visible = !S.sheets && !S.only;
     },
   };
   api.put();

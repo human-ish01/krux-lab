@@ -196,5 +196,65 @@
     "reply_to": null,
     "quotes": "1950194864940835159",
     "fetched": "2026-12-23"
+  },
+  "1993347872511660458": {
+    "name": "Jürgen Schmidhuber",
+    "handle": "SchmidhuberAI",
+    "verified": "blue",
+    "text": "Who invented deep learning? people.idsia.ch/~juergen/who-i…\nTimeline:\n1965: first deep learning (Ivakhnenko & Lapa, 8 layers by 1971)\n1967-68: end-to-end deep learning by stochastic gradient descent (Amari, 5 layers)\n1970: backpropagation (Linnainmaa, 1970) for NNs (Werbos, 1982):",
+    "truncated": true,
+    "created_at": "2025-11-25T15:55:42.000Z",
+    "likes": 299,
+    "replies": 18,
+    "reply_to": null,
+    "fetched": "2026-12-23"
+  },
+  "2033378587878072424": {
+    "name": "Kimi.ai",
+    "handle": "Kimi_Moonshot",
+    "verified": "gold",
+    "text": "Introducing 𝑨𝒕𝒕𝒆𝒏𝒕𝒊𝒐𝒏 𝑹𝒆𝒔𝒊𝒅𝒖𝒂𝒍𝒔: Rethinking depth-wise aggregation.\n\nResidual connections have long relied on fixed, uniform accumulation. Inspired by the duality of time and depth, we introduce Attention Residuals, replacing standard depth-wise recurrence with",
+    "truncated": true,
+    "created_at": "2026-03-16T03:03:28.000Z",
+    "likes": 13200,
+    "replies": 324,
+    "reply_to": null,
+    "fetched": "2026-12-23"
+  },
+  "2033528245464047805": {
+    "name": "Elon Musk",
+    "handle": "elonmusk",
+    "verified": "blue",
+    "text": "Impressive work from Kimi",
+    "truncated": false,
+    "created_at": "2026-03-16T12:58:09.000Z",
+    "likes": 3600,
+    "replies": 289,
+    "reply_to": "_avichawla",
+    "fetched": "2026-12-23"
+  },
+  "1993918641621094805": {
+    "name": "Kevin Wang",
+    "handle": "kevinwng",
+    "verified": null,
+    "text": "Excited to share that our paper \"1000 Layer Networks for Self-Supervised RL: Scaling Depth Can Enable New Goal-Reaching Capabilities\" has won the Best Paper Award at NeurIPS '25!\n\nHope to see you all in San Diego :)",
+    "truncated": false,
+    "created_at": "2025-11-27T05:43:44.000Z",
+    "likes": 222,
+    "replies": 10,
+    "reply_to": null,
+    "fetched": "2026-12-23"
+  },
+  "2014084657030349005": {
+    "name": "Noam Brown",
+    "handle": "polynoamial",
+    "verified": "blue",
+    "text": "Labs like @OpenAI also hire researchers straight out of undergrad, like @kevin_wang3290, though the bar is high. Kevin was highly recommended by his advisor and was first author on a NeurIPS 2025 paper. There's a lot of bad NeurIPS papers, but we could tell this was a great one.",
+    "truncated": true,
+    "created_at": "2026-01-21T21:16:16.000Z",
+    "likes": 217,
+    "replies": 2,
+    "reply_to": "polynoamial",
+    "fetched": "2026-12-23"
   }
 }

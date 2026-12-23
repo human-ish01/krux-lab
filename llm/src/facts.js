@@ -135,6 +135,48 @@
 // Scene 13 Baarle: OpenStreetMap. Streets, houses, fields and the border are real. Heights, roofs, trees and lamps are not.
 //            31% of the picture is Belgium, so always saying "Netherlands" is right 69% of the time. Counted in border.js
 //
+// Chapter 4
+// Every number about folds and the map of Baarle was measured with tools/folds (big networks, 40,000 steps) or src/border.js
+// (small ones, live), on the whole map. It is the same real map as in chapter 3.
+// Scene 1  Houdini's five-pointed star, one cut: Paper Magic, 1922, pages 176 to 177. Any shape with straight sides, one
+//            complete straight cut: Erik Demaine, Martin Demaine and Anna Lubiw, JCDCG 1998, https://erikdemaine.org/foldcut/
+//            Erik Demaine was born on 28 February 1981
+//          The last row of a network that picks between things makes straight cuts: the book, chapter 4
+// Scene 2  Row two after row one, 3(2x + 1) + 4 = 6x + 7. Worked out, and run in Python by the reader
+// Scene 3  max(0, h). Kunihiko Fukushima, "Visual feature extraction by a multilayered network of analog threshold
+//            elements", 1969: https://en.wikipedia.org/wiki/Kunihiko_Fukushima. "Almost nobody" until about 2010
+//          Six times faster than tanh, on small colour photos: Krizhevsky, Sutskever and Hinton, 2012, figure 1
+// Scene 4  Cybenko, "Approximation by superpositions of a sigmoidal function", 1989. His bend is smooth. The same is true for
+//            max(0, h). The proof gives no number of folds and no way to find them
+//          One row, best of the step sizes tried: 128 folds 93.8%, 1,000 folds 96.0%. The try with 100,000 folds in one row,
+//            which still missed parts of the border, is in the book, chapter 4. We did not repeat it
+// Scene 5  Six folds in half, one hole, 64 holes. Six folds side by side: seven strips
+//          "Worth billions" is a joke about depth, not a price
+// Scene 6  0.1 mm, doubled: 10 folds 10.2 cm, 17 folds 13.1 m, 19 folds 52.4 m, 23 folds 839 m, 30 folds 107 km, 37 folds
+//            13,744 km, 42 folds 439,805 km. The Moon is 384,400 km away on average, the Earth 12,742 km wide
+//          Burj Khalifa, 828 m, was still the tallest building in October 2026 (Gulf News, 6 Oct 2026)
+//          Britney Gallivan, twelve folds, 27 January 2002: Guinness World Records
+// Scene 7  Four rows of 32: 98.4%. Flat pieces after each row, counted on 9 million spots: 244, 1,077, 3,588, 10,440.
+//            One row of 128: about 3,124. In theory depth can do far more (Montufar and others, https://arxiv.org/abs/1402.1869)
+// Scene 8  1,000 random starts of three folds, 600 steps each: 454 ended with at least one dead fold, 228 were no better than
+//            always saying "Netherlands" (69%). 20 of the 128 folds in the 98% map never fire anywhere in town
+// Scene 9  GPT-3 has 96 layers: https://arxiv.org/abs/2005.14165. Llama 3.1 405B has 126: https://arxiv.org/abs/2407.21783
+//          50,000 floors: an answer of about 400 tokens (some 300 words), 126 floors each
+//          One floor of a real model does more than fold. This chapter only shows the folding
+// Scene 10 Alexey Ivakhnenko and Valentin Lapa in Kyiv, a network with eight layers by 1971: Schmidhuber, tweets.json, and
+//            https://en.wikipedia.org/wiki/Alexey_Ivakhnenko. It was trained one layer at a time
+//          20 floors beat 56, even on pictures already seen, then 152 with x + fold(x): https://arxiv.org/abs/1512.03385
+//          Four floors fall over, sixteen walk, 256 climb over the wall: Wang and others, https://arxiv.org/abs/2503.14858
+//          Almost half the floors pulled out, hardly worse on question tests: https://arxiv.org/abs/2403.17887
+//          March 2026, Kimi's change to "keep what you had", and what Elon Musk answered: tweets.json
+// Scene 11 The 98% map with its folds taken out and no knob changed: 36.2%. The small AI of chapter 3 without its bend: a full
+//            stop, 99.7% sure. Run in src/tiny.js
+//          6.7 million folds: 126 layers of 53,248 in Llama 3.1 405B, for one word. Its folds have soft edges
+// Scene 12 Two rows of eight folds, 105 knobs: 36 of 40 places right, 14 of 40 without the fold. Over the whole map 88.2%, the
+//            same as one row of 64 trained live
+// Scene 13 The biggest picture contest of 2011 was won with hand-made features and straight cuts (XRCE, linear SVMs, 25.8%
+//            wrong): https://arxiv.org/abs/1409.0575
+//
 // This film was written with Claude, which Anthropic makes. Say so wherever Anthropic is shown (the credits do).
 
 // The six things the 1958 newspaper report promised, and where each stands now.

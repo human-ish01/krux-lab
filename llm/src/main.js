@@ -13,6 +13,7 @@ import { trainGateLive } from './course-kit.js';
 import { makePanels } from './panels.js';
 import { makePanels2 } from './panels2.js';
 import { makePanels3 } from './panels3.js';
+import { makePanels4 } from './panels4.js';
 import { makeActs } from './acts.js';
 import { makeScreens } from './screens.js';
 import { photo, photoCredits } from './photos.js';
@@ -104,6 +105,7 @@ const PANELS = {
   ...makePanels({ rig, world, ctx: () => ctx, sfx, coder: { make: (el) => coder.make(el, beats[i]), paint: () => coder.paint() } }),
   ...makePanels2({ world, ctx: () => ctx }),
   ...makePanels3({ world, ctx: () => ctx }),
+  ...makePanels4({ world, ctx: () => ctx }),
 };
 const ACTS = makeActs({ world, ctx: () => ctx, sfx, changed, paint: () => paintPanels() });
 const screens = makeScreens({
@@ -559,7 +561,7 @@ function openMenu() {
     <details class="credits"><summary>Credits</summary>
       <p>The lesson follows <i>The Welch Labs Illustrated Guide to AI</i>, in our own words and drawings. The posts are real, copied from X on 23 December 2026. The ChatGPT screens are our own drawings; ChatGPT and its logo belong to OpenAI. The Python is MicroPython (MIT licence). Written with Claude, which Anthropic makes.</p>
       <p>The hiker in the snow starts from MakeHuman's body (CC0). The comet, its path and the race are worked out on this page.</p>
-      <p>Europe at night: NASA, Black Marble 2016. Coasts: Natural Earth. Towns: GeoNames (CC BY 4.0). The map of Baarle: © OpenStreetMap contributors (ODbL); its house heights, roofs and trees are made up.</p>
+      <p>Europe at night: NASA, Black Marble 2016. The Moon: NASA's Scientific Visualization Studio, from the Lunar Reconnaissance Orbiter. Coasts: Natural Earth. Towns: GeoNames (CC BY 4.0). The map of Baarle: © OpenStreetMap contributors (ODbL); its house heights, roofs and trees are made up.</p>
       <p>Photographs from Wikimedia Commons, cropped: ${photoCredits().map((p) => `${esc(p.what)} (${esc(p.author)}, ${esc(p.licence)})`).join('; ')}.</p>
     </details>
   </div>`;

@@ -1,7 +1,7 @@
 // A small brain that learns one thing: which country is this spot in? Two numbers go in (how far east,
 // how far north), one comes out (Belgium or not). Real training, right here, by backpropagation.
 //   const b = learner(mask, size, [64])     no middle layer: []     one middle layer of 64: [64]
-//   b.step(n)    n small steps, 256 spots each       b.field(k)  its answer on a k by k grid       b.right()  0 to 1
+//   b.step(n)    n small steps, 256 spots each       b.field(k)  its answer on a k by k grid       b.right()  0 to 1     b.net()  its knobs
 
 import { rng } from './kit.js';
 
@@ -37,6 +37,8 @@ export function learner(mask, size, middle = [], { seed = 3, lr = 0.02, of = 200
     },
     belgian,
     ask,
+    // Its knobs as they are now, in the form foldnet.js reads.
+    net: () => ({ shape: L, W, B }),
     step(n = 1) {
       for (; n-- > 0; ) {
         done++;

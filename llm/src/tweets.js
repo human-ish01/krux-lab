@@ -21,7 +21,8 @@ const name = (t) => `<b>${esc(t.name)}</b>${t.verified ? icon('tick', 'tw-tick')
 // X cuts long posts short. Where it does, so do we, with the same three dots.
 // The film shows no links, so a post ends before the line with its short link. If words came after, it gets the dots.
 const body = (t) => {
-  const line = t.text.split(/\n[^\n]*https:\/\/t\.co\/\w+/), text = line[0].replace(/\s*https:\/\/t\.co\/\w+\s*$/, '').trimEnd();
+  // Some posts spell a link out. There the dots stand in for it.
+  const line = t.text.replace(/ (?!https:)[\w.-]+\.\w{2,}\/\S+/g, ' …').split(/\n[^\n]*https:\/\/t\.co\/\w+/), text = line[0].replace(/\s*https:\/\/t\.co\/\w+\s*$/, '').trimEnd();
   return esc(text) + (t.truncated || line.slice(1).join('').trim() ? (/[.!?]$/.test(text) ? ' …' : '…') : '');
 };
 

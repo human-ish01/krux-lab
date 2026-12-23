@@ -30,6 +30,7 @@
 import { SCENES } from './chapter1.js';
 import { SCENES2 } from './chapter2.js';
 import { SCENES3 } from './chapter3.js';
+import { SCENES4 } from './chapter4.js';
 
 function build(list, o) {
   const beats = [];
@@ -48,6 +49,7 @@ export const CHAPTERS = [
   build(SCENES, { id: 'perceptron', numeral: '1', title: 'The Perceptron', hook: 'What is the smallest machine that can learn?', minutes: 45 }),
   build(SCENES2, { id: 'descent', numeral: '2', title: 'Gradient Descent', hook: 'What opened the ground?', minutes: 50 }),
   build(SCENES3, { id: 'blame', numeral: '3', title: 'Backpropagation', hook: 'One wrong word. Who did it?', minutes: 60 }),
+  build(SCENES4, { id: 'folds', numeral: '4', title: 'Deep Learning', hook: 'Who folded the paper?', minutes: 55 }),
 ];
 // What the end of the last chapter points at.
-export const SOON = { numeral: '4', hook: 'Who folded the paper?' };
+export const SOON = { numeral: '5', hook: 'What was it waiting for?' };
