@@ -162,6 +162,7 @@ export function tinySet(scene, { changed }) {
       close: () => ({ t: V(-6, 36, 10), p: V(-26, 52, 42), fit: 26 }),
       both: () => ({ t: V(30, 22, 0), p: V(8, 42, 118), fit: 122 }),
       screen: () => ({ t: V(56, 25, -4), p: V(42, 29, 74), fit: 70 }),
+      whole: (a) => ({ t: V(0, a < 1 ? 48 : 18, 0), p: V(-132, a < 1 ? 68 : 38, 62), fit: a < 1 ? 56 : 72 }),
       side: () => ({ t: V(0, 20, 0), p: V(-86, 26, 40), fit: 60 }),
     },
     get s() {

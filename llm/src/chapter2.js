@@ -1,4 +1,4 @@
-// Chapter 2, Gradient Descent, as twelve scenes. It opens on the ball chapter 1 left in the trap,
+// Chapter 2, Gradient Descent, as fifteen scenes. It opens on the ball chapter 1 left in the trap,
 // asks what opened the ground, and does not answer until the reader has seen every piece.
 //
 // Voice rules: STORY.md. The helpers and the fields are the same as in chapter1.js.
@@ -141,10 +141,45 @@ const forest = [
   dark(say('Feel the ground. Step down. Do it again. That\'s [[gradient-descent|gradient descent]]. That\'s the whole trick.', {
     cam: 'forest:home', tags: ['home'], set: (r, c, w) => (w.forest.start({ fog: false }), w.forest.walk(w.forest.plan(0.6), true)),
   })),
-  now('openai_hq', { date: 'August 2017', line: 'He helped start OpenAI. He saw what this meant.', quote: 'Gradient descent can write code better than you. I\'m sorry.', who: 'Andrej Karpathy' }),
 ];
 
 // ---------------------------------------------------------------- scene 6
+// Where the idea came from. A path in the sky is what it was invented for, and it is solved here for real (sets/orbit.js).
+const solved = (w) => (w.orbit.put({ solved: true }), w.orbit.fly());
+const origin = [
+  then('daguerre', { date: 'Paris, 1847', line: 'No computers. No light bulbs. And a man writes down your walk in the fog.' }),
+  now('comet', { line: 'He never heard of AI. He was chasing things in the sky.' }),
+  dark(say('Say you spot a comet. Five nights, five dots. Where will it be next year?', { cam: 'orbit:wide', cut: true, tags: ['sun', 'earth', 'seen'], cue: 'wonder', set: (r, c, w) => w.orbit.put({ path: false }) })),
+  dark(say('Its path is just six numbers. Six knobs. Try to hit all five dots.', {
+    cam: 'orbit:dots', tags: [], panels: ['six'], set: (r, c, w) => w.orbit.put(),
+    task: { hint: 'Try a few knobs', done: (r, s, c, w) => w.orbit.s.touched.size >= 3, solve: (r, c, w) => [[0, 0.5], [1, 0.4], [2, 0.6]].forEach(([k, v]) => w.orbit.turn(k, v)) },
+  })),
+  dark({
+    kind: 'ways', q: 'Annoying, right? It\'s 1847. What would you do?',
+    opts: [
+      { t: 'Do the algebra', r: 'People did. Page after page, for one path. One slip and you start again.' },
+      { t: 'Try every setting', r: 'Ten spots on each knob. That\'s a million paths. By hand. By candle.' },
+      { t: 'Just get a bit less wrong', r: 'That\'s it. That\'s what he wrote down.', good: true },
+    ],
+  }),
+  dark(say('Same as your mountain. Feel six slopes. Take a step down.', {
+    cam: 'orbit:dots', tags: [], panels: ['six'],
+    buttons: [{ label: 'One step', act: 'orbitStep' }, { label: 'Keep going', act: 'orbitRun' }],
+    task: { hint: 'Walk the path onto the dots', done: (r, s, c, w) => w.orbit.fits && !w.orbit.s.busy, solve: (r, c, w) => (w.orbit.run(), w.orbit.snap()) },
+  })),
+  dark(say('Nobody told it the path. It just kept getting less wrong.', { cam: 'orbit:wide', tags: ['comet'], panels: [], cue: 'triumph', set: (r, c, w) => solved(w) })),
+  then('cauchy', { date: '18 October 1847', line: 'His name was Cauchy. His whole idea was one line. Keep making it less wrong, until nothing is wrong.' }),
+  then('daguerre', { sheet: { img: 'cauchy537', mark: [24, 12.3, 41, 2.6], at: [27, 13], says: 'That\'s the real page. And that\'s your step: go a little against each slope.' } }),
+  then('daguerre', { sheet: { img: 'cauchy536', mark: [24.5, 16.3, 64.5, 3.6], at: [74, 26], says: 'Three pages. He promised a second part. It never came, and the world moved on.' } }),
+  then('guncrew', { date: '1944', line: 'War. A US lab for aiming guns is stuck. Then someone finds a 97-year-old paper from Paris.' }),
+  then('widrow', { date: '1959', line: 'A professor and his first student put it inside a machine that learns.', sub: 'The student, Ted Hoff, later helped invent the microprocessor.' }),
+  dark(say('The sky, a gun, a toy brain. Same step down. In 1944 it was “steepest descent”. Today it\'s gradient descent.', { cam: 'forest:home', cut: true, tags: [], set: (r, c, w) => (w.forest.start({ fog: false }), w.forest.walk(w.forest.plan(0.6), true)) })),
+  now('openai_hq', { line: 'Then one of the people who started OpenAI said this.', tweets: ['893576281375219712'] }),
+  now('openai_hq', { line: 'In 2026 he said most people still get it wrong.', tweets: ['2026686472980672741'] }),
+  now('dc_inside', { clip: { before: 'He means it. The walk is the programmer. From his blog:', title: 'Software 2.0', by: 'Andrej Karpathy', date: 'November 2017', text: '…[the optimization can find much better code than what a human can write.]' } }),
+];
+
+// ---------------------------------------------------------------- scene 7
 const sureNow = (w) => {
   for (const k of descend(TRAINED, PARIS)) if (bets(k, FRANCE)[idOf('paris')] >= 0.985) return w.odds.ask(k, FRANCE, 'paris', true);
 };
@@ -160,7 +195,7 @@ const learn = [
   say('No fighting this time. They all move together, a tiny bit. Then they all feel again.', { cam: 'tiny:body', cut: true, tags: [], set: (r, c, w) => w.tiny.meet() }),
 ];
 
-// ---------------------------------------------------------------- scene 7
+// ---------------------------------------------------------------- scene 8
 const shadow = [
   say(`So what does Tiny's mountain look like? Small problem. It has ${num(KNOBS)} directions. Your eyes can do three.`, { cam: 'tiny:side', cut: true, tags: [], set: (r, c, w) => w.tiny.meet() }),
   { kind: 'ask', cam: 'shadow:one', cut: true, tags: ['one'], set: (r, c, w) => w.shadow.show(), tag: 'Look at the shadow', q: 'What\'s making it?', opts: ['A ball', 'A coin', 'A can'], right: 2, replies: ['It could be.', 'It could be.'], explain: 'You can\'t tell. Look at the other wall.' },
@@ -178,7 +213,7 @@ const shadow = [
   now('crowd', { line: 'ChatGPT has one of these too. No human has ever seen it. Only its shadow.' }),
 ];
 
-// ---------------------------------------------------------------- scene 8
+// ---------------------------------------------------------------- scene 9
 const worm = [
   dark(say('Let\'s be mean. Throw Tiny far away.', {
     cam: 'worm:wide', cut: true, tags: ['ball', 'old'], panels: ['says'], cue: 'tension', set: (r, c, w) => (delete c.tossed, w.worm.ready()),
@@ -200,7 +235,7 @@ const worm = [
   dark(say('It looks like a [[wormhole]]. But this is maths. There has to be a reason.', { cam: 'worm:low', tags: [], set: (r, c, w) => w.worm.slide(1) })),
 ];
 
-// ---------------------------------------------------------------- scene 9
+// ---------------------------------------------------------------- scene 10
 const go = (who, label) => ({ buttons: [{ label, act: 'go_' + who }], task: { hint: `Press ${label}`, done: (r, s, c, w) => w.rail.s.done[who], solve: (r, c, w) => w.rail.go(who, true) } });
 const sideways = [
   say('Let\'s slow down. A train. A rock.', { cam: 'rail:wide', cut: true, tags: [], set: (r, c, w) => w.rail.put('train'), ...go('train', 'Start the train') }),
@@ -222,7 +257,7 @@ const sideways = [
   }),
 ];
 
-// ---------------------------------------------------------------- scene 10
+// ---------------------------------------------------------------- scene 11
 const doors = [
   say('So can it ever get truly stuck? Say one knob is one door. A coin decides if it\'s open.', {
     cam: 'doors:room', cut: true, tags: ['you'], panels: ['rooms'], set: (r, c, w) => w.doors.set(1),
@@ -250,7 +285,7 @@ const doors = [
   then('hinton', { line: 'So one day he just tried it. About 50 knobs. It worked so well, it shocked him.', who: 'Geoffrey Hinton' }),
 ];
 
-// ---------------------------------------------------------------- scene 11
+// ---------------------------------------------------------------- scene 12
 const isBad = (c, w, text, right) => {
   c.bad ||= descend(TRAINED, [lesson(FRANCE, 'rome')], { most: 9 }).next().value;
   c.about = text[0].toUpperCase() + text.slice(1);
@@ -287,7 +322,55 @@ const talk = [
   now('wave', { line: 'Going downhill never stops by itself. Someone has to say stop.' }),
 ];
 
-// ---------------------------------------------------------------- scene 12
+// ---------------------------------------------------------------- scene 13
+const village = (w, fog = false) => (w.forest.start({ fog }), w.forest.walk(w.forest.plan(0.6), true));
+const using = [
+  dark(say('Two words you hear all day. Training, and inference. You already know both.', { cam: 'forest:wide', cut: true, tags: ['home'], cue: 'warm', set: (r, c, w) => w.forest.start({ fog: false }) })),
+  dark(say('[[training|Training]] is the walk. Someone has to get down this mountain. It\'s slow, and it costs a fortune.', { cam: 'forest:far', tags: ['you'], set: (r, c, w) => (w.forest.start({ fog: false }), w.forest.walk(w.forest.plan(0.14, 26))) })),
+  dark(say('[[inference|Inference]] is living in the village. You ask, someone\'s home. Nobody walks.', { cam: 'forest:home', tags: [], set: (r, c, w) => village(w) })),
+  say('Try both. Teach Tiny something. Then ask it something. Watch how many knobs move.', {
+    cam: 'tiny:whole', cut: true, tags: ['in', 'out'], panels: ['moved'], set: (r, c, w) => (w.tiny.meet(), delete c.moved, (c.did = {})),
+    buttons: [{ label: 'Teach it', act: 'teachTiny' }, { label: 'Ask it', act: 'askTiny' }],
+    task: { hint: 'Do both', done: (r, s, c) => c.did?.teach && c.did?.ask, solve: (r, c) => ((c.did = { teach: true, ask: true }), (c.moved = { how: 'ask', n: 0, says: 'paris' })) },
+  }),
+  { kind: 'ask', tag: 'Guess', q: 'You chat with an AI all night. How much do its knobs move?', opts: ['A lot', 'A tiny bit', 'Not at all'], right: 2, replies: ['Feels like it, right? No.', 'Not even that.'], explain: 'Zero. It rereads your chat every time. The knobs stay locked.' },
+  now('gpu', { big: '15 billion years', line: 'One Llama: 405 billion knobs, each moved about 1.2 million times. At one a second, that\'s longer than the universe has existed.' }),
+  now('dc_outside', { date: '2025', line: 'OpenAI\'s computers. About half answered people. The other half built what comes next.', who: 'An estimate by Epoch AI' }),
+  dark(say('So all you ever see is the village. But no walk, no village.', { cam: 'forest:home', cut: true, tags: [], cue: 'tension', set: (r, c, w) => village(w) })),
+];
+
+// ---------------------------------------------------------------- scene 14
+const without = [
+  dark(say('A normal night. Every big sign here learned by walking downhill.', { cam: 'city:wide', cut: true, tags: [], cue: 'warm', set: (r, c, w) => w.city.light() })),
+  dark(say('Now say nobody ever found that walk. Not in 1847, not ever. Switch it off.', {
+    cam: 'city:low', tags: [], cue: 'tension', set: (r, c, w) => w.city.light(),
+    buttons: [{ label: 'Switch it off', act: 'blackout' }],
+    task: { hint: 'Switch it off', done: (r, s, c, w) => w.city.s.off >= 8 && !w.city.s.busy, solve: (r, c, w) => w.city.light(false), then: 1 },
+  })),
+  dark(say('Phones still ring. Email still works. But nothing here can see you, hear you, or talk back.', { cam: 'city:wide', tags: [], cue: 'silence', set: (r, c, w) => w.city.light(false) })),
+  dark({
+    kind: 'ways', q: 'You still want AI. How do you set the knobs now?',
+    opts: [
+      { t: 'Write the rules by hand', r: 'People tried for decades. Go on, write the rule for “cat”.' },
+      { t: 'Shake them, keep what helps', r: 'Good one. That\'s how nature does it. Let\'s race it.', good: true },
+      { t: 'Ask an expert to set them', r: 'Nobody alive knows what one knob should be. Not even the people who build it.' },
+    ],
+  }),
+  dark(say('Two Tinys, same start. One feels the slope. One shakes its knobs, and keeps what helps.', {
+    cam: 'duel:wide', cut: true, tags: [], cue: 'tension', set: (r, c, w) => w.duel.reset(),
+    buttons: [{ label: 'Go', act: 'duel' }],
+    task: { hint: 'Start the race', done: (r, s, c, w) => w.duel.s.done, solve: (r, c, w) => w.duel.ended() },
+  })),
+  dark(say('Same number of tries. One makes sentences. The other makes soup.', { cam: 'duel:wide', tags: [], set: (r, c, w) => w.duel.s.done || w.duel.ended() })),
+  dark(say(`Why? A shake tells you one thing: better or worse. A slope tells all ${num(KNOBS)} knobs which way to go.`, { cam: 'tiny:body', cut: true, tags: [], cue: 'wonder', set: (r, c, w) => w.tiny.meet() })),
+  now('die', { date: '2026', line: 'People still try shaking. In one test, it polished a finished AI just as well.' }),
+  now('sky', { line: 'Not everyone loves the walk.', tweets: ['2041310893414502595'] }),
+  now('crowd', { line: 'Some say we walked into a trap of our own.', tweets: ['1336565177471229954'] }),
+  now('sandiego', { line: 'And one of AI\'s godfathers asks: fine, so what replaces it?', tweets: ['1533818728768487428'] }),
+  dark({ kind: 'vote', id: 'after', cam: 'city:wide', cut: true, set: (r, c, w) => w.city.light(), tag: 'Your gut feeling', q: 'So, walking downhill. Is it the best way to learn?', opts: ['Yes. Just do more of it', 'No. Something better is coming', 'We\'re in a trap and can\'t see it'], reply: ['Most of the money agrees with you.', 'Then somebody has to find it. Why not you?', 'You\'ve seen a trap from above. You know what helps.'] }),
+];
+
+// ---------------------------------------------------------------- scene 15
 const compass = [
   say('From one bad bet to a machine that talks. Close your eyes for a second.', { cam: 'odds:row', cut: true, tags: [], next: 'Close your eyes', set: (r, c, w) => w.odds.llama() }),
   { kind: 'flash', reel: 'descent', cue: 'silence', img: ['hinton', 'sky', 'openai_hq', 'dc_inside', 'classroom', 'phone'] },
@@ -323,11 +406,14 @@ export const SCENES2 = [
   { id: 'dials', title: 'One knob', line: 'Turn it till it\'s happy', cue: 'curious', beats: dials },
   { id: 'search', title: 'Try everything', line: 'It\'s boring, but it can\'t miss. Right?', cue: 'tension', beats: search },
   { id: 'forest', title: 'Lost in the forest', line: 'You can\'t see the valley', cue: 'warm', beats: forest },
+  { id: 'origin', title: 'Who thought of this?', line: 'It\'s older than the light bulb', cue: 'curious', beats: origin },
   { id: 'learn', title: 'All at once', line: 'Fifteen steps', cue: 'curious', beats: learn },
   { id: 'shadow', title: 'The shadow', line: 'A picture can lie', cue: 'wonder', beats: shadow },
   { id: 'worm', title: 'The wormhole', line: 'Something strange is going on here', cue: 'tension', beats: worm },
   { id: 'sideways', title: 'Sideways', line: 'A train, a rock, a bird', cue: 'curious', beats: sideways },
   { id: 'doors', title: 'Every door', line: 'How do you trap something with a billion exits?', cue: 'warm', beats: doors },
   { id: 'talk', title: 'It talks', line: 'Nobody taught it how', cue: 'resolve', beats: talk },
+  { id: 'using', title: 'The walk and the village', line: 'Training, and using', cue: 'warm', beats: using },
+  { id: 'without', title: 'Switch it off', line: 'A world that never found the walk', cue: 'tension', beats: without },
   { id: 'compass', title: 'Too fast', line: 'I skipped the hard part', cue: 'tension', beats: compass },
 ];

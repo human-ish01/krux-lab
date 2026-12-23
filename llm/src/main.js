@@ -539,7 +539,7 @@ function openMenu() {
   const list = scenes
     .map((s, k) => `<button data-scene="${k}" class="${i >= 0 && beats[i].sc === k ? 'current' : ''}"><span class="n">${k + 1}</span><span class="t">${s.title}<small>${s.line}</small></span>${s.codes ? '<span class="py">Python</span>' : ''}<span class="st">${doneScenes.has(s.id) ? '✓' : ''}</span></button>`)
     .join('');
-  const words = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
+  const words = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen'];
   const pages = Object.entries(LESSONS).filter(([, L]) => (L.chapter || '1') === chapter.numeral);
   const last = chapter === CHAPTERS.at(-1);
   el.innerHTML = `<div class="box">
@@ -556,6 +556,7 @@ function openMenu() {
       .join('')}</div>
     <details class="credits"><summary>Credits</summary>
       <p>The lesson follows <i>The Welch Labs Illustrated Guide to AI</i>, in our own words and drawings. The posts are real, copied from X on 23 December 2026. ChatGPT and its logo belong to OpenAI. The Python is MicroPython (MIT licence). Written with Claude, which Anthropic makes.</p>
+      <p>The hiker in the snow starts from MakeHuman's body (CC0). The comet, its path and the race are worked out on this page.</p>
       <p>Photographs from Wikimedia Commons, cropped: ${photoCredits().map((p) => `${esc(p.what)} (${esc(p.author)}, ${esc(p.licence)})`).join('; ')}.</p>
     </details>
   </div>`;

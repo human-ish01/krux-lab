@@ -544,6 +544,25 @@ svg.plane { width: 100%; aspect-ratio: 1; display: block; margin-top: 6px; borde
 .tw { background: #fff; color: #0f1419; border-radius: 16px; padding: 16px 18px 12px; box-shadow: 0 26px 60px rgba(0, 0, 0, 0.5); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; transform: rotate(-1.1deg); animation: tw 0.65s calc(0.7s + var(--k) * 1.3s) var(--ease) both; }
 @keyframes tw { from { opacity: 0; transform: translateY(40px) rotate(-4deg) scale(0.96); } }
 .tw + .tw { transform: rotate(0.9deg); margin: 6px -26px 0 58px; }
+.tw-to { margin-top: 10px; font-size: 15px; color: #536471; }
+.tw-to span { color: #1d9bf0; }
+.clip { width: min(620px, 100%); background: #fdfcf9; color: #191919; border-radius: 6px; padding: 30px 34px 28px; box-shadow: 0 26px 60px rgba(0, 0, 0, 0.5); transform: rotate(-0.8deg); animation: tw 0.65s 0.6s var(--ease) both; font-family: Charter, 'Bitstream Charter', 'Iowan Old Style', Georgia, serif; }
+.clip header { border-bottom: 1px solid #e7e5e0; padding-bottom: 14px; }
+.clip b { display: block; font: 700 clamp(24px, 3vw, 32px)/1.15 Geist, system-ui, sans-serif; letter-spacing: -0.02em; }
+.clip small { display: block; margin-top: 6px; font: 500 14px/1.3 Geist, system-ui, sans-serif; color: #6b6b6b; }
+.clip p { margin: 18px 0 0; font-size: clamp(21px, 2.5vw, 28px); line-height: 1.45; }
+.clip mark { color: inherit; background: linear-gradient(#a7f3d0, #a7f3d0) no-repeat 0 70% / 0 88%; animation: mark 1.5s 1.5s var(--ease) both; }
+@keyframes mark { to { background-size: 100% 88%; } }
+.sheet { margin: 0; width: min(760px, 100%); height: min(52vh, 560px); overflow: hidden; border-radius: 4px; box-shadow: 0 34px 80px rgba(0, 0, 0, 0.6); transform: rotate(-1.4deg); animation: tw 0.8s 0.4s var(--ease) both; background: #efe3c8; position: relative; }
+.sheet::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 90% 90% at 45% 40%, transparent 55%, rgba(94, 62, 20, 0.34)), #f3e6ca; mix-blend-mode: multiply; pointer-events: none; }
+.sheet > div { position: relative; width: 100%; transform-origin: var(--x) var(--y); animation: lean 5.5s 0.6s cubic-bezier(0.3, 0, 0.2, 1) both; }
+.sheet img { display: block; width: 100%; }
+.sheet i { position: absolute; background: rgba(45, 212, 191, 0.42); mix-blend-mode: multiply; border-radius: 3px; transform-origin: 0 50%; animation: swipe 1s 3s var(--ease) both; }
+@keyframes lean { from { transform: scale(1); } to { transform: scale(var(--z, 1.38)); } }
+@keyframes swipe { from { transform: scaleX(0); } }
+#panels .six .ctl { margin: 0; }
+#panels .six .ctl .row { font-size: 12px; }
+#panels .big-read.good { color: var(--accent-ink); }
 .tw header { display: flex; align-items: center; gap: 10px; }
 .tw-face { width: 44px; height: 44px; border-radius: 50%; display: block; flex: none; }
 .tw-name { flex: 1; min-width: 0; line-height: 1.28; font-size: 15.5px; }
@@ -662,6 +681,10 @@ body.nav-photo #strip i { background: linear-gradient(90deg, #fff calc(var(--p, 
   body.nav-photo #dialogue .d-foot { justify-content: space-between; }
   .tweets { padding-right: 8px; }
   .tw p { font-size: 17px; }
+  .clip { padding: 22px 20px 20px; }
+  .sheet { --z: 1.5; height: 38vh; }
+  #photo.side .ph-big.long:not(.one) { white-space: normal; }
+  #panels .six { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
   .tw + .tw { margin: 6px -4px 0 24px; }
   .tw-quote p { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 }
@@ -786,6 +809,8 @@ body.night #dialogue { box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); border-color
 /* the film takes over: the card gets out of the way */
 body.quiet :is(#dialogue, #topbar) { opacity: 0; pointer-events: none; transition: opacity 0.5s ease; }
 body.quiet .rig-tags { opacity: 0; transition: opacity 0.5s ease; }
+/* a real landscape fills the window, with the cards on top of it */
+body #stage:has(#stage-world.full.on) { inset: 0 !important; -webkit-mask-image: none !important; mask-image: none !important; }
 body.quiet.has-panels #stage { inset: 0; -webkit-mask-image: none; mask-image: none; }
 body.quiet #panels .panel { background: none; border-color: transparent; box-shadow: none; }
 body.quiet .panel h3 { color: rgba(255, 255, 255, 0.7); }

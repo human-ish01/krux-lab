@@ -55,20 +55,45 @@
 //          80 knobs, ten positions each, is 10 to the 80. The usual rough count of atoms we can see is about the same
 // Tiny     A real language model with 5,771 knobs and 103 words, trained by tools/train-tiny.mjs on the 49 sentences in
 //            tiny.js. Every percentage, landscape, walk and lie about Tiny is computed in the page
-// Scene 1  Hinton did not expect it to work, and scene 10, "about 50 knobs", and his shock when it did: the book, pages 66
+// Scene 1  Hinton did not expect it to work, and scene 11, "about 50 knobs", and his shock when it did: the book, pages 66
 //            and 82, from Talking Nets. Told in our words, so it is not shown as a quote
 // Scene 2  "Loss misses a lot about what makes models capable." Jared Kaplan, 4 Dec 2026,
 //            https://anthropic.com/research/measuring-capabilities-pacing-frontier
-// Scene 5  "Gradient descent can write code better than you. I'm sorry." Andrej Karpathy, 4 Aug 2017,
-//            https://karpathy.ai/tweets.html
-// Scene 11 250 documents: Anthropic, the UK AI Security Institute and the Alan Turing Institute, 9 Oct 2025. The switch
+// Scene 6  Cauchy, "Méthode générale pour la résolution des systèmes d'équations simultanées", Comptes Rendus, vol. 25,
+//            18 Oct 1847, pages 536 to 538. The two pages shown are scans of the real ones, see photos.json. The marked
+//            line on page 537 is the step: move each number by minus a small amount times its slope.
+//            Why he wanted it (the path of a body in the sky, six unknowns), "it will suffice to let indefinitely
+//            decrease the function u, until it vanishes", and that no second part is known: Lemaréchal, 2012,
+//            https://ems.press/content/book-chapter-files/27368?nt=1
+//          Our comet is made up. Its five dots and the walk onto them are computed in sets/orbit.js
+//          1944: Haskell Curry, "The method of steepest descent for non-linear minimization problems", written at the
+//            Frankford Arsenal's fire control design division. The usual method "failed to converge", and "Levenberg found
+//            it set forth in a paper by Cauchy dated 1847".
+//            https://bengravell.github.io/knowledge-base/papers/1944_curry_the_method_of_steepest/
+//          1959: Bernard Widrow and his first graduate student, Ted Hoff: https://stanfordmag.org/contents/trailblazer-of-computers-that-learn
+//            They call it "the method of steepest descent" too. We found no source for who first said "gradient descent",
+//            so the film doesn't claim one. https://kube-dojo.github.io/ai-history/ch-15-the-gradient-descent-concept/
+//          Karpathy's two posts, 4 Aug 2017 and 25 Feb 2026: tweets.json. The second says what the first one meant, so they
+//            stay together. His article: "Software 2.0", 11 Nov 2017, https://karpathy.medium.com/software-2-0-a64152b37c35
+// Scene 13 Llama 3.1 405B: 405 billion knobs, a plan of 1,200,000 steps: https://arxiv.org/abs/2407.21783
+//            Multiplied, at one a second, that is 15.4 billion years. The universe is about 13.8 billion years old
+//          OpenAI in 2025, "divided roughly evenly between R&D and inference": https://epoch.ai/latest/introducing-the-ai-chip-users-explorer
+//            Most of the R&D half is experiments. The final training runs were about a tenth of it in 2024:
+//            https://epoch.ai/gradient-updates/r-and-d-vs-training-compute
+//          5,763 of Tiny's 5,771 knobs have a slope when it is taught, and none move when it is asked. Counted in acts.js
+// Scene 14 The race: the same start and 1,200 looks at the sentences each. Run in race.js, slope 0.71, guessing 3.29
+//          Shaking a finished AI: "ES matches or exceeds GRPO in single-task accuracy", with changes about 87 to 107 times
+//            larger, 2026, https://arxiv.org/abs/2604.01499
+//          Chollet, Domingos and LeCun: their own posts, in tweets.json. LeCun's is a reply to Gary Marcus, and he is
+//            defending gradients there, as one part of learning
+// Scene 12 250 documents: Anthropic, the UK AI Security Institute and the Alan Turing Institute, 9 Oct 2025. The switch
 //            made the AI write nonsense when it saw a secret phrase. Tested up to 13 billion knobs.
 //            https://www.anthropic.com/research/small-samples-poison
 //          "In September we paused training and evaluation of our most capable models to undertake safety and security
 //            work": OpenAI, 30 Nov 2026, https://openai.com/index/people-must-remain-in-control-of-the-future/
 //          "We therefore delayed the pretraining of our next model by at least six weeks, from November to January":
 //            Dario Amodei, 30 Nov 2026, https://darioamodei.com/post/we-must-pace-the-frontier-part-2
-// Scene 12 Werbos and Minsky, early 1970s, and Minsky's words: the book, chapters 2 and 3, from Olazaran, 1996
+// Scene 15 Werbos and Minsky, early 1970s, and Minsky's words: the book, chapters 2 and 3, from Olazaran, 1996
 //
 // This film was written with Claude, which Anthropic makes. Say so wherever Anthropic is shown (the credits do).
 

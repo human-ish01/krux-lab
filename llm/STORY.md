@@ -151,14 +151,17 @@ from the side they could not see.
 | 2 How wrong? | Right or wrong is not enough. Half sure is not the same as sure | Fires a weatherman, pulls Paris down until the red tube screams | The scream, −log | Loss doesn't see everything, says a man who builds these |
 | 3 One knob | Best red, best blue, still not the best | Turns two real knobs of a real AI. Each one spoils the other | | The same fight inside Llama |
 | 4 Try everything | Eighty knobs already need as many tries as there are atoms | Watches the dots go from 10 to 100 to 1,000 | Ten to the eighty | Llama has 1.2 billion knobs, and it is a small one |
-| 5 Lost in the forest | No map, fog, one lantern | Feels the ground with a foot, then walks home. Tiny steps never get there, huge ones fly past | How steep, then the walk | "Gradient descent can write code better than you. I'm sorry." |
-| 6 All at once | One knob at a time was the mistake | Teaches six knobs, then 5,771, to say Paris. 39% to 99% in fifteen steps | The whole of training, in thirteen lines | |
-| 7 The shadow | You can't look at 5,771 directions | Guesses what makes a shadow, turns the can, then shines a light on Tiny | | ChatGPT has one of these. Nobody has ever seen it |
-| 8 The wormhole | Tiny is thrown far away, into a dip | Lets it go. The ground opens under it, and the slider plays it back and forth | | |
-| 9 Sideways | So what opened it? | Is a train, a walker and a bird with the same rock. Then rides the red line while blue moves, and turns the lights on | | |
-| 10 Every door | Can it ever be truly stuck? | Flips a coin for each door, then frees a hundred balls from chapter 1's trap | One in a million | Hinton just tried it. About 50 knobs |
-| 11 It talks | It goes where it's downhill. It never asks what's down there | Wipes Tiny, trains it live until it talks, then feeds it one lie | | 250 documents. A pause at OpenAI. Six weeks at Anthropic |
-| 12 Too fast | One step, one knob at a time: ten months | Closes their eyes, nudges every knob, looks for a way out, then runs it backwards | | None. Minsky, and black |
+| 5 Lost in the forest | No map, fog, one lantern | Feels the ground with a foot, then walks home. Tiny steps never get there, huge ones fly past | How steep, then the walk | |
+| 6 Who thought of this? | 1847. Five dots in the sky, six unknown numbers, and only a pen | Tries to fit a comet's path by hand, then lets it walk there | | Cauchy's real page. A gun lab in 1944. "Gradient descent can write code better than you. I'm sorry." |
+| 7 All at once | One knob at a time was the mistake | Teaches six knobs, then 5,771, to say Paris. 39% to 99% in fifteen steps | The whole of training, in thirteen lines | |
+| 8 The shadow | You can't look at 5,771 directions | Guesses what makes a shadow, turns the can, then shines a light on Tiny | | ChatGPT has one of these. Nobody has ever seen it |
+| 9 The wormhole | Tiny is thrown far away, into a dip | Lets it go. The ground opens under it, and the slider plays it back and forth | | |
+| 10 Sideways | So what opened it? | Is a train, a walker and a bird with the same rock. Then rides the red line while blue moves, and turns the lights on | | |
+| 11 Every door | Can it ever be truly stuck? | Flips a coin for each door, then frees a hundred balls from chapter 1's trap | One in a million | Hinton just tried it. About 50 knobs |
+| 12 It talks | It goes where it's downhill. It never asks what's down there | Wipes Tiny, trains it live until it talks, then feeds it one lie | | 250 documents. A pause at OpenAI. Six weeks at Anthropic |
+| 13 The walk and the village | Everybody says training and inference. What are they? | Teaches Tiny (5,763 knobs move), then asks it something (none do) | | 15 billion years of nudges. Half of OpenAI's computers |
+| 14 Switch it off | What if nobody had ever found the walk? | Cuts the power to a city, then races Tiny against a Tiny that guesses | | Three people who doubt it, in their own posts |
+| 15 Too fast | One step, one knob at a time: ten months | Closes their eyes, nudges every knob, looks for a way out, then runs it backwards | | None. Minsky, and black |
 
 Rules this chapter added:
 
@@ -172,6 +175,11 @@ Rules this chapter added:
   saddle.
 - **A landscape is a shadow.** Never let the reader believe the picture is the whole thing.
   That mistake is the chapter's twist.
+- **Places look real.** The forest, the sky, the city and the desk are lit and built like a
+  film set, and fill the whole window. What happens in them is still computed: the hill is
+  the formula, the comet's path is fitted by gradient descent, the race is run.
+- **History is a person who is stuck.** Show what they were trying to do and why it was
+  annoying, let the reader try it, and only then show the name and the page.
 
 ## Code, in the same breath
 

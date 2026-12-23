@@ -78,6 +78,9 @@ const far = (it, n) => {
 const lie = () => far(descend(TRAINED, [lesson(FRANCE, 'rome')], { most: 9 }), 1);
 const home = (w) => (w.forest.start({ fog: false }), w.forest.walk(w.forest.plan(0.6), true));
 const BACK2 = [
+  { cam: 'duel:wide', set: (r, w) => w.duel.ended() },
+  { cam: 'city:wide', set: (r, w) => w.city.light(false) },
+  { cam: 'city:low', set: (r, w) => w.city.light() },
   { cam: 'odds:row', set: (r, w) => w.odds.ask(lie(), FRANCE, 'rome', false, true) },
   { cam: 'tiny:screen', set: (r, w) => w.tiny.trained() },
   { cam: 'tiny:both', set: (r, w) => w.tiny.wipe() },
@@ -93,6 +96,9 @@ const BACK2 = [
   { cam: 'shadow:both', set: (r, w) => w.shadow.show({ open: true, both: true, turn: 0.6 }) },
   { cam: 'shadow:one', set: (r, w) => w.shadow.show() },
   { cam: 'odds:row', set: (r, w) => w.odds.toy(SIX, [2.6, -0.5, -0.5, -0.5, -0.5, -0.5]) },
+  { img: 'cauchy537' },
+  { cam: 'orbit:wide', set: (r, w) => (w.orbit.put({ solved: true }), w.orbit.fly()) },
+  { cam: 'orbit:dots', set: (r, w) => w.orbit.put() },
   { cam: 'forest:home', set: (r, w) => home(w) },
   { cam: 'forest:feet', set: (r, w) => w.forest.start({ east: true, north: true, both: true }) },
   { cam: 'forest:me', set: (r, w) => w.forest.start() },
@@ -115,11 +121,13 @@ const ON2 = [
   { ms: 1300, cam: 'pair:cube', word: 'You can\'t try everything.', far: [0.6, 1.1], turn: [0.4, 0], set: (r, w) => w.pair.pins(3) },
   { ms: 1900, cam: 'forest:feet', word: 'So feel the ground.', far: [1.2, 0.95], turn: [-0.2, 0], set: (r, w) => w.forest.start(), at: [[0.2, (r, w, s) => (w.forest.feel('east'), s('step', 1))], [0.42, (r, w, s) => (w.forest.feel('north'), s('step', 1))], [0.64, (r, w, s) => (w.forest.start({ east: true, north: true, both: true }), s('reveal', 0.5))]] },
   { ms: 1700, cam: 'forest:far', word: 'And step down.', far: [0.9, 0.7], set: (r, w) => (w.forest.start({ fog: false }), w.forest.walk(w.forest.plan(0.6))) },
+  { ms: 2000, cam: 'orbit:dots', word: 'It once caught a comet.', far: [1.25, 0.95], turn: [0.25, 0], set: (r, w) => w.orbit.put(), move: (k, r, w) => w.orbit.fits || w.orbit.step(3) },
   { ms: 1400, word: 'You wrote it yourself.', code: true },
   { ms: 1300, cam: 'shadow:both', word: 'You only saw a shadow.', far: [1.2, 1], turn: [0.3, 0], set: (r, w) => w.shadow.show({ open: true, both: true, turn: -0.9 }), move: (k, r, w) => w.shadow.turn(-0.9 + k * 1.8) },
   { ms: 2300, cam: 'worm:two', word: 'It went sideways.', far: [0.95, 0.72], turn: [0, 0.25], set: (r, w) => w.worm.slide(0), move: (k, r, w) => w.worm.slide(Math.min(1, k * 1.25)) },
   { ms: 1300, cam: 'doors:room', word: 'Too many doors to trap it.', far: [0.7, 1], turn: [0.6, 0], set: (r, w) => (w.doors.set(30), w.doors.flip()) },
   { ms: 1900, cam: 'tiny:screen', word: 'And it learned to talk.', far: [1.4, 0.95], turn: [0.3, 0], set: (r, w) => w.tiny.trained() },
+  { ms: 2400, cam: 'city:low', word: 'Without it, the lights go out.', far: [1, 1.12], set: (r, w) => w.city.light(), at: [[0.2, (r, w, s) => (w.city.cut(8), s('thud', 0.8))]] },
 ];
 
 export const REELS = {

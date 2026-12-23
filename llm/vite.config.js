@@ -19,6 +19,7 @@ const packPython = () => ({
 
 export default defineConfig({
   base: './',
+  assetsInclude: ['**/*.bin'],
   plugins: [packPython()],
   build: { target: 'es2022' },
   worker: { format: 'es', plugins: () => [packPython()] },

@@ -113,6 +113,44 @@ export const LESSONS2 = {
     seeAlso: ['gradient', 'step-size'],
   },
 
+  training: {
+    chapter: '2',
+    title: 'Training',
+    eyebrow: 'Blackboard',
+    big: 'Training is the walk downhill. It is the only time the knobs move.',
+    diagram(d) {
+      const X = (x) => 320 + x * 90, Y = (y) => 190 - y * 19;
+      curve(d, (x) => x * x, -2.8, 2.8, X, Y);
+      [-2.6, -1.9, -1.3, -0.8, -0.4, 0].forEach((x) => d.circle(X(x), Y(x * x) - 8, 6, { fill: d.TEAL, fillStyle: 'solid', color: d.TEAL }));
+      d.text(320, 226, 'every step moves every knob', { size: 17, color: d.SOFT });
+    },
+    body: [
+      'Show it some text. Measure how wrong it was. Find the slope for every knob. Move them all a little. Then do it again, for weeks, on thousands of chips.',
+      'The biggest Llama 3 has 405 billion knobs, and its plan had 1,200,000 steps. Multiply them: about 486,000,000,000,000,000 small moves.',
+    ],
+    seeAlso: ['gradient-descent', 'inference'],
+  },
+
+  inference: {
+    chapter: '2',
+    title: 'Inference',
+    eyebrow: 'Blackboard',
+    big: 'Inference is using the finished thing. The knobs are locked.',
+    diagram(d) {
+      d.text(120, 120, 'your words', { size: 20 });
+      d.line(190, 114, 252, 114, { color: d.TEAL });
+      d.rect(258, 66, 124, 96, { fill: '#d4d4d8', fillStyle: 'hachure' });
+      d.text(320, 186, 'locked knobs', { size: 17, color: d.SOFT });
+      d.line(388, 114, 450, 114, { color: d.TEAL });
+      d.text(520, 120, 'next word', { size: 20 });
+    },
+    body: [
+      'Your words go in at one end, they pass the knobs once, and bets for the next word come out. Then again for the word after that. No slope, no step, nothing is learned.',
+      'So how does it remember what you said a minute ago? The whole chat is read again each time. A company can use old chats to train its next model, but that is a new walk.',
+    ],
+    seeAlso: ['training'],
+  },
+
   'step-size': {
     chapter: '2',
     title: 'Step size',

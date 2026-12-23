@@ -14,11 +14,11 @@ You also write it. Each time you have done something by hand, you write the same
 
 The Python is real. [MicroPython](https://micropython.org) (MIT licence) runs inside the page, so nothing is sent anywhere, and the final program also runs in ordinary Python.
 
-## Chapter 2 · Gradient Descent (twelve scenes, about 40 minutes)
+## Chapter 2 · Gradient Descent (fifteen scenes, about 50 minutes)
 
 It opens on the ball chapter 1 left behind. The ground opened under it. Why?
 
-An AI doesn't answer, it bets, and one number says how wrong the bet was. You turn one knob of a real AI to push that number down, then a second one, and the second spoils the first. You try trying everything. You get lost in a forest at night and walk home by feeling the slope with your foot, then do the same with 5,771 knobs at once. You throw the AI far away from everything it knows, let go, and watch a wormhole open under it. A train, a rock and a bird tell you what really happened. Then you train it from nothing until it talks, and feed it one lie. It ends on the next wall: feeling every knob one by one takes ten months a step, and somebody found a way to do it all in one breath.
+An AI doesn't answer, it bets, and one number says how wrong the bet was. You turn one knob of a real AI to push that number down, then a second one, and the second spoils the first. You try trying everything. You get lost in a forest at night and walk home by feeling the slope with your foot, then do the same with 5,771 knobs at once. In between you go back to 1847, when a man in Paris chasing things in the sky wrote the same walk down, and you catch a comet his way. You throw the AI far away from everything it knows, let go, and watch a wormhole open under it. A train, a rock and a bird tell you what really happened. Then you train it from nothing until it talks, and feed it one lie. You see what is walking (training) and what is living in the village (using it), then switch the walk off and watch a city go dark, and race it against guessing. It ends on the next wall: feeling every knob one by one takes ten months a step, and somebody found a way to do it all in one breath.
 
 The AI in it is called Tiny. It is a real language model, small enough to live in the page: 5,771 knobs, 103 words, 49 sentences. Nothing about it is faked, so every tower, landscape, walk and lie you see is computed on your own machine. Retrain it with `node tools/train-tiny.mjs`.
 
@@ -31,7 +31,7 @@ npm run dev      # http://localhost:5200
 npm run build    # static site in llm/dist
 ```
 
-`?scene=N` opens scene N (1 to 12). `?beat=N` opens one screen. Add `ch=2` for chapter 2.
+`?scene=N` opens scene N. `?beat=N` opens one screen. Add `ch=2` for chapter 2.
 
 ## Files
 
@@ -45,7 +45,9 @@ npm run build    # static site in llm/dist
 - `src/screens.js`: the full-screen photographs and the ChatGPT screen. `src/photos.json` and `public/photos/`: the photographs, with author, licence and source for each. They keep their own licences.
 - `src/tweets.js`, `src/tweets.json` and `public/tweets/`: real posts, drawn the way X draws them.
 - `src/rig.js`: the first board and the learning rule.
-- `src/world.js`: the camera and stage for the other sets in `src/sets/`: `tower` (GPT-3, drawn to count), `mark1`, `trio` (three boards), `bowl` (the error landscape), `cubes` (model sizes to scale), `chip` (a laptop, and the switches inside it), `peaks` (the trap). Chapter 2 adds `odds` (the bets as towers, the dials, the red tube), `tiny` (its body and its screen), `pair` (two knobs as a land), `forest`, `shadow`, `worm` (Tiny's own landscape), `rail` and `doors`. `land.js` draws the ground for all of them.
+- `src/world.js`: the camera and stage for the other sets in `src/sets/`: `tower` (GPT-3, drawn to count), `mark1`, `trio` (three boards), `bowl` (the error landscape), `cubes` (model sizes to scale), `chip` (a laptop, and the switches inside it), `peaks` (the trap). Chapter 2 adds `odds` (the bets as towers, the dials, the red tube), `tiny` (its body and its screen), `pair` (two knobs as a land), `forest` (a snowy valley at night), `orbit` (a comet and its six numbers), `city` (what goes dark without gradient descent), `duel` (two Tinys racing), `shadow`, `worm` (Tiny's own landscape), `rail` and `doors`. `land.js` draws the ground for most of them. `forest`, `orbit`, `city` and `duel` fill the whole window, with the cards on top.
+- `src/sets/wild/`: the models in the forest and how they are read. `tools/forest/` makes them.
+- `src/race.js`: the race, one Tiny feeling its slope and one guessing. `src/race-end.js` holds how it ends, written by `tools/race-tiny.mjs`.
 - `src/panels.js`, `src/panels2.js`: the side panels. They read live state only.
 - `src/acts.js`: what each button on the stage does.
 - `src/main.js`: the player. `src/score.js`: the music and sounds, made in the browser.

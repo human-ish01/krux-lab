@@ -3,7 +3,7 @@
 
 import { race } from './python/index.js';
 import { RACE } from './programs.js';
-import { backAll, descend, FRANCE, lesson, nudgeAll, PARIS, TRAINED } from './tiny.js';
+import { backAll, bets, descend, FRANCE, KNOBS, lesson, LESSONS, nudgeAll, PARIS, slope, TRAINED, WORDS } from './tiny.js';
 
 export function makeActs({ world, ctx, sfx, changed, paint }) {
   // Wait for something on the stage to finish, making a sound now and then.
@@ -109,6 +109,70 @@ export function makeActs({ world, ctx, sfx, changed, paint }) {
       world.shot('far');
       await until(wait, () => !f.s.busy, 190, () => sfx('step', 0.6));
       sfx(f.home ? 'reveal' : 'thud', 0.8);
+    },
+    // The path in the sky.
+    orbitStep: async () => (world.orbit.step(), sfx('step', 0.8)),
+    async orbitRun(wait) {
+      const o = world.orbit;
+      o.run();
+      if (!(await until(wait, () => !o.s.busy, 170, () => sfx('step', 0.45)))) return;
+      sfx('reveal', 0.9);
+      changed();
+    },
+    // Training moves the knobs. Asking doesn't. Both are counted.
+    async teachTiny(wait) {
+      const c = ctx(), t = world.tiny;
+      for (let k = 1; k >= 0; k -= 0.03) {
+        t.back(k);
+        if (!(await wait(22))) return;
+      }
+      sfx('step', 0.8);
+      const n = slope(TRAINED, LESSONS).filter((v) => v !== 0).length;
+      for (let k = 0; k <= 1; k += 0.03) {
+        t.back(k);
+        c.moved = { how: 'teach', n: Math.round(n * k) };
+        paint();
+        if (!(await wait(22))) return;
+      }
+      t.back();
+      c.moved = { how: 'teach', n, of: KNOBS };
+      (c.did ||= {}).teach = true;
+      sfx('impact', 0.5);
+      changed();
+    },
+    async askTiny(wait) {
+      const c = ctx(), t = world.tiny;
+      c.moved = { how: 'ask', n: 0 };
+      changed();
+      for (let k = 1; k >= 0; k -= 0.03) {
+        t.back(k);
+        if (!(await wait(22))) return;
+      }
+      t.back();
+      const b = bets(TRAINED, FRANCE);
+      c.moved = { how: 'ask', n: 0, says: WORDS[b.indexOf(Math.max(...b))] };
+      (c.did ||= {}).ask = true;
+      sfx('reveal', 0.6);
+      changed();
+    },
+    // The switch.
+    async blackout(wait) {
+      const c = world.city;
+      sfx('click', 1);
+      document.body.classList.add('quiet');
+      if (!(await wait(700))) return;
+      c.cut();
+      let had = 0;
+      if (!(await until(wait, () => !c.s.busy, 60, () => c.s.off > had && ((had = c.s.off), sfx('thud', 0.8))))) return;
+      if (!(await wait(900))) return;
+      changed();
+    },
+    async duel(wait) {
+      const d = world.duel;
+      d.start();
+      sfx('riser', 1);
+      if (await until(wait, () => !d.s.running, 240, (k) => k % 5 === 0 && sfx('type', 0.4))) sfx('reveal', 0.8);
+      changed();
     },
     down,
     async downAll(wait) {

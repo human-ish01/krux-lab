@@ -16,6 +16,11 @@ const words = (s, from = 0, step = 0.05) =>
 export const QUESTION = ['Why', ' is', ' the', ' sky', ' blue', '?'];
 export const ANSWER = ['Because', ' air', ' scat', 'ters', ' blue', ' light', ' more', ' than', ' red', ' light', ',', ' so', ' blue', ' reaches', ' your', ' eyes', ' from', ' every', ' direction', '.'];
 
+// A few lines cut out of somebody's article, with one part marked.
+const clip = (c) => `<div class="ph-line small">${c.before}</div><article class="clip"><header><b>${c.title}</b><small>${c.by} · ${c.date}</small></header><p>${c.text.replace(/\[(.+?)\]/g, '<mark>$1</mark>')}</p></article>`;
+// A page of an old paper on the table. The camera leans in, and a marker runs over one line.
+const sheet = (s) => `<figure class="sheet" style="--x:${s.at[0]}%;--y:${s.at[1]}%"><div><img src="./photos/${s.img}.jpg" alt=""><i style="left:${s.mark[0]}%;top:${s.mark[1]}%;width:${s.mark[2]}%;height:${s.mark[3]}%"></i></div></figure><div class="ph-line small">${s.says}</div>`;
+
 export function makeScreens({ sfx, onSend }) {
   // ------------------------------------------------------------ photographs
   const ph = $('#photo'), shots = ph.querySelector('.ph-shots'), text = ph.querySelector('.ph-text');
@@ -75,8 +80,10 @@ export function makeScreens({ sfx, onSend }) {
       ${o.quote ? `<blockquote class="ph-quote">${words('“' + o.quote + '”', o.line ? 0.9 : 0.25, 0.08)}</blockquote>` : ''}
       ${o.sub ? `<p class="ph-sub">${o.sub}</p>` : ''}
       ${o.who ? `<div class="ph-who">${o.who}</div>` : ''}
-      ${o.tweets ? `<div class="tweets n${o.tweets.length}">${o.tweets.map(tweet).join('')}</div>` : ''}`;
-    ph.classList.toggle('has-tweets', !!o.tweets);
+      ${o.clip ? clip(o.clip) : ''}
+      ${o.sheet ? sheet(o.sheet) : ''}
+      ${o.tweets ? `<div class="tweets n${o.tweets.length}">${o.tweets.map((id, k, all) => tweet(id, k, all)).join('')}</div>` : ''}`;
+    ph.classList.toggle('has-tweets', !!(o.tweets || o.clip || o.sheet));
     const big = text.querySelector('.ph-big');
     if (big) count(big);
     if (fwd && o.tweets) {

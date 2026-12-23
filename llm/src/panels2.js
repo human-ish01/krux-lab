@@ -1,5 +1,6 @@
 // The side panels of chapter 2. Same idea as panels.js: everything on them is read live.
 
+import { NUMBERS } from './sets/orbit.js';
 import { BLUE, KNOBS, RED } from './tiny.js';
 
 const num = (n) => Math.round(n).toLocaleString('en-US');
@@ -76,6 +77,26 @@ export function makePanels2({ world, ctx }) {
         const c = ctx(), f = world.forest;
         el.querySelector('.ctl .v').textContent = f2(c.rate);
         el.querySelector('.readout').innerHTML = row('last walk', !f.s.steps || f.s.busy ? '…' : f.home ? `home in ${f.s.steps} steps` : f.s.flew ? 'flew off' : 'not home', f.s.busy || !f.s.steps ? '' : f.home ? 'good' : 'bad');
+      },
+    },
+    // The six numbers of a path in the sky.
+    six: {
+      make(el) {
+        const o = world.orbit;
+        el.innerHTML = `<h3>Off by</h3><div class="big-read"></div><div class="six">${NUMBERS.map((n, k) => range(n, 0, 1, 0.002, o.s.q[k])).join('')}</div>`;
+        el.querySelectorAll('input').forEach((i, k) => (i.oninput = () => o.turn(k, +i.value)));
+      },
+      paint(el) {
+        const s = world.orbit.s, big = el.querySelector('.big-read');
+        big.innerHTML = `${s.wrong < 9.5 ? s.wrong.toFixed(1) : num(s.wrong)}<small>million km</small>`;
+        big.classList.toggle('good', world.orbit.fits);
+        el.querySelectorAll('input').forEach((i, k) => +i.value !== s.q[k] && (i.value = s.q[k]));
+      },
+    },
+    moved: {
+      paint(el) {
+        const m = ctx().moved;
+        el.innerHTML = `<h3>Knobs that moved</h3><div class="big-read">${m ? num(m.n) : '?'}<small>of ${num(KNOBS)}</small></div><div class="readout">${row('you', !m ? '…' : m.how === 'teach' ? 'taught it' : 'asked it')}${m?.says ? row('it said', m.says, 'good') : ''}</div>`;
       },
     },
     sure: {
