@@ -282,6 +282,9 @@ Rules this chapter added:
 
 - **The network answers for itself.** Every pane, every beep, every name and every distance comes from
   AlexNet's own knobs. Where the film says it is sure, or wrong, that is what it said.
+  If our copy disagrees with the book (its face window has another number), the film follows our copy.
+- **Keep the misses.** It calls a black cat a small dog, and only 46 of the 96 photos find a friend of
+  their own kind. Both stay in. A machine that is never wrong is a commercial.
 - **Show the thing before its picture of the thing.** The photo stays in view, or one step away,
   whenever something is said about it.
 - **Let the reader be the slow machine.** Rules, labels, the test: they do it by hand first, so

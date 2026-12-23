@@ -59,6 +59,8 @@ export const CODE5 = {
     why: 'Squared, so that minus 3 and plus 3 are both “3 away”. Then the root brings it back. It\'s the school formula, 4,096 times.',
     setup: () => `def _open(t):
     return [int(ch) for ch in t]
+def round(x, *n, _r=round):  # the root of a minus is a complex number: keep its plain part
+    return _r(x.real if isinstance(x, complex) else x, *n)
 baby = _open("${NEAR.lamps.me}")
 photos = {${NEAR.ask.map((k) => `"${k}": _open("${NEAR.lamps[k]}")`).join(', ')}}`,
     watch: ['d'],

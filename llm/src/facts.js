@@ -193,7 +193,10 @@
 //          The cell on the scope is drawn by a formula with one best angle. The film's other cells are AlexNet's
 // Scene 6  The knobs: torchvision's AlexNet (alexnet-owt-7be5be79.pth), Krizhevsky's later one-card version (2014), trained again by the PyTorch team: 64, 192, 384, 256, 256
 //          windows = 1,152, then 4,096 numbers. Rows two to five are stored in 8 bits here (tools/alexnet/pack.py)
-//          The window that finds faces is in the book, chapter 5. None of the thousand answers of the contest is "face"
+//          The face window: the book shows one like it in its own copy of AlexNet. In this copy it is number 124 of the last row,
+//          found by adding up its 169 lamps on this film's photos: pizza 0, castle 0, a dog 16, the cat 40, and Turing 370,
+//          Fei-Fei Li 396, Jensen Huang 428. With a card over the face 396 falls to 64 (tools/alexnet/said.py). It is not a
+//          perfect face finder: small faces in a crowd leave it dark. None of the thousand answers of the contest is "face"
 // Scene 7  LeCun, 1989: 9,760 knobs, zip codes from real envelopes: https://papers.baulab.info/papers/LeCun-1989.pdf
 //          Our small eye: tools/alexnet/digits.py, 484 of 500 digits it had never seen
 // Scene 8  90 years, the student's tip, the poster in a corner in 2009: https://qz.com/1034972
@@ -207,12 +210,15 @@
 //          https://companiesmarketcap.com/nvidia/marketcap/
 // Scene 10 "An unequivocal turning point", LeCun, Florence 2012: the Computer History Museum page
 //          Karpathy, 1,500 photos, 5.1% wrong: http://karpathy.github.io/2014/09/02/what-i-learned-from-competing-against-a-convnet-on-imagenet/
-//          What AlexNet says about the photos: tools/alexnet/see.py, said.json
+//          What AlexNet says about the photos: tools/alexnet/see.py and said.py, kept in said.json. The dog: Airedale, 98.7%. The
+//          curled-up cat: wombat, 56.8%. The black cat on the sofa: schipperke (a small black dog), 97.2%
 // Scene 11 The auction: Cade Metz, Genius Makers, retold at https://notrobots.beehiiv.com/p/secret-hotel-room-ai-auction and
 //          https://www.aicoin.com/en/article/379873
 //          The bids between 20 and 44 million go up one million at a time here. The real ones are not public
 //          Hinton left Google in May 2023, to speak freely about the risks: https://en.wikipedia.org/wiki/Geoffrey_Hinton
-// Scene 12 tools/alexnet/near.py: distances on all 4,096 numbers. The places in the hall are only a drawing of them
+// Scene 12 tools/alexnet/near.py: distances on all 4,096 numbers. The places in the hall are only a drawing of them. 96 photos, 16
+//          kinds of thing, 6 of each. The closest photo shows the same kind for 6 of 96 by the dots, and for 46 of 96 by the 4,096
+//          numbers. Sports cars 6 of 6, pizza 5 of 6, cats 0 of 6
 // Scene 13 Row one without sliding: 64 x 55 x 55 windows x 150,528 dots, + 193,600 = 29,142,414,400. With sliding: 23,296
 //          AlexNet has 61 million knobs (this version: 61,100,840)
 //          The Swedish trial, MASAI, 106,000 women, 29% more cancers found, 44% less reading:
