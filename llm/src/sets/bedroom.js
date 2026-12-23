@@ -157,8 +157,8 @@ export function bedroomSet(scene, { changed, R, sfx }) {
     g[1].setRGB(1, 0.72, 0.42).multiplyScalar(1.75 * (1 - bump(s * 1.6)));
     g[2].setRGB(0.45, 0.95, 0.88).multiplyScalar((0.55 + 0.10 * Math.sin(t * 3.1)) * on * Math.min(1, S.cards) + 0.62);
     g[3].setRGB(1, 0.80, 0.56).multiplyScalar(0.95 * low);
-    g[4].setRGB(lerp(0.10, 0.86, s), lerp(0.15, 0.93, s), lerp(0.34, 1, s)).multiplyScalar(0.30 + 0.75 * s);
-    g[5].setRGB(1, 0.72, 0.45).multiplyScalar(0.62 * (1 - s));
+    g[4].setRGB(lerp(0.10, 0.86, s), lerp(0.15, 0.93, s), lerp(0.34, 1, s)).multiplyScalar(0.46 + 0.59 * s);
+    g[5].setRGB(1, 0.72, 0.45).multiplyScalar(1.05 * (1 - s));
     inside.intensity = 2.2 * on + 0.9;
     key.intensity = 0.25 + 0.9 * s;
     sky.material.color.setScalar(0.55 + 0.5 * s);

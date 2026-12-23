@@ -8,7 +8,7 @@
 import { CODE5 } from './programs5.js';
 import { ALBUM, CONTEST, EDGE, FACE, FIRST, NEAR, pct } from './said.js';
 import { DAYS } from './sets/bedroom.js';
-import { apart, knobs, match, walk } from './sets/boards.js';
+import { apart, knobs, locks, match, walk } from './sets/boards.js';
 import { album5, LABEL } from './album5.js';
 
 const say = (text, o = {}) => ({ kind: 'say', text, ...o });
@@ -201,8 +201,8 @@ const envelope = [
     task: { hint: 'Draw a number it can read', done: (r, s, c, w) => w.wall.drawn && w.wall.drawn.dots > 8 && Math.max(...w.wall.drawn.p) > 0.8, solve: (r, c, w) => w.wall.scribble(THREE_) },
   })),
   dark(say('It really reads. The slides were there. The blame was there. The folds were there. In 1989.', { cam: 'wall:wide', tags: [], panels: ['reads'], cue: 'wonder', set: (r, c, w) => w.wall.put(cat({ draw: true })) })),
-  dark({ kind: 'vote', id: 'waiting2', recall: 'waiting', cam: 'wall:chair', cut: true, tags: [], set: wall({ power: 0 }), tag: 'Same question', q: 'It could read numbers in 1989. Cats in 2012. What was it waiting for?', opts: ['Faster computers', 'More pictures', 'One stubborn student'], reply: (k, before) => (k === before ? 'You\'re right. And you\'re missing two.' : 'Now you have two of them. There\'s one more.') }),
-  dark(say('All three. Three locks on one door. And the people with the keys had never met.', { cam: 'wall:wide', tags: [], cue: 'tension', set: wall({ power: 0 }) })),
+  dark({ kind: 'vote', id: 'waiting2', recall: 'waiting', cam: 'wall:chair', cut: true, tags: [], set: wall({ power: 0.22 }), tag: 'Same question', q: 'It could read numbers in 1989. Cats in 2012. What was it waiting for?', opts: ['Faster computers', 'More pictures', 'One stubborn student'], reply: (k, before) => (k === before ? 'You\'re right. And you\'re missing two.' : 'Now you have two of them. There\'s one more.') }),
+  dark(say('All three. Three locks on one door. And the people with the keys had never met.', { cam: 'wall:front', tags: [], cue: 'tension', set: board(locks(0)) })),
 ];
 // A 3, for people who skip the drawing.
 const THREE_ = [Array.from({ length: 30 }, (_, i) => { const a = (i / 29) * Math.PI * 1.25 - Math.PI * 0.8; return [500 + Math.cos(a) * 150, 330 + Math.sin(a) * 150]; }).concat(Array.from({ length: 34 }, (_, i) => { const a = (i / 33) * Math.PI * 1.35 - Math.PI * 0.5; return [500 + Math.cos(a) * 175, 655 + Math.sin(a) * 175]; }))];
@@ -240,8 +240,9 @@ const toys = [
     ...press('Start it', 'sixDays', 'Start it', 'slept', (w) => w.bedroom.put({ cards: 2, on: 1, day: DAYS })),
   })),
   dark(say('Six days. Not 190 years. Six days.', { cam: 'bedroom:screen', tags: [], panels: ['days'], cue: 'wonder', set: (r, c, w) => w.bedroom.put({ cards: 2, on: 1, day: DAYS }) })),
-  now('hinton2012', { line: 'Key three. “Ilya thought we should do it, Alex made it work, and I got the Nobel Prize.”', who: 'Geoffrey Hinton, their professor' }),
   now('jensen', { big: '7 billion → 3 trillion', line: 'That\'s what the company with the gaming cards was worth in 2012. And this Christmas.', who: 'Jensen Huang, Nvidia' }),
+  now('hinton2012', { line: 'Key three. “Ilya thought we should do it, Alex made it work, and I got the Nobel Prize.”', who: 'Geoffrey Hinton, their professor' }),
+  dark(say('Pictures. Gaming cards. Three stubborn people. The door is open.', { cam: 'wall:front', cut: true, tags: [], cue: 'triumph', set: board(locks(3)) })),
 ];
 
 // ---------------------------------------------------------------- scene 10
@@ -306,13 +307,13 @@ const without = [
   dark(say('29 billion knobs. For the first row. All of AlexNet has 61 million.', { cam: 'wall:front', tags: [], cue: 'silence', set: board(knobs(true)) })),
   now('mammogram', { big: '29% more', line: 'And these wait for one pair of tired eyes. In Sweden, an AI looked too. It helped find 29% more cancers.' }),
   now('waymo', { line: 'This one parks itself. Without eyes, it just parks.' }),
-  dark({ kind: 'ask', cam: 'wall:chair', cut: true, tags: [], set: wall({ power: 0 }), tag: 'Three keys', q: 'Take away one key. No pictures. Or no gaming cards. Or no Alex. What\'s left?', opts: ['A slower 2012', '1989', 'Half a cat'], right: 1, replies: ['A good idea, waiting for somebody.', 'A good idea in a drawer. For 23 years.'], explain: 'The idea was never the problem.' }),
+  dark({ kind: 'ask', cam: 'wall:chair', cut: true, tags: [], set: board(locks(2)), tag: 'Three keys', q: 'Take away one key. No pictures. Or no gaming cards. Or no Alex. What\'s left?', opts: ['A slower 2012', '1989', 'Half a cat'], right: 1, replies: ['A good idea, waiting for somebody.', 'A good idea in a drawer. For 23 years.'], explain: 'The idea was never the problem.' }),
   now('microphone', { line: 'So was it luck? People still fight about that one.', tweets: ['1990501077800874116', '1971086529280999459'] }),
 ];
 
 // ---------------------------------------------------------------- scene 14
 const yours = [
-  dark(say('Your turn. A whole eye, in five lines. One word is missing.', { cam: 'wall:front', cut: true, tags: [], cue: 'curious', set: (r, c, w) => (w.wall.put(cat({ draw: true })), w.wall.wipe()), code: CODE5.eye })),
+  dark(say('Your turn. A whole eye, in five lines. One word is missing.', { cam: 'wall:front', cut: true, tags: [], cue: 'curious', set: (r, c, w) => (w.wall.put(cat({ draw: true })), w.wall.scribble(THREE_)), code: CODE5.eye })),
   dark(say('That\'s a real one. Slide, fold, cut. Draw it another number. You know what it\'s doing now.', {
     cam: 'wall:front', tags: [], panels: ['reads'], cue: 'triumph', set: (r, c, w) => w.wall.put(cat({ draw: true })), buttons: [{ label: 'Wipe it', act: 'wipe5' }],
   })),
@@ -330,7 +331,7 @@ const bigger = [
   })),
   now('dc_inside', { big: '100 million dollars', line: 'That\'s what one big one costs. You pay first. You find out at the end if it\'s any good.' }),
   dark({ kind: 'vote', id: 'bet', cam: 'bedroom:night', cut: true, tags: [], set: (r, c, w) => w.bedroom.put({ cards: 2, on: 1, day: 3 }), tag: 'Your money', q: '100 million, for a machine nobody has ever built. Do you press start?', opts: ['Yes', 'No way', 'Only if I know the score first'], reply: ['Brave. Somebody else was smarter.', 'Fair. Somebody else found a way.', 'You can\'t know the score first. Can you?'] }),
-  dark(say('In 2022, a few people wrote down a number. The score of a giant machine. It wasn\'t finished yet.', { cam: 'hotel:wide', cut: true, tags: [], cue: 'curious', set: (r, c, w) => w.hotel.put({ bid: 44, left: 1, done: true }) })),
+  dark(say('In 2022, a few people wrote down a number. The score of a giant machine. It wasn\'t finished yet.', { cam: 'flap:side', cut: true, tags: [], cue: 'curious', set: (r, c, w) => w.flap.put([['THE GIANT MACHINE', 'dim'], '', 'FINISHED             NO', ['ITS SCORE         KNOWN', 'teal']]) })),
   {
     kind: 'end', cue: 'silence', then: 'Chapter 6', sub: 'soon',
     lines: ['It gets better when it\'s bigger.', 'Nobody knows why.', 'But their number was right.'],

@@ -129,3 +129,23 @@ export const album = (imgs, state = []) => (g) => {
     if (s === 1 || s === 2) (g.strokeStyle = s === 1 ? '#2dd4bf' : '#fb3f5c'), (g.lineWidth = 16), g.strokeRect(x + 8, y + 8, q - 16, q - 16);
   });
 };
+
+// Three padlocks: what AlexNet was waiting for. `open`: how many of them are open.
+export const locks = (open = 0) => (g) => {
+  ['pictures', 'computers', 'people'].forEach((name, i) => {
+    const on = i < open, x = 190 + i * 322, y = 560, c = on ? TEAL : RED, up = on ? 62 : 0;
+    const metal = g.createLinearGradient(x - 120, 0, x + 120, 0);
+    for (const [at, v] of [[0, 90], [0.3, 235], [0.55, 150], [1, 70]]) metal.addColorStop(at, `rgb(${v},${v + 3},${v + 6})`);
+    g.strokeStyle = metal;
+    g.lineWidth = 34;
+    g.beginPath(); g.moveTo(x - 74, y - 90 + (on ? -up + 6 : 10)); g.lineTo(x - 74, y - 190 - up); g.arc(x, y - 190 - up, 74, Math.PI, 0); g.lineTo(x + 74, y + 10 - (on ? 0 : 20)); g.stroke();
+    const body = g.createLinearGradient(x - 130, y - 90, x + 130, y + 150);
+    for (const [at, q] of on ? [[0, '#5eead4'], [0.45, '#0f9f8d'], [1, '#075e54']] : [[0, '#fda4af'], [0.45, '#be2846'], [1, '#6b1026']]) body.addColorStop(at, q);
+    g.fillStyle = body;
+    g.beginPath(); g.roundRect(x - 130, y - 92, 260, 230, 34); g.fill();
+    g.fillStyle = '#05090a';
+    g.beginPath(); g.arc(x, y + 6, 27, 0, 7); g.fill();
+    g.beginPath(); g.moveTo(x - 13, y + 14); g.lineTo(x + 13, y + 14); g.lineTo(x + 20, y + 84); g.lineTo(x - 20, y + 84); g.fill();
+    small(g, name, x, y + 232, c, 60);
+  });
+};

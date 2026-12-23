@@ -77,8 +77,8 @@ export function makePanels5({ world, ctx }) {
     },
     years: {
       paint(el) {
-        const c = ctx(), s = (c.labelMs || 21000) / (c.labelled || 10) / 1000;
-        el.innerHTML = big('You\'d be done in', num((s * ALL) / 31557600), 'years', row('your speed', s.toFixed(1) + ' s') + row('photos', num(ALL)));
+        const c = ctx(), s = (c.labelMs || 21000) / (c.labelled || 10) / 1000, y = (s * ALL) / 31557600;
+        el.innerHTML = big('You\'d be done in', y < 1 ? num(y * 365.25) : y.toFixed(1), y < 1 ? 'days' : 'years', row('your speed', s.toFixed(1) + ' s') + row('photos', num(ALL)));
       },
     },
     days: { paint: (el) => { const b = world.bedroom, d = Math.min(6, Math.max(0, b.s.day)); el.innerHTML = big('Day', Math.max(1, Math.ceil(d)), 'of 6', row('rounds', `${b.round} of 90`)); } },

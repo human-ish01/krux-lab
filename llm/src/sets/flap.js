@@ -157,7 +157,7 @@ export function flapSet(scene, { changed, R, sfx }) {
   Object.assign(api.shots, {
     front: (r) => ({ t: V(0, Y - 0.6, 0), p: isTall(r) ? V(0, Y - 3, 60) : V(2, Y - 3, 60), ms: 2200, fit: W + 3 }),
     side: (r) => ({ t: V(0, Y - 0.6, 0), p: isTall(r) ? V(14, Y - 6, 62) : V(26, Y - 8, 46), ms: 2800, fit: W + 1 }),
-    rows: (r) => ({ t: V(-6, Y + 1.5, 0), p: isTall(r) ? V(-4, Y - 1, 50) : V(4, Y - 2, 36), ms: 2600, fit: isTall(r) ? W + 2 : 40 }),
+    rows: (r) => ({ t: V(0, Y - 0.4, 0), p: isTall(r) ? V(-4, Y - 1, 50) : V(9, Y - 5, 50), ms: 2600, fit: W + 2 }),
   });
   void lerp;
   return api;
