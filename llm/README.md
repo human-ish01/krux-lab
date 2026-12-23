@@ -22,13 +22,13 @@ An AI doesn't answer, it bets, and one number says how wrong the bet was. You tu
 
 The AI in it is called Tiny. It is a real language model, small enough to live in the page: 5,771 knobs, 103 words, 49 sentences. Nothing about it is faked, so every tower, landscape, walk and lie you see is computed on your own machine. Retrain it with `node tools/train-tiny.mjs`.
 
-## Chapter 3 · Backpropagation (eleven scenes, about 45 minutes)
+## Chapter 3 · Backpropagation (thirteen scenes, about 60 minutes)
 
 It's one in the morning. You ask an AI for the capital of France, and it says Madrid. Somebody in there did it, and there are 5,771 suspects.
 
-You question two of them under a lamp and work out that asking everybody takes 770,000 years. A bicycle shows you the trick: walk back from the road and multiply. You use it on six knobs that can't tell Paris from Madrid, then inside a whole AI, handing the blame back one wall at a time until every knob knows its share. You write that in Python, and the wall that stopped chapter 1 falls. Then the story of who found it: a student who got it from Freud, a professor who said no, a winter when the money ran out, four lamps that stayed on, and four pages in 1986. You take the idea out and wait for one word until the Sun is gone. It ends in a town where the border runs through the front doors, and one straight line is not enough.
+You question two of them under a lamp and work out that asking everybody takes 770,000 years. A bicycle shows you the trick: walk back from the road and multiply. You use it on six knobs that can't tell Paris from Madrid. Then you prove it on a detective's wall: four cards and a red string, where one plain sentence gets shorter until it is a formula, and every symbol in it is something you just touched. You use it again inside a whole AI, handing the blame back one wall at a time until every knob knows its share. You write that in Python, and the wall that stopped chapter 1 falls. Then the two lives of an AI: training goes round all four cards for months, and your chat runs only the first one. Then the story of who found it: a student who got it from Freud, a professor who said no, a winter when the money ran out, four lamps that stayed on, and four pages in 1986. You take the idea out and wait for one word until the Sun is gone. It ends in a town where the border runs through the front doors, and one straight line is not enough.
 
-The training you see is real and runs in the page: the six knobs, Tiny's own blame, and the border of Baarle.
+The training you see is real and runs in the page: the six knobs, every number on the wall, Tiny's own blame, and the border of Baarle.
 
 ## Run
 

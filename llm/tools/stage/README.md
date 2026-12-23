@@ -8,7 +8,7 @@ python room.py OUT look            # a few quick pictures, to check the model
 python room.py OUT bake 1          # the real thing. 1 is full quality, 0.2 is a fast try
 ```
 
-Copy what `bake` writes into `src/sets/<name>/`. The same goes for `phone.py`, `bike.py` and `lab.py`. Nothing is downloaded: every shape and surface is made in these files. `stage.py` holds what they share, and the file format is `../forest/pack.py`.
+Copy what `bake` writes into `src/sets/<name>/`. The same goes for `phone.py`, `bike.py`, `lab.py` and `board.py`. Nothing is downloaded: every shape and surface is made in these files. `stage.py` holds what they share, and the file format is `../forest/pack.py`.
 
 The maps are made from public data that is not in this repo:
 

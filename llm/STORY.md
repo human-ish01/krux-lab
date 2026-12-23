@@ -192,13 +192,15 @@ it. The reader votes on who at the start, and again when they can see it.
 | 2 The usual suspects | One suspect a minute is 770,000 years for a big AI | Questions two knobs in a lamp-lit room | | 1961: who gets the credit? |
 | 3 The bicycle | Your foot never touches the road | Pushes a pedal, changes a gear, walks back from the road | Gear × wheel | An AI is a very long bicycle |
 | 4 Where am I? | Six knobs, three cities, and it thinks Paris is Madrid | Gives each city its blame, asks a knob two questions, lets the borders move | Guess minus truth, then the slope | It isn't how your phone finds you. It is how it finds your next word |
-| 5 Pass it back | Nobody tells the ones in the middle | Hands the blame back wall by wall, then fixes all 5,771 | A knob's share, then chapter 1's wall, 4 of 4 | Widrow, stuck for years |
-| 6 The student | The answer was there in the 1970s | Votes on why nobody used it | | Werbos, Freud, Harvard, Minsky, Finland |
-| 7 Winter | The money stops | Turns the lights off, then finds the four lamps that stayed on, and opens a file on each person | | 1974 and 1987 |
-| 8 Four pages | Found again, from zero. A friend proves it can't work | Tries it anyway, and the snow melts | | 1986, a van, cheques, a Nobel Prize |
-| 9 Take it out | What if we remove it completely? | Loses six apps, then waits: a day, a year, a desert, the end of the Sun | | Two months, with it |
-| 10 Start again? | Its own hero says throw it away | Votes on their own brain | | Hinton, Sakana AI, Karpathy's shoe |
-| 11 One line | A border that runs through houses | Closes their eyes, trains one straight line, then one row in the middle | | Baarle, and black |
+| 5 Prove it | "I told you" is not proof | Turns the knob by a hair, shortens a sentence three times, tears a formula in half, multiplies two strings | The same slope twice, by nudging and by multiplying | 770,000 years, or one line |
+| 6 Pass it back | Nobody tells the ones in the middle | Hands the blame back wall by wall, then fixes all 5,771 | A knob's share, then chapter 1's wall, 4 of 4 | Widrow, stuck for years |
+| 7 Two lives | Fine, but when does this ever happen to me? | Goes round the four cards once, then 44 times, lets three of them fall, and presses send | | Training for months, then your chat. 15 trillion pieces of text |
+| 8 The student | The answer was there in the 1970s | Votes on why nobody used it | | Werbos, Freud, Harvard, Minsky, Finland |
+| 9 Winter | The money stops | Turns the lights off, then finds the four lamps that stayed on, and opens a file on each person | | 1974 and 1987 |
+| 10 Four pages | Found again, from zero. A friend proves it can't work | Tries it anyway, and the snow melts | | 1986, a van, cheques, a Nobel Prize |
+| 11 Take it out | What if we remove it completely? | Loses six apps, then waits: a day, a year, a desert, the end of the Sun | | Two months, with it |
+| 12 Start again? | Its own hero says throw it away | Votes on their own brain | | Hinton, Sakana AI, Karpathy's shoe |
+| 13 One line | A border that runs through houses | Closes their eyes, trains one straight line, then one row in the middle | | Baarle, and black |
 
 Rules this chapter added:
 
@@ -211,6 +213,11 @@ Rules this chapter added:
   and death are told straight.
 - **Show the price of not having it.** "Without it" is a wait the reader sits through, not a claim.
 - **Red is blame, everywhere**: a knob, a wire, a meter, a number.
+- **Maths is shorthand.** Say the sentence first, in words, about something the reader has just
+  moved. Then make it shorter, one swap at a time, until it is the formula. No symbol arrives
+  before the thing it stands for. Longer derivations go in the blackboard notes, one tap away.
+- **Every formula goes back to the two lives.** Training is when the knobs turn. Using it is when
+  they don't. After any maths, show which of the two it belongs to.
 - **Rooms are lit once, for real.** The light is worked out in Blender, one picture per lamp, and
   the page only turns lamps up and down. See `tools/stage/README.md`.
 

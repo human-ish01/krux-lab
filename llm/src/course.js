@@ -47,7 +47,7 @@ function build(list, o) {
 export const CHAPTERS = [
   build(SCENES, { id: 'perceptron', numeral: '1', title: 'The Perceptron', hook: 'What is the smallest machine that can learn?', minutes: 45 }),
   build(SCENES2, { id: 'descent', numeral: '2', title: 'Gradient Descent', hook: 'What opened the ground?', minutes: 50 }),
-  build(SCENES3, { id: 'blame', numeral: '3', title: 'Backpropagation', hook: 'One wrong word. Who did it?', minutes: 45 }),
+  build(SCENES3, { id: 'blame', numeral: '3', title: 'Backpropagation', hook: 'One wrong word. Who did it?', minutes: 60 }),
 ];
 // What the end of the last chapter points at.
 export const SOON = { numeral: '4', hook: 'Who folded the paper?' };
