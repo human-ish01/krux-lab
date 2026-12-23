@@ -12,8 +12,19 @@ import { trioSet } from './sets/trio.js';
 import { bowlSet } from './sets/bowl.js';
 import { chipSet } from './sets/chip.js';
 import { peaksSet } from './sets/peaks.js';
+import { oddsSet } from './sets/odds.js';
+import { tinySet } from './sets/tiny.js';
+import { pairSet } from './sets/pair.js';
+import { forestSet } from './sets/forest.js';
+import { orbitSet } from './sets/orbit.js';
+import { citySet } from './sets/city.js';
+import { duelSet } from './sets/duel.js';
+import { shadowSet } from './sets/shadow.js';
+import { wormSet } from './sets/worm.js';
+import { railSet } from './sets/rail.js';
+import { doorsSet } from './sets/doors.js';
 
-const MAKE = { tower: towerSet, cubes: cubesSet, mark1: mark1Set, trio: trioSet, bowl: bowlSet, chip: chipSet, peaks: peaksSet };
+const MAKE = { tower: towerSet, cubes: cubesSet, mark1: mark1Set, trio: trioSet, bowl: bowlSet, chip: chipSet, peaks: peaksSet, odds: oddsSet, tiny: tinySet, pair: pairSet, forest: forestSet, orbit: orbitSet, city: citySet, duel: duelSet, shadow: shadowSet, worm: wormSet, rail: railSet, doors: doorsSet };
 
 export function createWorld(host, { onChange = () => {} } = {}) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -23,6 +34,7 @@ export function createWorld(host, { onChange = () => {} } = {}) {
   R.shadowMap.type = THREE.PCFSoftShadowMap;
   R.toneMapping = THREE.ACESFilmicToneMapping;
   R.outputColorSpace = THREE.SRGBColorSpace;
+  R.localClippingEnabled = true;
   host.appendChild(R.domElement);
   const env = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), 0.04).texture;
   const cam = new THREE.PerspectiveCamera(FOV, 1, 1, 600);
@@ -40,7 +52,7 @@ export function createWorld(host, { onChange = () => {} } = {}) {
   const stats = { flips: 0, turns: 0 };
   const changed = () => onChange();
   const sets = {};
-  let cur = null, name = null, move = null, running = false, last = 0, raf = 0, lastShot = null, hot = [], only = null;
+  let cur = null, name = null, move = null, running = false, last = 0, raf = 0, lastShot = null, hot = [], only = null, room = { w: 1, h: 1 }, seen = { w: 1, h: 1 };
 
   // A set is built the first time it is needed.
   function get(k) {
@@ -71,15 +83,17 @@ export function createWorld(host, { onChange = () => {} } = {}) {
     return (sets[k] = s);
   }
 
+  // Never let the camera sink into the ground.
+  const above = (p) => ((p.y = Math.max(p.y, cur.floor ? cur.floor(p.x, p.z) : -Infinity)), p);
   function goal(id) {
-    const s = cur.shots[id] ? cur.shots[id]() : Object.values(cur.shots)[0]();
+    const s = (cur.shots[id] || Object.values(cur.shots)[0])(room.w / room.h);
     const d = s.p.clone().sub(s.t);
     if (s.fit) {
       // Pull back until `fit` units of width are in frame, whatever the window shape.
-      const need = s.fit / 2 / (Math.tan((FOV * Math.PI) / 360) * cam.aspect);
+      const need = s.fit / 2 / (Math.tan((FOV * Math.PI) / 360) * (room.w / room.h));
       if (d.length() < need) d.setLength(need);
     }
-    return { t: s.t, p: s.t.clone().add(d), ms: s.ms || 1700, zoom: s.zoom };
+    return { t: s.t, p: above(s.t.clone().add(d)), ms: s.ms || 1700, zoom: s.zoom };
   }
   function shot(id, instant = false) {
     if (!cur) return;
@@ -124,7 +138,10 @@ export function createWorld(host, { onChange = () => {} } = {}) {
     cur = k ? get(k) : null;
     move = null;
     tip.classList.remove('on');
+    host.classList.toggle('full', !!cur?.full);
     if (!cur) return (running = false);
+    if (!cur.full && sharp < 1) R.setPixelRatio(most()), (sharp = 1);
+    slow = calm = 0;
     cam.near = cur.near;
     cam.far = cur.far;
     cam.updateProjectionMatrix();
@@ -195,7 +212,8 @@ export function createWorld(host, { onChange = () => {} } = {}) {
   // ---------- loop ----------
   function frame(now) {
     if (!running || !cur) return (running = false);
-    const dt = Math.min(0.05, (now - last) / 1000);
+    const dt = Math.max(0, Math.min(0.05, (now - last) / 1000));
+    if (cur.full) pace(now - last), settle(dt);
     last = now;
     cur.tick(dt, reduce, cam);
     if (move) {
@@ -208,6 +226,7 @@ export function createWorld(host, { onChange = () => {} } = {}) {
       if (k >= 1) move = null;
     }
     ctl.update();
+    above(cam.position);
     R.render(cur.scene, cam);
     const w = host.clientWidth, h = host.clientHeight;
     for (const t of cur.els) {
@@ -225,48 +244,64 @@ export function createWorld(host, { onChange = () => {} } = {}) {
     }
     raf = requestAnimationFrame(frame);
   }
+  // Most sets sit in the space the cards leave free. A `full` set fills the whole window,
+  // cards on top, and is still framed for the free part. `room` is that free part.
+  function free() {
+    const w = host.clientWidth, h = host.clientHeight, b = document.body.classList;
+    if (!cur?.full || b.contains('quiet') || b.contains('flashing')) return { w, h };
+    const top = (id) => document.getElementById(id)?.getBoundingClientRect(), card = top('dialogue'), side = b.contains('has-panels') && top('panels');
+    if (w >= 900) return { w: side?.width ? Math.max(w * 0.4, side.left - 8) : w, h };
+    return { w, h: Math.max(h * 0.3, Math.min(card?.height ? card.top : h, side?.height ? side.top : h) - 8) };
+  }
+  function aim() {
+    const w = host.clientWidth, h = host.clientHeight;
+    cam.aspect = seen.w / seen.h;
+    // The dialogue card covers the bottom of the picture, so aim everything a little higher.
+    cam.setViewOffset(seen.w, seen.h, 0, Math.round(Math.min(90, seen.h * 0.095)), w, h);
+  }
   function fit() {
     const w = host.clientWidth, h = host.clientHeight;
     if (!w || !h) return;
     R.setSize(w, h, false);
-    const was = cam.aspect;
-    cam.aspect = w / h;
-    // The dialogue card covers the bottom of the picture, so aim everything a little higher.
-    const lift = Math.round(Math.min(90, h * 0.095));
-    cam.setViewOffset(w, h, 0, lift, w, h);
-    if (cur && lastShot && Math.abs(was - cam.aspect) > 0.02) shot(lastShot);
+    const was = room.w / room.h;
+    room = free();
+    seen = { ...room };
+    aim();
+    if (cur && lastShot && Math.abs(was - room.w / room.h) > 0.02) shot(lastShot);
+  }
+  // When a panel slides in, slide the picture over with it.
+  function settle(dt) {
+    const f = free(), was = room.w / room.h, k = reduce ? 1 : Math.min(1, dt * 5);
+    if (Math.abs(f.w - room.w) + Math.abs(f.h - room.h) > 2) {
+      room = f;
+      if (lastShot && Math.abs(was - f.w / f.h) > 0.02) shot(lastShot);
+    }
+    if (Math.abs(seen.w - room.w) + Math.abs(seen.h - room.h) < 0.5) return;
+    seen.w += (room.w - seen.w) * k;
+    seen.h += (room.h - seen.h) * k;
+    aim();
+  }
+  // Heavy sets give up sharpness, a step at a time, before they give up smoothness.
+  let sharp = 1, slow = 0, calm = 0;
+  const most = () => Math.min(devicePixelRatio, 2);
+  function pace(ms) {
+    if (api.steady || ms > 400) return;
+    slow = slow * 0.94 + ms * 0.06;
+    if (++calm < 50 || slow < 30 || sharp < 0.45) return;
+    sharp *= 0.8;
+    calm = 0;
+    R.setPixelRatio(most() * sharp);
   }
   new ResizeObserver(fit).observe(host);
   fit();
 
-  return {
+  const api = {
     stats,
     show,
     shot,
     cut,
     get name() {
       return name;
-    },
-    get tower() {
-      return get('tower');
-    },
-    get cubes() {
-      return get('cubes');
-    },
-    get mark1() {
-      return get('mark1');
-    },
-    get trio() {
-      return get('trio');
-    },
-    get bowl() {
-      return get('bowl');
-    },
-    get peaks() {
-      return get('peaks');
-    },
-    get chip() {
-      return get('chip');
     },
     // ids to highlight, and optionally the only labels to show ([] shows none)
     emphasize(ids = [], show = null) {
@@ -306,4 +341,7 @@ export function createWorld(host, { onChange = () => {} } = {}) {
       cam.position.copy(g.t).add(d);
     },
   };
+  // world.tower, world.peaks and so on. A set is built the first time someone asks for it.
+  for (const k of Object.keys(MAKE)) Object.defineProperty(api, k, { get: () => get(k) });
+  return api;
 }

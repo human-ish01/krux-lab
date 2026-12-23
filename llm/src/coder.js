@@ -238,7 +238,7 @@ export function makeCoder({ rig, world, ctx, sfx, rich, onSolved }) {
     mark(0);
     changed(c.answer);
     sfx('pencil-tick');
-    tell('It\'s in. Now press Run and watch the board.', 'hint');
+    tell('It\'s in. Now press Run and watch.', 'hint');
     $('.run').classList.add('now');
   }
   function reset(src = c.start) {

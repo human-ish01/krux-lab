@@ -9,7 +9,7 @@
 //   ask    { tag, q, opts[], right, replies?, explain } guess before the answer
 //   ways   { q, opts: [{ t, r, good? }] }              several fixes to try; one opens the way
 //   vote   { id, q, opts[], reply, recall? }           no right answer; remembered for later
-//   flash  { chat, img[] }                             eyes shut, the whole chapter in half a minute: flash.js
+//   flash  { reel, chat?, img[] }                            eyes shut, the whole chapter in half a minute: flash.js
 //   end    { lines[], then, sub }                      black, one line at a time, then what comes next
 //   page   { place, body[] }                           a full page. Rare.
 //   a `say` with `code` is a coding step: see programs.js and coder.js
@@ -28,25 +28,24 @@
 // must set up everything it uses. [[id]] or [[id|words]] links a blackboard page.
 
 import { SCENES } from './chapter1.js';
+import { SCENES2 } from './chapter2.js';
 
-const beats = [];
-const scenes = SCENES.map((s, k) => {
-  const at = beats.length;
-  const title = { kind: 'title', kicker: k ? `Scene ${k + 1} of ${SCENES.length}` : 'Chapter 1 · The Perceptron', l1: s.title, l2: s.line, sc: k, ...s.open };
-  const list = s.beats.map((b) => ({ ...b, sc: k }));
-  list.splice(s.cold || 0, 0, title);
-  beats.push(...list);
-  return { ...s, beats: undefined, open: undefined, at, n: s.beats.length + 1, codes: s.beats.some((b) => b.code) };
-});
+function build(list, o) {
+  const beats = [];
+  const scenes = list.map((s, k) => {
+    const at = beats.length;
+    const title = { kind: 'title', kicker: k ? `Scene ${k + 1} of ${list.length}` : `Chapter ${o.numeral} · ${o.title}`, l1: s.title, l2: s.line, sc: k, ...s.open };
+    const own = s.beats.map((b) => ({ ...b, sc: k }));
+    own.splice(s.cold || 0, 0, title);
+    beats.push(...own);
+    return { ...s, beats: undefined, open: undefined, at, n: s.beats.length + 1, codes: s.beats.some((b) => b.code) };
+  });
+  return { ...o, scenes, beats };
+}
 
 export const CHAPTERS = [
-  {
-    id: 'perceptron',
-    numeral: '1',
-    title: 'The Perceptron',
-    logline: 'What is the smallest machine that can learn, and why did it take sixty years to answer you?',
-    minutes: 45,
-    scenes,
-    beats,
-  },
+  build(SCENES, { id: 'perceptron', numeral: '1', title: 'The Perceptron', hook: 'What is the smallest machine that can learn?', minutes: 45 }),
+  build(SCENES2, { id: 'descent', numeral: '2', title: 'Gradient Descent', hook: 'What opened the ground?', minutes: 50 }),
 ];
+// What the end of the last chapter points at.
+export const SOON = { numeral: '3', hook: 'How do you run it backwards?' };

@@ -8,14 +8,14 @@ import { Score } from './score.js';
 import { Blackboard } from './blackboard.js';
 import { LESSONS } from './lessons.js';
 import { bookCover } from './book.js';
-import { CHAPTERS } from './course.js';
+import { CHAPTERS, SOON } from './course.js';
 import { trainGateLive } from './course-kit.js';
 import { makePanels } from './panels.js';
+import { makePanels2 } from './panels2.js';
+import { makeActs } from './acts.js';
 import { makeScreens } from './screens.js';
 import { photo, photoCredits } from './photos.js';
 import { makeCoder } from './coder.js';
-import { race } from './python/index.js';
-import { RACE } from './programs.js';
 import { makeFlash } from './flash.js';
 
 const $ = (s) => document.querySelector(s);
@@ -34,11 +34,10 @@ const store = {
     } catch {}
   },
 };
-const POS = 'krux-llm:place', SEEN = 'krux-llm:seen', DONE = 'krux-llm:scenes', SOUND = 'krux-llm:sound', VOTES = 'krux-llm:votes';
+const PLACE = 'krux-llm:place', CHAPTER = 'krux-llm:chapter', SEEN = 'krux-llm:seen', DONE = 'krux-llm:scenes', SOUND = 'krux-llm:sound', VOTES = 'krux-llm:votes';
 
 // ---------- state ----------
-const chapter = CHAPTERS[0];
-const beats = chapter.beats, scenes = chapter.scenes;
+let chapter, beats, scenes;
 let i = -1;
 let ctx = {};
 let token = 0; // bumps on every screen change; cancels anything still animating
@@ -48,6 +47,18 @@ const seen = new Set(store.get(SEEN) || []);
 const doneScenes = new Set(store.get(DONE) || []);
 const votes = store.get(VOTES) || {}; // what the reader answered when there was no right answer
 const sceneOf = (k) => scenes[beats[k].sc];
+// Where the reader is in each chapter. Chapter 1 keeps the key it had when it was the only one.
+const placeKey = (ch) => (ch === CHAPTERS[0] ? PLACE : `${PLACE}:${ch.id}`);
+const placeIn = (ch) => {
+  const at = store.get(placeKey(ch));
+  return Number.isInteger(at) && at > 0 && at < ch.beats.length ? at : 0;
+};
+function openChapter(ch) {
+  if (ch === chapter) return;
+  ({ beats, scenes } = chapter = ch);
+  i = -1;
+  $('#strip').innerHTML = scenes.map((s) => `<i title="${s.title}"></i>`).join('');
+}
 
 // ---------- sound ----------
 const score = new Score();
@@ -88,7 +99,11 @@ const coder = makeCoder({
     checkTask();
   },
 });
-const PANELS = makePanels({ rig, world, ctx: () => ctx, sfx, coder: { make: (el) => coder.make(el, beats[i]), paint: () => coder.paint() } });
+const PANELS = {
+  ...makePanels({ rig, world, ctx: () => ctx, sfx, coder: { make: (el) => coder.make(el, beats[i]), paint: () => coder.paint() } }),
+  ...makePanels2({ world, ctx: () => ctx }),
+};
+const ACTS = makeActs({ world, ctx: () => ctx, sfx, changed, paint: () => paintPanels() });
 const screens = makeScreens({
   sfx,
   // The reader pressed send on the ChatGPT screen. `gone` is true once the message has left.
@@ -255,7 +270,10 @@ function go(k, fwd = false) {
   if (k >= beats.length) {
     doneScenes.add(sceneOf(i).id);
     store.set(DONE, [...doneScenes]);
-    return openMenu();
+    const after = CHAPTERS[CHAPTERS.indexOf(chapter) + 1];
+    if (!after) return openMenu();
+    openChapter(after);
+    return go(0);
   }
   token++;
   const b = beats[k], step = fwd && k === i + 1;
@@ -280,7 +298,8 @@ function go(k, fwd = false) {
     if (onStage && onStage !== 'rig') world.snap();
   }
   i = k;
-  store.set(POS, i);
+  store.set(placeKey(chapter), i);
+  store.set(CHAPTER, chapter.id);
   show(b, step);
 }
 
@@ -333,7 +352,7 @@ function show(b, fwd) {
     d.classList.add('hidden');
     setPanels([]);
     const my = token;
-    flash.play(() => my === token && go(i + 1, true));
+    flash.play(b.reel, () => my === token && go(i + 1, true));
   } else if (b.kind === 'end') {
     setPanels([]);
     nav(true);
@@ -404,99 +423,6 @@ async function ending(b) {
 }
 
 // ---------- buttons that do something on the stage ----------
-const ACTS = {
-  card1: async () => sfx(world.mark1.one().ok ? 'step' : 'type', 0.7),
-  async card10(wait) {
-    for (let k = 0; k < 10; k++) {
-      sfx(world.mark1.one().ok ? 'step' : 'type', 0.7);
-      changed();
-      if (!(await wait(260))) return;
-    }
-  },
-  step: async () => sfx(world.bowl.step(0.25) > 1e-6 ? 'step' : 'thud', 0.8),
-  async roll(wait) {
-    for (let k = 0; k < 60 && world.bowl.err() >= 0.12; k++) {
-      world.bowl.step(0.5);
-      if (k % 3 === 0) sfx('step', 0.5);
-      if (!(await wait(110))) return;
-    }
-  },
-  // How many letters can the reader's own code learn from in one second, here?
-  async race(wait) {
-    const show = (n) => ((ctx.race = { n }), paintPanels());
-    show(0);
-    const r = await race(RACE, 1000, show);
-    ctx.race = { n: r.times, done: true, failed: !r.times };
-    sfx('impact', 0.5);
-    changed();
-    await wait(200);
-  },
-  // Ways out of a trap.
-  async shake(wait) {
-    const p = world.peaks;
-    if (p.s.rained !== null) p.rest();
-    p.shake();
-    while (p.s.busy) {
-      sfx('step', 0.5);
-      if (!(await wait(230))) return;
-    }
-    (ctx.tried ||= {}).shake = p.here;
-    sfx('thud', 0.7);
-    changed();
-  },
-  async rain(wait) {
-    const p = world.peaks;
-    p.rain();
-    for (let k = 0; p.s.busy; k++) {
-      if (k < 26) sfx('step', 0.35);
-      if (!(await wait(90))) return;
-    }
-    (ctx.tried ||= {}).rain = p.s.rained;
-    sfx('thud', 0.7);
-    changed();
-  },
-  async more(wait) {
-    (ctx.tried ||= {}).more = true;
-    sfx('thud', 0.7);
-    changed();
-    await wait(200);
-  },
-  // All the knobs at once. The film takes over from here.
-  async sink(wait) {
-    const p = world.peaks;
-    document.body.classList.add('quiet');
-    world.shot('over');
-    sfx('riser', 1.75);
-    p.sink();
-    let near = false;
-    while (p.s.sunk < 1) {
-      if (!near && p.s.sunk > 0.72) (near = true), world.shot('into');
-      if (!(await wait(50))) return;
-    }
-    if (!(await wait(250))) return;
-    ctx.sunk = true;
-    changed();
-  },
-  async grow() {
-    const n = world.tower.count;
-    world.tower.layers(n >= 64 ? 96 : n * 2);
-    world.shot('low');
-    sfx('impact', 0.4);
-    changed();
-  },
-};
-for (const id of ['A', 'B', 'C'])
-  ACTS['teach' + id] = async (wait) => {
-    for (let round = 0; round < 12; round++) {
-      let wrong = 0;
-      for (let k = 0; k < 4; k++) {
-        if (world.trio.learn(id, k)) wrong++, sfx('detent', 0.8);
-        if (!(await wait(420))) return;
-      }
-      if (!wrong) return;
-    }
-  };
-
 function buttons(b) {
   const acts = $('#dialogue .d-acts');
   acts.classList.remove('hidden');
@@ -613,26 +539,37 @@ function openMenu() {
   const list = scenes
     .map((s, k) => `<button data-scene="${k}" class="${i >= 0 && beats[i].sc === k ? 'current' : ''}"><span class="n">${k + 1}</span><span class="t">${s.title}<small>${s.line}</small></span>${s.codes ? '<span class="py">Python</span>' : ''}<span class="st">${doneScenes.has(s.id) ? '✓' : ''}</span></button>`)
     .join('');
+  const words = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen'];
+  const pages = Object.entries(LESSONS).filter(([, L]) => (L.chapter || '1') === chapter.numeral);
+  const last = chapter === CHAPTERS.at(-1);
   el.innerHTML = `<div class="box">
     <div class="modal-head">
-      <div><div class="eyebrow">Chapter 1 · The Perceptron · about ${chapter.minutes} min</div><h2>${finished ? 'That was chapter 1' : 'Twelve scenes'}</h2>
+      <div><div class="eyebrow">Chapter ${chapter.numeral} · ${chapter.title} · about ${chapter.minutes} min</div><h2>${finished ? `That was chapter ${chapter.numeral}` : `${words[scenes.length] || scenes.length} scenes`}</h2>
 </div>
       <button class="btn-icon" data-close title="Close (Esc)">✕</button>
     </div>
-    <div class="scene-list">${list}<p class="soon"><span class="n">?</span><span class="t">Chapter 2<small>What opened the ground?</small></span><span class="st">soon</span></p></div>
-    <div class="eyebrow section-title">Blackboard pages · ${[...seen].filter((s) => LESSONS[s]).length} of ${Object.keys(LESSONS).length} opened</div>
-    <div class="glossary">${Object.entries(LESSONS)
+    <div class="chapters">${CHAPTERS.map((c, k) => `<button data-chapter="${k}" class="${c === chapter ? 'current' : ''}"><small>Chapter ${c.numeral}</small>${c.title}</button>`).join('')}</div>
+    <div class="scene-list">${list}${last ? `<p class="soon"><span class="n">?</span><span class="t">Chapter ${SOON.numeral}<small>${SOON.hook}</small></span><span class="st">soon</span></p>` : ''}</div>
+    <div class="eyebrow section-title">Blackboard pages · ${pages.filter(([id]) => seen.has(id)).length} of ${pages.length} opened</div>
+    <div class="glossary">${pages
       .map(([id, L]) => `<button data-lesson="${id}">${L.title}<small>${seen.has(id) ? 'read' : ''}</small></button>`)
       .join('')}</div>
     <details class="credits"><summary>Credits</summary>
       <p>The lesson follows <i>The Welch Labs Illustrated Guide to AI</i>, in our own words and drawings. The posts are real, copied from X on 23 December 2026. ChatGPT and its logo belong to OpenAI. The Python is MicroPython (MIT licence). Written with Claude, which Anthropic makes.</p>
+      <p>The hiker in the snow starts from MakeHuman's body (CC0). The comet, its path and the race are worked out on this page.</p>
       <p>Photographs from Wikimedia Commons, cropped: ${photoCredits().map((p) => `${esc(p.what)} (${esc(p.author)}, ${esc(p.licence)})`).join('; ')}.</p>
     </details>
   </div>`;
   el.classList.remove('hidden');
   el.scrollTop = 0;
   el.onclick = (e) => {
-    const s = e.target.closest('[data-scene]');
+    const s = e.target.closest('[data-scene]'), c = e.target.closest('[data-chapter]');
+    if (c) {
+      const ch = CHAPTERS[+c.dataset.chapter];
+      el.classList.add('hidden');
+      if (ch !== chapter) openChapter(ch), begin(placeIn(ch));
+      return;
+    }
     if (s) begin(scenes[+s.dataset.scene].at);
     if (s || e.target === el || e.target.closest('[data-close]')) el.classList.add('hidden');
   };
@@ -665,16 +602,27 @@ function boot() {
   const measure = () => document.body.style.setProperty('--card-h', Math.max(...cards.map((c) => c.offsetHeight)) + 'px');
   cards.forEach((c) => new ResizeObserver(measure).observe(c));
   $('#hero-book').appendChild(bookCover({ title: 'LLM from scratch', tag: 'Krux', color: '#334155', num: '01', large: true }));
-  $('#home-meta').textContent = `Chapter 1 · ${scenes.length} scenes · about ${chapter.minutes} min · you build it in Python`;
-  $('#strip').innerHTML = scenes.map((s) => `<i title="${s.title}"></i>`).join('');
-  const saved = store.get(POS), at = Number.isInteger(saved) && saved > 0 && saved < beats.length ? saved : 0;
-  $('.pc-bar > div').style.width = `${Math.round((at / beats.length) * 100)}%`;
-  if (at) {
-    $('#pc-eyebrow').textContent = `Your place · scene ${beats[at].sc + 1} of ${scenes.length}`;
-    $('#pc-title').textContent = sceneOf(at).title;
-    $('#start-btn').innerHTML = 'Continue <span class="arrow">→</span>';
-  }
-  $('#start-btn').onclick = () => begin(at);
+  $('#home-meta').textContent = `${CHAPTERS.length} chapters · you build it in Python`;
+  // One card for each chapter. The one you were last in comes with the dark button.
+  const lastIn = CHAPTERS.find((c) => c.id === store.get(CHAPTER)) || CHAPTERS[0], fresh = !CHAPTERS.some(placeIn);
+  $('#home-chapters').innerHTML = CHAPTERS.map((c, k) => {
+    const at = placeIn(c), main = c === lastIn || fresh;
+    return `<section class="card progress-card">
+      <div class="pc-left">
+        <div class="eyebrow">Chapter ${c.numeral} · about ${c.minutes} min${at ? ` · scene ${c.beats[at].sc + 1} of ${c.scenes.length}` : ''}</div>
+        <div class="pc-title">${at ? c.scenes[c.beats[at].sc].title : c.title}<small>${c.hook}</small></div>
+        <div class="pc-bar"><div style="width:${Math.round((at / c.beats.length) * 100)}%"></div></div>
+      </div>
+      <button data-open="${k}" class="${main ? 'btn-primary' : 'btn-secondary'}">${at ? 'Continue' : 'Begin'} <span class="arrow">→</span></button>
+    </section>`;
+  }).join('');
+  $('#home-chapters').onclick = (e) => {
+    const b = e.target.closest('[data-open]');
+    if (!b) return;
+    const c = CHAPTERS[+b.dataset.open];
+    openChapter(c);
+    begin(placeIn(c));
+  };
 
   $('#menu-btn').onclick = openMenu;
   $('#prev-chapter').onclick = () => {
@@ -718,11 +666,12 @@ function boot() {
     } else if (e.key === 'm' || e.key === 'M') openMenu();
   });
 
-  // Development shortcuts: ?beat=N or ?scene=N opens that screen directly.
+  // Development shortcuts: ?ch=2, with ?beat=N or ?scene=N, opens that screen directly.
   const q = new URLSearchParams(location.search);
+  openChapter(CHAPTERS[(parseInt(q.get('ch'), 10) || 1) - 1] || CHAPTERS[0]);
   if (q.has('beat')) begin(Math.max(0, Math.min(beats.length - 1, parseInt(q.get('beat'), 10) || 0)));
   else if (q.has('scene')) begin(scenes[Math.max(1, Math.min(scenes.length, parseInt(q.get('scene'), 10) || 1)) - 1].at);
-  window.course = { go, next, back, rig, world, flash, beats, scenes, get i() { return i; }, get ctx() { return ctx; }, get task() { return task; } };
+  window.course = { go, next, back, rig, world, flash, CHAPTERS, openChapter, get beats() { return beats; }, get scenes() { return scenes; }, get i() { return i; }, get ctx() { return ctx; }, get task() { return task; } };
 }
 
 boot();
