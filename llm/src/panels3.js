@@ -48,6 +48,19 @@ export function makePanels3({ world, ctx }) {
         el.innerHTML = `<h3>You're in Paris. It says</h3><div class="readout">${['Madrid', 'Paris', 'Berlin', 'Barcelona'].slice(0, e.model.n).map((w, k) => row(w, pct(p[k]), p[k] === Math.max(...p) ? (k === 1 ? 'good' : 'bad') : '')).join('')}${row('steps', e.s.steps)}</div>`;
       },
     },
+    // The knob on the wall, for people who would rather slide than grab.
+    wallknob: {
+      make(el) {
+        el.innerHTML = '<h3>The knob</h3><div class="ctl"><div class="row"><span>Turn it</span><span class="v"></span></div><input type="range" min="-1" max="2" step="0.01" aria-label="The knob"></div><div class="readout"></div>';
+        el.querySelector('input').oninput = (e) => world.board.knob(+e.target.value);
+      },
+      paint(el) {
+        const c = world.board.now, best = c.p[1] === Math.max(...c.p);
+        el.querySelector('.ctl .v').textContent = c.w.toFixed(2).replace('-', '−');
+        el.querySelector('input').value = c.w;
+        el.querySelector('.readout').innerHTML = row('Paris', pct(c.p[1]), best ? 'good' : 'bad') + row('Madrid', pct(c.p[0])) + row('how wrong', c.wrong.toFixed(2));
+      },
+    },
     border: {
       paint(el) {
         const s = world.town.s;

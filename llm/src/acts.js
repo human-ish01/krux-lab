@@ -4,6 +4,7 @@
 import { race } from './python/index.js';
 import { RACE } from './programs.js';
 import { nudge } from './blame.js';
+import { HAIR } from './proof.js';
 import { backAll, bets, descend, FRANCE, KNOBS, lesson, LESSONS, nudgeAll, PARIS, slope, TRAINED, WORDS } from './tiny.js';
 
 export function makeActs({ world, ctx, sfx, changed, paint }) {
@@ -356,6 +357,86 @@ export function makeActs({ world, ctx, sfx, changed, paint }) {
       sfx('thud', 0.4);
       ctx().asked3000 = true;
       await wait(400);
+    },
+    // One hair on the knob. The tug runs down the string to the far end.
+    async nudgeWall(wait) {
+      const b = world.board;
+      sfx('detent', 1);
+      sfx('twang', 1);
+      b.pull();
+      b.s.delta = true;
+      b.knob(HAIR, true);
+      for (let k = 0; k < 3; k++) {
+        if (!(await wait(240))) return;
+        sfx('step', 0.5);
+      }
+      b.tag('All');
+      ctx().nudgedWall = true;
+      sfx('reveal', 0.7);
+      await wait(700);
+    },
+    async shorter() {
+      sfx('pencil', 1);
+      world.board.shorter();
+      if (world.board.s.short === 3) sfx('reveal', 0.6);
+    },
+    // Training on the wall: the first lap card by card, then the rest quicker and quicker.
+    async oneLap(wait) {
+      const b = world.board;
+      for (let k = 0; k < 4; k++) {
+        b.lap(k);
+        sfx(k === 3 ? 'detent' : 'step', 0.8);
+        if (!(await wait(900))) return;
+      }
+      b.again();
+      ctx().lapped = true;
+      sfx('reveal', 0.6);
+    },
+    async manyLaps(wait) {
+      const b = world.board;
+      for (let n = b.s.run.n; n < 44; n++) {
+        const ms = Math.max(16, 150 - n * 14);
+        for (let k = 0; k < 4; k++) {
+          b.lap(k);
+          if (!(await wait(ms))) return;
+        }
+        sfx(n < 12 ? 'detent' : 'type', 0.45);
+      }
+      b.again();
+      ctx().trained3 = true;
+      sfx('title', 0.8);
+    },
+    async ship(wait) {
+      sfx('tear', 0.7);
+      world.board.keep();
+      if (!(await wait(700))) return;
+      sfx('thud', 0.8);
+      if (!(await wait(500))) return;
+      world.shot('card');
+      ctx().shipped = true;
+    },
+    async tearIt(wait) {
+      const b = world.board;
+      sfx('tear', 1);
+      b.tear();
+      world.shot('halves');
+      ctx().tore = true;
+      if (!(await wait(700))) return;
+      sfx('thud', 0.6);
+      await wait(600);
+    },
+    async multiply(wait) {
+      const b = world.board;
+      for (const id of ['A', 'D']) {
+        b.pluck(id);
+        sfx('twang', id === 'A' ? 0.8 : 1);
+        if (!(await wait(420))) return;
+      }
+      b.tag('All', ['−2.1', '∂L/∂w']);
+      b.pluck('All');
+      ctx().multiplied = true;
+      sfx('title', 0.8);
+      await wait(700);
     },
     async push(wait) {
       const b = world.bike;

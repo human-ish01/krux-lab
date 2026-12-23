@@ -2,6 +2,30 @@
 // Numbers marked Tiny come from blame.js and can be checked there.
 
 export const LESSONS3 = {
+  notation: {
+    chapter: '3',
+    title: 'Reading maths',
+    eyebrow: 'Blackboard',
+    big: 'A formula is a sentence in shorthand. Read it slowly, one sign at a time, and it talks.',
+    diagram(d) {
+      d.text(320, 70, '∂L / ∂w', { size: 52 });
+      d.arrow(262, 84, 170, 134, { color: '#dc2626' });
+      d.arrow(372, 84, 470, 134, { color: d.TEAL });
+      d.text(160, 164, 'how far “how wrong” moves', { size: 18, color: d.SOFT });
+      d.text(484, 164, 'when the knob moves a hair', { size: 18, color: d.SOFT });
+    },
+    body: [
+      'Say it in words: how far does “how wrong” move, when this knob moves a hair? That is a whole line. In shorthand it is ∂L/∂w. The curly ∂ only means “a tiny move of”.',
+      'Then the rest reads like a sentence too. ∂L/∂w = x · (p − y) says: this knob\'s share is what came in, times guess minus truth.',
+      'Different books pick different letters for the same things. Some write m for the knob, h for the score and ŷ for the guess. The sentence stays the same.',
+    ],
+    formulas: [
+      { expr: '∂L/∂w = −2.1', legend: [['minus', 'the other way: knob up, wrong down'], ['2.1', 'it moves about twice as far as the knob did']] },
+      { expr: 'w ← w − 0.1 · ∂L/∂w', legend: [['w', 'the knob'], ['←', 'becomes'], ['0.1', 'how big a step to take'], ['∂L/∂w', 'its slope']] },
+    ],
+    seeAlso: ['slope', 'chain-rule', 'blame'],
+  },
+
   'chain-rule': {
     chapter: '3',
     title: 'The chain rule',
@@ -24,7 +48,10 @@ export const LESSONS3 = {
       'An AI is the same thing with more parts. A knob changes a neuron. The neuron changes the next one. The last one changes how wrong the answer is. Multiply all the small effects along the way, and you know what the knob does to the answer.',
       'The effects are measured for tiny pushes. When the push is tiny, even a curved thing behaves like a straight one, and multiplying is exact.',
     ],
-    formulas: [{ expr: 'road per push = (road per turn) × (turns per push)', legend: [['road per turn', '2 metres'], ['turns per push', '48 teeth ÷ 16 teeth = 3']] }],
+    formulas: [
+      { expr: 'road per push = (road per turn) × (turns per push)', legend: [['road per turn', '2 metres'], ['turns per push', '48 teeth ÷ 16 teeth = 3']] },
+      { expr: '∂L/∂w = ∂s/∂w · ∂L/∂s', legend: [['∂s/∂w', 'the first string: how the score s moves with the knob w. 2.35'], ['∂L/∂s', 'the next string: how “how wrong” moves with the score. −0.91'], ['∂L/∂w', 'end to end. −2.1']] },
+    ],
     notes: ['If there is more than one path from a knob to the answer, work out each path and add them up.'],
     seeAlso: ['blame', 'backprop'],
   },
@@ -46,9 +73,10 @@ export const LESSONS3 = {
     body: [
       'You are in Paris. The model bets 91% on Madrid, 9% on Paris and 1% on Berlin. The truth is 0, 100% and 0.',
       'Take one from the other. Madrid gets +0.91: too loud, turn it down. Paris gets −0.91: too quiet, turn it up. Berlin gets almost nothing.',
-      'It works out this neatly because of how the bets are made and how “wrong” is measured. The two fit together so well that everything else cancels.',
+      'Why does it come out this clean? The guess is p = eˢ ÷ pie, and how wrong is L = −log p. Put one inside the other: L = −log(eˢ ÷ pie) = −s + log(pie).',
+      'Now push the score s up a little. The first part falls by exactly that much: −1. The second part grows by Paris\'s share of the pie: p. Together that is p − 1. For a city that is not the right one, the first part isn\'t there, so it is just p, or p − 0. That is guess minus truth, every time.',
     ],
-    formulas: [{ expr: 'slope of a knob = what came in × blame', legend: [['what came in', 'the number that was fed to this knob: 2.35, how far east Paris is'], ['blame', '−0.91 for Paris'], ['slope', '−2.14: turn this knob up and it gets less wrong']] }],
+    formulas: [{ expr: '∂L/∂s = p − y', legend: [['p', 'what it said: 0.09 for Paris'], ['y', 'the truth: 1 for Paris, 0 for the others']] }, { expr: 'slope of a knob = what came in × blame', legend: [['what came in', 'the number that was fed to this knob: 2.35, how far east Paris is'], ['blame', '−0.91 for Paris'], ['slope', '−2.14: turn this knob up and it gets less wrong']] }],
     seeAlso: ['chain-rule', 'backprop'],
   },
 
@@ -73,7 +101,7 @@ export const LESSONS3 = {
       'Do that for the last row, then the row before it, and so on to the start. Nothing is worked out twice. That is why it is so fast: about the price of two extra trips forward, whatever the number of knobs.',
       'In the film, Tiny says “Madrid”. Of its 5,771 knobs, 206 carry half of all the blame and 784 carry none.',
     ],
-    formulas: [{ expr: 'my blame = bend × (their blame × how I spoke to them, added up)', legend: [['bend', 'how steep this neuron\'s curve is right now'], ['their blame', 'already worked out, one row later']] }],
+    formulas: [{ expr: '∂L/∂m = bend · Σ w · ∂L/∂s', legend: [['m', 'what the one in the middle adds up, before its curve'], ['Σ', 'add up, over everyone it talked to'], ['w', 'how loudly it spoke to each one'], ['∂L/∂s', 'the blame each of them already has']] }, { expr: 'my blame = bend × (their blame × how I spoke to them, added up)', legend: [['bend', 'how steep this neuron\'s curve is right now'], ['their blame', 'already worked out, one row later']] }],
     notes: ['Many people found it. Seppo Linnainmaa wrote the general method in 1970, Paul Werbos took it to neural networks from 1974 on, and Rumelhart, Hinton and Williams made it famous in 1986.'],
     seeAlso: ['chain-rule', 'blame', 'winter'],
   },

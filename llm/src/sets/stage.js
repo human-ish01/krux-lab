@@ -30,8 +30,8 @@ export const NOISE = /* glsl */ `
   float sF(vec3 p) { return .5 * sN(p) + .25 * sN(p * 2.03 + 3.1) + .125 * sN(p * 4.1 + 7.7) + .0625 * sN(p * 8.3); }`;
 
 // `glow` is one colour per lamp. `skin` may change the surface (diffuseColor, roughnessFactor, tag),
-// `late` may change the finished colour, and `bend` moves points.
-export function roomMaterial(room, { head = '', skin = '', late = '', bend = '', uniforms = {}, plain = false, shine = 1, ...rest } = {}) {
+// `bump` may tilt the normal, `late` may change the finished colour, and `bend` moves points.
+export function roomMaterial(room, { head = '', skin = '', bump = '', late = '', bend = '', uniforms = {}, plain = false, shine = 1, ...rest } = {}) {
   const n = room.tops.length, glow = Array.from({ length: n }, () => new THREE.Color(0, 0, 0));
   const m = new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0, ...rest });
   if (plain) m.vertexColors = true;
@@ -49,12 +49,13 @@ export function roomMaterial(room, { head = '', skin = '', late = '', bend = '',
         ? 'float q8 = floor(vColor.a * 255. + .5), roughnessFactor = max(.05, floor(q8 / 16.) / 15.), metalMe = mod(q8, 16.) / 15., tag = 0.; diffuseColor.a = 1.;' + skin
         : `float roughnessFactor = vMR.x, metalMe = vMR.y, tag = floor(vMR.z * 255. + .5); diffuseColor.rgb = texture2D(uC, vUvR).rgb;\n${skin}`)
       .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = metalMe;')
+      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + bump)
       .replace('#include <lights_fragment_end>', plain ? '#include <lights_fragment_end>' : `#include <lights_fragment_end>
         vec3 fall = vec3(0.); { ${room.lights.map((_, k) => `vec3 l${k} = texture2D(uL${k}, vUvR).rgb; l${k} *= l${k}; ${[0, 1, 2].filter((j) => k * 3 + j < n).map((j) => `fall += uGlow[${k * 3 + j}] * uTop[${k * 3 + j}] * l${k}.${'rgb'[j]};`).join(' ')}`).join('\n')} }
         reflectedLight.indirectDiffuse = fall * diffuseColor.rgb; reflectedLight.indirectSpecular *= uShine * smoothstep(0., .35, dot(fall, vec3(.4)) + .06);`)
       .replace('#include <opaque_fragment>', `${late}\n#include <opaque_fragment>`);
   };
-  m.customProgramCacheKey = () => `room${n}/${plain}/${head.length}/${skin.length}/${late.length}/${bend.length}`;
+  m.customProgramCacheKey = () => `room${n}/${plain}/${head.length}/${skin.length}/${bump.length}/${late.length}/${bend.length}`;
   return m;
 }
 

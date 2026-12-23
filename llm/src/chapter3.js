@@ -1,11 +1,12 @@
-// Chapter 3, Backpropagation, as eleven scenes. A detective story: an AI says one wrong word,
+// Chapter 3, Backpropagation, as thirteen scenes. A detective story: an AI says one wrong word,
 // and somebody in there did it. The way to find out is the way every AI has learned since.
 //
 // Voice rules: STORY.md. The helpers and the fields are the same as in chapter1.js.
-// Everything Tiny does here is worked out live (blame.js, border.js). Sources are in facts.js.
+// Everything Tiny does here is worked out live (blame.js, proof.js, border.js). Sources are in facts.js.
 
 import { CLEAN, HALF, says, BABY } from './blame.js';
 import { CODE3 } from './programs3.js';
+import { HAIR } from './proof.js';
 import { KNOBS } from './tiny.js';
 
 const num = (n) => Math.round(n).toLocaleString('en-US');
@@ -109,6 +110,54 @@ const where = [
 ];
 
 // ---------------------------------------------------------------- scene 5
+// The maths, on the detective's wall. Every string has a slope. Slopes in a row multiply.
+const pair = { A: ['× 2.35', '∂s/∂w'], D: ['× −0.91', '∂L/∂s'] }, solved = { page: 'two', letters: true, tags: { ...pair, All: ['−2.1', '∂L/∂w'] } };
+const biggest = (s) => s.p[1] > s.p[0];
+const proof = [
+  dark(say('Stop. I told you blame is its guess, minus the truth. And you just believed me. Detectives don\'t.', { cam: 'board:wide', cut: true, tags: [], cue: 'silence', set: (r, c, w) => w.board.put({ strung: false }) })),
+  dark(say('So here\'s the whole crime, on one wall. A knob makes a score. A score makes a guess. The guess is wrong.', { cam: 'board:all', tags: [], cue: 'tension', set: (r, c, w) => w.board.put() })),
+  dark(say('Turn the knob. Just a hair. And watch the other end of the string.', {
+    cam: 'board:long', tags: [], set: (r, c, w) => (delete c.nudgedWall, w.board.put()),
+    buttons: [{ label: 'Turn it a hair', act: 'nudgeWall' }], task: { hint: 'Turn it a hair', done: (r, s, c) => c.nudgedWall, solve: (r, c, w) => ((c.nudgedWall = true), w.board.put({ w: HAIR, delta: true, tags: { All: true } })) },
+  })),
+  dark(say('The knob moved 0.010. The far end moved −0.021. About twice as far, and the other way.', { cam: 'board:long', tags: [], set: (r, c, w) => w.board.put({ w: HAIR, delta: true, tags: { All: true } }) })),
+  dark(say('Now write that question down. It\'s long. Detectives use shorthand, and so does maths. Make it shorter.', {
+    cam: 'board:talk', tags: [], cue: 'curious', set: (r, c, w) => w.board.put({ page: 'talk' }),
+    buttons: [{ label: 'Shorter', act: 'shorter' }], task: { hint: 'Make it shorter, three times', done: (r, s, c, w) => w.board.s.short >= 3, solve: (r, c, w) => w.board.put({ page: 'talk', short: 3 }) },
+  })),
+  dark(say('Same sentence. Fewer letters. That\'s all [[notation|maths writing]] is. This one is called a [[slope]].', { cam: 'board:card', tags: [], set: (r, c, w) => w.board.put({ page: 'note' }) })),
+  dark({ kind: 'ask', cam: 'board:long', tags: [], set: (r, c, w) => w.board.put({ letters: true, tags: { All: ['−2.1', '∂L/∂w'] } }), tag: 'Read it out loud', q: '∂L/∂w = −2.1. So what is it telling you?', opts: ['Turn the knob up. Less wrong', 'Turn the knob up. More wrong', 'The knob is broken'], right: 0, replies: ['You just read maths.', 'Minus means the other way. Knob up, wrong down.'], explain: 'One little number, and every knob knows which way to turn.' }),
+  dark(say('But nudge every knob, and you wait 770,000 years, remember? So let\'s read the answer off the strings.', { cam: 'board:all', tags: [], cue: 'tension', set: (r, c, w) => w.board.put({ letters: true }) })),
+  dark({ kind: 'ask', cam: 'board:start', tags: [], set: (r, c, w) => w.board.put({ letters: true, tags: { A: ['∂s/∂w', '= ?'] } }), tag: 'First string', q: 'Score = 2.35 × knob. Turn the knob up by 1. What does the score do?', opts: ['Goes up by 1', 'Goes up by 2.35', 'Depends on the knob'], right: 1, replies: ['Yes. Every single time.', 'Not quite. Look at the times.'], explain: 'The slope is simply what came in. That was your first question in the room.' }),
+  dark(say('Second string. A score s becomes a slice of pie, as big as eˢ. Give Paris the biggest slice.', {
+    cam: 'board:middle', tags: [], panels: ['wallknob'], set: (r, c, w) => w.board.put({ letters: true, free: true, tags: { A: true } }),
+    task: { hint: 'Turn the knob, until Paris wins', done: (r, s, c, w) => biggest(w.board.now), solve: (r, c, w) => w.board.knob(1.3) },
+  })),
+  dark(say('Third string: minus log. Sure and right, almost zero. Now turn it the bad way. See the roof?', {
+    cam: 'board:end', tags: [], panels: ['wallknob'], set: (r, c, w) => w.board.put({ letters: true, free: true, w: 1.3, tags: { A: true } }),
+    task: { hint: 'Turn the knob down, all the way', done: (r, s, c, w) => w.board.now.wrong > 4, solve: (r, c, w) => w.board.knob(-1) },
+  })),
+  dark(say('Now tie those two together. Ugh. This is the page where people close the book.', { cam: 'board:strip', tags: [], cue: 'silence', set: (r, c, w) => w.board.put({ page: 'strip' }) })),
+  dark(say('Look again, detective. log undoes e. And log turns ÷ into a minus. So it comes apart.', {
+    cam: 'board:strip', tags: [], cue: 'curious', set: (r, c, w) => (delete c.tore, w.board.put({ page: 'strip' })),
+    buttons: [{ label: 'Tear it', act: 'tearIt' }], task: { hint: 'Tear it in two', done: (r, s, c) => c.tore, solve: (r, c, w) => ((c.tore = true), w.board.tear()) },
+  })),
+  dark(say('Left half. Push Paris\'s score up, and this drops by exactly that much. Slope: minus one.', { cam: 'board:halves', tags: [], set: (r, c, w) => w.board.put({ page: 'strip', torn: true, tags: { L: true } }) })),
+  dark(say('Right half. That\'s the whole pie. Paris is only 9% of it, so the pie grows only 9% as fast.', { cam: 'board:halves', tags: [], set: (r, c, w) => w.board.put({ page: 'strip', torn: true, tags: { L: true, R: true } }) })),
+  dark(say('0.09, minus 1. What it said, minus the truth. It was hiding in there the whole time.', { cam: 'board:card', tags: [], cue: 'triumph', set: (r, c, w) => w.board.put({ page: 'blame', letters: true }) })),
+  dark(say('Two strings left. And you know this one. It\'s your bicycle. Slopes in a row…', {
+    cam: 'board:long', tags: [], cue: 'curious', set: (r, c, w) => (delete c.multiplied, w.board.put({ ...solved, tags: pair })),
+    buttons: [{ label: '…multiply', act: 'multiply' }], task: { hint: 'Multiply them', done: (r, s, c) => c.multiplied, solve: (r, c, w) => ((c.multiplied = true), w.board.put(solved)) },
+  })),
+  dark(say('−2.1. The very same number. But this time, nobody touched the knob.', { cam: 'board:long', tags: [], cue: 'triumph', set: (r, c, w) => w.board.put(solved) })),
+  dark(say('And in shorthand? One string, times the next string. That\'s the [[chain-rule]]. You can read that now.', { cam: 'board:line', tags: [], set: (r, c, w) => w.board.put({ page: 'chain' }) })),
+  dark(say('Still don\'t trust me? Good. Nudge it for real, do the maths, and compare.', { cam: 'board:long', tags: [], set: (r, c, w) => w.board.put(solved), code: CODE3.check })),
+  dark(say('Do that for all six knobs, and pin them up in rows. That list is called the [[gradient]].', { cam: 'board:six', tags: [], set: (r, c, w) => w.board.put({ page: 'six' }) })),
+  dark(say('Tidy up, and the whole scary page is one line. What came in, times guess minus truth.', { cam: 'board:card', tags: [], cue: 'wonder', set: (r, c, w) => w.board.put({ page: 'rule' }) })),
+  dark(say('And one line to learn from it. New knob is old knob, minus a small step of its slope.', { cam: 'board:line', tags: [], set: (r, c, w) => w.board.put({ page: 'turn' }) })),
+];
+
+// ---------------------------------------------------------------- scene 6
 const passing = [
   dark(say('Six knobs were easy. They all sat right next to the answer.', { cam: 'hall:last', cut: true, tags: [], cue: 'tension', set: (r, c, w) => w.hall.meet({ forward: 4.6 }) })),
   dark(say('But most of them stand back here, in the middle. Nobody ever tells them the right answer.', { cam: 'hall:face', tags: [], set: (r, c, w) => w.hall.meet() })),
@@ -127,7 +176,10 @@ const passing = [
     kind: 'vote', id: 'guilt2', recall: 'guilt', cam: 'hall:close', set: (r, c, w) => w.hall.lit(4), tag: 'Same question', q: 'So who did it?', opts: GUESS,
     reply: (k, before) => `${k === 2 ? (before === 2 ? 'You called it, right at the start.' : 'Exactly.') : 'Look at the lights again.'} ${HALF} knobs did half of it. ${CLEAN} did nothing at all.`,
   }),
-  dark(say('How does a knob in the middle know its share? It asks everyone it talked to.', { cam: 'hall:face', tags: [], set: (r, c, w) => w.hall.lit(1), code: CODE3.middle })),
+  dark(say('But how does a knob in the middle know its share? It asks everyone it talked to.', { cam: 'hall:face', tags: [], set: (r, c, w) => w.hall.lit(1) })),
+  dark({ kind: 'ask', cam: 'board:fan', cut: true, set: (r, c, w) => w.board.put({ page: 'fan', tags: { F0: true, F1: true, F2: true } }), tag: 'Back to the wall', q: 'Three strings, not one. So blame comes back three times. What do you do with it?', opts: ['Take the biggest', 'Add it all up', 'Take the last one'], right: 1, replies: ['Yes. It had a hand in all three.', 'It had a hand in all three. So it answers for all three.'], explain: 'Along a string, multiply. Where strings meet, add.' }),
+  dark(say('Along a string, multiply. Where strings meet, add. Your turn.', { cam: 'board:fan', tags: [], set: (r, c, w) => w.board.put({ page: 'fan', tags: { F0: true, F1: true, F2: true } }), code: CODE3.middle })),
+  dark(say('One last thing. Each one bends what it hears, so its own slope joins the chain. That\'s all of it.', { cam: 'board:line', tags: [], cue: 'wonder', set: (r, c, w) => w.board.put({ page: 'delta' }) })),
   dark(say(`Now all ${num(KNOBS)} turn. Just a hair. Each one away from its own blame.`, {
     cam: 'hall:close', tags: ['madrid', 'paris'], cue: 'tension', set: (r, c, w) => (delete c.mended, w.hall.lit(4)),
     buttons: [{ label: 'Fix it', act: 'hallFix' }], task: { hint: 'Fix it', done: (r, s, c, w) => c.mended && !w.hall.s.busy, solve: (r, c, w) => ((c.mended = true), w.hall.meet({ sure: true, forward: 4.6 })) },
@@ -138,7 +190,35 @@ const passing = [
   say('Blame, walking backwards. [[backprop|Backpropagation]]. ChatGPT, your camera, your maps. They all learned like this.', { cam: 'trio:wide', tags: [], cue: 'wonder', set: (r, c, w) => (w.trio.solve(), w.trio.setX([1, -1])) }),
 ];
 
-// ---------------------------------------------------------------- scene 6
+// ---------------------------------------------------------------- scene 7
+// Where the maths lives: training runs all four cards, again and again. Using it runs the first one, once.
+const LAPS = 43;
+const lives = [
+  dark(say('Okay. You can read the maths. But where does it happen? You\'ve never seen it. Four cards, one loop.', { cam: 'board:loop', cut: true, tags: [], cue: 'curious', set: (r, c, w) => w.board.put({ page: 'loop' }) })),
+  dark(say('Guess. How wrong. Blame. Turn. Go round once, and it learned one tiny thing.', {
+    cam: 'board:loop', tags: [], set: (r, c, w) => (delete c.lapped, w.board.put({ page: 'loop' })),
+    buttons: [{ label: 'Go round once', act: 'oneLap' }], task: { hint: 'Go round once', done: (r, s, c) => c.lapped, solve: (r, c, w) => ((c.lapped = true), w.board.laps(1)) },
+  })),
+  dark(say('9% became 14%. Not much. So go round again. And again. That\'s all [[training]] is.', {
+    cam: 'board:loop', tags: [], cue: 'tension', set: (r, c, w) => (delete c.trained3, w.board.put({ page: 'loop' }), w.board.laps(1)),
+    buttons: [{ label: 'Keep going', act: 'manyLaps' }], task: { hint: 'Keep going', done: (r, s, c) => c.trained3, solve: (r, c, w) => ((c.trained3 = true), w.board.put({ page: 'loop' }), w.board.laps(LAPS + 1)) },
+  })),
+  dark(say('95%. And look at the blame. Almost gone. No blame, nothing to turn. It has learned.', { cam: 'board:loop', tags: [], cue: 'wonder', set: (r, c, w) => (w.board.put({ page: 'loop' }), w.board.laps(LAPS + 1)) })),
+  now('dc_inside', { big: '15 trillion', line: 'Pieces of text, for one real AI. Same four cards, and 405 billion knobs. That\'s what these buildings do.' }),
+  dark(say('Then one day, someone says: good enough. And three of the cards come down.', {
+    cam: 'board:loop', cut: true, tags: [], cue: 'silence', set: (r, c, w) => (delete c.shipped, w.board.put({ page: 'loop' }), w.board.laps(LAPS + 1)),
+    buttons: [{ label: 'Good enough', act: 'ship' }], task: { hint: 'Say it\'s good enough', done: (r, s, c) => c.shipped, solve: (r, c, w) => ((c.shipped = true), w.board.keep()) },
+  })),
+  dark(say('One card left. Guess. And that one, you know. You use it every night.', { cam: 'board:card', tags: [], set: (r, c, w) => (w.board.put({ page: 'loop' }), w.board.laps(LAPS + 1), w.board.keep()) })),
+  dark(say('You press send. It runs the first card. No blame, no turning. That\'s [[inference]].', {
+    cam: 'phone:near', cut: true, tags: [], cue: 'warm', set: (r, c, w) => (delete c.sent3, (c.first = false), w.phone.time(0), w.phone.say('ready')),
+    ...send, task: { ...send.task, solve: (r, c, w) => ((c.sent3 = true), w.phone.say('paris')) },
+  })),
+  dark({ kind: 'ask', cam: 'phone:near', tags: [], set: (r, c, w) => ((c.first = false), w.phone.time(0), w.phone.say('paris')), tag: 'Detective', q: 'One night it gets something wrong. You tap thumbs down. Do its knobs turn?', opts: ['Yes, right there', 'No, not one'], right: 1, replies: ['Right. The other three cards are gone.', 'They can\'t. The other three cards are gone.'], explain: 'Your thumbs down can only help the next one they train.' }),
+  dark(say('Training: all four, for months. Your chat: just the first, for a second. That\'s the whole life of an AI.', { cam: 'board:loop', cut: true, tags: [], cue: 'wonder', set: (r, c, w) => (w.board.put({ page: 'loop' }), w.board.laps(LAPS + 1), w.board.mark(0)) })),
+];
+
+// ---------------------------------------------------------------- scene 8
 const student = [
   then('harvard_snow', { date: 'Early 1970s', line: 'So who found it? Not a company. Not a famous professor. One student.' }),
   then('werbos', { line: 'This one. Paul Werbos. And you won\'t believe where he got it.', who: 'Seen here years later, in 1991' }),
@@ -151,7 +231,7 @@ const student = [
   dark({ kind: 'vote', id: 'why', cam: 'hall:side', cut: true, tags: [], set: (r, c, w) => w.hall.lit(4), tag: 'Your gut feeling', q: 'So the answer was right there, in the 1970s. Why did nobody use it?', opts: ['It was too hard', 'Nobody was listening', 'They ran out of money'], reply: ['No. You just wrote it in a few lines.', 'Close. Look outside.', 'Close. Look outside.'] }),
 ];
 
-// ---------------------------------------------------------------- scene 7
+// ---------------------------------------------------------------- scene 9
 const busy = { winter: 0, ceil: 1, lamps: [1, 1, 1, 1], sky: 0.35 }, frozen = { winter: 1, ceil: 0, sky: 0 };
 const desk = (k, label) => ({ label, act: 'desk' + k });
 const winter = [
@@ -172,7 +252,7 @@ const winter = [
   dark(say('Not the same room. Not even the same country. They just didn\'t stop.', { cam: 'winter:all', tags: ['l0', 'l1', 'l2', 'l3'], cue: 'warm', set: (r, c, w) => (delete c.desk, w.winter.put({ ...frozen, lamps: [1, 1, 1, 1] })) })),
 ];
 
-// ---------------------------------------------------------------- scene 8
+// ---------------------------------------------------------------- scene 10
 const thaw = [
   dark(say('San Diego, early 1980s. The psychologist with the sock finds it. Again. From zero.', { cam: 'winter:d1', cut: true, tags: ['l1'], cue: 'curious', set: (r, c, w) => w.winter.put({ ...frozen, lamps: [0, 1, 0, 0] }) })),
   then('rumelhart', { line: 'Nobody had told him it was already done. Twice.', quote: 'I had no idea that Paul Werbos had done work on it', who: 'David Rumelhart' }),
@@ -186,7 +266,7 @@ const thaw = [
   then('minsky', { line: 'Remember his face? Years later, somebody asked him about backprop.', quote: 'It converges slowly, and it cannot learn anything difficult', who: 'Marvin Minsky' }),
 ];
 
-// ---------------------------------------------------------------- scene 9
+// ---------------------------------------------------------------- scene 11
 const waiting = (k, text, o = {}) => dark(say(text, { cam: 'phone:' + (o.cam || 'wide'), tags: [], next: o.next || 'Keep waiting', cue: o.cue, set: (r, c, w) => (w.phone.time(k - 1), w.phone.say('setup'), w.phone.wait()) }));
 const without = [
   dark(say('Back to your bedroom. This is your phone tonight. Now take that one idea away.', {
@@ -206,7 +286,7 @@ const without = [
   now('dc_inside', { big: '2 months', line: 'With it. The same AI. The same 405 billion knobs. That\'s what one walk back is worth.' }),
 ];
 
-// ---------------------------------------------------------------- scene 10
+// ---------------------------------------------------------------- scene 12
 const doubt = [
   now('hinton', { date: '2017', line: 'So he must love it, right? Someone asked him.', quote: 'My view is throw it all away and start again.', who: 'Geoffrey Hinton' }),
   now('neurons', { line: 'Why? Because of these. Your brain learns too. And nobody has ever found blame running backwards in there.' }),
@@ -216,7 +296,7 @@ const doubt = [
   dark({ kind: 'vote', id: 'brain', cam: 'hall:long', cut: true, tags: [], tag: 'Your gut feeling', q: 'You learned something tonight. Did blame just run backwards through your head?', opts: ['Yes, something like it', 'No, brains do it differently', 'I felt nothing'], reply: ['Then find it. A lot of people are looking.', 'Then there\'s another way to learn. And nobody knows it yet.', 'Nobody does. That\'s the strange part.'] }),
 ];
 
-// ---------------------------------------------------------------- scene 11
+// ---------------------------------------------------------------- scene 13
 const line = [
   dark(say('One wrong word. One walk back. Close your eyes for a second.', { cam: 'hall:long', cut: true, tags: [], next: 'Close your eyes', set: (r, c, w) => w.hall.lit(4) })),
   { kind: 'flash', reel: 'blame', cue: 'silence', img: ['minsky', 'freud', 'werbos', 'rumelhart', 'hinton', 'widrow', 'navlab', 'harvard_snow'] },
@@ -254,7 +334,9 @@ export const SCENES3 = [
   { id: 'suspects', open: { cam: 'room:wide', night: true, cut: true }, title: 'The usual suspects', line: 'One at a time, please', cue: 'tension', beats: suspects },
   { id: 'bike', title: 'The bicycle', line: 'Your foot never touches the road', cue: 'warm', beats: bike },
   { id: 'where', title: 'Where am I?', line: 'The smallest AI that can still get France wrong', cue: 'wonder', beats: where },
+  { id: 'proof', open: { cam: 'board:wide', night: true, cut: true, bare: true }, title: 'Prove it', line: 'Never trust a detective who can\'t', cue: 'tension', beats: proof },
   { id: 'passing', open: { cam: 'hall:long', night: true, cut: true, bare: true }, title: 'Pass it back', line: 'Nobody tells the ones in the middle', cue: 'tension', beats: passing },
+  { id: 'lives', title: 'Two lives', line: 'You only ever meet one of them', cue: 'curious', open: { cam: 'board:loop', night: true, cut: true }, beats: lives },
   { id: 'student', open: { cam: 'hall:end', night: true, cut: true }, title: 'The student', line: 'A strange idea, from a strange place', cue: 'curious', beats: student },
   { id: 'winter', title: 'Winter', line: 'The money runs out', cue: 'warm', beats: winter },
   { id: 'thaw', open: { cam: 'winter:d1', night: true, cut: true }, title: 'Four pages', line: 'Found again. From zero', cue: 'curious', beats: thaw },

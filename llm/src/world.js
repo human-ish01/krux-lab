@@ -25,13 +25,14 @@ import { railSet } from './sets/rail.js';
 import { doorsSet } from './sets/doors.js';
 import { phoneSet } from './sets/phone.js';
 import { roomSet } from './sets/room.js';
+import { boardSet } from './sets/board.js';
 import { earthSet } from './sets/earth.js';
 import { bikeSet } from './sets/bike.js';
 import { hallSet } from './sets/hall.js';
 import { winterSet } from './sets/winter.js';
 import { townSet } from './sets/town.js';
 
-const MAKE = { tower: towerSet, cubes: cubesSet, mark1: mark1Set, trio: trioSet, bowl: bowlSet, chip: chipSet, peaks: peaksSet, odds: oddsSet, tiny: tinySet, pair: pairSet, forest: forestSet, orbit: orbitSet, city: citySet, duel: duelSet, shadow: shadowSet, worm: wormSet, rail: railSet, doors: doorsSet, phone: phoneSet, room: roomSet, earth: earthSet, bike: bikeSet, hall: hallSet, winter: winterSet, town: townSet };
+const MAKE = { tower: towerSet, cubes: cubesSet, mark1: mark1Set, trio: trioSet, bowl: bowlSet, chip: chipSet, peaks: peaksSet, odds: oddsSet, tiny: tinySet, pair: pairSet, forest: forestSet, orbit: orbitSet, city: citySet, duel: duelSet, shadow: shadowSet, worm: wormSet, rail: railSet, doors: doorsSet, phone: phoneSet, room: roomSet, board: boardSet, earth: earthSet, bike: bikeSet, hall: hallSet, winter: winterSet, town: townSet };
 
 export function createWorld(host, { onChange = () => {} } = {}) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
