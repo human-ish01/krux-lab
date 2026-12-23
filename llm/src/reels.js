@@ -5,6 +5,7 @@
 import { BOOK } from './course-kit.js';
 import { afterJ, CODE, J1, T1, trained } from './programs.js';
 import { CODE2, SIX } from './programs2.js';
+import { CODE3 } from './programs3.js';
 import { descend, FRANCE, lesson, TRAINED } from './tiny.js';
 
 const up1 = [1, ...Array(15).fill(-1)], down = Array(16).fill(-1), knob1 = (v) => Array.from({ length: 16 }, (_, k) => (k === 13 ? v : 0));
@@ -130,8 +131,56 @@ const ON2 = [
   { ms: 2400, cam: 'city:low', word: 'Without it, the lights go out.', far: [1, 1.12], set: (r, w) => w.city.light(), at: [[0.2, (r, w, s) => (w.city.cut(8), s('thud', 0.8))]] },
 ];
 
+// ---------- chapter 3 ----------
+const ice = { winter: 1, ceil: 0, sky: 0, lamps: [1, 1, 1, 1] };
+const BACK3 = [
+  { cam: 'phone:near', set: (r, w) => (w.phone.time(6), w.phone.say('paris')) },
+  { cam: 'phone:far', set: (r, w) => (w.phone.time(5), w.phone.say('setup')) },
+  { cam: 'phone:far', set: (r, w) => (w.phone.time(4), w.phone.say('setup')) },
+  { cam: 'phone:wide', set: (r, w) => (w.phone.time(2), w.phone.say('setup')) },
+  { img: 'hinton' },
+  { img: 'navlab' },
+  { cam: 'winter:wide', set: (r, w) => w.winter.put({ winter: 0, ceil: 1, lamps: [1, 1, 1, 1], sky: 1 }) },
+  { img: 'rumelhart' },
+  { cam: 'winter:d1', set: (r, w) => w.winter.put(ice) },
+  { cam: 'winter:wide', set: (r, w) => w.winter.put(ice) },
+  { img: 'freud' },
+  { img: 'werbos' },
+  { cam: 'hall:end', set: (r, w) => w.hall.meet({ sure: true, forward: 4.6 }) },
+  { cam: 'hall:long', set: (r, w) => w.hall.lit(4) },
+  { cam: 'hall:face', set: (r, w) => w.hall.lit(2) },
+  { cam: 'hall:last', set: (r, w) => w.hall.lit(1) },
+  { img: 'widrow' },
+  { cam: 'earth:sheets', set: (r, w) => w.earth.put({ two: true, sheets: true, bets: false, steps: 400 }) },
+  { cam: 'earth:top', set: (r, w) => w.earth.put({ steps: 100 }) },
+  { cam: 'earth:paris', set: (r, w) => w.earth.put({ bets: false, blame: true }) },
+  { cam: 'earth:wide', set: (r, w) => w.earth.put() },
+  { cam: 'bike:low', set: (r, w) => w.bike.put({ teeth: 12, glow: 3 }) },
+  { cam: 'bike:wide', set: (r, w) => w.bike.put() },
+  { img: 'minsky' },
+  { cam: 'room:line', set: (r, w) => w.room.line(7) },
+  { cam: 'room:seat', set: (r, w) => w.room.bring(34) },
+  { cam: 'hall:long', set: (r, w) => w.hall.meet() },
+  { cam: 'phone:near', set: (r, w) => (w.phone.time(0), w.phone.say('baby')) },
+];
+const ON3 = [
+  { ms: 2200, cam: 'phone:near', word: '“Madrid.”', far: [1.3, 1], set: (r, w) => (w.phone.time(0), w.phone.say('baby')) },
+  { ms: 1500, cam: 'room:seat', word: 'Who did it?', far: [1.2, 1], turn: [0.2, 0], set: (r, w) => w.room.bring(34), at: [[0.3, (r, w, s) => (w.room.nudge(), s('detent', 1))]] },
+  { ms: 1400, cam: 'room:line', word: '5,771 suspects.', far: [1, 0.9], turn: [-0.15, 0], set: (r, w) => w.room.line(7) },
+  { ms: 1700, cam: 'bike:road', word: 'Walk back. Multiply.', far: [1.1, 0.95], set: (r, w) => (w.bike.put({ glow: 3 }), w.bike.turn(1)) },
+  { ms: 1500, cam: 'earth:paris', word: 'Too loud. Too quiet.', far: [1.2, 1], turn: [0.25, 0], set: (r, w) => w.earth.put({ bets: false, blame: true }) },
+  { ms: 1900, cam: 'earth:top', word: 'It drew the lines itself.', far: [1.1, 0.95], set: (r, w) => w.earth.put(), move: (k, r, w) => w.earth.s.steps < k * 110 && w.earth.step(2) },
+  { ms: 1900, cam: 'hall:chase', word: 'One trip in.', far: [1.2, 1], set: (r, w) => (w.hall.meet({ forward: 2.2 }), w.hall.go()) },
+  { ms: 2300, cam: 'hall:long', word: 'One trip back.', far: [0.8, 1], turn: [0.3, 0], set: (r, w) => (w.hall.meet({ forward: 4.6 }), w.hall.lit(1)), at: [[0.08, (r, w, s) => (w.hall.back(4), s('title', 0.8))]] },
+  { ms: 1400, word: 'You wrote it yourself.', code: true },
+  { ms: 2300, cam: 'winter:wide', word: 'Four lamps stayed on.', far: [1.05, 0.92], set: (r, w) => w.winter.put(ice) },
+  { ms: 1900, cam: 'winter:wide', word: 'And the snow melted.', far: [0.92, 1], set: (r, w) => (w.winter.put(ice), w.winter.snap(), w.winter.put({ winter: 0, ceil: 1, sky: 1 })) },
+  { ms: 2300, cam: 'phone:far', word: 'Without it, you\'d still be waiting.', far: [0.9, 1.1], set: (r, w) => (w.phone.time(5), w.phone.say('setup')) },
+];
+
 export const REELS = {
   perceptron: { back: BACK1, on: ON1, code: CODE.whole.answer, chat: true },
   // `open` is what the eyes open on.
   descent: { back: BACK2, on: ON2, code: CODE2.six.answer, open: (w, stage) => (w.forest.start({ east: true, north: true, both: true }), stage('forest'), w.snap(), w.shot('feet', true), w.pause(false)) },
+  blame: { back: BACK3, on: ON3, code: CODE3.xor.answer, open: (w, stage) => (w.phone.time(0), w.phone.say('paris'), stage('phone'), w.snap(), w.shot('near', true), w.pause(false)) },
 };

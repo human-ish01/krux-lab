@@ -23,8 +23,15 @@ import { shadowSet } from './sets/shadow.js';
 import { wormSet } from './sets/worm.js';
 import { railSet } from './sets/rail.js';
 import { doorsSet } from './sets/doors.js';
+import { phoneSet } from './sets/phone.js';
+import { roomSet } from './sets/room.js';
+import { earthSet } from './sets/earth.js';
+import { bikeSet } from './sets/bike.js';
+import { hallSet } from './sets/hall.js';
+import { winterSet } from './sets/winter.js';
+import { townSet } from './sets/town.js';
 
-const MAKE = { tower: towerSet, cubes: cubesSet, mark1: mark1Set, trio: trioSet, bowl: bowlSet, chip: chipSet, peaks: peaksSet, odds: oddsSet, tiny: tinySet, pair: pairSet, forest: forestSet, orbit: orbitSet, city: citySet, duel: duelSet, shadow: shadowSet, worm: wormSet, rail: railSet, doors: doorsSet };
+const MAKE = { tower: towerSet, cubes: cubesSet, mark1: mark1Set, trio: trioSet, bowl: bowlSet, chip: chipSet, peaks: peaksSet, odds: oddsSet, tiny: tinySet, pair: pairSet, forest: forestSet, orbit: orbitSet, city: citySet, duel: duelSet, shadow: shadowSet, worm: wormSet, rail: railSet, doors: doorsSet, phone: phoneSet, room: roomSet, earth: earthSet, bike: bikeSet, hall: hallSet, winter: winterSet, town: townSet };
 
 export function createWorld(host, { onChange = () => {} } = {}) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -70,7 +77,7 @@ export function createWorld(host, { onChange = () => {} } = {}) {
       sun.shadow.bias = -0.0006;
     }
     scene.add(sun);
-    const s = MAKE[k](scene, { changed, stats });
+    const s = MAKE[k](scene, { changed, stats, R });
     s.scene = scene;
     s.els = s.tags.map(([text, at, id]) => {
       const el = document.createElement('div');

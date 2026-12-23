@@ -131,5 +131,70 @@
     "replies": 6,
     "reply_to": "GaryMarcus",
     "fetched": "2026-12-23"
+  },
+  "1559672720895254528": {
+    "name": "Andrej Karpathy",
+    "handle": "karpathy",
+    "verified": "blue",
+    "text": "If you know Python, have a vague recollection of taking some derivatives in your high school, watch this video and not understand backpropagation and the core of neural nets by the end then I will eat a shoe :D",
+    "truncated": false,
+    "created_at": "2022-08-16T22:45:28.000Z",
+    "likes": 1211,
+    "replies": 31,
+    "reply_to": "karpathy",
+    "quotes": null,
+    "fetched": "2026-12-23"
+  },
+  "2021694437152157847": {
+    "name": "Andrej Karpathy",
+    "handle": "karpathy",
+    "verified": "blue",
+    "text": "New art project. \nTrain and inference GPT in 243 lines of pure, dependency-free Python. This is the *full* algorithmic content of what is needed. Everything else is just for efficiency. I cannot simplify this any further.\nhttps://t.co/HmiRrQugnP",
+    "truncated": false,
+    "created_at": "2026-02-11T21:14:49.000Z",
+    "likes": 24663,
+    "replies": 638,
+    "reply_to": null,
+    "quotes": null,
+    "fetched": "2026-12-23"
+  },
+  "1950194864940835159": {
+    "name": "Jürgen Schmidhuber",
+    "handle": "SchmidhuberAI",
+    "verified": "blue",
+    "text": "Who invented backpropagation (BP)? Its modern version (also called the reverse mode of automatic differentiation) was first published in 1970 by Finnish master student Seppo Linnainmaa. A precursor of BP was published by Henry J. Kelley in 1960. The first NN-specific application",
+    "truncated": true,
+    "created_at": "2025-07-29T14:01:03.000Z",
+    "likes": 548,
+    "replies": 26,
+    "reply_to": null,
+    "quotes": null,
+    "fetched": "2026-12-23"
+  },
+  "2099468208231399687": {
+    "name": "Sakana AI",
+    "handle": "SakanaAILabs",
+    "verified": "business",
+    "text": "Introducing PC-ALM, a local-learning alternative to backpropagation.\n\nOur method trains 1000-layer neural nets using only local dynamics, and without backprop.\n\nBlog: https://t.co/mE3je8t1Zq\n\nStandard deep learning relies on backpropagation. The brain, however, cannot implement",
+    "truncated": true,
+    "created_at": "2026-09-14T12:00:01.000Z",
+    "likes": 2933,
+    "replies": 69,
+    "reply_to": null,
+    "quotes": null,
+    "fetched": "2026-12-23"
+  },
+  "1972915220730482778": {
+    "name": "Susan Zhang",
+    "handle": "suchenzang",
+    "verified": "blue",
+    "text": "i seriously thought yann lecun invented backprop after reading his 1988 paper formulating it wrt lagrangians\n\n(i really liked that paper...)",
+    "truncated": false,
+    "created_at": "2025-09-30T06:43:38.000Z",
+    "likes": 53,
+    "replies": 6,
+    "reply_to": null,
+    "quotes": "1950194864940835159",
+    "fetched": "2026-12-23"
   }
 }

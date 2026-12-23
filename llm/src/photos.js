@@ -10,6 +10,16 @@ import LIST from './photos.json';
 // `dim` darkens a bright picture so the words stay easy to read. `file` and `zoom` make a
 // close-up of another photo.
 const LOOK = {
+  werbos: { side: 50, at: '50% 22%', cap: 'Paul Werbos at a conference in Seattle, 1991' },
+  rumelhart: { side: 52, at: '50% 22%', cap: 'David Rumelhart at the same conference, 1991' },
+  freud: { side: 48, at: '50% 22%', cap: 'Sigmund Freud, about 1921' },
+  harvard_snow: { at: '50% 55%', cap: 'Harvard in the snow, in 2020' },
+  computer_room: { at: '50% 45%', dim: 0.8, cap: 'a computer room in Quebec, 1972' },
+  lisp: { at: '50% 40%', dim: 0.8, cap: 'two of those computers, now in a museum' },
+  navlab: { low: true, at: '0% 70%', cap: 'the self-driving cars of Carnegie Mellon, from 1986 to 1995' },
+  cheque: { at: '50% 40%', dim: 0.62, cap: 'an old cheque, from 1916' },
+  crosses: { low: true, at: '50% 85%', dim: 0.9, cap: 'the border in Baarle at dusk' },
+  door_numbers: { side: 56, at: '50% 50%', cap: 'a front door in Baarle' },
   dc_outside: { cap: 'a Google data centre in Iowa, from the air' },
   dc_inside: { cap: 'a server room in the UK' },
   crowd: { at: '50% 60%', cap: 'a subway platform in New York' },

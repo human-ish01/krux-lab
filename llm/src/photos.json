@@ -471,5 +471,115 @@
     "what": "Page 537: Cauchy moves each value a small step against its slope and repeats, reaching smaller and smaller values.",
     "w": 1157,
     "h": 1600
+  },
+  "werbos": {
+    "title": "File:PaulWerbos-IJCNNseattle1991-07-08.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:PaulWerbos-IJCNNseattle1991-07-08.jpg",
+    "author": "Rolf Kickuth",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "date": "8 July 1991",
+    "what": "Paul Werbos speaking at the IJCNN neural networks conference in Seattle.",
+    "w": 1280,
+    "h": 1603
+  },
+  "rumelhart": {
+    "title": "File:DavidRumelhart-IJCNNseattle1991-07-08.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:DavidRumelhart-IJCNNseattle1991-07-08.jpg",
+    "author": "Rolf Kickuth",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "date": "8 July 1991",
+    "what": "David Rumelhart speaking at the IJCNN neural networks conference in Seattle.",
+    "w": 1280,
+    "h": 1478
+  },
+  "freud": {
+    "title": "File:Sigmund Freud, by Max Halberstadt (cropped).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Sigmund_Freud,_by_Max_Halberstadt_(cropped).jpg",
+    "author": "Max Halberstadt",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "date": "about 1921",
+    "what": "Sigmund Freud with a cigar, the well-known portrait by Max Halberstadt.",
+    "w": 1250,
+    "h": 1700
+  },
+  "harvard_snow": {
+    "title": "File:Harvard Yard and Memorial Church during a snowstorm (51307020933).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Harvard_Yard_and_Memorial_Church_during_a_snowstorm_(51307020933).jpg",
+    "author": "Chris Rycroft",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "date": "December 2020",
+    "what": "Harvard Yard at night in a snowstorm, the Memorial Church spire lit behind bare trees. Black and white. A modern photo.",
+    "w": 1700,
+    "h": 1133
+  },
+  "computer_room": {
+    "title": "File:Ordinateurs centraux 348-1-004.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ordinateurs_centraux_348-1-004.jpg",
+    "author": "Yves Tessier",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "date": "September 1972",
+    "what": "An operator at the console of an IBM System/370 in a computer room in the Jean-Charles-Bonenfant building. Fisheye, black and white.",
+    "w": 1700,
+    "h": 1131
+  },
+  "lisp": {
+    "title": "File:Lisp machines in Computer History Museum.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Lisp_machines_in_Computer_History_Museum.jpg",
+    "author": "Jason Riedy",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "date": "July 2016",
+    "what": "A Symbolics 3620 Lisp machine (left) and an LMI Lambda Lisp machine (right) in the Computer History Museum. A museum photo.",
+    "w": 1700,
+    "h": 1337
+  },
+  "navlab": {
+    "title": "File:Navlab-1-5-autonomous-vehicles.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Navlab-1-5-autonomous-vehicles.jpg",
+    "author": "Firefly4342",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "date": "not given (uploaded 2017; shows vehicles built up to 1995)",
+    "what": "Navlab 1 to 5 at Carnegie Mellon. Navlab 1, the 1986 self-driving van, is the blue one at the far left; Navlab 5 is in front. No photo of Navlab 1 alone was found.",
+    "w": 1500,
+    "h": 1000
+  },
+  "cheque": {
+    "title": "File:Commercial State Bank Check, February 17, 1916 - Oakesdale, Washington (51077343633).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Commercial_State_Bank_Check,_February_17,_1916_-_Oakesdale,_Washington_(51077343633).jpg",
+    "author": "Steve Shook from Moscow, Idaho, USA",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "date": "17 February 1916",
+    "what": "A handwritten cheque for $24.15 on the Commercial State Bank, Oakesdale, Washington, with a PAID stamp. It shows two names from 1916 and no account number.",
+    "w": 1700,
+    "h": 648
+  },
+  "crosses": {
+    "title": "File:De grens van Baarle.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:De_grens_van_Baarle.jpg",
+    "author": "Alix Guillard",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "date": "29 December 2008",
+    "what": "The border crosses at evening with a wheelbarrow beside the line and lit shop windows behind.",
+    "w": 1638,
+    "h": 1638
+  },
+  "door_numbers": {
+    "title": "File:Baarle-Hertog of Baarle-Nassau 04.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Baarle-Hertog_of_Baarle-Nassau_04.jpg",
+    "author": "Gargarapalvin",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "date": "4 July 2026",
+    "what": "The same front door close up, with two house numbers: 2 with a small Belgian flag on the left, 19 in Dutch colours on the right.",
+    "w": 1700,
+    "h": 1275
   }
 }

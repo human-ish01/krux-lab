@@ -227,13 +227,13 @@ export function makeScreens({ sfx, onSend }) {
 
   return {
     set(b, prev, fwd) {
-      // A title card is laid over the last picture of the scene before it.
+      // A title card is laid over the last picture of the scene before it, unless it brings its own (`bare`).
       const photoOf = (x) => (x?.kind === 'photo' ? x : x?.photo) || null;
       const title = b.kind === 'title';
       setChat(b.chat || null);
       setReel(b.kind === 'reel' ? b : null);
       if (b.kind === 'reel') return reelTo(-1, fwd), true;
-      const p = title ? photoOf(prev) : photoOf(b);
+      const p = title ? (b.bare ? null : photoOf(prev)) : photoOf(b);
       if (title && p) {
         setPhoto({ img: p.img, when: p.when, line: '' }, false);
         text.innerHTML = '';

@@ -95,6 +95,40 @@
 //            Dario Amodei, 30 Nov 2026, https://darioamodei.com/post/we-must-pace-the-frontier-part-2
 // Scene 15 Werbos and Minsky, early 1970s, and Minsky's words: the book, chapters 2 and 3, from Olazaran, 1996
 //
+// Chapter 3
+// Everything Tiny does (Madrid 79%, 6.19 to 6.00, 206 knobs, 784 knobs, eighteen turns) is worked out live in blame.js.
+// Scene 2  Minsky, "Steps Toward Artificial Intelligence", 1961: "how can we assign credit for the success among the
+//            multitude of decisions?" https://www.mit.edu/~dxh/marvin/web.media.mit.edu/~minsky/papers/steps.html
+//          One a minute: 5,771 minutes is 4 days, 405 billion minutes is 770,000 years
+// Scene 3  48 teeth in front, 24, 16 or 12 at the back, a wheel that rolls about 2 metres. Multiplied in sets/bike.js
+// Scene 4  Three cities and six knobs, then four cities and twelve: the book, chapter 3. The knobs here are our own, trained live
+// Scene 5  "We would have given our eye teeth to come up with something like backprop": Widrow, the book, page 36
+// Scene 6  Werbos: "First, it was Freud, then it was an algorithm and then it was mathematics", and Minsky's answer as he
+//            remembers it: https://mindmatters.ai/wp-content/uploads/sites/2/2022/04/Mind-Matters-Podcast-Transcript-Episode-184-Paul-Werbos-Bingecast.pdf
+//            We have only his side of that talk, so the film says "as told by Paul Werbos"
+//          "Too trivial and simple to be worthy of a Harvard Ph.D. thesis", and scene 8, Rumelhart's "I had no idea that Paul
+//            Werbos had done work on it" and Hinton arguing it wouldn't work: https://yuxi.ml/essays/backstory-of-backpropagation
+//            (from Talking Nets, chapters 12, 15 and 16)
+//          Freud's idea as Werbos used it: https://nss.org/?p=29288
+//          Seppo Linnainmaa, Finland, 1970: Schmidhuber's post, in tweets.json. Who gets the credit is still argued about
+// Scene 7  The Lighthill report of 1973, the 3 million dollars a year cancelled in 1974, the half-billion-dollar Lisp machine
+//            business gone in 1987, and people avoiding the words "AI": https://en.wikipedia.org/wiki/AI_winter
+//          Hinton asking for six more months: https://groups.inf.ed.ac.uk/aics_history/AICSCSHistory_Interview005_GeoffreyHinton_publish.pdf
+//          Rumelhart, the dog with a bone, the sock, his illness: https://www.psychologicalscience.org/observer/david-rumelhart
+//          LeCun, a student in Paris, and the cheques of scene 8 (10 to 20% of those in the US): https://yann.lecun.com/ex/bio.html
+//          The four never shared a room. The room is ours, and the film says so
+// Scene 8  Rumelhart, Hinton and Williams, "Learning representations by back-propagating errors", Nature, 9 Oct 1986, pages 533 to 536
+//          The van, 1986, and the network that steered it, 1989: https://en.wikipedia.org/wiki/Navlab
+//          Minsky, "It converges slowly, and it cannot learn anything difficult": the book, page 107
+// Scene 9  Llama 3.1 405B: its makers describe 54 days of its training, https://arxiv.org/abs/2407.21783. The whole run was
+//            longer, so the film says "two months" and the wait is, if anything, too short
+//          Twenty billion years: 54 days times 405 billion, divided by 3, because one trip in and one walk back cost about
+//            three trips in. The Sun swells up in about 5 billion years
+// Scene 10 Hinton, 2017, "My view is throw it all away and start again": Axios. He is "deeply suspicious" of it
+//          Sakana AI, PC-ALM, 14 Sep 2026: https://sakana.ai/pc-alm/. Karpathy's posts: tweets.json
+// Scene 11 Baarle: OpenStreetMap. Streets, houses, fields and the border are real. Heights, roofs, trees and lamps are not.
+//            31% of the picture is Belgium, so always saying "Netherlands" is right 69% of the time. Counted in border.js
+//
 // This film was written with Claude, which Anthropic makes. Say so wherever Anthropic is shown (the credits do).
 
 // The six things the 1958 newspaper report promised, and where each stands now.

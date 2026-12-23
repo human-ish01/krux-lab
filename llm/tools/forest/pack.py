@@ -13,7 +13,7 @@ def write(path, parts, extra=None):
         q = np.zeros((n, 4), np.int16); q[:, :3] = np.round((v-c)/s*32767); h['v'] = put(q)
         m = np.zeros((n, 4), np.int8); m[:, :3] = np.round(p['n']/np.maximum(np.linalg.norm(p['n'], axis=1, keepdims=True), 1e-6)*127); h['nrm'] = put(m)
         col = np.full((n, 4), 255, np.uint8); col[:, :p['c'].shape[1]] = np.round(np.clip(p['c'], 0, 1)*255); h['col'] = put(col)
-        if 'uv' in p: h['uv'] = put(p['uv'].astype(np.float32))
+        if 'uv' in p: h['uv'] = put(np.round(np.clip(p['uv'], 0, 1)*65535).astype(np.uint16))
         if 'bi' in p: h['bi'] = put(p['bi'].astype(np.uint8)); h['bw'] = put(np.round(p['bw']*255).astype(np.uint8))
         h['wide'] = n > 65535; h['i'] = put(p['f'].astype(np.uint32 if n > 65535 else np.uint16).ravel())
         head['parts'].append(h)

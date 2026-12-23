@@ -19,8 +19,11 @@ const when = (iso) => {
 const face = (t) => `<img class="tw-face" src="./tweets/${t.handle.toLowerCase()}.jpg" alt="">`;
 const name = (t) => `<b>${esc(t.name)}</b>${t.verified ? icon('tick', 'tw-tick') : ''}`;
 // X cuts long posts short. Where it does, so do we, with the same three dots.
-// The film shows no links, so a post's trailing short link stays out.
-const body = (t) => esc(t.text.replace(/\s*https:\/\/t\.co\/\w+\s*$/, '')) + (t.truncated ? '…' : '');
+// The film shows no links, so a post ends before the line with its short link. If words came after, it gets the dots.
+const body = (t) => {
+  const line = t.text.split(/\n[^\n]*https:\/\/t\.co\/\w+/), text = line[0].replace(/\s*https:\/\/t\.co\/\w+\s*$/, '').trimEnd();
+  return esc(text) + (t.truncated || line.slice(1).join('').trim() ? (/[.!?]$/.test(text) ? ' …' : '…') : '');
+};
 
 export function tweet(id, k = 0, all = [id]) {
   const t = LIST[id], q = t.quotes && LIST[t.quotes];

@@ -397,7 +397,7 @@ const compass = [
   })),
   dark(say('Same arrows. All of them. Hundreds of times faster.', { cam: 'tiny:side', tags: [], panels: ['clock'], cue: 'silence' })),
   then('minsky', { date: 'Early 1970s', line: 'A student found it. He took it to the most famous man in AI.', quote: 'But, you see, it\'s not a good discovery…', who: 'Marvin Minsky, years later, about this very idea' }),
-  { kind: 'end', cue: 'silence', then: 'Chapter 3', sub: 'soon', lines: ['One trip forward.', 'One trip back.', 'Every knob knows what to do.', 'How do you run a mind backwards?'] },
+  { kind: 'end', cue: 'silence', then: 'Chapter 3', sub: 'Who did it?', next: 'Find out', lines: ['One trip forward.', 'One trip back.', 'Every knob knows what to do.', 'How do you run a mind backwards?'] },
 ];
 
 export const SCENES2 = [
