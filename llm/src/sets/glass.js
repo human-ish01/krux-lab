@@ -132,7 +132,7 @@ export function glassSet(scene, { changed, R, sfx }) {
     const me = ++token, x = photo();
     S.thinking = true;
     const got = await see(x);
-    if (me !== token) return;
+    if (!got || me !== token) return;
     S.thinking = false;
     S.ms = got.ms;
     S.rows = got.rows;

@@ -319,6 +319,7 @@ const yours = [
 ];
 
 // ---------------------------------------------------------------- scene 15
+const KNOBS5 = [['HOW MANY KNOBS', 'dim'], '1989       10 THOUSAND', ['2012       61 MILLION', 'teal'], '2019      1.5 BILLION', '2020      175 BILLION', ['2025        1 TRILLION', 'red']];
 const bigger = [
   dark(say('An eye that grew itself. Close yours for a second.', { cam: 'wall:wide', cut: true, tags: [], next: 'Close your eyes', set: wall() })),
   { kind: 'flash', reel: 'eye', cue: 'silence', img: ['fold', 'papert', 'hubelwiesel', 'feifei', 'lanparty', 'florence', 'tahoe'] },
@@ -335,7 +336,6 @@ const bigger = [
     lines: ['It gets better when it\'s bigger.', 'Nobody knows why.', 'But their number was right.'],
   },
 ];
-const KNOBS5 = [['HOW MANY KNOBS', 'dim'], '1989       10 THOUSAND', ['2012       61 MILLION', 'teal'], '2019      1.5 BILLION', '2020      175 BILLION', ['2025        1 TRILLION', 'red']];
 
 export const SCENES5 = [
   { id: 'quick', title: 'Quick. What is it?', line: 'It takes you a seventh of a second', cue: 'tension', cold: 17, open: { cam: 'wall:front', night: true }, beats: quick },

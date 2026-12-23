@@ -52,15 +52,28 @@ export function hearAt(x, row, f, px, py) {
 }
 
 // The whole looking part of AlexNet, in the background. Resolves with five rows of answers.
-let looker, asked = 0;
-const waiting = {};
+// One look at a time, and only the newest photo waits in line: jumping to a scene asks for many in a row.
+// A look that was overtaken comes back as null.
+let looker, running = false, next = null;
 export async function see(x, side = SIDE) {
   looker ||= (async () => {
     const [a, b] = await Promise.all([import('./first.bin?inline'), import('./rest.bin?inline')]), w = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
-    w.onmessage = ({ data }) => (waiting[data.id]?.(data), delete waiting[data.id]);
     w.postMessage({ first: a.default, rest: b.default });
     return w;
   })();
-  const w = await looker, id = ++asked;
-  return new Promise((ok) => ((waiting[id] = ok), w.postMessage({ id, x: x.slice(), side })));
+  next?.ok(null);
+  const mine = new Promise((ok) => (next = { x: x.slice(), side, ok })), w = await looker;
+  if (!running) start(w);
+  return mine;
+}
+function start(w) {
+  const { ok, x, side } = next;
+  next = null;
+  running = true;
+  w.onmessage = ({ data }) => {
+    running = false;
+    ok(data);
+    if (next) start(w);
+  };
+  w.postMessage({ x, side });
 }

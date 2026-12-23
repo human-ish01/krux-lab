@@ -32,7 +32,7 @@ export function hotelSet(scene, { changed, R }) {
       if (!S.bid) { g.font = `500 62px ${SANS}`; g.fillText('No bids yet.', w / 2, h * 0.58); }
       else {
         g.font = `700 230px ${MONO}`; g.fillText(`$${S.bid}M`, w / 2, h * 0.60);
-        g.fillStyle = '#6b7780'; g.font = `500 50px ${SANS}`; g.fillText(S.done ? 'We\'re stopping here.' : 'New bid. One hour to beat it.', w / 2, h * 0.78);
+        g.fillStyle = '#6b7780'; g.font = `500 50px ${SANS}`; g.fillText(S.done ? 'Stopped here.' : 'New bid. One hour to beat it.', w / 2, h * 0.78);
       }
       g.textAlign = 'left';
     });
@@ -51,11 +51,18 @@ export function hotelSet(scene, { changed, R }) {
     }
     g.fillStyle = '#060a13'; g.fillRect(0, h * 0.60, w, h);
     const lamp = (x, y, c, q) => { const o = g.createRadialGradient(x, y, 0, x, y, q); o.addColorStop(0, c); o.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = o; g.fillRect(x - q, y - q, q * 2, q * 2); };
-    for (const [x, ww, hh, c] of [[330, 86, 190, '255,196,120'], [470, 70, 150, '255,120,96'], [980, 96, 210, '255,206,140']]) {
+    for (const [x, ww, hh, c] of [[330, 78, 176, '255,196,120'], [462, 58, 132, '255,120,96'], [980, 88, 198, '255,206,140']]) {
       g.fillStyle = '#0b0d16'; g.fillRect(x, h * 0.60 - hh, ww, hh);
-      for (let i = 0; i < 6; i++) for (let j = 0; j < hh / 13; j++) if (r() > 0.42) (g.fillStyle = `rgba(${c},${0.35 + r() * 0.6})`), g.fillRect(x + 6 + i * (ww / 6.4), h * 0.60 - hh + 6 + j * 13, 7, 7);
-      lamp(x + ww / 2, h * 0.60 - hh - 6, `rgba(${c},.55)`, 60);
-      for (let k = 0; k < 40; k++) (g.fillStyle = `rgba(${c},${0.16 * (1 - k / 40)})`), g.fillRect(x + r() * 16 - 8, h * 0.61 + k * 7, ww + r() * 14, 3);
+      const nx = Math.round(ww / 7.5);
+      for (let i = 0; i < nx; i++) for (let j = 0; j < hh / 8 - 1; j++) if (r() > 0.45) (g.fillStyle = `rgba(${c},${0.2 + r() * 0.7})`), g.fillRect(x + 3 + i * 7.4, h * 0.60 - hh + 5 + j * 8, 3.6, 4.2);
+      lamp(x + ww / 2, h * 0.60 - hh - 4, `rgba(${c},.5)`, 54);
+      lamp(x + ww / 2, h * 0.60 - hh * 0.4, `rgba(${c},.16)`, 150);
+      // its light in the water: thin broken streaks that spread as they come closer
+      for (let k = 0; k < 520; k++) {
+        const q = r() ** 1.5, wide = ww * (0.5 + q * 0.7), L = 5 + r() * 26 * (0.4 + q);
+        g.fillStyle = `rgba(${c},${0.17 * (1 - q) * (0.4 + r())})`;
+        g.fillRect(x + ww / 2 + (r() + r() - 1) * wide * 0.8 - L / 2, h * 0.604 + q * h * 0.32, L, 1 + q * 1.6);
+      }
     }
     for (let k = 0; k < 90; k++) lamp(r() * w, h * (0.585 + r() * 0.02), `rgba(255,${190 + r() * 50},${110 + r() * 80},.8)`, 4 + r() * 6);
   });
@@ -72,10 +79,10 @@ export function hotelSet(scene, { changed, R }) {
     if (!skin) return;
     const g = skin.glow;
     g[0].setRGB(0.80, 0.92, 1).multiplyScalar(0.80 + 0.8 * flash);
-    g[1].setRGB(1, 0.72, 0.42).multiplyScalar(0.42);
-    g[2].setRGB(1, 0.74, 0.46).multiplyScalar(0.55);
-    g[3].setRGB(0.34, 0.40, 0.72).multiplyScalar(0.24).add(new THREE.Color(1, 0.45, 0.22).multiplyScalar(0.05 + 0.02 * Math.sin(t * 1.7)));
-    g[4].setRGB(1, 0.80, 0.58).multiplyScalar(0.16);
+    g[1].setRGB(1, 0.72, 0.42).multiplyScalar(0.78);
+    g[2].setRGB(1, 0.74, 0.46).multiplyScalar(1.05);
+    g[3].setRGB(0.34, 0.40, 0.72).multiplyScalar(0.46).add(new THREE.Color(1, 0.45, 0.22).multiplyScalar(0.05 + 0.02 * Math.sin(t * 1.7)));
+    g[4].setRGB(1, 0.80, 0.58).multiplyScalar(0.36);
   }
   const C = (x, y, z) => V(x * S10, z * S10, -y * S10), up = () => tall ?? innerWidth / innerHeight < 0.95;
   const shot = (p, q, pq = q, ms = 2600, pp = p) => (a) => { tall = a < 0.95; return { t: C(...(up() ? pp : p)), p: C(...(up() ? pq : q)), ms }; };
