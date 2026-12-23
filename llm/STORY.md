@@ -255,6 +255,39 @@ Rules this chapter added:
 - **Say what theory says and what we got.** Depth can double the pieces every time. Our four rows
   reached 10,440. The blackboard says both.
 
+## Chapter 5 · AlexNet (made)
+
+A cat on a wall of lamps, and one small slide that walks over it. The chapter opens on a job a child
+does in a seventh of a second and nobody can write down. It ends on three people sold in a hotel room.
+
+| Scene | The wall it hits | What the reader does | What they write | Where it cuts to today, or back |
+|---|---|---|---|---|
+| 1 Quick. What is it? | You know it's a cat. You can't say how | Votes for a rule, watches four cats and a fox break it, walks up to a single dot | | One summer at MIT, 1966. It took 46 |
+| 2 Catch the cats | Every rule lets a dog in, or loses a cat | Tries rules on nine photos | | 28 wrong out of 100, and a year later 26 |
+| 3 The keyhole | Feeding in all the dots means learning every corner again | Drags one hole over a dark wall, then a slide that beeps, then nudges the cat | | People with metal detectors |
+| 4 Say it shorter | What does the slide do, exactly? | Tries three bits of photo, shortens the sum to four signs, then makes it walk | A score, then a loop that slides | The first machine of this film |
+| 5 Sixty-four | Who draws the slides? | Lets 64 of them learn, tries one on the cat, turns the edge of a glass slide until a cell fires | | 1958, a cat, two men, a Nobel Prize |
+| 6 Walk in | It works. What does it look at? | Walks through all five rows, cuts once, covers a face with a card | | Two famous posts about it |
+| 7 Ready since 1989 | The idea was 23 years old | Draws a number and has it read | | Envelopes |
+| 8 Key one: pictures | Somebody has to label millions of photos | Labels ten, and finds out how many years are left | | 49,000 people in 167 countries |
+| 9 Key two: toys | A computer of 1998 would need 190 years | Plugs two gaming cards in, sleeps for six days | | What Nvidia was worth then, and now |
+| 10 You against AlexNet | Is it any good? | Plays against its real answers, turns the board | | The man who did the test by hand |
+| 11 Room 731 | Everybody wants the three of them | Bids to 44 million | | Where they are now |
+| 12 Who hangs with who | Dots can't tell an elephant from a wall | Lets the photos fly to their friends | The distance between two photos | Face unlock |
+| 13 Take it out | What if nothing slides? | Takes the sliding out | | Cancer checks, cars |
+| 14 You build an eye | One word is missing | | A whole small eye | |
+| 15 Bigger? | It was the machine of 1989, only bigger | Closes their eyes, makes it bigger, bets 100 million | | A number somebody wrote down too early |
+
+Rules this chapter added:
+
+- **The network answers for itself.** Every pane, every beep, every name and every distance comes from
+  AlexNet's own knobs. Where the film says it is sure, or wrong, that is what it said.
+- **Show the thing before its picture of the thing.** The photo stays in view, or one step away,
+  whenever something is said about it.
+- **Let the reader be the slow machine.** Rules, labels, the test: they do it by hand first, so
+  that the number that follows means something.
+- **People are not villains or saints.** Everybody in it gets one true, small, human detail.
+
 ## Code, in the same breath
 
 The reader builds the machine in Python while they build it by hand. They know a
@@ -281,12 +314,7 @@ variable, an `if` and a `for`, and nothing more. There is no separate practice p
 Each chapter gets its own close reading of the book and its own fact check when it
 is made. The links to today below are starting points.
 
-**5 · AlexNet.** *Opens on:* what was it waiting for? *Wall:* the idea is old and still nobody uses it. *Do:* slide a
-small window over a photo and find edges, then eyes. *Name:* convolution,
-embedding. *Today:* the people from that team and where they went. *Last frame:*
-photos that mean the same thing sit side by side. Can words?
-
-**6 · Bigger.** *Wall:* should you spend ten times more? *Do:* plot small models,
+**6 · Bigger.** *Opens on:* a number written down before the machine was finished. *Wall:* should you spend ten times more? *Do:* plot small models,
 draw the line, predict the big one. *Name:* scaling laws. *Today:* the giant data
 centres, and whether the line is bending. *Last frame:* it works, and nobody can
 say what it learned.

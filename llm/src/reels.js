@@ -7,6 +7,9 @@ import { afterJ, CODE, J1, T1, trained } from './programs.js';
 import { CODE2, SIX } from './programs2.js';
 import { CODE3 } from './programs3.js';
 import { CODE4 } from './programs4.js';
+import { CODE5 } from './programs5.js';
+import { EDGE, FACE } from './said.js';
+import { knobs, walk } from './sets/boards.js';
 import { descend, FRANCE, lesson, TRAINED } from './tiny.js';
 
 const up1 = [1, ...Array(15).fill(-1)], down = Array(16).fill(-1), knob1 = (v) => Array.from({ length: 16 }, (_, k) => (k === 13 ? v : 0));
@@ -233,10 +236,61 @@ const ON4 = [
   { ms: 2300, cam: 'phone:near', word: 'Without it? Just… France.', far: [1.2, 1], set: (r, w) => (w.phone.time(0), w.phone.say('flat')) },
 ];
 
+// ---------- chapter 5 ----------
+const cat5 = (w, o) => w.wall.put({ pic: 'cat', ...o }), told = (n) => [['WRONG, OUT OF 100', 'dim'], '2010               28.2', '2011               25.8', '2012  2ND PLACE    26.2', ['2012  TORONTO      16.4', 'teal']].slice(0, n);
+const BACK5 = [
+  { cam: 'wall:front', set: (r, w) => cat5(w, { art: knobs(true) }) },
+  { cam: 'near:all', set: (r, w) => w.near.put({ by: 'meaning' }) },
+  { cam: 'near:all', set: (r, w) => w.near.put({ by: 'dots' }) },
+  { cam: 'hotel:wide', set: (r, w) => w.hotel.put({ bid: 44, left: 2 }) },
+  { img: 'tahoe' },
+  { cam: 'flap:side', set: (r, w) => w.flap.put(told(5)) },
+  { img: 'florence' },
+  { cam: 'bedroom:night', set: (r, w) => w.bedroom.put({ cards: 2, on: 1, day: 3 }) },
+  { cam: 'bedroom:wide', set: (r, w) => w.bedroom.put({ cards: 0, on: 0 }) },
+  { img: 'lanparty' },
+  { img: 'london1820' },
+  { img: 'feifei' },
+  { img: 'lecun' },
+  { cam: 'glass:one', set: (r, w) => w.glass.put({ pic: 'solvay', upTo: 5, focus: [4, FACE.pane] }) },
+  { img: 'solvay' },
+  { cam: 'glass:door', set: (r, w) => w.glass.put({ pic: 'cat', upTo: 5 }) },
+  { cam: 'slides:rig', set: (r, w) => w.slides.put({ table: 0.12, screen: 1, angle: 58, push: 0.52 }) },
+  { img: 'hubelwiesel' },
+  { cam: 'slides:table', set: (r, w) => w.slides.put({ show: 'alex' }) },
+  { cam: 'slides:table', set: (r, w) => w.slides.put({ show: 'own', at: 0 }) },
+  { cam: 'wall:front', set: (r, w) => cat5(w, { art: walk(2) }) },
+  { cam: 'wall:wide', set: (r, w) => cat5(w, { slide: EDGE, at: [90, 90], seen: 1 }) },
+  { img: 'papert' },
+  { cam: 'wall:lamps', set: (r, w) => cat5(w) },
+  { img: 'fox' },
+  { img: 'fold' },
+  { cam: 'wall:front', set: (r, w) => cat5(w) },
+];
+const ON5 = [
+  { ms: 2200, cam: 'wall:front', word: 'What is it?', far: [1.15, 1], set: (r, w) => cat5(w) },
+  { ms: 1500, img: 'fold', word: 'How did you know?' },
+  { ms: 2000, cam: 'wall:lamps', word: 'All it gets is numbers.', far: [1.3, 0.9], set: (r, w) => cat5(w) },
+  { ms: 1500, img: 'papert', word: 'One summer, he said.' },
+  { ms: 2600, cam: 'wall:wide', word: 'So look at a little. Everywhere.', far: [1.1, 0.95], set: (r, w) => (cat5(w, { slide: EDGE, at: [6, 6] }), w.wall.sweep(2500)) },
+  { ms: 1500, cam: 'wall:front', word: 'You can read this now.', far: [1.1, 0.95], set: (r, w) => cat5(w, { art: walk(2) }) },
+  { ms: 2300, cam: 'slides:top', word: 'Nobody drew these.', far: [1.2, 1], set: (r, w) => (w.slides.put({ show: 'own', at: 0 }), w.slides.train(2100)) },
+  { ms: 1500, img: 'hubelwiesel', word: 'A cat had them first.' },
+  { ms: 2300, cam: 'glass:door', word: 'You walked in.', far: [1.1, 0.8], turn: [0.1, 0], set: (r, w) => (w.glass.put({ pic: 'cat', upTo: 0 }), w.glass.go(5, 1900)) },
+  { ms: 2000, cam: 'glass:one', word: 'It knew a face. Nobody said the word.', far: [1.2, 1], set: (r, w) => w.glass.put({ pic: 'solvay', upTo: 5, focus: [4, FACE.pane] }) },
+  { ms: 1400, word: 'You wrote it yourself.', code: true },
+  { ms: 1500, img: 'feifei', word: 'Pictures.' },
+  { ms: 2200, cam: 'bedroom:night', word: 'Toys.', far: [1.1, 0.95], set: (r, w) => (w.bedroom.put({ cards: 2, on: 1 }), w.bedroom.run(2100)) },
+  { ms: 2100, cam: 'flap:front', word: 'And somebody who wouldn\'t stop.', far: [1.1, 0.95], set: (r, w) => (w.flap.put(told(4)), w.flap.turn(told(5), 1400)) },
+  { ms: 1900, cam: 'hotel:screen', word: '44 million.', far: [1.2, 1], set: (r, w) => w.hotel.put({ bid: 44, left: 2 }) },
+  { ms: 2400, cam: 'near:all', word: 'Everybody found their friends.', far: [1.05, 0.9], set: (r, w) => (w.near.put({ by: 'dots' }), w.near.order('meaning', 2200)) },
+];
+
 export const REELS = {
   perceptron: { back: BACK1, on: ON1, code: CODE.whole.answer, chat: true },
   // `open` is what the eyes open on.
   descent: { back: BACK2, on: ON2, code: CODE2.six.answer, open: (w, stage) => (w.forest.start({ east: true, north: true, both: true }), stage('forest'), w.snap(), w.shot('feet', true), w.pause(false)) },
   blame: { back: BACK3, on: ON3, code: CODE3.xor.answer, open: (w, stage) => (w.phone.time(0), w.phone.say('paris'), stage('phone'), w.snap(), w.shot('near', true), w.pause(false)) },
   folds: { back: BACK4, on: ON4, code: CODE4.deep.answer, open: (w, stage) => (w.theatre.put({ on: 'star', light: 'work', fold: 4, cutAt: 2, openAt: 1 }), stage('theatre'), w.snap(), w.shot('stage', true), w.pause(false)) },
+  eye: { back: BACK5, on: ON5, code: CODE5.eye.answer, open: (w, stage) => (cat5(w), stage('wall'), w.snap(), w.shot('wide', true), w.pause(false)) },
 };

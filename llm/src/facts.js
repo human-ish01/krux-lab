@@ -177,6 +177,50 @@
 // Scene 13 The biggest picture contest of 2011 was won with hand-made features and straight cuts (XRCE, linear SVMs, 25.8%
 //            wrong): https://arxiv.org/abs/1409.0575
 //
+// Chapter 5
+//
+// Scene 1  A photo, and the brain has its answer in about 150 ms: Thorpe, Fize and Marlot, Nature 381, 1996
+//          The Summer Vision Project, MIT, July 1966, Seymour Papert: https://dspace.mit.edu/handle/1721.1/6125
+//          224 x 224 dots x 3 colours = 150,528. How many of them change when she moves is counted on the spot
+// Scene 2  Best results: 28.2% wrong in 2010, 25.8% in 2011, 16.4% and 26.2% in 2012, 11.7%, 6.7%, 3.57%. The book, chapter 5,
+//          and https://arxiv.org/abs/1409.0575. "Wrong" means: not in the first five guesses
+//          4,096 switches that each see every dot: 4,096 x 150,528 = 616,562,688 knobs. 4,096 is the width of AlexNet's own last rows
+// Scene 3  AlexNet's first row: slides of 11 x 11 dots, 4 dots per step, 55 x 55 = 3,025 stops. 11 x 11 x 3 + 1 = 364 knobs each
+// Scene 5  The 64 slides that learn: tools/alexnet/windows.py, on this film's own photos, own.json has the steps and the score
+//          Hubel and Wiesel: https://www.nobelprize.org/uploads/2018/06/hubel-lecture.pdf ("went off like a machine gun"), and
+//          https://nautil.us/the-accident-that-led-to-machines-that-can-see-238330. About four hours of dots in that session:
+//          https://www.the-scientist.com/a-serendipitous-shadow-brought-the-brain-s-visual-pathways-to-light-73037
+//          The cell on the scope is drawn by a formula with one best angle. The film's other cells are AlexNet's
+// Scene 6  The knobs: torchvision's AlexNet (alexnet-owt-7be5be79.pth), Krizhevsky's later one-card version (2014), trained again by the PyTorch team: 64, 192, 384, 256, 256
+//          windows = 1,152, then 4,096 numbers. Rows two to five are stored in 8 bits here (tools/alexnet/pack.py)
+//          The window that finds faces is in the book, chapter 5. None of the thousand answers of the contest is "face"
+// Scene 7  LeCun, 1989: 9,760 knobs, zip codes from real envelopes: https://papers.baulab.info/papers/LeCun-1989.pdf
+//          Our small eye: tools/alexnet/digits.py, 484 of 500 digits it had never seen
+// Scene 8  90 years, the student's tip, the poster in a corner in 2009: https://qz.com/1034972
+//          49,000 people, 167 countries, 14,197,122 photos: https://en.wikipedia.org/wiki/ImageNet
+//          The Turk, a chess robot with a person inside, 1770: https://en.wikipedia.org/wiki/Mechanical_Turk
+// Scene 9  Six days on two GTX 580 cards, 90 rounds, 1.2 million photos, 500 dollars each, his parents' house:
+//          https://en.wikipedia.org/wiki/AlexNet and https://computerhistory.org/blog/chm-releases-alexnet-source-code
+//          190 years: 6 days x 3,162 billion sums a second (two cards) / 0.27 billion (a Pentium II of 1998). Our estimate
+//          Hinton's sentence: the Computer History Museum page above
+//          Nvidia: 7.66 billion dollars at the end of 2012, 3,394 billion on 21 December 2026, fourth in the world:
+//          https://companiesmarketcap.com/nvidia/marketcap/
+// Scene 10 "An unequivocal turning point", LeCun, Florence 2012: the Computer History Museum page
+//          Karpathy, 1,500 photos, 5.1% wrong: http://karpathy.github.io/2014/09/02/what-i-learned-from-competing-against-a-convnet-on-imagenet/
+//          What AlexNet says about the photos: tools/alexnet/see.py, said.json
+// Scene 11 The auction: Cade Metz, Genius Makers, retold at https://notrobots.beehiiv.com/p/secret-hotel-room-ai-auction and
+//          https://www.aicoin.com/en/article/379873
+//          The bids between 20 and 44 million go up one million at a time here. The real ones are not public
+//          Hinton left Google in May 2023, to speak freely about the risks: https://en.wikipedia.org/wiki/Geoffrey_Hinton
+// Scene 12 tools/alexnet/near.py: distances on all 4,096 numbers. The places in the hall are only a drawing of them
+// Scene 13 Row one without sliding: 64 x 55 x 55 windows x 150,528 dots, + 193,600 = 29,142,414,400. With sliding: 23,296
+//          AlexNet has 61 million knobs (this version: 61,100,840)
+//          The Swedish trial, MASAI, 106,000 women, 29% more cancers found, 44% less reading:
+//          https://pubmed.ncbi.nlm.nih.gov/39904652/
+// Scene 15 GPT-2, 1.5 billion. GPT-3, 175 billion. Kimi K2 (2025), 1 trillion: https://arxiv.org/abs/2507.20534
+//          More than 100 million dollars for GPT-4, said Sam Altman: https://fortune.com/2024/04/04/ai-training-costs-how-much-is-too-much-openai-gpt-anthropic-microsoft/
+//          The score written down before the training was finished: https://arxiv.org/abs/2303.08774, section 3
+//
 // This film was written with Claude, which Anthropic makes. Say so wherever Anthropic is shown (the credits do).
 
 // The six things the 1958 newspaper report promised, and where each stands now.

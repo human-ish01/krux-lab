@@ -14,6 +14,7 @@ import { makePanels } from './panels.js';
 import { makePanels2 } from './panels2.js';
 import { makePanels3 } from './panels3.js';
 import { makePanels4 } from './panels4.js';
+import { makePanels5 } from './panels5.js';
 import { makeActs } from './acts.js';
 import { makeScreens } from './screens.js';
 import { photo, photoCredits } from './photos.js';
@@ -93,7 +94,7 @@ function changed() {
   });
 }
 const rig = createRig($('#stage-rig'), { onChange: changed });
-const world = createWorld($('#stage-world'), { onChange: changed });
+const world = createWorld($('#stage-world'), { onChange: changed, sfx });
 const coder = makeCoder({
   rig, world, ctx: () => ctx, sfx, rich,
   onSolved() {
@@ -106,8 +107,9 @@ const PANELS = {
   ...makePanels2({ world, ctx: () => ctx }),
   ...makePanels3({ world, ctx: () => ctx }),
   ...makePanels4({ world, ctx: () => ctx }),
+  ...makePanels5({ world, ctx: () => ctx }),
 };
-const ACTS = makeActs({ world, ctx: () => ctx, sfx, changed, paint: () => paintPanels() });
+const ACTS = makeActs({ world, ctx: () => ctx, sfx, changed, paint: () => paintPanels(), beat: () => beats[i] });
 const screens = makeScreens({
   sfx,
   // The reader pressed send on the ChatGPT screen. `gone` is true once the message has left.
@@ -562,6 +564,7 @@ function openMenu() {
       <p>The lesson follows <i>The Welch Labs Illustrated Guide to AI</i>, in our own words and drawings. The posts are real, copied from X on 23 December 2026. The ChatGPT screens are our own drawings; ChatGPT and its logo belong to OpenAI. The Python is MicroPython (MIT licence). Written with Claude, which Anthropic makes.</p>
       <p>The hiker in the snow starts from MakeHuman's body (CC0). The comet, its path and the race are worked out on this page.</p>
       <p>Europe at night: NASA, Black Marble 2016. The Moon: NASA's Scientific Visualization Studio, from the Lunar Reconnaissance Orbiter. Coasts: Natural Earth. Towns: GeoNames (CC BY 4.0). The map of Baarle: © OpenStreetMap contributors (ODbL); its house heights, roofs and trees are made up.</p>
+      <p>The big network is AlexNet, one-card version, with the knobs that come with torchvision (BSD licence). The small one that reads your drawing was trained by us on Optical Recognition of Handwritten Digits, E. Alpaydin and C. Kaynak, UCI (CC BY 4.0).</p>
       <p>Photographs from Wikimedia Commons, cropped: ${photoCredits().map((p) => `${esc(p.what)} (${esc(p.author)}, ${esc(p.licence)})`).join('; ')}.</p>
     </details>
   </div>`;

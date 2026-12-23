@@ -5,6 +5,7 @@
 import { LESSONS2 } from './lessons2.js';
 import { LESSONS3 } from './lessons3.js';
 import { LESSONS4 } from './lessons4.js';
+import { LESSONS5 } from './lessons5.js';
 
 const T1 = ['XXX.', '.X..', '.X..', '.X..'];
 const J1 = ['.X..', '.X..', '.X..', 'XX..'];
@@ -530,4 +531,5 @@ export const LESSONS = {
   ...LESSONS2,
   ...LESSONS3,
   ...LESSONS4,
+  ...LESSONS5,
 };
