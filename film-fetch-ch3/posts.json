@@ -1,0 +1,164 @@
+{
+  "1559672720895254528": {
+    "name": "Andrej Karpathy",
+    "handle": "karpathy",
+    "verified": "blue",
+    "text": "If you know Python, have a vague recollection of taking some derivatives in your high school, watch this video and not understand backpropagation and the core of neural nets by the end then I will eat a shoe :D",
+    "truncated": false,
+    "created_at": "2022-08-16T22:45:28.000Z",
+    "likes": 1211,
+    "replies": 31,
+    "reply_to": "karpathy",
+    "quotes": null,
+    "media": null,
+    "fetched": "2026-12-23"
+  },
+  "1803963383018066272": {
+    "name": "Andrej Karpathy",
+    "handle": "karpathy",
+    "verified": "blue",
+    "text": "These 94 lines of code are everything that is needed to train a neural network. Everything else is just efficiency.\n\nThis is my earlier project Micrograd. It implements a scalar-valued auto-grad engine. You start with some numbers at the leafs (usually the input data and the",
+    "truncated": true,
+    "created_at": "2024-06-21T01:29:21.000Z",
+    "likes": 14680,
+    "replies": 187,
+    "reply_to": null,
+    "quotes": null,
+    "media": [
+      {
+        "type": "photo",
+        "url": "https://pbs.twimg.com/media/GQjvVdCakAEwVgD.jpg",
+        "file": "posts-media/1803963383018066272.jpg",
+        "what": "photo",
+        "w": 1738,
+        "h": 1368
+      }
+    ],
+    "fetched": "2026-12-23"
+  },
+  "2021694437152157847": {
+    "name": "Andrej Karpathy",
+    "handle": "karpathy",
+    "verified": "blue",
+    "text": "New art project. \nTrain and inference GPT in 243 lines of pure, dependency-free Python. This is the *full* algorithmic content of what is needed. Everything else is just for efficiency. I cannot simplify this any further.\nhttps://t.co/HmiRrQugnP",
+    "truncated": false,
+    "created_at": "2026-02-11T21:14:49.000Z",
+    "likes": 24663,
+    "replies": 638,
+    "reply_to": null,
+    "quotes": null,
+    "media": [
+      {
+        "type": "card",
+        "url": "https://pbs.twimg.com/card_img/2134064598730817536/hwXWHpYA?format=png&name=orig",
+        "file": "posts-media/2021694437152157847.jpg",
+        "what": "link preview card for gist.github.com/karpathy/8627fe009c40f57531cb18360106ce95",
+        "w": 1280,
+        "h": 640
+      }
+    ],
+    "fetched": "2026-12-23"
+  },
+  "1950194864940835159": {
+    "name": "Jürgen Schmidhuber",
+    "handle": "SchmidhuberAI",
+    "verified": "blue",
+    "text": "Who invented backpropagation (BP)? Its modern version (also called the reverse mode of automatic differentiation) was first published in 1970 by Finnish master student Seppo Linnainmaa. A precursor of BP was published by Henry J. Kelley in 1960. The first NN-specific application",
+    "truncated": true,
+    "created_at": "2025-07-29T14:01:03.000Z",
+    "likes": 548,
+    "replies": 26,
+    "reply_to": null,
+    "quotes": null,
+    "media": [
+      {
+        "type": "photo",
+        "url": "https://pbs.twimg.com/media/GxB72WmXYAAR5ds.png",
+        "file": "posts-media/1950194864940835159.jpg",
+        "what": "photo",
+        "w": 288,
+        "h": 178
+      }
+    ],
+    "fetched": "2026-12-23"
+  },
+  "2099468208231399687": {
+    "name": "Sakana AI",
+    "handle": "SakanaAILabs",
+    "verified": "business",
+    "text": "Introducing PC-ALM, a local-learning alternative to backpropagation.\n\nOur method trains 1000-layer neural nets using only local dynamics, and without backprop.\n\nBlog: https://t.co/mE3je8t1Zq\n\nStandard deep learning relies on backpropagation. The brain, however, cannot implement",
+    "truncated": true,
+    "created_at": "2026-09-14T12:00:01.000Z",
+    "likes": 2933,
+    "replies": 69,
+    "reply_to": null,
+    "quotes": null,
+    "media": [
+      {
+        "type": "video",
+        "url": "https://pbs.twimg.com/amplify_video_thumb/2099175219919233025/img/7DHVCU5gLZwh69ph.jpg",
+        "file": "posts-media/2099468208231399687.jpg",
+        "what": "still frame of a 45 s video",
+        "w": 1200,
+        "h": 900
+      }
+    ],
+    "fetched": "2026-12-23"
+  },
+  "1449003693899227146": {
+    "name": "Yann LeCun",
+    "handle": "ylecun",
+    "verified": "blue",
+    "text": "The reason Fukushima didn't use backprop is not that he was interested in biological plausibility (although he was). \nIt is because backprop, as a method to train multi-layer nets, simply did not exist yet.",
+    "truncated": false,
+    "created_at": "2021-10-15T13:26:16.000Z",
+    "likes": 70,
+    "replies": 6,
+    "reply_to": "rao2z",
+    "quotes": null,
+    "media": null,
+    "fetched": "2026-12-23"
+  },
+  "1449008409404186624": {
+    "name": "Yann LeCun",
+    "handle": "ylecun",
+    "verified": "blue",
+    "text": "The connection between backprop and the Kelley-Bryson / adjoint-state method in optimal control was in my 1987 PhD thesis.\nIt was eventually published here:\n\"A theoretical framework for Back-Propagation\",\nProc. Connectionist Models Summer School, 1988\nhttps://t.co/ZbU5QtSk2w",
+    "truncated": false,
+    "created_at": "2021-10-15T13:45:00.000Z",
+    "likes": 33,
+    "replies": 0,
+    "reply_to": "rao2z",
+    "quotes": null,
+    "media": null,
+    "fetched": "2026-12-23"
+  },
+  "1840123570338599361": {
+    "name": "Yann LeCun",
+    "handle": "ylecun",
+    "verified": "blue",
+    "text": "I had a chat with Kunihiko Fukushima in 1991 or so.\nThe original Cognitron and Neocognitron didn't use backprop because backprop hadn't been popularized nor demonstrated as a learning mechanism yet (that didn't happen until 1986 or so, although similar procedures had existed in",
+    "truncated": true,
+    "created_at": "2024-09-28T20:17:01.000Z",
+    "likes": 123,
+    "replies": 10,
+    "reply_to": "NandoDF",
+    "quotes": null,
+    "media": null,
+    "fetched": "2026-12-23"
+  },
+  "1972915220730482778": {
+    "name": "Susan Zhang",
+    "handle": "suchenzang",
+    "verified": "blue",
+    "text": "i seriously thought yann lecun invented backprop after reading his 1988 paper formulating it wrt lagrangians\n\n(i really liked that paper...)",
+    "truncated": false,
+    "created_at": "2025-09-30T06:43:38.000Z",
+    "likes": 53,
+    "replies": 6,
+    "reply_to": null,
+    "quotes": "1950194864940835159",
+    "media": null,
+    "fetched": "2026-12-23"
+  }
+}
