@@ -6,6 +6,7 @@ import { BOOK } from './course-kit.js';
 import { afterJ, CODE, J1, T1, trained } from './programs.js';
 import { CODE2, SIX } from './programs2.js';
 import { CODE3 } from './programs3.js';
+import { CODE4 } from './programs4.js';
 import { descend, FRANCE, lesson, TRAINED } from './tiny.js';
 
 const up1 = [1, ...Array(15).fill(-1)], down = Array(16).fill(-1), knob1 = (v) => Array.from({ length: 16 }, (_, k) => (k === 13 ? v : 0));
@@ -182,9 +183,60 @@ const ON3 = [
   { ms: 2300, cam: 'phone:far', word: 'Without it, you\'d still be waiting.', far: [0.9, 1.1], set: (r, w) => (w.phone.time(5), w.phone.say('setup')) },
 ];
 
+// ---------- chapter 4 ----------
+const deal4 = (w, map, net = 'deep') => (w.theatre.put({ on: 'map', light: 'work', map }), w.theatre.net(net)), four = { lines: [1, 1, 1, 1], shards: 1 }, stands = { up: 1, lie: 1, wash: 1, edge: 1 };
+const star = (w, o) => w.theatre.put({ on: 'star', light: 'work', ...o });
+const BACK4 = [
+  { cam: 'theatre:map', set: (r, w) => deal4(w, stands) },
+  { cam: 'phone:near', set: (r, w) => (w.phone.time(0), w.phone.say('flat')) },
+  { cam: 'theatre:map', set: (r, w) => deal4(w, four) },
+  { cam: 'lift:wide', set: (r, w) => w.lift.put({ at: 126, top: 126, word: 'blame', mood: 'blame' }) },
+  { cam: 'lift:wide', set: (r, w) => w.lift.put({ at: 40, top: 126, word: 'is', note: 'folds' }) },
+  { img: 'kyiv' },
+  { img: 'webb' },
+  { cam: 'town:spots', set: (r, w) => (w.town.tower(0), w.town.put({ line: 1, tint: 0 }), w.theatre.show(w.town)) },
+  { cam: 'theatre:low', set: (r, w) => deal4(w, stands) },
+  { cam: 'theatre:crumbs', set: (r, w) => deal4(w, four) },
+  { cam: 'theatre:map', set: (r, w) => deal4(w, { lines: [1, 0, 0, 0], shards: 1 }, 'wide') },
+  { cam: 'moon:home', set: (r, w) => w.moon.put({ km: 439805 }) },
+  { cam: 'earth:tower', set: (r, w) => (w.earth.put({ only: true, bets: false, tint: false }), w.earth.tower(107.4)) },
+  { img: 'burj' },
+  { cam: 'town:tower', set: (r, w) => (w.town.forget(), w.town.put({ line: 0, tint: 0 }), w.town.tower(52.4)) },
+  { cam: 'theatre:top', set: (r, w) => w.theatre.put({ on: 'half', light: 'work', fold: 6, hole: 1, openAt: 1 }) },
+  { cam: 'theatre:sheet', set: (r, w) => w.theatre.put({ on: 'half', light: 'work', fold: 2.5 }) },
+  { cam: 'theatre:prints', set: (r, w) => (w.theatre.put({ on: 'prints', light: 'work' }), w.theatre.deal(9)) },
+  { cam: 'theatre:easel', set: (r, w) => w.theatre.put({ on: 'map', card: 'proof', light: 'dim' }) },
+  { cam: 'theatre:easel', set: (r, w) => w.theatre.put({ on: 'map', card: 'bend', short: 3, light: 'dim' }) },
+  { cam: 'theatre:side', set: (r, w) => (w.theatre.put({ on: 'map', light: 'work', map: { up: 1, lie: 1 } }), w.theatre.tilt([0.85, 0.35, 0.12])) },
+  { cam: 'theatre:side', set: (r, w) => (w.theatre.put({ on: 'map', light: 'work', map: { up: 1 } }), w.theatre.tilt([0.85, 0.35, 0.12])) },
+  { img: 'demaine' },
+  { img: 'houdini' },
+  { cam: 'theatre:top', set: (r, w) => star(w, { fold: 4, cutAt: 2, openAt: 1 }) },
+  { cam: 'theatre:sheet', set: (r, w) => star(w, { fold: 2.5 }) },
+  { cam: 'theatre:table', set: (r, w) => star(w, {}) },
+  { cam: 'theatre:wide', set: (r, w) => w.theatre.put({ on: 'plain' }) },
+];
+const ON4 = [
+  { ms: 2200, cam: 'theatre:table', word: 'One straight cut.', far: [1.2, 1], set: (r, w) => star(w, {}), at: [[0.35, (r, w, s) => s('snip', 0.7)]] },
+  { ms: 2300, cam: 'theatre:sheet', word: 'So fold it first.', far: [1.1, 0.95], set: (r, w) => star(w, {}), move: (k, r, w) => star(w, { fold: Math.min(4, k * 4.6) }) },
+  { ms: 1700, cam: 'theatre:top', word: 'And there it is.', far: [1.15, 0.95], set: (r, w) => star(w, { fold: 4, cutAt: 2 }), move: (k, r, w) => star(w, { fold: 4, cutAt: 2, openAt: Math.min(1, k * 1.3) }) },
+  { ms: 1700, cam: 'theatre:side', word: 'Tip it. It stays flat.', far: [1.1, 1], turn: [0.15, 0], set: (r, w) => (w.theatre.put({ on: 'map', light: 'work', map: { up: 1 } }), w.theatre.tilt([0.85, 0.35, 0.12])), move: (k, r, w) => w.theatre.tilt([0.85 * Math.cos(k * 3), 0.6 * Math.sin(k * 3) + 0.2, 0.12]) },
+  { ms: 1500, cam: 'theatre:side', word: 'Unless there\'s a table.', far: [1, 0.92], set: (r, w) => (w.theatre.put({ on: 'map', light: 'work', map: { up: 1 } }), w.theatre.tilt([0.85, 0.35, 0.12])), at: [[0.15, (r, w, s) => (w.theatre.look({ lie: 1 }, 600), s('fold', 1))]] },
+  { ms: 1500, cam: 'theatre:easel', word: 'You can read this now.', far: [1.2, 1], set: (r, w) => w.theatre.put({ on: 'map', card: 'bend', short: 3, light: 'dim' }) },
+  { ms: 1500, cam: 'theatre:top', word: 'Six folds. Sixty-four.', far: [1.1, 0.95], set: (r, w) => w.theatre.put({ on: 'half', light: 'work', fold: 6, hole: 1, openAt: 1 }) },
+  { ms: 2000, cam: 'town:tower', word: 'Fold again.', far: [0.95, 1.05], set: (r, w) => (w.town.forget(), w.town.put({ line: 0, tint: 0 }), w.town.tower(52.4)) },
+  { ms: 2300, cam: 'moon:home', word: 'Forty-two.', far: [1.2, 0.95], turn: [0.15, 0], set: (r, w) => w.moon.put({ km: 439805 }) },
+  { ms: 1400, word: 'You wrote it yourself.', code: true },
+  { ms: 2200, cam: 'theatre:map', word: 'Four small rows.', far: [1.05, 0.85], set: (r, w) => deal4(w, { lines: [1, 0, 0, 0] }), at: [1, 2, 3].map((n) => [n * 0.2, (r, w, s) => (w.theatre.look({ lines: [0, 1, 2, 3].map((j) => +(j <= n)) }, 250), s('fold', 0.8))]) },
+  { ms: 2300, cam: 'theatre:low', word: 'One straight cut.', far: [1.15, 0.95], turn: [0.25, 0], set: (r, w) => deal4(w, stands) },
+  { ms: 1900, cam: 'lift:wide', word: 'Floor by floor.', far: [1, 0.95], set: (r, w) => (w.lift.put({ at: 1, top: 126, word: 'is', note: 'folds' }), w.lift.go(126, 2600)) },
+  { ms: 2300, cam: 'phone:near', word: 'Without it? Just… France.', far: [1.2, 1], set: (r, w) => (w.phone.time(0), w.phone.say('flat')) },
+];
+
 export const REELS = {
   perceptron: { back: BACK1, on: ON1, code: CODE.whole.answer, chat: true },
   // `open` is what the eyes open on.
   descent: { back: BACK2, on: ON2, code: CODE2.six.answer, open: (w, stage) => (w.forest.start({ east: true, north: true, both: true }), stage('forest'), w.snap(), w.shot('feet', true), w.pause(false)) },
   blame: { back: BACK3, on: ON3, code: CODE3.xor.answer, open: (w, stage) => (w.phone.time(0), w.phone.say('paris'), stage('phone'), w.snap(), w.shot('near', true), w.pause(false)) },
+  folds: { back: BACK4, on: ON4, code: CODE4.deep.answer, open: (w, stage) => (w.theatre.put({ on: 'star', light: 'work', fold: 4, cutAt: 2, openAt: 1 }), stage('theatre'), w.snap(), w.shot('stage', true), w.pause(false)) },
 };

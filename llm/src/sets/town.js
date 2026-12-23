@@ -8,10 +8,12 @@
 
 import * as THREE from 'three';
 import { learner } from '../border.js';
+import { height } from './foldnet.js';
 import { lerp, rng, V } from '../kit.js';
 import { dark, NOISE } from './stage.js';
 
 const small = matchMedia('(max-width: 760px), (pointer: coarse)').matches;
+const AT = [-78, 196]; // where the paper tower stands, in metres from the middle of the map
 const SC = 0.25, HALF = 1250 * SC, N = 129; // four metres to one step of the world
 const pic = (uri) => new Promise((ok, no) => {
   const i = new Image();
@@ -84,14 +86,14 @@ function houses({ gable, other }) {
 
 export function townSet(scene, { changed }) {
   dark(scene);
-  const G = new THREE.Group(), S = { line: 0, tint: 0, wall: 0, right: 0, steps: 0, busy: false, middle: 0, size: 0, dusk: 1 };
+  const G = new THREE.Group(), S = { line: 0, tint: 0, wall: 0, right: 0, steps: 0, busy: false, middle: 0, size: 0, dusk: 1, tower: 0 };
   scene.add(G);
   scene.background = new THREE.Color(0x232f4d);
   scene.environmentIntensity = 0.25;
   const hemi = new THREE.HemisphereLight(0x86a4dc, 0x3b3038, 1.5), low = new THREE.DirectionalLight(0xffa878, 1.25);
   low.position.set(-260, 70, -190);
   scene.add(hemi, low);
-  let t = 0, d, brain, left = 0, field = new Float32Array(N * N), wallG, tint = 0, line = 0, wall = 0, stale = 0;
+  let t = 0, tall = 0, tower, d, brain, left = 0, field = new Float32Array(N * N), wallG, tint = 0, line = 0, wall = 0, stale = 0;
   const belief = new THREE.DataTexture(field, N, N, THREE.RedFormat, THREE.FloatType);
   belief.magFilter = belief.minFilter = THREE.LinearFilter;
   belief.flipY = false;
@@ -230,6 +232,29 @@ export function townSet(scene, { changed }) {
     wm.renderOrder = 3;
     G.add(wm);
     wallG.setDrawRange(0, 0);
+    // Folded paper, standing in the field behind the church. Its height is true. Its width is not: it
+    // would really get thinner than a hair, and then there would be nothing to look at.
+    tower = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0), new THREE.ShaderMaterial({
+      uniforms: { ...U, uTall: { value: 1 } },
+      vertexShader: '#include <common>\n#include <logdepthbuf_pars_vertex>\nvarying vec3 vP, vN; varying float vD; void main() { vec4 w = modelMatrix * vec4(position, 1.); vP = w.xyz; vN = normalize(mat3(modelMatrix) * normal); vD = distance(vP, cameraPosition); gl_Position = projectionMatrix * viewMatrix * w;\n#include <logdepthbuf_vertex>\n}',
+      fragmentShader: `#include <common>
+        #include <logdepthbuf_pars_fragment>
+        varying vec3 vP, vN; varying float vD; uniform float uTall; ${COMMON} ${NOISE}
+        void main() {
+          #include <logdepthbuf_fragment>
+          float m = vP.y * ${(1 / SC).toFixed(1)}, side = .5 + .5 * dot(vN.xz, normalize(vec2(-.6, -.8)));
+          float fine = mix(.5, sH(vec3(floor(m * 26.), 3., 1.)), clamp(90. / vD, 0., 1.)), thick = sN(vec3(m * .9, 1., 7.)), band = sN(vec3(m * .11, 4., 2.));
+          vec3 c = vec3(.80, .74, .62) * (.72 + .22 * fine + .16 * thick + .14 * band);
+          vec3 l = vec3(.42, .52, .85) * (.40 + .3 * vN.y + .34 * max(0., dot(vN.xz, vec2(-.7, .7)))) + vec3(1.5, .62, .28) * pow(side, 2.) * .85 + vec3(1., .60, .28) * 1.5 * exp(-m * .035);
+          gl_FragColor = vec4(haze(c * l, vP), 1.);
+          #include <tonemapping_fragment>
+          #include <colorspace_fragment>
+        }`,
+    }));
+    tower.position.set(AT[0] * SC, 0, -AT[1] * SC);
+    tower.rotation.y = 0.5;
+    tower.frustumCulled = false;
+    G.add(tower);
     if (brain === undefined && S.want) start(...S.want);
     changed();
   });
@@ -280,10 +305,19 @@ export function townSet(scene, { changed }) {
       top: (a) => (a < 1 ? { t: M(0, -60, 0), p: M(0, -900, 5600), ms: 3000 } : { t: M(0, -90, 0), p: M(0, -900, 3300), ms: 3000 }),
       low: (a) => (a < 1 ? { t: M(60, 120, 6), p: M(-80, -330, 100), ms: 3400 } : { t: M(60, 130, 0), p: M(-60, -300, 80), ms: 3400 }),
       line: (a) => (a < 1 ? { t: M(60, -420, 0), p: M(520, -2900, 2250), ms: 3400 } : { t: M(120, -560, 0), p: M(560, -2150, 1080), ms: 3400 }),
+      // Stand back as far as the tower is tall.
+      tower: (a) => {
+        const h = Math.max(S.tower, 26), b = Math.max(1, 1.15 / a), r2 = h * 2.0 * b + 60;
+        return { t: M(AT[0] + h * 0.10 + (a < 1 && h < 60 ? 15 : 0), AT[1], h * 0.52), p: M(AT[0] + r2 * 0.42, AT[1] - r2 * 0.9, h * 0.42 + 14 + r2 * 0.05), ms: 2600 };
+      },
       roofs: (a) => (a < 1 ? { t: M(-280, 370, 0), p: M(-60, -60, 170), ms: 3000 } : { t: M(-300, 400, 0), p: M(-90, -20, 130), ms: 3000 }),
       spots: (a) => (a < 1 ? { t: M(-20, 250, 0), p: M(260, -950, 900), ms: 3400 } : { t: M(-20, 270, 0), p: M(300, -560, 470), ms: 3400 }),
     },
     floor: () => 2,
+    // A tower of folded paper, this many metres tall.
+    tower(m) {
+      S.tower = m;
+    },
     put({ line: l, tint: q } = {}) {
       S.line = l ?? S.line;
       S.tint = q ?? S.tint;
@@ -293,6 +327,16 @@ export function townSet(scene, { changed }) {
       S.want = [middle, n];
       S.busy = n > 0;
       if (d) start(middle, n);
+    },
+    // The border of a network that was trained somewhere else (tools/folds).
+    show(net) {
+      S.wall = 1;
+      S.want = null;
+      S.busy = false;
+      S.right = net.right;
+      left = 0;
+      for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) field[i * N + j] = height(net, -1 + (2 * j) / (N - 1), 1 - (2 * i) / (N - 1));
+      trace();
     },
     forget() {
       S.wall = 0;
@@ -306,6 +350,7 @@ export function townSet(scene, { changed }) {
       tint = S.tint;
       line = S.line;
       wall = S.wall;
+      tall = S.tower;
     },
     tick(dt, reduce) {
       t += reduce ? 0 : dt;
@@ -322,6 +367,11 @@ export function townSet(scene, { changed }) {
       tint = lerp(tint, S.tint, k);
       line = lerp(line, S.line, k);
       wall = lerp(wall, S.wall, k);
+      tall = lerp(tall, S.tower, reduce ? 1 : Math.min(1, dt * 3.2));
+      if (tower) {
+        tower.visible = tall > 0.05;
+        tower.scale.set(Math.max(9, tall * 0.042) * SC, Math.max(0.01, tall) * SC, Math.max(7, tall * 0.034) * SC);
+      }
       Object.assign(U.uTint, { value: tint });
       U.uLine.value = line;
       U.uWall.value = wall;

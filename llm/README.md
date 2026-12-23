@@ -30,6 +30,14 @@ You question two of them under a lamp and work out that asking everybody takes 7
 
 The training you see is real and runs in the page: the six knobs, every number on the wall, Tiny's own blame, and the border of Baarle.
 
+## Chapter 4 · Deep Learning (thirteen scenes, about 55 minutes)
+
+An old theatre, one sheet of paper, one pair of scissors. You get one straight cut. Make a star.
+
+You can't, until you fold the paper first. The last thing every AI does is one straight cut too, so who does the folding? You tip a map of the town through a table a hundred times and it stays flat, because two flat rows squash into one. Then you push it down onto the table, and there is the fold: if it's under zero, make it zero. You learn to read `max(0, mx + b)`, write it as one "if", and find out why its proof from 1989 helps nobody. Then you fold the fold. Six folds and one hole make sixty-four holes. Forty-two folds go past the Moon, and Python counts them. Four small rows beat one huge one on the border of Baarle, you throw the dice on a network that is born dead, and you ride a lift 126 floors up for one word, and all the way down with the blame. People fight about how tall to build. You take the folds out and an AI that knew Paris says "The capital of France is." with a full stop. You write a real deep network with one word missing. Then somebody in the back row says you cheated, and holds up a cat.
+
+The map you fold is folded by real networks, on your own graphics card: every crease is where a real neuron switches on. The small ones learn while you watch. The big ones were trained once with `tools/folds/`, and their knobs are in the repo.
+
 ## Run
 
 ```
@@ -39,27 +47,28 @@ npm run dev      # http://localhost:5200
 npm run build    # static site in llm/dist
 ```
 
-`?scene=N` opens scene N. `?beat=N` opens one screen. Add `ch=2` or `ch=3` for the other chapters.
+`?scene=N` opens scene N. `?beat=N` opens one screen. Add `ch=2`, `ch=3` or `ch=4` for the other chapters.
 
 ## Files
 
-- `src/chapter1.js`, `src/chapter2.js`, `src/chapter3.js`: the scripts, one beat per screen. `src/course.js`: the beat format, and the chapter list.
-- `src/programs.js`, `src/programs2.js`, `src/programs3.js`: the Python the reader writes, with the hints, solutions and checks. `src/coder.js`: the coding card, and how a run is played back on the board.
+- `src/chapter1.js` to `src/chapter4.js`: the scripts, one beat per screen. `src/course.js`: the beat format, and the chapter list.
+- `src/programs.js`, and `src/programs2.js` to `src/programs4.js`: the Python the reader writes, with the hints, solutions and checks. `src/coder.js`: the coding card, and how a run is played back on the board.
 - `src/python/`: real Python in a background worker. It notes every line as it runs, stops a loop that never ends, and puts mistakes in plain words. `vite.config.js` packs Python into the page.
 - `src/flash.js`: eyes shut, the chapter backwards and forwards, from the shots in `src/reels.js`. It draws every set live, at the size of your screen, so there is no video.
 - `src/net.js`: a real network with 529 knobs, its slopes, and a slice of its error landscape. `src/sets/peaks.js` draws it for the last scene.
 - `src/tiny.js`: Tiny, the small language model: how it reads, bets, learns and talks. `src/tiny-knobs.js` holds its trained knobs, written by `tools/train-tiny.mjs`.
 - `src/blame.js`: Tiny on its first day, how much each of its knobs did, and how it is put right. `src/border.js`: a small network that learns which country a spot in Baarle is in.
+- `src/sets/foldnet.js`: works out what a network does to a whole sheet of paper at once, on the graphics card: its height, its creases and its flat pieces. `src/sets/paper.js` turns that into paper, and folds and cuts the star. `src/smallnet.js` is the network the reader's Python runs. `tools/folds/` trains the big ones and counts their pieces.
 - `src/facts.js`: where every fact, news item and quote comes from, with a date. The film shows no links, so this is the place to check one.
 - `src/screens.js`: the full-screen photographs and the ChatGPT screen. `src/photos.json` and `public/photos/`: the photographs, with author, licence and source for each. They keep their own licences.
 - `src/tweets.js`, `src/tweets.json` and `public/tweets/`: real posts, drawn the way X draws them.
 - `src/rig.js`: the first board and the learning rule.
-- `src/world.js`: the camera and stage for the other sets in `src/sets/`: `tower` (GPT-3, drawn to count), `mark1`, `trio` (three boards), `bowl` (the error landscape), `cubes` (model sizes to scale), `chip` (a laptop, and the switches inside it), `peaks` (the trap). Chapter 2 adds `odds` (the bets as towers, the dials, the red tube), `tiny` (its body and its screen), `pair` (two knobs as a land), `forest` (a snowy valley at night), `orbit` (a comet and its six numbers), `city` (what goes dark without gradient descent), `duel` (two Tinys racing), `shadow`, `worm` (Tiny's own landscape), `rail` and `doors`. `land.js` draws the ground for most of them. Chapter 3 adds `phone` (a bedside table, tonight and twenty billion years later), `room` (the suspects), `bike`, `earth` (Europe at night), `hall` (inside Tiny), `winter` (a lab that freezes and thaws) and `town` (Baarle at dusk). `forest`, `orbit`, `city`, `duel` and all of chapter 3's fill the whole window, with the cards on top.
+- `src/world.js`: the camera and stage for the other sets in `src/sets/`: `tower` (GPT-3, drawn to count), `mark1`, `trio` (three boards), `bowl` (the error landscape), `cubes` (model sizes to scale), `chip` (a laptop, and the switches inside it), `peaks` (the trap). Chapter 2 adds `odds` (the bets as towers, the dials, the red tube), `tiny` (its body and its screen), `pair` (two knobs as a land), `forest` (a snowy valley at night), `orbit` (a comet and its six numbers), `city` (what goes dark without gradient descent), `duel` (two Tinys racing), `shadow`, `worm` (Tiny's own landscape), `rail` and `doors`. `land.js` draws the ground for most of them. Chapter 3 adds `phone` (a bedside table, tonight and twenty billion years later), `room` (the suspects), `bike`, `earth` (Europe at night), `hall` (inside Tiny), `winter` (a lab that freezes and thaws) and `town` (Baarle at dusk). Chapter 4 adds `theatre` (the stage, the table, the paper and the easel), `lift` (one floor for each row) and `moon` (the Earth, the Moon and a pile of paper, to scale). `forest`, `orbit`, `city`, `duel` and all of chapters 3 and 4 fill the whole window, with the cards on top.
 - `src/sets/wild/`: the models in the forest and how they are read. `tools/forest/` makes them.
 - `src/sets/stage.js`: rooms whose light was worked out in Blender. `tools/stage/` makes them, `tools/earth/` and `tools/town/` make the two maps.
 - `src/race.js`: the race, one Tiny feeling its slope and one guessing. `src/race-end.js` holds how it ends, written by `tools/race-tiny.mjs`.
-- `src/panels.js`, `src/panels2.js`, `src/panels3.js`: the side panels. They read live state only.
-- `src/acts.js`: what each button on the stage does.
+- `src/panels.js`, and `src/panels2.js` to `src/panels4.js`: the side panels. They read live state only.
+- `src/acts.js`, `src/acts4.js`: what each button on the stage does.
 - `src/main.js`: the player. `src/score.js`: the music and sounds, made in the browser.
-- `src/lessons.js`, `src/lessons2.js`, `src/lessons3.js`, `src/blackboard.js`: the blackboard pages.
+- `src/lessons.js`, `src/lessons2.js` to `src/lessons4.js`, `src/blackboard.js`: the blackboard pages.
 - `src/style.css`, `src/book.js`, `src/score.js` come from `film/`, so both products look and sound the same.

@@ -221,6 +221,40 @@ Rules this chapter added:
 - **Rooms are lit once, for real.** The light is worked out in Blender, one picture per lamp, and
   the page only turns lamps up and down. See `tools/stage/README.md`.
 
+## Chapter 4 · Deep Learning (made)
+
+A magic show. The trick is on the first screen: one straight cut, and it has to be a star. The
+answer to the chapter is the answer to the trick: the cut stays straight, the paper gets folded.
+
+| Scene | The wall it hits | What the reader does | What they write | Where it cuts to today, or back |
+|---|---|---|---|---|
+| 1 One cut | One straight cut can't make a star | Cuts, fails, folds four times, cuts once | | Houdini, and a 17-year-old who proved it works for any shape |
+| 2 A hundred yes-men | A hundred rows, still one flat sheet | Tips the town through the table, piles up rows, squashes two formulas into one | Two rows are one row | People who all agree with the last one |
+| 3 The table | So what goes between the rows? | Pushes the sheet onto the table, then puts the fold on a red thread with three knobs | `max(0, h)` as one "if" | 1969, forty years of nobody caring, then six times faster |
+| 4 Side by side | One fold isn't a town | Adds up three sheets, trains 8, 16 and 64 folds, goes wider | | 1989: "one row is enough". It didn't say how many |
+| 5 Fold the fold | Side by side only adds | Folds six times, pokes one hole, opens it | | 2ⁿ |
+| 6 Forty-two | Nobody believes doubling | Folds from the table to the town, to space, past the Moon | A loop that counts to 42 | A student and 1.2 km of toilet paper |
+| 7 Four small rows | 128 folds in one row get stuck at 93% | Folds the folded map four times, cuts the town out in one go, watches it learn | | A telescope, and your brain |
+| 8 Dead paper | Sometimes the whole sheet lies flat | Throws the dice until a start is alive | | 454 of our 1,000 starts |
+| 9 The lift | What does that do in one second of chat? | Rides 4 floors, then 126, then down with the blame | | GPT-3, Llama, training and chatting |
+| 10 How tall? | 56 floors do worse than 20 | Bets, then fixes it with one plus sign | | Kyiv 1971, 152 floors, a robot with 256, Kimi and Musk |
+| 11 Take it out | What if we remove it completely? | Takes the folds out and touches no knob | | 36%, and "The capital of France is." |
+| 12 You fold it | A trained network with one word missing | | A real deep network, 14 of 40, then 36 of 40 | |
+| 13 You cheated | Two numbers are easy. A photo is 150,528 | Closes their eyes, then votes on what everybody was waiting for | | The winner of 2011 still made one straight cut |
+
+Rules this chapter added:
+
+- **One object does all the work.** A sheet of paper is the row, the sum, the depth, the failure
+  and the ending. New ideas are new things to do to the same sheet.
+- **The picture is the network.** Nothing on the paper is drawn by hand. The creases are where
+  real neurons switch on, the height is what they say, and the table is zero.
+- **Flat has to look flat.** A sheet with few folds is drawn in exact flat pieces, and the part
+  that went under the table is seen through it. Only the big networks have their heights eased.
+- **Grow a number until it hurts.** Doubling is folded from a hand to a church to the Moon, with
+  each step to scale, before anybody writes 2ⁿ next to a neuron.
+- **Say what theory says and what we got.** Depth can double the pieces every time. Our four rows
+  reached 10,440. The blackboard says both.
+
 ## Code, in the same breath
 
 The reader builds the machine in Python while they build it by hand. They know a
@@ -247,12 +281,7 @@ variable, an `if` and a `for`, and nothing more. There is no separate practice p
 Each chapter gets its own close reading of the book and its own fact check when it
 is made. The links to today below are starting points.
 
-**4 · Folds.** *Opens on:* every line was flat, so who folded them? *Wall:* 100,000 neurons in one wide layer fail at the border of
-Baarle-Hertog, where 130 neurons in five layers get it right. *Do:* fold paper;
-count the pieces a cut makes. *Name:* depth, ReLU. *Today:* why models are tall.
-*Last frame:* a deep network, and nothing to feed it.
-
-**5 · AlexNet.** *Wall:* the idea is old and still nobody uses it. *Do:* slide a
+**5 · AlexNet.** *Opens on:* what was it waiting for? *Wall:* the idea is old and still nobody uses it. *Do:* slide a
 small window over a photo and find edges, then eyes. *Name:* convolution,
 embedding. *Today:* the people from that team and where they went. *Last frame:*
 photos that mean the same thing sit side by side. Can words?

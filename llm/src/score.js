@@ -151,6 +151,26 @@ export class Score {
       }
       return;
     }
+    if (name === 'fold') {
+      // paper, creased with a thumb: a soft slide, then a crisp edge
+      noiseBurst(ctx, out, now, 0.26, 0.07 * intensity, 1500, true);
+      for (let k = 0; k < 5; k++) noiseBurst(ctx, out, now + 0.16 + k * 0.022, 0.02, 0.07 * intensity, 3600 + k * 500);
+      return;
+    }
+    if (name === 'snip') {
+      // long scissors, one slow bite: steel on steel, then the tips meet
+      for (let k = 0; k < 11; k++) {
+        blip(ctx, out, now + k * 0.055, 'triangle', 3100 + k * 130, 2700 + k * 120, 0.03, 0.022 * intensity);
+        noiseBurst(ctx, out, now + k * 0.055, 0.045, 0.06 * intensity, 5200);
+      }
+      blip(ctx, out, now + 0.62, 'triangle', 4200, 2400, 0.09, 0.07 * intensity);
+      return;
+    }
+    if (name === 'ding') {
+      // the bell of an old lift
+      [[1318, 0.10], [2637, 0.045], [3951, 0.02]].forEach(([f, v]) => blip(ctx, out, now, 'sine', f, f * 0.998, 1.5, v * intensity));
+      return;
+    }
     if (name === 'detent') {
       blip(ctx, out, now, 'square', 2400, 2000, 0.012, 0.018 * intensity);
       return;

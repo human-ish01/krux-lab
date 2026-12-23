@@ -324,7 +324,7 @@ const line = [
   })),
   dark(say('It bent. Round houses, round fields. Nobody told it to.', { cam: 'town:wide', tags: [], panels: ['border'], cue: 'wonder', set: (r, c, w) => w.town.s.steps >= 2000 || (w.town.train([64], 2000), w.town.snap()) })),
   {
-    kind: 'end', cue: 'silence', then: 'Chapter 4', sub: 'soon',
+    kind: 'end', cue: 'silence', then: 'Chapter 4', sub: 'One cut', next: 'Find out',
     lines: ['Remember the sheets of paper?', 'Every single one was flat.', 'So who folded them?'],
   },
 ];

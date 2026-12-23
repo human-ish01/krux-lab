@@ -108,19 +108,21 @@ export function fresh(seed, size = 1) {
 const a0 = new Float64Array(IN), a1 = new Float64Array(H), a2 = new Float64Array(H), p = new Float64Array(V);
 const d1 = new Float64Array(H), d2 = new Float64Array(H), d0 = new Float64Array(IN);
 
-// One reading. Leaves the bets for every word in `p`.
+// One reading. Leaves the bets for every word in `p`. Chapter 4 takes the folds out: then nothing bends.
+let folds = true;
+const bend = (z) => (folds ? Math.tanh(z) : z);
 function read(w, x) {
   for (let k = 0; k < READS; k++) for (let j = 0; j < D; j++) a0[k * D + j] = x[k] < 0 ? 0 : w[x[k] * D + j];
   let q = AT.one;
   for (let y = 0; y < H; y++, q += IN + 1) {
     let z = w[q + IN];
     for (let i = 0; i < IN; i++) z += w[q + i] * a0[i];
-    a1[y] = Math.tanh(z);
+    a1[y] = bend(z);
   }
   for (let y = 0; y < H; y++, q += H + 1) {
     let z = w[q + H];
     for (let i = 0; i < H; i++) z += w[q + i] * a1[i];
-    a2[y] = Math.tanh(z);
+    a2[y] = bend(z);
   }
   let top = -Infinity;
   for (let y = 0; y < V; y++, q += H + 1) {
@@ -134,7 +136,12 @@ function read(w, x) {
   for (let y = 0; y < V; y++) p[y] /= sum;
   return p;
 }
-export const bets = (w, text) => Float64Array.from(read(w, context(text)));
+export function bets(w, text, o = {}) {
+  folds = o.folds !== false;
+  const p2 = Float64Array.from(read(w, context(text)));
+  folds = true;
+  return p2;
+}
 
 // How wrong it is, on average, over some lessons.
 export function loss(w, L) {

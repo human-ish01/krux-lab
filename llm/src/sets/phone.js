@@ -1,7 +1,7 @@
 // A phone on a bedside table at one in the morning. The room was modelled and lit in Blender
 // (tools/stage/phone.py). Later the same table stands there for twenty billion years.
 //
-//   say(screen)     what the phone shows: ready, asked, paris, baby, told, setup, apps, gone
+//   say(screen)     what the phone shows: ready, asked, paris, baby, told, flat?, flat, setup, apps, gone
 //   ask()           the question goes out and the answer comes in, a word at a time
 //   time(k)         0 tonight, 1 a day, 2 a year, 3 a hundred years, 4 ten thousand, 5 five billion, 6 twenty billion
 //   wait()          let time run to the next stop
@@ -232,6 +232,12 @@ export function phoneSet(scene, { changed, R }) {
       if (S.chars >= B.length) thumbs(g, y + 280, s === 'told');
       if (s === 'told') (g.fillStyle = '#ef4444'), (g.font = F(40, 600)), g.fillText('Wrong.', 58, y + 410);
       box(g, '');
+    } else if (s === 'flat' || s === 'flat?') {
+      // The same small AI, with the bend taken out of it. This is what it really does: tiny.js, bets(…, { folds: false }).
+      bar(g, 'Baby AI', 'trained, but its folds are gone');
+      const y = bubble(g, Q, 260);
+      if (s === 'flat') reply(g, 'The capital of France is.', y + 110);
+      else (g.fillStyle = '#fafafa'), g.beginPath(), g.arc(74, y + 92, 14, 0, 7), g.fill();
     } else if (s === 'setup') {
       const done = Math.min(1, STOPS[S.at].t / YEARS), all = S.at >= 6;
       bar(g, all ? 'Your AI' : 'Your AI', all ? 'ready' : 'getting ready');
