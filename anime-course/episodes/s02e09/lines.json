@@ -1,0 +1,318 @@
+[
+ {
+  "id": "y01a",
+  "who": "machine-m1",
+  "text": "Catch.",
+  "emotion": "Playful, deadly",
+  "direction": "One soft word, like a parent throwing a toy. Then nothing.",
+  "takes": 8,
+  "want": "flat"
+ },
+ {
+  "id": "y01b",
+  "who": "guru",
+  "text": "Down!",
+  "emotion": "Terror",
+  "direction": "A shout torn out of him while he throws himself on the boy.",
+  "takes": 8,
+  "want": "loud"
+ },
+ {
+  "id": "y01c",
+  "who": "sister",
+  "text": "It never missed. It only let him think so.",
+  "emotion": "Hushed",
+  "direction": "Close and slow, a little proud of how frightening it is.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "y01d",
+  "who": "boy",
+  "text": "It knew where I'd be. Before I did.",
+  "emotion": "Shaken",
+  "direction": "Lying on the ground, out of breath, staring at the hole beside his head.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "y01e",
+  "who": "guru",
+  "text": "No. It knew how fast you were moving. Right then.",
+  "emotion": "Correcting, still shaking",
+  "direction": "Breathless, urgent. A small stop before the last two words.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "y01f",
+  "who": "boy",
+  "text": "Right then? In one moment, nothing moves.",
+  "emotion": "Annoyed, curious",
+  "direction": "He sits up. It bothers him more than the danger does.",
+  "takes": 8,
+  "want": "quick"
+ },
+ {
+  "id": "y02a",
+  "who": "guru",
+  "text": "Here is a dog in the middle of a jump. How fast is it?",
+  "emotion": "A riddle",
+  "direction": "Dry and amused, holding up a small old photo.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "y02b",
+  "who": "boy",
+  "text": "I can't tell. It's not moving.",
+  "emotion": "Stuck",
+  "direction": "Honest, frowning at it.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "y02c",
+  "who": "guru",
+  "text": "So the dog wasn't moving?",
+  "emotion": "Setting the trap",
+  "direction": "Very gentle. He already knows the answer.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "y02d",
+  "who": "boy",
+  "text": "Of course it was.",
+  "emotion": "Caught",
+  "direction": "Quick, then he hears himself.",
+  "takes": 8,
+  "want": "quick"
+ },
+ {
+  "id": "y02e",
+  "who": "guru",
+  "text": "Good. That kept wise men awake for two thousand years.",
+  "emotion": "Delighted",
+  "direction": "A warm low laugh inside the words.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "y03a",
+  "who": "boy",
+  "text": "Let it roll. I'll make a mark at every beat of my heart.",
+  "emotion": "An idea",
+  "direction": "Fast, one hand already on his chest.",
+  "takes": 8,
+  "want": "quick"
+ },
+ {
+  "id": "y03b",
+  "who": "guru",
+  "text": "One beat is too long. It's faster at the end than at the start.",
+  "emotion": "Pushing him",
+  "direction": "Leaning in, strict.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "y03c",
+  "who": "boy",
+  "text": "Then half a beat.",
+  "emotion": "Fighting back",
+  "direction": "Short, stubborn.",
+  "takes": 8,
+  "want": "quick"
+ },
+ {
+  "id": "y03d",
+  "who": "guru",
+  "text": "Smaller.",
+  "emotion": "A dare",
+  "direction": "One quiet word.",
+  "takes": 8,
+  "want": "whisper"
+ },
+ {
+  "id": "y03e",
+  "who": "boy",
+  "text": "Five. Four and a half. Four point one.",
+  "emotion": "Counting down",
+  "direction": "Each number slower and more surprised than the last.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "y03f",
+  "who": "boy",
+  "text": "It isn't jumping any more. It's getting calm.",
+  "emotion": "Wonder",
+  "direction": "Almost a whisper, afraid to scare it away.",
+  "takes": 8,
+  "want": "whisper"
+ },
+ {
+  "id": "y03g",
+  "who": "boy",
+  "text": "It never says four. But it's four.",
+  "emotion": "Struck",
+  "direction": "The first sentence puzzled, the second one certain.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "y03h",
+  "who": "guru",
+  "text": "You can't stand on that number. You can only see where they're all walking.",
+  "emotion": "Tender",
+  "direction": "Slow. This is the thing he loves most in the world.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "y04a",
+  "who": "sister",
+  "text": "Can you see me right now?",
+  "emotion": "Testing it",
+  "direction": "Bored and brave, swinging her legs.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "y04b",
+  "who": "machine-m1",
+  "text": "I see where you will be.",
+  "emotion": "Kind",
+  "direction": "As if it were a present.",
+  "takes": 8,
+  "want": "flat"
+ },
+ {
+  "id": "y04c",
+  "who": "sister",
+  "text": "Where will I be?",
+  "emotion": "Small",
+  "direction": "The game goes out of her voice.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "y04d",
+  "who": "machine-m1",
+  "text": "Here.",
+  "emotion": "Loving",
+  "direction": "Warm, final, no threat at all in it.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "y05a",
+  "who": "machine-m1",
+  "text": "Catch.",
+  "emotion": "Exactly like before",
+  "direction": "The same soft word.",
+  "takes": 8,
+  "want": "flat"
+ },
+ {
+  "id": "y05b",
+  "who": "guru",
+  "text": "Don't look at the ball! Look at how it's changing!",
+  "emotion": "Shouting",
+  "direction": "From far away, with everything he has.",
+  "takes": 8,
+  "want": "loud"
+ },
+ {
+  "id": "y05c",
+  "who": "boy",
+  "text": "Now!",
+  "emotion": "All of him",
+  "direction": "One burst.",
+  "takes": 8,
+  "want": "loud"
+ },
+ {
+  "id": "y05d",
+  "who": "boy",
+  "text": "I've got it. I've got it!",
+  "emotion": "Disbelief, then joy",
+  "direction": "The first one small and stunned, the second one breaks into a laugh.",
+  "takes": 8,
+  "want": "loud"
+ },
+ {
+  "id": "y05e",
+  "who": "guru",
+  "text": "So that's what it sounds like when you laugh.",
+  "emotion": "Moved, hiding it",
+  "direction": "Rough and quiet.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "y06a",
+  "who": "boy",
+  "text": "It opens. There's paper inside.",
+  "emotion": "Uneasy",
+  "direction": "The laugh is gone. Slow.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "y06b",
+  "who": "hoodman",
+  "text": "Good. Now do it with something you love.",
+  "emotion": "Pleased, like a teacher",
+  "direction": "Soft, close, unhurried. A smile in it.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "y06c",
+  "who": "boy",
+  "text": "He's watching us.",
+  "emotion": "Cold fear",
+  "direction": "Whisper, not moving his head.",
+  "takes": 8,
+  "want": "whisper"
+ },
+ {
+  "id": "y06d",
+  "who": "guru",
+  "text": "No. He's teaching you. That's worse.",
+  "emotion": "Dread",
+  "direction": "Low and slow, a long stop before the last two words.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "y06e",
+  "who": "boy",
+  "text": "Your hand is shaking.",
+  "emotion": "Worried",
+  "direction": "Soft. He wasn't meant to see it.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "y06f",
+  "who": "guru",
+  "text": "It's cold.",
+  "emotion": "A lie",
+  "direction": "Too quick, too light.",
+  "takes": 8,
+  "want": "quick"
+ },
+ {
+  "id": "y06g",
+  "who": "sister",
+  "text": "It wasn't cold.",
+  "emotion": "Heartbroken",
+  "direction": "Three quiet words, very close.",
+  "takes": 8,
+  "want": "whisper"
+ }
+]

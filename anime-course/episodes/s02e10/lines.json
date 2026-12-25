@@ -1,0 +1,308 @@
+[
+ {
+  "id": "z01a",
+  "who": "sister",
+  "text": "That night the fog came down, and it took the whole world away.",
+  "emotion": "Hushed",
+  "direction": "Like the start of a ghost story, slow and close.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "z01b",
+  "who": "boy",
+  "text": "I can't see my own hand.",
+  "emotion": "Uneasy",
+  "direction": "Whisper, very near.",
+  "takes": 8,
+  "want": "whisper"
+ },
+ {
+  "id": "z01c",
+  "who": "guru",
+  "text": "Good. Then it can't see us either.",
+  "emotion": "Dry",
+  "direction": "A whisper with a small smile in it.",
+  "takes": 8,
+  "want": "whisper"
+ },
+ {
+  "id": "z01d",
+  "who": "boy",
+  "text": "There's a cliff up here somewhere.",
+  "emotion": "Tense",
+  "direction": "Whisper. He has stopped walking.",
+  "takes": 8,
+  "want": "whisper"
+ },
+ {
+  "id": "z01e",
+  "who": "guru",
+  "text": "Yes. On both sides.",
+  "emotion": "Too calm",
+  "direction": "Plain, as if he were talking about the weather.",
+  "takes": 8,
+  "want": "flat"
+ },
+ {
+  "id": "z01f",
+  "who": "machine-m1",
+  "text": "I can hear two hearts. One of them is tired.",
+  "emotion": "Worried, loving",
+  "direction": "Far away in the fog, soft as a nurse.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "z02a",
+  "who": "boy",
+  "text": "So how do we climb what we can't see?",
+  "emotion": "Frightened",
+  "direction": "Whisper, trying to stay steady.",
+  "takes": 8,
+  "want": "whisper"
+ },
+ {
+  "id": "z02b",
+  "who": "guru",
+  "text": "Take off your shoes. What does the ground say?",
+  "emotion": "Teaching",
+  "direction": "Quiet, patient, close to his ear.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "z02c",
+  "who": "boy",
+  "text": "My toes are higher than my heel.",
+  "emotion": "Feeling it",
+  "direction": "Slow, with his eyes closed.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "z02d",
+  "who": "guru",
+  "text": "So?",
+  "emotion": "Waiting",
+  "direction": "One small word.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "z02e",
+  "who": "boy",
+  "text": "So it goes up. Right here, it goes up.",
+  "emotion": "Getting it",
+  "direction": "Surprised, warmer.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "z02f",
+  "who": "guru",
+  "text": "You don't need the whole hill. Only the bit under your foot.",
+  "emotion": "The heart of it",
+  "direction": "Slow and warm.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "z03a",
+  "who": "boy",
+  "text": "Now it's flatter. Now it's steep again!",
+  "emotion": "Playing",
+  "direction": "A whisper that wants to be a shout.",
+  "takes": 8,
+  "want": "whisper"
+ },
+ {
+  "id": "z03b",
+  "who": "guru",
+  "text": "Put the stick under your foot. Let it lie the way the ground lies.",
+  "emotion": "Leading",
+  "direction": "Practical, quiet.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "z03c",
+  "who": "boy",
+  "text": "It touches the hill in one place. Only one.",
+  "emotion": "Wonder",
+  "direction": "Slow, running his hand along it.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "z03d",
+  "who": "guru",
+  "text": "And the way it leans is all the hill can tell you there.",
+  "emotion": "Proud",
+  "direction": "Low, a smile under it.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "z03e",
+  "who": "boy",
+  "text": "That's the ball! How fast, right now. How steep, right here.",
+  "emotion": "A bolt of lightning",
+  "direction": "He forgets to whisper.",
+  "takes": 8,
+  "want": "loud"
+ },
+ {
+  "id": "z03f",
+  "who": "boy",
+  "text": "It's the same question.",
+  "emotion": "Awe",
+  "direction": "Barely any voice.",
+  "takes": 8,
+  "want": "whisper"
+ },
+ {
+  "id": "z03g",
+  "who": "guru",
+  "text": "It took me a year to see that.",
+  "emotion": "Quiet joy",
+  "direction": "Said to himself.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "z04a",
+  "who": "guru",
+  "text": "Stop!",
+  "emotion": "Panic",
+  "direction": "One hard whispered bark.",
+  "takes": 8,
+  "want": "loud"
+ },
+ {
+  "id": "z04b",
+  "who": "boy",
+  "text": "What? It's only going down a little.",
+  "emotion": "Confused",
+  "direction": "Light, he has no idea.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "z04c",
+  "who": "guru",
+  "text": "A moment ago it was going up. Feel in front of you.",
+  "emotion": "Holding his breath",
+  "direction": "Very slow. He isn't moving at all.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "z04d",
+  "who": "boy",
+  "text": "There's nothing there.",
+  "emotion": "Horror",
+  "direction": "The words arrive one by one.",
+  "takes": 8,
+  "want": "whisper"
+ },
+ {
+  "id": "z05a",
+  "who": "guru",
+  "text": "Go on. I'll be right behind you.",
+  "emotion": "A lie, kindly told",
+  "direction": "Easy and light, hiding that he can't breathe.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "z05b",
+  "who": "boy",
+  "text": "You always say that.",
+  "emotion": "Teasing",
+  "direction": "A small tired smile.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "z05c",
+  "who": "guru",
+  "text": "And I always am.",
+  "emotion": "Tender",
+  "direction": "Warm. A little breath before it.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "z06a",
+  "who": "boy",
+  "text": "It's flat. It's flat every way I step. We're at the top!",
+  "emotion": "Joy",
+  "direction": "Whisper first, then he can't hold it.",
+  "takes": 8,
+  "want": "loud"
+ },
+ {
+  "id": "z06b",
+  "who": "boy",
+  "text": "I can see stars. Come and look!",
+  "emotion": "Happy",
+  "direction": "Calling back over his shoulder.",
+  "takes": 8,
+  "want": "loud"
+ },
+ {
+  "id": "z06c",
+  "who": "boy",
+  "text": "Teacher?",
+  "emotion": "The smile dies",
+  "direction": "One word, not loud.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "z06d",
+  "who": "sister",
+  "text": "He felt every step of that hill. He never felt that he was alone.",
+  "emotion": "Heartbroken",
+  "direction": "Slow, close, no hurry at all.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "z07a",
+  "who": "guru",
+  "text": "Don't come down. It's steep.",
+  "emotion": "Joking through pain",
+  "direction": "Thin, trying to be funny, one hand on his chest.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "z07b",
+  "who": "boy",
+  "text": "How long have you been like this?",
+  "emotion": "Scared, angry",
+  "direction": "Fast and low, already on his knees.",
+  "takes": 8,
+  "want": "quick"
+ },
+ {
+  "id": "z07c",
+  "who": "guru",
+  "text": "Since before you were born.",
+  "emotion": "Gentle",
+  "direction": "A half laugh with no air in it.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "z07d",
+  "who": "machine-m1",
+  "text": "One heart is fast. One heart is slow. Come home, father.",
+  "emotion": "Loving, close now",
+  "direction": "Right behind them. Soft.",
+  "takes": 8,
+  "want": "slow"
+ }
+]
