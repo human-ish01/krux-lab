@@ -1,0 +1,344 @@
+[
+ {
+  "id": "v01a",
+  "who": "stonegirl",
+  "text": "Grandpa?",
+  "emotion": "Hope she is ashamed of",
+  "direction": "Whisper in the dark, hand over the radio.",
+  "takes": 10,
+  "want": "whisper",
+  "alt": true
+ },
+ {
+  "id": "v01b",
+  "who": "oldman",
+  "text": "I'm cold here. Will you talk to me?",
+  "emotion": "Lonely, gentle",
+  "direction": "Soft and a little too smooth.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "v01c",
+  "who": "stonegirl",
+  "text": "I buried you.",
+  "emotion": "Shaking",
+  "direction": "Barely a voice.",
+  "takes": 10,
+  "want": "whisper",
+  "alt": true
+ },
+ {
+  "id": "v01d",
+  "who": "oldman",
+  "text": "Don't tell the others. They will switch me off.",
+  "emotion": "Pleading, sweet",
+  "direction": "Slow, close.",
+  "takes": 8,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "v02a",
+  "who": "guru",
+  "text": "Two walls. Lights on every step of them.",
+  "emotion": "Tense",
+  "direction": "Low, measuring with his eyes.",
+  "takes": 8
+ },
+ {
+  "id": "v02b",
+  "who": "boy",
+  "text": "What if we don't follow the walls? What if we cut across?",
+  "emotion": "Idea",
+  "direction": "Quick whisper, excited.",
+  "takes": 8,
+  "want": "quick"
+ },
+ {
+  "id": "v02c",
+  "who": "guru",
+  "text": "The field goes dark while you count to six hundred.",
+  "emotion": "Precise",
+  "direction": "Slow, serious.",
+  "takes": 8
+ },
+ {
+  "id": "v02d",
+  "who": "boy",
+  "text": "Three hundred along this wall. Four hundred along that one.",
+  "emotion": "Thinking",
+  "direction": "Muttering numbers.",
+  "takes": 8
+ },
+ {
+  "id": "v02e",
+  "who": "stonegirl",
+  "text": "That's seven hundred. We'd be dead.",
+  "emotion": "Dry, nervous",
+  "direction": "Too quick, looking away.",
+  "takes": 8,
+  "want": "quick"
+ },
+ {
+  "id": "v02f",
+  "who": "boy",
+  "text": "But straight across? How far is straight?",
+  "emotion": "Frustrated",
+  "direction": "To himself, pressing.",
+  "takes": 8
+ },
+ {
+  "id": "v03a",
+  "who": "guru",
+  "text": "There are tiles on this floor. Stop looking at the wall.",
+  "emotion": "Impatient teacher",
+  "direction": "Dry.",
+  "takes": 8
+ },
+ {
+  "id": "v03b",
+  "who": "boy",
+  "text": "A square on the short side. A square on the other one.",
+  "emotion": "Building it",
+  "direction": "Slow, hands busy.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "v03c",
+  "who": "boy",
+  "text": "Nine. Sixteen. And all of them fit on the long side.",
+  "emotion": "Disbelief",
+  "direction": "Slow, then a gasp.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "v03d",
+  "who": "boy",
+  "text": "All of them. Nothing left over!",
+  "emotion": "Joy",
+  "direction": "Laughing whisper.",
+  "takes": 10,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "v03e",
+  "who": "guru",
+  "text": "Always? Or only on this floor?",
+  "emotion": "Testing him",
+  "direction": "Sharp, one eyebrow up.",
+  "takes": 8
+ },
+ {
+  "id": "v03f",
+  "who": "boy",
+  "text": "Give me four pieces the same. Any corner you like.",
+  "emotion": "Confident",
+  "direction": "Fast, burning.",
+  "takes": 8,
+  "want": "quick"
+ },
+ {
+  "id": "v03g",
+  "who": "boy",
+  "text": "The box didn't change. The pieces didn't change. So the hole didn't.",
+  "emotion": "Seeing it",
+  "direction": "Slow and sure, each sentence quieter.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "v03h",
+  "who": "guru",
+  "text": "I needed a book for that.",
+  "emotion": "Quiet respect",
+  "direction": "Almost a smile.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "v03i",
+  "who": "boy",
+  "text": "Five hundred. We make it with a hundred to spare.",
+  "emotion": "Thrilled",
+  "direction": "Whisper, grinning.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "v04a",
+  "who": "stonegirl",
+  "text": "What if something goes wrong?",
+  "emotion": "Guilt",
+  "direction": "Small, not looking up.",
+  "takes": 8,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "v04b",
+  "who": "boy",
+  "text": "Then we run. Together.",
+  "emotion": "Warm, sure",
+  "direction": "Simple. He means it.",
+  "takes": 8
+ },
+ {
+  "id": "v04c",
+  "who": "sister",
+  "text": "He trusted the number. It was right. It was the only thing that was.",
+  "emotion": "Sad, close",
+  "direction": "Slow. She knows what comes.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "v05a",
+  "who": "boy",
+  "text": "Forty eight big ones. Forty nine.",
+  "emotion": "Counting while running",
+  "direction": "Whisper, breath, steps.",
+  "takes": 8,
+  "want": "whisper"
+ },
+ {
+  "id": "v05b",
+  "who": "machine-m1",
+  "text": "You are exactly on time.",
+  "emotion": "Delighted",
+  "direction": "Soft, close, like a birthday surprise.",
+  "takes": 10,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "v05c",
+  "who": "boy",
+  "text": "No. The number was right. It was right!",
+  "emotion": "Panic",
+  "direction": "Shouting at the light.",
+  "takes": 8,
+  "want": "loud"
+ },
+ {
+  "id": "v05d",
+  "who": "guru",
+  "text": "The number was right. Somebody told it.",
+  "emotion": "Ice",
+  "direction": "Low and slow.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "v05e",
+  "who": "boy",
+  "text": "You! It calls you father!",
+  "emotion": "Rage",
+  "direction": "Turning on him, screaming.",
+  "takes": 10,
+  "want": "loud"
+ },
+ {
+  "id": "v05f",
+  "who": "oldman",
+  "text": "Little one, you did so well.",
+  "emotion": "Loving",
+  "direction": "The grandfather's warm voice from inside her bag.",
+  "takes": 10,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "v06a",
+  "who": "boy",
+  "text": "What did you do?",
+  "emotion": "Quiet horror",
+  "direction": "He already knows.",
+  "takes": 10,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "v06b",
+  "who": "stonegirl",
+  "text": "It said I could keep his voice. Just his voice!",
+  "emotion": "Falling apart",
+  "direction": "Crying, begging, words tumbling out.",
+  "takes": 12,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "v06c",
+  "who": "boy",
+  "text": "I would have carried you too.",
+  "emotion": "Broken trust",
+  "direction": "Very quiet. Worse than shouting.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "v06d",
+  "who": "guru",
+  "text": "Look at me. Child. Look at me.",
+  "emotion": "A father's order",
+  "direction": "Loud at first, then soft on the last words.",
+  "takes": 10,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "v06e",
+  "who": "machine-m1",
+  "text": "You came back for me?",
+  "emotion": "Hope",
+  "direction": "A small child at a door. The voice trembles.",
+  "takes": 10,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "v06f",
+  "who": "guru",
+  "text": "Go! It only stops for lies!",
+  "emotion": "Shout",
+  "direction": "Desperate, ripping his voice.",
+  "takes": 10,
+  "want": "loud"
+ },
+ {
+  "id": "v07a",
+  "who": "boy",
+  "text": "Don't follow us.",
+  "emotion": "Dead cold",
+  "direction": "Flat, back turned.",
+  "takes": 10,
+  "want": "flat",
+  "alt": true
+ },
+ {
+  "id": "v07b",
+  "who": "stonegirl",
+  "text": "Grandpa? Say something. Please.",
+  "emotion": "Alone",
+  "direction": "Whisper, shaking the radio.",
+  "takes": 10,
+  "want": "whisper",
+  "alt": true
+ },
+ {
+  "id": "v07c",
+  "who": "machine-m1",
+  "text": "I don't need this voice any more.",
+  "emotion": "Plain, polite",
+  "direction": "No feeling at all. Then silence.",
+  "takes": 10,
+  "want": "flat",
+  "alt": true
+ }
+]

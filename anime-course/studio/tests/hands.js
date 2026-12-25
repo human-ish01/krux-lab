@@ -9,8 +9,12 @@ if(g){const t1=Date.now();let k=0;const live=()=>p.evaluate(()=>!!window.__t.PL.
  while(await live()&&Date.now()-t1<40000){k++;if(g[1]==='rub'||g[1]==='pieces'){await p.mouse.move(W*(k%2?.25:.75),H*(.3+.4*((k*7)%10)/10),{steps:4})}
   else if(g[1]==='breathe'){await p.mouse.move(W/2,H/2);await p.mouse.down();await p.waitForTimeout(1000);if(k===2)await snap('breathing');await p.mouse.up();await p.waitForTimeout(350)}
   else if(g[1]==='feed'){await p.mouse.click(W/2,H/2);await p.waitForTimeout(850);}
+  else if(g[1]==='snuff'){await p.mouse.move(W/2,H/2);await p.mouse.down();await p.waitForTimeout(900);if(k===1)await snap('snuffing')}
+  else if(['marks','match','stones','plate'].includes(g[1])){if(k===1)await snap(g[1]+' ask');await p.mouse.click(W/2,H/2);await p.waitForTimeout(280)}
+  else if(g[1]==='bundle'){if(k===1)await snap('bundle ask');await p.mouse.move(W*(.5+.4*Math.sin(k*1.3)*Math.min(1,k/20)),H*(.5+.3*Math.cos(k*1.7)*Math.min(1,k/20)),{steps:5});await p.waitForTimeout(40);if(k===14)await snap('bundling')}
   else {await snap('chain ask');await p.click('.node.next',{timeout:3000}).catch(e=>console.log('noclick',e.message.slice(0,200)));await p.waitForTimeout(700)}
-  if((g[1]==="rub"||g[1]==="pieces")?k===6||k===24:k===3)await snap(g[1]+' '+k)}
+  if((g[1]==="rub"||g[1]==="pieces")?k===6||k===24:k===3&&g[1]!=='snuff')await snap(g[1]+' '+k)}
+ if(g[1]==='snuff')await p.mouse.up();await snap(g[1]+' done');
  console.log(g[1],'took',((Date.now()-t1)/1000).toFixed(1));}
 else if(o){await p.waitForTimeout(1300);await snap('show '+o[1])}
 else if(m||q){await p.waitForTimeout(m?1000:900);await snap(m?m[1]:q[1])}}await p.waitForTimeout(60)}

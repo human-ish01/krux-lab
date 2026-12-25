@@ -275,6 +275,67 @@ def s01e02():
     return o
 
 
+def s01e03():
+    """The First Mark: black water, a voice that isn't hers, scratches on rock, and four notes of which one is missing."""
+    o = {k: v for k, v in s01e02().items() if k in ("cave", "dread", "heart", "wind", "steps", "fire", "note")}
+    N = lambda k: 220 * 2 ** (k / 12)
+    q = T(1.6); L = np.zeros((int(2.2 * SR), 2)); put(L, band(len(q), 2200, 9000) * np.exp(-q * 3.4) * (.6 + .4 * band(len(q), 5, 30)), 0, .8)
+    o["hiss"] = room(L, .4, 1.4), .5                                          # a fire dies
+    L = np.zeros((int(3.4 * SR), 2)); q = T(1.4); put(L, band(len(q), 120, 1500) * np.minimum(q / .02, 1) * np.exp(-q * 4), 0, 1)
+    for a in rng.uniform(.15, 1.7, 26): z = T(.12); put(L, np.sin(2 * np.pi * np.cumsum(rng.uniform(260, 800) * (1 + 1.1 * z / .12)) / SR) * np.exp(-z * 26), a, rng.uniform(.05, .28), rng.uniform(.2, .8))
+    o["plunge"] = room(L, .6, 2.2), .6                                        # two people slide into deep water
+    d = 12; m = d * SR; t = np.arange(m) / SR; L = np.zeros((m, 2))           # under the surface: your own blood and slow bubbles
+    for c in (0, 1): L[:, c] = .5 * band(m, 30, 170) * (.75 + .25 * np.sin(2 * np.pi * t / 6 + c)) + .05 * band(m, 200, 480)
+    for a in rng.uniform(0, d - .4, 13): z = T(.2); put(L, np.sin(2 * np.pi * np.cumsum(rng.uniform(140, 330) * (1 + .9 * z / .2)) / SR) * np.exp(-z * 17), a, .5, rng.uniform(.2, .8))
+    o["under"] = L, .36
+    d = 10; L = np.zeros((d * SR, 2))                                         # it walks in the water: four steps, each one nearer
+    for i, a in enumerate((.1, 2.5, 4.9, 7.3)):
+        g = .4 + .2 * i; z = T(1.5); put(L, np.sin(2 * np.pi * np.cumsum(38 + 40 * np.exp(-z * 16)) / SR) * np.exp(-z * 4.2), a, g * 1.3); put(L, band(len(z), 180, 1700) * np.minimum(z / .05, 1) * np.exp(-z * 3.6), a + .05, g * .33, .42 + .16 * (i % 2))
+        z = T(.5); put(L, sum(np.sin(2 * np.pi * f * z) for f in (311, 467, 733)) * np.exp(-z * 14) * .1, a + 1.1, g * .5)
+    o["wade"] = room(L, .8, 3), .7
+    L = np.zeros((int(.9 * SR), 2)); z = T(.34); e = np.sin(np.pi * np.minimum(z / .34, 1)) ** .5 * (.5 + .5 * band(len(z), 20, 90)); put(L, band(len(z), 1600, 5200) * e + .5 * band(len(z), 600, 1500) * e, .01, .7)
+    o["scratch"] = room(L, .3, .9), .42                                       # a sharp stone on rock
+    def click(f, g): z = T(.12); return g * (sum(np.sin(2 * np.pi * f * k * z) * np.exp(-z * (60 + 30 * k)) for k in (1, 1.63, 2.41)) + .4 * rng.normal(size=len(z)) * np.exp(-z * 420))
+    L = np.zeros((int(.7 * SR), 2)); put(L, click(1240, .8), .005); put(L, click(980, .3), .07); o["stone"] = room(L, .2, .5), .4
+    L = np.zeros((int(1.6 * SR), 2)); z = T(.5); put(L, np.sin(2 * np.pi * np.cumsum(70 + 60 * np.exp(-z * 40)) / SR) * np.exp(-z * 11), 0, 1.2); put(L, click(420, .8), 0); put(L, felt(N(7), 1.4, .7), .04, .5); o["big"] = room(L, .3, 1.2), .6
+    L = np.zeros((int(1.8 * SR), 2)); z = T(1.4)                                  # the loudspeaker wakes up
+    put(L, np.sign(np.sin(2 * np.pi * 50 * z)) * .1 + band(len(z), 900, 3200) * .25 * (rng.random(len(z)) > .4), 0); z = T(.5); put(L, np.sin(2 * np.pi * np.cumsum(1900 + 500 * z) / SR) * np.sin(np.pi * z / .5) ** 2, .5, .35)
+    o["speaker"] = room(L, .7, 2.6), .26
+    d = 16; L = np.zeros((d * SR, 2))                                         # many tired feet
+    for i in range(110): z = T(.16); put(L, band(len(z), 160, 1300) * np.minimum(z / .02, 1) * np.exp(-z * 28), rng.uniform(0, d - .2), rng.uniform(.15, .6), rng.uniform(.2, .8))
+    o["feet"] = room(L, .35, 1.4), .22
+    plates = (7, 10, 12, 15)                                                  # one note for each plate: father, mother, brother, and hers
+    def song(full, d, slow=1.0, low=True):
+        L = np.zeros((int(d * SR), 2))
+        for r in range(int(d // (8 * slow))):
+            for i, k in enumerate(plates):
+                if i < 3 or full: put(L, felt(N(k), 4.5, .8), (r * 8 + i * 1.5) * slow + .05, .55, .42 + .06 * i)
+                if full and i == 3: put(L, bell(N(k + 12), 4, .5), (r * 8 + i * 1.5) * slow + .05, .13, .7)
+            if low:
+                for i, k in enumerate(((-12, -5, 3), (-9, -2, 3), (-16, -4, 0), (-14, -2, 5))[r % 4]): put(L, felt(N(k), 6.5, .45), (r * 8 + i * .75) * slow + .05, .36, .36)
+        return room(L, .55, 2.8)
+    o["three"] = song(False, 32), .42                                         # the fourth note is missing, and you hear the hole
+    L = song(True, 34); m = len(L); t = np.arange(m) / SR; e = np.minimum(t / 9, 1) * np.clip((34 - t) / 6, 0, 1)
+    for ks, a in (((-12, 3, 7), 0), ((-9, 3, 10), 8), ((-16, 0, 8), 16), ((-14, 2, 10), 24)):
+        w = np.clip((t - a) / 2.2, 0, 1) * np.clip((a + 9.5 - t) / 2, 0, 1)
+        for k in ks:
+            for c, v in ((0, -.35), (1, .35)): L[:, c] += e * w * .055 * sum(np.sin(2 * np.pi * N(k) * h * t * (1 + v * .002) + .5 * np.sin(2 * np.pi * 4.8 * t + h)) / h for h in (1, 2, 3, 4))
+    o["four"] = L, .5                                                         # and here it comes back, with strings
+    d = 24; m = d * SR; t = np.arange(m) / SR; L = np.zeros((m, 2)); rise = (t / d) ** 1.4   # something is coming: a pulse that gets closer
+    a, step = .0, .75
+    while a < d - .5:
+        g = .3 + .9 * a / d; z = T(.4); put(L, np.sin(2 * np.pi * np.cumsum(46 + 60 * np.exp(-z * 30)) / SR) * np.exp(-z * 9), a, g); put(L, np.sin(2 * np.pi * np.cumsum(46 + 50 * np.exp(-z * 30)) / SR) * np.exp(-z * 11), a + step * .28, g * .55); a += step; step = max(.42, step * .985)
+    for c in (0, 1): L[:, c] += rise * .16 * sum(np.sin(2 * np.pi * f * t * (1 + .06 * rise) + c) for f in (55, 58.3, 82.4, 87.3)) + rise * .05 * band(m, 2000, 7000)
+    o["coming"] = room(L, .3, 1.6), .62
+    L = np.zeros((int(5 * SR), 2)); z = T(4.6)                                    # the hit on the last word
+    put(L, np.sin(2 * np.pi * np.cumsum(34 + 50 * np.exp(-z * 6)) / SR) * np.exp(-z * 1.1), 0, 1.1); put(L, band(len(z), 60, 2600) * np.exp(-z * 5), 0, .35); put(L, sum(np.sin(2 * np.pi * N(k) * z) for k in (-12, -11, 6)) * np.exp(-z * 1.6), .02, .16); o["hit"] = room(L, .7, 3.4), .8
+    d = 20; m = d * SR; t = np.arange(m) / SR; L = np.zeros((m, 2))           # crickets over a poor village
+    for i, (f, r) in enumerate(((4100, 2.0), (4650, 2.5), (3720, 1.5))): L[:, 0] += .05 * np.sin(2 * np.pi * f * t) * np.maximum(np.sin(2 * np.pi * 32 * t), 0) * (np.sin(2 * np.pi * r * t / 2) > .2) * (1 - .3 * i); L[:, 1] += .05 * np.sin(2 * np.pi * f * t + 1) * np.maximum(np.sin(2 * np.pi * 32 * t), 0) * (np.sin(2 * np.pi * r * t / 2 + .2) > .2) * (.5 + .25 * i)
+    for c in (0, 1): L[:, c] += .10 * band(m, 60, 400)
+    o["crickets"] = L, .13
+    return o
+
+
 if __name__ == "__main__":
     eid = sys.argv[1]
     out = Path(__file__).resolve().parent.parent / "episodes" / eid / "sound"; out.mkdir(exist_ok=True)

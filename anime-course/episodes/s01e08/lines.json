@@ -1,0 +1,373 @@
+[
+ {
+  "id": "x01a",
+  "who": "sister",
+  "text": "Inside the wall there was a door. And the door asked for a number.",
+  "emotion": "Hushed",
+  "direction": "Close, slow, spooky.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "x01b",
+  "who": "machine-m1",
+  "text": "Give me a number.",
+  "emotion": "Old, simple, polite",
+  "direction": "A plain voice with no trick in it.",
+  "takes": 8,
+  "want": "flat"
+ },
+ {
+  "id": "x01c",
+  "who": "boy",
+  "text": "What happens if I say it wrong?",
+  "emotion": "Uneasy",
+  "direction": "Whisper.",
+  "takes": 8,
+  "want": "whisper"
+ },
+ {
+  "id": "x01d",
+  "who": "guru",
+  "text": "Look at the floor.",
+  "emotion": "Grim",
+  "direction": "Low, two breaths.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "x01e",
+  "who": "boy",
+  "text": "Those are scratches. People were pulled in there.",
+  "emotion": "Horror",
+  "direction": "Whisper.",
+  "takes": 8,
+  "want": "whisper",
+  "alt": true
+ },
+ {
+  "id": "x01f",
+  "who": "guru",
+  "text": "I built this one. It's the last one I understood.",
+  "emotion": "Pride and shame",
+  "direction": "Slow, a hand on an old friend.",
+  "takes": 10,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "x02a",
+  "who": "boy",
+  "text": "One.",
+  "emotion": "Holding his breath",
+  "direction": "Tiny.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "x02b",
+  "who": "machine-m1",
+  "text": "Three.",
+  "emotion": "Plain",
+  "direction": "Flat, exact.",
+  "takes": 8,
+  "want": "flat"
+ },
+ {
+  "id": "x02c",
+  "who": "boy",
+  "text": "Two.",
+  "emotion": "Careful",
+  "direction": "Quiet.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "x02d",
+  "who": "machine-m1",
+  "text": "Five.",
+  "emotion": "Plain",
+  "direction": "Flat, exact.",
+  "takes": 8,
+  "want": "flat"
+ },
+ {
+  "id": "x02e",
+  "who": "boy",
+  "text": "It isn't angry. It isn't kind. It just does one thing.",
+  "emotion": "Realising",
+  "direction": "Slow, fear leaving him.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "x02f",
+  "who": "boy",
+  "text": "Double it. Then one more.",
+  "emotion": "Certain",
+  "direction": "A whisper that smiles.",
+  "takes": 10,
+  "want": "quiet"
+ },
+ {
+  "id": "x02g",
+  "who": "machine-m1",
+  "text": "Then tell me. What do I say to ten?",
+  "emotion": "A test",
+  "direction": "Slow, the same plain voice.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "x02h",
+  "who": "boy",
+  "text": "Twenty one.",
+  "emotion": "Steady",
+  "direction": "He has never been this sure.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "x02i",
+  "who": "machine-m1",
+  "text": "Correct.",
+  "emotion": "Plain, almost warm",
+  "direction": "Soft.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "x03a",
+  "who": "boy",
+  "text": "If I know the rule, I know what it will do. Forever.",
+  "emotion": "Power",
+  "direction": "Quiet, stunned.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "x03b",
+  "who": "guru",
+  "text": "Yes. That was a machine. Now look at what we made.",
+  "emotion": "Dread",
+  "direction": "Low. Do not be proud yet.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "x04a",
+  "who": "boy",
+  "text": "How many are there?",
+  "emotion": "Overwhelmed",
+  "direction": "Tiny in a huge room.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "x04b",
+  "who": "guru",
+  "text": "A million. Each one has one small rule.",
+  "emotion": "Haunted",
+  "direction": "Slow.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "x04c",
+  "who": "guru",
+  "text": "Each one feeds the next. And nobody can read it. Not even me.",
+  "emotion": "Confession",
+  "direction": "The truth he ran from. Voice cracks.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "x05a",
+  "who": "sister",
+  "text": "You're late.",
+  "emotion": "Calm, a little cross",
+  "direction": "A small girl who has been waiting. Gentle.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "x05b",
+  "who": "boy",
+  "text": "You're alive. You're alive!",
+  "emotion": "Joy",
+  "direction": "Crying, laughing, running.",
+  "takes": 12,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "x05c",
+  "who": "sister",
+  "text": "Don't shout. It's thinking.",
+  "emotion": "Kind, protective",
+  "direction": "Soft, finger on lips.",
+  "takes": 10,
+  "want": "whisper",
+  "alt": true
+ },
+ {
+  "id": "x05d",
+  "who": "boy",
+  "text": "Did it hurt you?",
+  "emotion": "Shaking",
+  "direction": "Low, scared of the answer.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "x05e",
+  "who": "sister",
+  "text": "It asked me questions. Nobody ever asks me questions.",
+  "emotion": "Simple truth",
+  "direction": "Quiet, a little sad, a little proud.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "x05f",
+  "who": "boy",
+  "text": "Come home. Please. There's a plate for you.",
+  "emotion": "Begging",
+  "direction": "Crying softly.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "x05g",
+  "who": "sister",
+  "text": "If I leave, it will be alone again.",
+  "emotion": "Torn",
+  "direction": "She loves both. Small voice.",
+  "takes": 10,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "x06a",
+  "who": "hoodman",
+  "text": "Let them talk. I want to see this.",
+  "emotion": "Calm, interested",
+  "direction": "A soft, clever man stepping out of the dark. Never raises his voice.",
+  "takes": 10,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "x06b",
+  "who": "guru",
+  "text": "You.",
+  "emotion": "Everything at once",
+  "direction": "One breath: love, hate, fear.",
+  "takes": 10,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "x06c",
+  "who": "hoodman",
+  "text": "Hello, teacher. You look cold.",
+  "emotion": "Kind, cruel",
+  "direction": "Gentle, almost caring.",
+  "takes": 10,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "x06d",
+  "who": "boy",
+  "text": "Turn it off! Give her back!",
+  "emotion": "Fury",
+  "direction": "Screaming.",
+  "takes": 10,
+  "want": "loud"
+ },
+ {
+  "id": "x06e",
+  "who": "hoodman",
+  "text": "You can read one machine. I had to read a million.",
+  "emotion": "Amused respect",
+  "direction": "Quiet, slow.",
+  "takes": 10,
+  "want": "slow"
+ },
+ {
+  "id": "x06f",
+  "who": "hoodman",
+  "text": "Start from the beginning. The way we did.",
+  "emotion": "An offer, a sentence",
+  "direction": "Soft. He means it.",
+  "takes": 10,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "x06g",
+  "who": "boy",
+  "text": "How long did it take you?",
+  "emotion": "Afraid",
+  "direction": "Very small.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "x06h",
+  "who": "hoodman",
+  "text": "Thirty years.",
+  "emotion": "Plain",
+  "direction": "Two quiet words.",
+  "takes": 10,
+  "want": "flat",
+  "alt": true
+ },
+ {
+  "id": "x07a",
+  "who": "sister",
+  "text": "Go. I'll count for you.",
+  "emotion": "Brave, loving",
+  "direction": "Smiling and crying at once.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "x07b",
+  "who": "boy",
+  "text": "I'll learn all of it. Every single one. I'm coming back!",
+  "emotion": "A vow",
+  "direction": "Starts broken, ends like thunder.",
+  "takes": 12,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "x08a",
+  "who": "sister",
+  "text": "And my brother, who never asked questions, made one mark on the wall.",
+  "emotion": "Proud, close",
+  "direction": "Slow, a smile growing.",
+  "takes": 10,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "x08b",
+  "who": "boy",
+  "text": "One.",
+  "emotion": "The beginning",
+  "direction": "Low, steady, unafraid.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ }
+]

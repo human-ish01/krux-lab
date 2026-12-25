@@ -1,0 +1,326 @@
+[
+ {
+  "id": "w01a",
+  "who": "sister",
+  "text": "She followed them anyway. One hill behind. Every day.",
+  "emotion": "Gentle, sad",
+  "direction": "Close and slow.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "w01b",
+  "who": "guru",
+  "text": "She has left you half her bread again.",
+  "emotion": "Careful",
+  "direction": "Dry, looking for a crack in him.",
+  "takes": 8
+ },
+ {
+  "id": "w01c",
+  "who": "boy",
+  "text": "I'm not hungry.",
+  "emotion": "Closed",
+  "direction": "Flat, stubborn. He is hungry.",
+  "takes": 8,
+  "want": "flat",
+  "alt": true
+ },
+ {
+  "id": "w01d",
+  "who": "guru",
+  "text": "Behind that wall is your sister.",
+  "emotion": "Low, serious",
+  "direction": "Slow. The end of a long road.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "w01e",
+  "who": "boy",
+  "text": "And that light?",
+  "emotion": "Tense",
+  "direction": "Whisper.",
+  "takes": 8,
+  "want": "whisper"
+ },
+ {
+  "id": "w01f",
+  "who": "guru",
+  "text": "It turns. If it touches you, you sleep.",
+  "emotion": "Grim",
+  "direction": "Plain.",
+  "takes": 8
+ },
+ {
+  "id": "w02a",
+  "who": "boy",
+  "text": "How does it do her voice?",
+  "emotion": "The question that has been eating him",
+  "direction": "Quiet, sudden, into the dark.",
+  "takes": 8,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "w02b",
+  "who": "guru",
+  "text": "Put your hand on my throat. Now listen.",
+  "emotion": "Gentle",
+  "direction": "Low humming voice.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "w02c",
+  "who": "boy",
+  "text": "It's shaking.",
+  "emotion": "Surprised",
+  "direction": "Soft.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "w02d",
+  "who": "guru",
+  "text": "That is all a voice is. Air that shakes.",
+  "emotion": "Simple",
+  "direction": "Slow, kind.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "w02e",
+  "who": "boy",
+  "text": "Then draw it for me.",
+  "emotion": "Hungry to know",
+  "direction": "Quick.",
+  "takes": 8,
+  "want": "quick"
+ },
+ {
+  "id": "w03a",
+  "who": "guru",
+  "text": "Tie a coal to the wheel. Pull the cloth. Now turn.",
+  "emotion": "Teaching",
+  "direction": "Short, clear steps.",
+  "takes": 8
+ },
+ {
+  "id": "w03b",
+  "who": "boy",
+  "text": "It goes round. But it draws hills.",
+  "emotion": "Wonder",
+  "direction": "Slow, delighted.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "w03c",
+  "who": "guru",
+  "text": "Add a small fast wheel to a big slow one.",
+  "emotion": "Leading him",
+  "direction": "Quiet, almost a dare.",
+  "takes": 8
+ },
+ {
+  "id": "w03d",
+  "who": "boy",
+  "text": "The hills are changing. They're making a shape.",
+  "emotion": "Goosebumps",
+  "direction": "Whisper.",
+  "takes": 8,
+  "want": "whisper"
+ },
+ {
+  "id": "w03e",
+  "who": "sister",
+  "text": "Brother?",
+  "emotion": "Pure, simple",
+  "direction": "One clear word, like the first time.",
+  "takes": 10,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "w03f",
+  "who": "boy",
+  "text": "That's her. That's just wheels.",
+  "emotion": "Relief, grief",
+  "direction": "Half laugh, half sob.",
+  "takes": 10,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "w03g",
+  "who": "guru",
+  "text": "It never had her voice. It only had the recipe.",
+  "emotion": "Setting him free",
+  "direction": "Warm, firm.",
+  "takes": 8
+ },
+ {
+  "id": "w04a",
+  "who": "guru",
+  "text": "There were two of us who built it.",
+  "emotion": "Confession",
+  "direction": "He waited years to say this. Slow.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "w04b",
+  "who": "guru",
+  "text": "I taught it to see. He taught it to want.",
+  "emotion": "Shame and fear",
+  "direction": "Low. The second part barely comes out.",
+  "takes": 10,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "w04c",
+  "who": "boy",
+  "text": "Who is he?",
+  "emotion": "Cold",
+  "direction": "Quiet.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "w04d",
+  "who": "guru",
+  "text": "The best student I ever had.",
+  "emotion": "Love and grief",
+  "direction": "Very soft.",
+  "takes": 10,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "w05a",
+  "who": "boy",
+  "text": "The light is a wheel too. It draws hills too.",
+  "emotion": "Seeing it",
+  "direction": "Fast whisper.",
+  "takes": 8,
+  "want": "quick"
+ },
+ {
+  "id": "w05b",
+  "who": "boy",
+  "text": "High is light. Low is dark. We go when it's low.",
+  "emotion": "Sure",
+  "direction": "Whisper, precise.",
+  "takes": 8,
+  "want": "whisper"
+ },
+ {
+  "id": "w05c",
+  "who": "guru",
+  "text": "Now.",
+  "emotion": "Order",
+  "direction": "One breath.",
+  "takes": 8,
+  "want": "whisper"
+ },
+ {
+  "id": "w05d",
+  "who": "boy",
+  "text": "It stopped turning. It knows!",
+  "emotion": "Terror",
+  "direction": "Whispered scream.",
+  "takes": 10,
+  "want": "whisper"
+ },
+ {
+  "id": "w06a",
+  "who": "stonegirl",
+  "text": "Hey! Over here! You forgot one!",
+  "emotion": "Brave, laughing",
+  "direction": "Shouting at the light, arms wide. Terrified and free.",
+  "takes": 12,
+  "want": "loud",
+  "alt": true
+ },
+ {
+  "id": "w06b",
+  "who": "boy",
+  "text": "No! What are you doing?",
+  "emotion": "Horror",
+  "direction": "Full scream.",
+  "takes": 10,
+  "want": "loud"
+ },
+ {
+  "id": "w06c",
+  "who": "stonegirl",
+  "text": "I'm sorry about before.",
+  "emotion": "Calm, tearful",
+  "direction": "Quiet, smiling at him.",
+  "takes": 10,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "w06d",
+  "who": "stonegirl",
+  "text": "Catch!",
+  "emotion": "Bright",
+  "direction": "Quick, playful, brave.",
+  "takes": 8,
+  "want": "high"
+ },
+ {
+  "id": "w06e",
+  "who": "stonegirl",
+  "text": "Now you count me.",
+  "emotion": "The bravest line",
+  "direction": "Soft, clear, smiling through tears.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "w06f",
+  "who": "boy",
+  "text": "I forgive you! Do you hear me? I forgive you!",
+  "emotion": "Screaming, crying",
+  "direction": "Voice tears apart.",
+  "takes": 12,
+  "want": "loud",
+  "alt": true
+ },
+ {
+  "id": "w07a",
+  "who": "sister",
+  "text": "He never learned her name. He only had her stone.",
+  "emotion": "Broken, close",
+  "direction": "Very slow.",
+  "takes": 10,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "w07b",
+  "who": "boy",
+  "text": "One goes. I put one down.",
+  "emotion": "A promise through tears",
+  "direction": "Low, shaking, then steady.",
+  "takes": 10,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "w07c",
+  "who": "boy",
+  "text": "One comes home.",
+  "emotion": "A promise",
+  "direction": "Hard as iron.",
+  "takes": 10,
+  "want": "slow"
+ }
+]

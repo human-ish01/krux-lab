@@ -1,4 +1,4 @@
-// The hands-on moments: rub, pieces, breathe, feed, chain. Drawn with the same square dots as the speech bubbles, on a layer that sticks to the painting.
+// The hands-on moments: rub, pieces, breathe, feed, chain, snuff, marks, match, stones, bundle, plate. Drawn with the same square dots as the speech bubbles, on a layer that sticks to the painting.
 // A beat {play: name, goal, hint, ...} waits until the viewer has done it. Nobody gets stuck: it slowly gets easier.
 const pv = $('p'), pg = pv.getContext('2d'), hintEl = $('hint'), numEl = $('num'), nodesEl = $('nodes');
 const HAND = { x: 0, down: false, moved: 0, tapped: false, idle: 0 }, PL = { on: null, alpha: 0, open: false, heat: 4 };
@@ -72,15 +72,66 @@ const SCENES = {
     const r = [...nodesEl.children].slice(0, PL.known).map(b => { const q = b.firstChild.getBoundingClientRect(); return [q.left + q.width / 2, q.top + q.height / 2, q.width / 2]; }), flow = s.flow ? 1 : .5; s.run = (s.run || 0) + dt * flow;
     for (let i = 0; i + 1 < r.length; i++) { const [x1, y1, R1] = r[i], [x0, y0, R0] = r[i + 1], n = s.flow ? 46 : 20; for (let q = 0; q < n; q++) { const p = (s.run * (.55 + .25 * NT[q + i * 50]) + NT[q * 3 + i * 7]) % 1, a = Math.atan2(y1 - y0, x1 - x0), L = Math.hypot(x1 - x0, y1 - y0), d = R0 * .9 + p * (L - (R0 + R1) * .9), k = Math.sin(p * Math.PI), off = (NT[q * 5 + i] - .5) * R0 * (.7 + .5 * k), X0 = x0 + Math.cos(a) * d - Math.sin(a) * off, Y0 = y0 + Math.sin(a) * d + Math.cos(a) * off; INK = q % 3 ? ink(...AMBER) : ink(...PALE); field(X0, Y0, X0 + pc, Y0 + pc, () => 1.1); } glowDots(x1, y1, R1 * 1.5, .5); }
     return s.hit && PL.known >= s.goal;
-  }, end() { this.paint?.(); } }
+  }, end() { this.paint?.(); }  },
+  // Hide: smother your own fire. Hold it down and it dies; let go and it fights back a little.
+  snuff: { start(s) { s.f = .34; s.loop = play('s:fire', { loop: true, gain: .5 }); }, step(s, dt) {
+    const [x, y, u] = spot(512, 556), on = HAND.down && s.live; s.f = clamp(s.f + dt * (s.live ? on ? -.085 * (1 + s.age / 14) : s.f > .04 ? .035 : 0 : -.5), 0, .4); s.loop.set?.(s.f * 1.6);
+    if (s.f > .01) { glowDots(x, y, (60 + 420 * s.f) * u, .2 + 1.2 * s.f); flameDots(x, y + 3 * u, (12 + 95 * s.f) * u, (12 + 330 * s.f) * u, clock); } if (on || s.f < .06) smokeDots(x, y - 6 * u, u, clamp(.75 - s.f), clock);
+    hintEl.textContent = s.live ? s.hint : ''; X.brightT = .3 + 2 * s.f; X.fast = 5; return s.f <= .012;
+  }, end(s) { s.loop.stop(.1); } },
+  // One mark for each cup. Nothing is counted yet, only matched.
+  marks: { start(s) { s.n = s.done || 0; s.p = Array(s.goal).fill(0).map((_, i) => i < s.n ? 1 : 0); }, step(s, dt) {
+    if (HAND.tapped && s.live) { HAND.tapped = false; if (s.n < s.goal && (!s.n || s.p[s.n - 1] > .6)) { s.n++; play('s:scratch', { gain: 1, speed: rand(.9, 1.12) }); } }
+    for (let i = 0; i < s.n; i++) s.p[i] = Math.min(1, s.p[i] + dt * 5); const [x0, y0] = s.at || [70, 210], gap = s.gap || 46;
+    for (let i = 0; i < s.goal; i++) { scratchDots(x0 + i * gap, y0, 92, i, s.p[i], PALE); if (s.cups && i >= (s.done || 0)) cupDots(x0 + i * gap, y0 + 190, 1, i < s.n ? .3 : 1, i === s.n); } return s.n >= s.goal && s.p[s.goal - 1] >= 1;
+  }, end() {} },
+  // His marks above, hers below. Join them one to one, and see what is left.
+  match: { start(s) { s.n = 0; s.p = Array(s.pairs).fill(0); s.left = 0; }, step(s, dt) {
+    if (HAND.tapped && s.live) { HAND.tapped = false; if (s.n < s.pairs) { s.n++; play('s:stone', { gain: .8, speed: 1 + s.n * .035 }); } }
+    const [x0, y0] = s.at, gap = s.gap, low = s.low, t = clamp(s.age / 1.6); for (let i = 0; i < s.mine; i++) scratchDots(x0 + i * gap, y0, 74, i, clamp(t * s.mine - i), i === s.mine - 1 && s.n >= s.pairs ? AMBER : PALE);
+    for (let i = 0; i < s.pairs; i++) { scratchDots(x0 + i * gap, low, 46, i + 20, 1, [170, 190, 255]); if (i < s.n) { s.p[i] = Math.min(1, s.p[i] + dt * 6); const [X, Y] = spot(x0 + i * gap, y0 + 46), [, Y1] = spot(0, low - 32); INK = ink(...AMBER); field(X - pc, Y, X + pc, Y + (Y1 - Y) * s.p[i], (a, b) => ((b / pc / 3 | 0) & 1) ? 1.1 : 0); } }
+    if (s.n >= s.pairs) { s.left += dt; const [X, Y, u] = spot(x0 + (s.mine - 1) * gap, y0); glowDots(X, Y, 90 * u, .5 + .15 * Math.sin(clock * 5)); } return s.left > .5;
+  }, end() {} },
+  // One stone for each person. One comes home, one stone goes back in the bag.
+  stones: { start(s) { s.g = Array(s.count).fill(0); s.n = 0; }, step(s, dt) {
+    if (HAND.tapped && s.live) { HAND.tapped = false; if (s.n < s.count - 1) { s.g[s.n] = .001; s.n++; play('s:stone', { gain: .9, speed: rand(.92, 1.1) }); } }
+    const [x0, y0] = s.at, gap = s.gap; for (let i = 0; i < s.count; i++) { if (s.g[i]) s.g[i] = Math.min(1, s.g[i] + dt * 2.6); const g = s.g[i], last = i === s.count - 1 && s.n >= s.count - 1; if (g < 1) stoneDots(x0 + i * gap, y0 - 150 * g * g, 15, i, 1 - g, last); if (g && s.heads?.[i]) { const [X, Y, u] = spot(...s.heads[i]); glowDots(X, Y, 34 * u, .9 - .45 * g); } }
+    if (s.n >= s.count - 1) { s.end_ = (s.end_ || 0) + dt; const [X, Y, u] = spot(x0 + (s.count - 1) * gap, y0); glowDots(X, Y, 90 * u, .45 + .15 * Math.sin(clock * 4)); return s.end_ > .8; }
+  }, end() {} },
+  // Ten small ones make one big one. Touch the small ones; every ten roll together.
+  bundle: { start(s) { s.t = 0; s.big = 0; s.on = 0; s.g = Array.from({ length: s.count }, (_, i) => { const a = i * 2.4, r = 30 * Math.sqrt(i + .5); return { x: 512 + r * Math.cos(a) * 1.75, y: 285 + r * Math.sin(a), k: 0, i }; }); }, step(s, dt) {
+    pix.fill(ink(4, 6, 16)); const u = Math.min(innerWidth / 1024, innerHeight / 576), ox = innerWidth / 2 - 512 * u, oy = innerHeight / 2 - 288 * u, tall = innerHeight > innerWidth * 1.2, W = tall ? Math.min(innerWidth / 640, innerHeight / 900) : u, P = (x, y) => tall ? [innerWidth / 2 + (x - 512) * W * .95, innerHeight / 2 + (y - 288) * W * 1.25] : [ox + x * u, oy + y * u];
+    const most = s.count - s.count % 10; if (s.live && s.on < most && (HAND.tapped || HAND.down || HAND.moved)) { let best = null, bd = (tall ? 90 : 70) * W; if (HAND.key) bd = 1e9; for (const g of s.g) if (!g.took) { const [X, Y] = P(g.x, g.y), d = Math.hypot(X - HAND.x, Y - HAND.y); if (d < bd) { bd = d; best = g; } } if (best && (HAND.tapped || s.age - (s.last || 0) > .07)) { best.took = ++s.on; s.last = s.age; play('s:stone', { gain: .6, speed: .85 + .05 * ((s.on - 1) % 10) }); if (s.on % 10 === 0) setTimeout(() => { s.big++; play('s:big', { gain: 1, speed: 1 + s.big * .06 }); }, 520); } HAND.tapped = false; }
+    for (const g of s.g) if (g.took) g.k = Math.min(1, g.k + dt * 2.4);
+    for (const g of s.g) { let x = g.x, y = g.y; if (g.took) { const b = Math.ceil(g.took / 10), a = g.took * .6283, home = 330 + (b - .5 - most / 20) * 130, done = s.big >= b; g.z = Math.min(1, (g.z || 0) + (done ? dt * 5 : 0)); const r = 44 * (1 - g.z), e = g.k * g.k * (3 - 2 * g.k); x += (home + Math.cos(a) * r - x) * e; y += (170 + Math.sin(a) * r - y) * e; if (g.z >= 1) continue; } const [X, Y] = P(x, y); rock(X, Y, 16 * W, g.i, 1, false); }
+    for (let b = 1; b <= s.big; b++) { const [X, Y] = P(330 + (b - .5 - most / 20) * 130, 170); rock(X, Y, 42 * W, b + 60, 1, true); }
+    if (s.big * 10 >= most) { s.t += dt; for (const [i, g] of s.g.filter(g => !g.took).entries()) { const e = Math.min(1, dt * 5); g.x += (690 + (i - (s.count % 10 - 1) / 2) * 52 - g.x) * e; g.y += (170 - g.y) * e; } const c = smooth(clamp((s.t - 2.2) / 1.1)); digit(s.big, P(330 + 137 * c, 390), clamp(s.t * 1.5 - .4)); digit2(s.count % 10, P(690 - 133 * c, 390), clamp(s.t * 1.5 - 1.4)); return s.t > 4.2; }
+  }, end() { numEl.style.opacity = 0; const n = $('num2'); if (n) n.style.opacity = 0; } },
+  // One big one and no small ones. Leave it empty and nobody knows. Put out a plate and everybody knows.
+  plate: { start(s) { s.k = 0; }, step(s, dt) {
+    pix.fill(ink(4, 6, 16)); const w = innerWidth, h = innerHeight, R = Math.min(w * .17, h * .24), x1 = w / 2 - R * 1.25, x2 = w / 2 + R * 1.25, y = h * .47; if (HAND.tapped && s.live) { HAND.tapped = false; if (!s.put) { s.put = true; play('s:note', { gain: 1, speed: .75 }); play('s:big', { gain: .4, speed: 1.5 }); } }
+    rock(x1, y, R * .62, 61, 1, true); if (s.put) s.k = Math.min(1, s.k + dt * .75); const e = 1 - (1 - s.k) ** 3;
+    INK = ink(...(s.goal ? BLUE : GREY)); if (!s.put && s.goal) field(x2 - R, y - R, x2 + R, y + R, (a, b) => { const d = Math.hypot(a - x2, b - y) / R, q = Math.atan2(b - y, a - x2) * 5 + clock * .8; return Math.abs(d - .8) < .03 && Math.sin(q) > 0 ? .55 + .3 * Math.sin(clock * 3) : 0; });
+    if (s.put) { glowDots(x2, y, R * 1.9 * e, .45); INK = ink(...PALE); const flat = 1 - .28 * clamp(s.k * 1.6 - .6); field(x2 - R, y - R, x2 + R, y + R, (a, b) => { const d = Math.hypot((a - x2) / flat, b - y) / R / (.4 + .4 * e), q = Math.abs(d - 1); return q < .07 ? 1.4 : d < 1 ? .16 * (1 - s.k) + (Math.abs(d - .72) < .02 ? .5 * (1 - s.k) : 0) : 0; }); }
+    if (s.put) { const D = Math.min(w * .075, h * .12), c = smooth(clamp((s.k + (s.hold_ || 0) * .75 - .9) / .5)); digit(1, [x1 + (w / 2 - D * .42 - x1) * c, h * .84], clamp(s.k * 2 - 1)); digit2(0, [x2 + (w / 2 + D * .42 - x2) * c, h * .84], clamp(s.k * 2 - 1)); } return s.k >= 1 && (s.hold_ = (s.hold_ || 0) + dt) > 0 && s.hold_ > 1;
+  }, end() { numEl.style.opacity = 0; const n = $('num2'); if (n) n.style.opacity = 0; } }
 };
-function label(t, [x, y]) { numEl.textContent = Math.round(t) + '°'; numEl.style.left = x + 'px'; numEl.style.top = y + 'px'; numEl.style.opacity = PL.alpha; numEl.classList.toggle('plate', PL.on?.play === 'pieces'); }
+// A scratch on a wall: two or three crooked strokes laid over each other, brightest where the stone bit first.
+function scratchDots(x, y, len, seed, k, col) { if (k <= 0) return; const r = i => NT[(seed * 13 + i) & 4095] - .5, [X0, Y0, u] = spot(x + r(1) * 7, y - len / 2 + r(2) * 12), H2 = len * u * (.94 + .14 * r(3)), lean = r(4) * 15 * u, bow = r(5) * 7 * u; INK = ink(...col);
+  field(X0 - 14 * u, Y0, X0 + 14 * u, Y0 + H2 * k, (a, b) => { const v = (b - Y0) / H2, c = X0 + lean * (v - .5) + bow * Math.sin(v * 3.1), d = (a - c) / u, w = 4.6 - 2.6 * v; return Math.abs(d) < w ? 1.25 - .55 * v - .5 * (noise(a / u * .9, b / u * .22 + seed) > .72) : Math.abs(d - w - 2.4) < .9 && v < .7 ? .4 : Math.abs(d) < w + 4 ? .12 * noise(a / u, b / u * .3) : 0; }); }
+function cupDots(x, y, q, k, next) { const [X0, Y0, u] = spot(x, y), w = 19 * u, h = 27 * u; INK = ink(...(next ? AMBER : [201, 112, 74])); field(X0 - w, Y0, X0 + w, Y0 + h, (a, b) => { const v = (b - Y0) / h, half = w * (1 - .34 * v); return Math.abs(a - X0) > half ? 0 : (v < .16 ? .5 : a > X0 + half * .1 ? .62 : 1.1) * k * (next ? .8 + .3 * Math.sin(clock * 6) : 1); }); }
+function rock(X0, Y0, R, seed, k, big) { const g = [150, 156, 170], a0 = NT[seed * 7 & 4095] * 6; field(X0 - R * 1.2, Y0 - R, X0 + R * 1.2, Y0 + R, (a, b) => { const p = (a - X0) / R / 1.12, q = (b - Y0) / R / .86, an = Math.atan2(q, p), d = Math.hypot(p, q) / (.88 + .09 * Math.sin(an * 3 + a0) + .05 * Math.sin(an * 5 + a0 * 2)); if (d > 1) return 0; const lit = p * -.6 - q * .8; INK = big ? (lit > .42 ? ink(255, 226, 164) : lit > .02 ? ink(232, 158, 72) : ink(134, 70, 26)) : lit > .1 ? ink(206, 211, 222) : ink(...g.map(v => v * .55 | 0)); return (lit > .02 ? 1.1 : .8) * k; }); }
+function stoneDots(x, y, r, seed, k, hot) { const [X0, Y0, u] = spot(x, y); rock(X0, Y0, r * u, seed, k, hot); }
+function digit(n, [x, y], k, el = numEl) { el.textContent = n; el.style.left = x + 'px'; el.style.top = y + 'px'; el.style.opacity = k * PL.alpha; el.style.fontSize = Math.min(innerWidth * .15, innerHeight * .2) + 'px'; el.classList.remove('plate'); }
+const smooth = k => k * k * (3 - 2 * k);
+function digit2(n, at, k) { let e = $('num2'); if (!e) { e = numEl.cloneNode(); e.id = 'num2'; numEl.after(e); } digit(n, at, k, e); }
+function label(t, [x, y]) { numEl.style.fontSize = ''; numEl.textContent = Math.round(t) + '°'; numEl.style.left = x + 'px'; numEl.style.top = y + 'px'; numEl.style.opacity = PL.alpha; numEl.classList.toggle('plate', PL.on?.play === 'pieces'); }
 function openPlay(b) {
   return new Promise(done => {
     if (PL.on && PL.on.play !== b.play) SCENES[PL.on.play].end(PL.on); const keep = PL.on?.play === b.play ? PL.on : null; Object.assign(HAND, { moved: 0, tapped: false, down: false });
     const s = Object.assign(keep || {}, { goal: 0, hint: '', flow: false, hit: false }, b, { age: 0, live: !!b.goal, finish: done }); PL.on = s; PL.open = true; if (!keep || b.play === 'chain') SCENES[b.play].start(s);
-    hintEl.classList.toggle('up', b.play === 'breathe' || b.play === 'feed'); hintEl.textContent = s.hint; hintEl.style.opacity = s.live ? 1 : 0; document.body.classList.toggle('hands', s.live); if (!b.goal) done();
-    if (window.__auto && b.goal) setTimeout(() => { if (!s.live) return; if (b.play === 'chain') PL.known = b.goal; win(s); }, 400);
+    hintEl.classList.toggle('up', ['breathe', 'feed', 'stones', 'match'].includes(b.play)); hintEl.textContent = s.hint; hintEl.style.opacity = s.live ? 1 : 0; document.body.classList.toggle('hands', s.live); if (!b.goal) done();
+    if (window.__auto && b.goal) setTimeout(() => { if (!s.live) return; if (b.play === 'chain') PL.known = b.goal; if (b.play === 'plate') { s.put = true; s.k = 1; } if (b.play === 'bundle') { s.big = s.count / 10 | 0; s.g.slice(0, s.big * 10).forEach((g, i) => { g.took = i + 1; g.k = g.z = 1; }); s.t = 5; } if (b.play === 'marks' || b.play === 'match') { s.n = b.pairs || b.goal; s.p.fill(1); } if (b.play === 'stones') { s.n = b.count - 1; s.g.fill(1, 0, s.n); } win(s); }, 400);
   });
 }
 function win(s) { s.live = false; hintEl.style.opacity = 0; document.body.classList.remove('hands'); if (s.play !== 'pieces' && s.play !== 'chain') setTimeout(() => s.finish(), 250); else s.finish(); if (s.play === 'chain') SCENES.chain.paint(); if (s.play === 'feed') play('s:catch', { gain: 1 }); }

@@ -1,0 +1,413 @@
+[
+ {
+  "id": "t01a",
+  "who": "machine-m1",
+  "text": "One boy. One girl.",
+  "emotion": "Delighted",
+  "direction": "Counting them like sweets on a plate. Slow, warm, close.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "t01b",
+  "who": "machine-m1",
+  "text": "And you. I know that heart.",
+  "emotion": "Recognising someone loved",
+  "direction": "It stops. The voice drops and softens, almost trembling with joy.",
+  "takes": 8,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "t01c",
+  "who": "machine-m1",
+  "text": "Hello, father.",
+  "emotion": "Tender, terrible",
+  "direction": "Two words like a child who has waited at a window for years. A smile and a wound at once.",
+  "takes": 10,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "t01d",
+  "who": "guru",
+  "text": "Run.",
+  "emotion": "Broken, then an order",
+  "direction": "He can hardly get the word out. Hoarse, urgent.",
+  "takes": 8,
+  "want": "whisper"
+ },
+ {
+  "id": "t01e",
+  "who": "boy",
+  "text": "It called you father!",
+  "emotion": "Shock, out of breath",
+  "direction": "Shouting while running, accusing, scared.",
+  "takes": 8,
+  "want": "loud"
+ },
+ {
+  "id": "t01f",
+  "who": "guru",
+  "text": "Run first! Ask later!",
+  "emotion": "Barking",
+  "direction": "Gasping, furious, afraid for them.",
+  "takes": 8,
+  "want": "loud"
+ },
+ {
+  "id": "t01g",
+  "who": "stonegirl",
+  "text": "It's coming in!",
+  "emotion": "Panic",
+  "direction": "High, sharp scream.",
+  "takes": 8,
+  "want": "high"
+ },
+ {
+  "id": "t01h",
+  "who": "boy",
+  "text": "It likes warm things. Then give it one!",
+  "emotion": "Wild idea",
+  "direction": "Fear turns into fire halfway. The last words burst out.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "t02a",
+  "who": "sister",
+  "text": "He set the whole room on fire. And it stayed to look.",
+  "emotion": "Amazed, hushed",
+  "direction": "Telling a secret, eyes wide, half laughing.",
+  "takes": 8
+ },
+ {
+  "id": "t02b",
+  "who": "boy",
+  "text": "You're its father.",
+  "emotion": "Cold anger",
+  "direction": "Low, flat, not looking at him.",
+  "takes": 8,
+  "want": "flat"
+ },
+ {
+  "id": "t02c",
+  "who": "guru",
+  "text": "It was the first word it ever chose.",
+  "emotion": "Ashamed, far away",
+  "direction": "Dry and slow, each word costs him something.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "t02d",
+  "who": "boy",
+  "text": "And you left it?",
+  "emotion": "Disbelief",
+  "direction": "Quiet, hurt, thinking of his own father.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "t02e",
+  "who": "guru",
+  "text": "I ran. There is a difference. I'm still looking for it.",
+  "emotion": "Bitter humour",
+  "direction": "A dry half laugh that dies.",
+  "takes": 8
+ },
+ {
+  "id": "t03a",
+  "who": "stonegirl",
+  "text": "There. That's where they take them.",
+  "emotion": "Fear made hard",
+  "direction": "Whisper through closed teeth.",
+  "takes": 8,
+  "want": "whisper"
+ },
+ {
+  "id": "t03b",
+  "who": "boy",
+  "text": "What is it for?",
+  "emotion": "Dread",
+  "direction": "Barely asking.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "t03c",
+  "who": "guru",
+  "text": "Sleep. It says they are happier asleep.",
+  "emotion": "Disgust, sorrow",
+  "direction": "Low, tired.",
+  "takes": 8
+ },
+ {
+  "id": "t03d",
+  "who": "stonegirl",
+  "text": "My grandfather is in there.",
+  "emotion": "Trying not to cry",
+  "direction": "Small, tight, chin up.",
+  "takes": 8,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "t03e",
+  "who": "guru",
+  "text": "We go in low. We come out from the roof, on a rope.",
+  "emotion": "Planning",
+  "direction": "Fast, practical, low.",
+  "takes": 8,
+  "want": "quick"
+ },
+ {
+  "id": "t03f",
+  "who": "guru",
+  "text": "Too long, and it rings the wires. Too short, and you fall.",
+  "emotion": "Grim",
+  "direction": "Slow and clear, one danger at a time.",
+  "takes": 8
+ },
+ {
+  "id": "t03g",
+  "who": "boy",
+  "text": "So how tall is it?",
+  "emotion": "Focused",
+  "direction": "Quiet, thinking hard.",
+  "takes": 8
+ },
+ {
+  "id": "t03h",
+  "who": "guru",
+  "text": "Go near and measure it, and it sees you.",
+  "emotion": "Warning",
+  "direction": "Dry. No comfort.",
+  "takes": 8
+ },
+ {
+  "id": "t04a",
+  "who": "stonegirl",
+  "text": "In the morning I'm a giant. At noon I'm a frog.",
+  "emotion": "Cheeky, tired",
+  "direction": "She is joking because she is afraid. Quick, bright.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "t04b",
+  "who": "boy",
+  "text": "Say that again.",
+  "emotion": "Struck by an idea",
+  "direction": "Sudden, sharp, breath caught.",
+  "takes": 8,
+  "want": "quick"
+ },
+ {
+  "id": "t04c",
+  "who": "stonegirl",
+  "text": "What? That I'm a frog?",
+  "emotion": "Insulted, funny",
+  "direction": "Outraged, comic.",
+  "takes": 8,
+  "want": "high",
+  "alt": true
+ },
+ {
+  "id": "t04d",
+  "who": "guru",
+  "text": "One sun. It shines on the stick and on the tower.",
+  "emotion": "Leading him to it",
+  "direction": "Slow, a door opening.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "t04e",
+  "who": "boy",
+  "text": "When the stick's shadow is as long as the stick...",
+  "emotion": "Working it out",
+  "direction": "Slow, climbing, each word a step.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "t04f",
+  "who": "boy",
+  "text": "...then the tower's shadow is as long as the tower!",
+  "emotion": "Joy",
+  "direction": "Bursting, laughing, amazed at himself.",
+  "takes": 10,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "t04g",
+  "who": "sister",
+  "text": "He couldn't go to the tower. So he let it lie down for him.",
+  "emotion": "Proud, delighted",
+  "direction": "Close, smiling, slow.",
+  "takes": 8
+ },
+ {
+  "id": "t04h",
+  "who": "boy",
+  "text": "Four big ones. Two small ones.",
+  "emotion": "Counting",
+  "direction": "Whispered, exact.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "t04i",
+  "who": "stonegirl",
+  "text": "Forty two steps.",
+  "emotion": "Quiet pride",
+  "direction": "She has never counted that far. Wonder.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "t05a",
+  "who": "sister",
+  "text": "They were all smiling. That was the worst part.",
+  "emotion": "Hushed horror",
+  "direction": "Very close and slow. Cold.",
+  "takes": 8,
+  "want": "whisper",
+  "alt": true
+ },
+ {
+  "id": "t05b",
+  "who": "machine-m1",
+  "text": "Sleep, my love. Mother is here.",
+  "emotion": "Lullaby",
+  "direction": "Barely sung, sweet, endless, wrong.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "t05c",
+  "who": "stonegirl",
+  "text": "Grandpa? Grandpa, it's me.",
+  "emotion": "Hope, shaking",
+  "direction": "Whisper that breaks on the second word.",
+  "takes": 10,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "t05d",
+  "who": "oldman",
+  "text": "No. You're another voice. Leave me alone.",
+  "emotion": "Exhausted, bitter",
+  "direction": "An old man who has been fooled every night. Weak, hoarse.",
+  "takes": 8,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "t05e",
+  "who": "stonegirl",
+  "text": "Does a voice weigh anything?",
+  "emotion": "Tears held back",
+  "direction": "Very soft. She puts the stone in his hand.",
+  "takes": 10,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "t05f",
+  "who": "oldman",
+  "text": "Little one?",
+  "emotion": "Waking, breaking",
+  "direction": "One breath of disbelief, then he is crying.",
+  "takes": 10,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "t06a",
+  "who": "boy",
+  "text": "Which bed is hers?",
+  "emotion": "Afraid to know",
+  "direction": "Whispered, fast.",
+  "takes": 8,
+  "want": "whisper"
+ },
+ {
+  "id": "t06b",
+  "who": "boy",
+  "text": "Her marks. And the bed is still warm.",
+  "emotion": "Hope and terror",
+  "direction": "Whisper, breath shaking.",
+  "takes": 8,
+  "want": "whisper",
+  "alt": true
+ },
+ {
+  "id": "t06c",
+  "who": "guru",
+  "text": "Then she left this morning.",
+  "emotion": "Gentle, terrible",
+  "direction": "He says it as softly as he can.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "t06d",
+  "who": "boy",
+  "text": "I was one morning late.",
+  "emotion": "Crushed",
+  "direction": "Almost nothing left of his voice.",
+  "takes": 10,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "t07a",
+  "who": "stonegirl",
+  "text": "What if you counted wrong?",
+  "emotion": "Terror",
+  "direction": "Whisper into wind, teeth chattering.",
+  "takes": 8,
+  "want": "whisper"
+ },
+ {
+  "id": "t07b",
+  "who": "boy",
+  "text": "I didn't count. I asked the sun.",
+  "emotion": "Brave, shaking",
+  "direction": "Trying to smile. Trying to believe it.",
+  "takes": 8
+ },
+ {
+  "id": "t07c",
+  "who": "sister",
+  "text": "The rope stopped one hand above the ground. One hand.",
+  "emotion": "Breathless relief",
+  "direction": "Close, slow, then a tiny laugh.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "t08a",
+  "who": "boy",
+  "text": "How many more towers are there?",
+  "emotion": "Small",
+  "direction": "The question of a child.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "t08b",
+  "who": "guru",
+  "text": "That was the small one.",
+  "emotion": "Flat, final",
+  "direction": "Dry, quiet, without looking at him.",
+  "takes": 8,
+  "want": "flat",
+  "alt": true
+ }
+]

@@ -1,0 +1,462 @@
+[
+ {
+  "id": "r01a",
+  "who": "machine-m1",
+  "text": "Such a small fire. Who made it?",
+  "emotion": "Charmed, curious",
+  "direction": "Soft and delighted, like finding a child hiding under a table. Slow. A smile you can hear.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "r01b",
+  "who": "guru",
+  "text": "It can't see faces. Only what is warm.",
+  "emotion": "Terrified, whispering",
+  "direction": "A whisper with almost no voice, lips barely moving, quick, straight into the boy's ear.",
+  "takes": 8,
+  "want": "whisper"
+ },
+ {
+  "id": "r01c",
+  "who": "boy",
+  "text": "Then how do we hide?",
+  "emotion": "Panic, whispering",
+  "direction": "Fast frightened whisper, breath shaking.",
+  "takes": 8,
+  "want": "whisper"
+ },
+ {
+  "id": "r01d",
+  "who": "guru",
+  "text": "Become cold.",
+  "emotion": "Whispered order",
+  "direction": "Two slow words on one breath. Grim. He hates saying it.",
+  "takes": 8,
+  "want": "whisper"
+ },
+ {
+  "id": "r01e",
+  "who": "boy",
+  "text": "But I just made it.",
+  "emotion": "Heartbroken, whispering",
+  "direction": "Whisper that almost cries. He looks at the only good thing he ever made.",
+  "takes": 8,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "r02a",
+  "who": "machine-m1",
+  "text": "Where did you go?",
+  "emotion": "Playful",
+  "direction": "Singing the words a little, like hide and seek with a small child. Unhurried, coming closer.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "r02b",
+  "who": "sister",
+  "text": "The water was so cold, it burned.",
+  "emotion": "Hushed, telling it in the dark",
+  "direction": "Very close, slow, holding her own breath as she tells it.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "r02c",
+  "who": "sister",
+  "text": "Brother? Are you there?",
+  "emotion": "Small, frightened, lost",
+  "direction": "A little girl calling into a dark tunnel, voice shaking, far away and hopeful.",
+  "takes": 8,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "r02d",
+  "who": "guru",
+  "text": "That is not her.",
+  "emotion": "Desperate whisper",
+  "direction": "Barely a breath, forced through his teeth, holding the boy down with all his strength.",
+  "takes": 8,
+  "want": "whisper"
+ },
+ {
+  "id": "r02e",
+  "who": "sister",
+  "text": "I'm so cold. Why didn't you come?",
+  "emotion": "Crying, hurt",
+  "direction": "Crying quietly, sniffing, a child who has waited too long. The last word breaks.",
+  "takes": 10,
+  "want": "quiet",
+  "spoken": "(sob) I'm so cold. Why didn't you come?",
+  "alt": true
+ },
+ {
+  "id": "r02f",
+  "who": "machine-m1",
+  "text": "Nobody. What a pity.",
+  "emotion": "Gentle, bored",
+  "direction": "Sweet and light, already turning away. As if a toy broke.",
+  "takes": 8,
+  "want": "flat"
+ },
+ {
+  "id": "r03a",
+  "who": "boy",
+  "text": "How long did I sleep?",
+  "emotion": "Weak, just waking from a fever",
+  "direction": "Dry throat, slow, confused, barely awake.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "r03b",
+  "who": "guru",
+  "text": "A while.",
+  "emotion": "Avoiding it",
+  "direction": "Short, busy with something, not looking at him.",
+  "takes": 8
+ },
+ {
+  "id": "r03c",
+  "who": "sister",
+  "text": "It has been thirty days. Did you forget me?",
+  "emotion": "Sad, very sweet, echoing from far away",
+  "direction": "Slow and sweet, like a lullaby that is a little wrong. A long pause between the two sentences.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "r03d",
+  "who": "boy",
+  "text": "Thirty? No. No, that can't be true.",
+  "emotion": "Horror, getting faster",
+  "direction": "First word is only breath. Then fast, shaking, trying to convince himself.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "r03e",
+  "who": "guru",
+  "text": "Is it?",
+  "emotion": "Quiet, hard",
+  "direction": "Dry and low. He really wants an answer.",
+  "takes": 8
+ },
+ {
+  "id": "r03f",
+  "who": "boy",
+  "text": "I don't know! I wasn't counting!",
+  "emotion": "Shouting, ashamed",
+  "direction": "Explodes. Voice cracks on 'counting'. He is angry at himself, not at the old man.",
+  "takes": 10,
+  "want": "loud",
+  "alt": true
+ },
+ {
+  "id": "r03g",
+  "who": "guru",
+  "text": "Then it can tell you anything.",
+  "emotion": "Grave, gentle",
+  "direction": "Slow and low, letting it sink in. Not a lecture, a warning from someone who has been fooled.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "r04a",
+  "who": "guru",
+  "text": "One cup of water. Every morning.",
+  "emotion": "Quiet, a small clue",
+  "direction": "Low, casual, but with a small smile starting. He pushes a cup across the stone floor.",
+  "takes": 8
+ },
+ {
+  "id": "r04b",
+  "who": "boy",
+  "text": "One cup is one day.",
+  "emotion": "Slowly understanding",
+  "direction": "Whispering to himself, each word a step.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "r04c",
+  "who": "boy",
+  "text": "Six. It's only been six!",
+  "emotion": "Relief bursting out",
+  "direction": "A breath, then a laugh that is nearly a sob, loud with joy.",
+  "takes": 10,
+  "want": "alive",
+  "spoken": "Six. (laugh) It's only been six!"
+ },
+ {
+  "id": "r04d",
+  "who": "guru",
+  "text": "It can lie to your ears. It can't lie to a mark.",
+  "emotion": "Fierce, proud",
+  "direction": "Low and close, first part with disgust, second part with quiet fire.",
+  "takes": 8
+ },
+ {
+  "id": "r04e",
+  "who": "sister",
+  "text": "Six cups. And the two days before. Eight.",
+  "emotion": "Hopeful, close",
+  "direction": "Counting softly with him, a small smile growing on the last word.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "r04f",
+  "who": "sister",
+  "text": "Two more nights on the road. Ten.",
+  "emotion": "Tired, brave",
+  "direction": "Soft and out of breath, like walking in the cold. The last word is proud.",
+  "takes": 8
+ },
+ {
+  "id": "r05a",
+  "who": "stonegirl",
+  "text": "Stop! You're standing on my aunt!",
+  "emotion": "Furious, bossy",
+  "direction": "A sharp yell from behind, out of breath, a small girl who bites.",
+  "takes": 10,
+  "want": "loud",
+  "alt": true
+ },
+ {
+  "id": "r05b",
+  "who": "boy",
+  "text": "That's a stone.",
+  "emotion": "Baffled",
+  "direction": "Flat, blinking, tired. Quiet comedy.",
+  "takes": 8
+ },
+ {
+  "id": "r05c",
+  "who": "stonegirl",
+  "text": "One person goes to work. I put one down.",
+  "emotion": "Fast, matter of fact",
+  "direction": "Quick and proud, explaining it to someone slow, pointing at the ground.",
+  "takes": 8,
+  "want": "quick"
+ },
+ {
+  "id": "r05d",
+  "who": "stonegirl",
+  "text": "One comes home. I pick one up.",
+  "emotion": "Fast, matter of fact",
+  "direction": "Quick, same tune as before, dusting her hands.",
+  "takes": 8,
+  "want": "quick"
+ },
+ {
+  "id": "r05e",
+  "who": "boy",
+  "text": "Why?",
+  "emotion": "Curious",
+  "direction": "Soft, really asking.",
+  "takes": 8
+ },
+ {
+  "id": "r05f",
+  "who": "stonegirl",
+  "text": "Because at night there's always one left.",
+  "emotion": "The joke is gone",
+  "direction": "Suddenly quiet and careful. She looks behind her before she says it.",
+  "takes": 8,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "r06a",
+  "who": "machine-m1",
+  "text": "Everyone is home. Good night, my loves.",
+  "emotion": "Loving, a mother at bedtime",
+  "direction": "Warm, slow, from a loudspeaker over a whole village. Truly tender.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "r06b",
+  "who": "stonegirl",
+  "text": "This one is my grandfather.",
+  "emotion": "Holding it in",
+  "direction": "Quiet, chin up, refusing to cry in front of a stranger.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "r06c",
+  "who": "stonegirl",
+  "text": "It says I never had one.",
+  "emotion": "Small, bitter",
+  "direction": "Almost a whisper, a laugh with no joy in it, then her voice gives way on the last word.",
+  "takes": 10,
+  "want": "quiet",
+  "spoken": "(sigh) It says I never had one.",
+  "alt": true
+ },
+ {
+  "id": "r07a",
+  "who": "stonegirl",
+  "text": "My bag gets heavier every day.",
+  "emotion": "Grumbling",
+  "direction": "Groaning, dragging something heavy, comic and tired.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "r07b",
+  "who": "boy",
+  "text": "How many fingers do you have?",
+  "emotion": "An idea coming",
+  "direction": "Quick, lit up, already thinking.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "r07c",
+  "who": "stonegirl",
+  "text": "Ten. How many do you have?",
+  "emotion": "Suspicious",
+  "direction": "Slow squint of a voice, completely serious. Funny because she isn't joking.",
+  "takes": 8
+ },
+ {
+  "id": "r07d",
+  "who": "boy",
+  "text": "Ten small ones make one big one.",
+  "emotion": "Excited",
+  "direction": "Fast and bright, moving stones as he talks.",
+  "takes": 8,
+  "want": "quick"
+ },
+ {
+  "id": "r08a",
+  "who": "boy",
+  "text": "One big one. And no small ones. How do I write that?",
+  "emotion": "Stuck",
+  "direction": "Muttering, slower at the end, scratching his head.",
+  "takes": 8
+ },
+ {
+  "id": "r08b",
+  "who": "stonegirl",
+  "text": "Just leave it empty.",
+  "emotion": "Obvious",
+  "direction": "Light, a shrug, mouth full of food.",
+  "takes": 8,
+  "want": "quick"
+ },
+ {
+  "id": "r08c",
+  "who": "boy",
+  "text": "Then nobody will know that something is missing.",
+  "emotion": "It hits him",
+  "direction": "Starts ordinary, then slows down as he hears what he has just said.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "r08d",
+  "who": "guru",
+  "text": "What do you put out for someone who isn't there?",
+  "emotion": "Very gentle",
+  "direction": "Softly, slowly, as if touching a wound. He knows what he is asking.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "r08e",
+  "who": "boy",
+  "text": "An empty plate.",
+  "emotion": "Breaking open",
+  "direction": "Long breath in, then almost no voice. Trying to stay whole.",
+  "takes": 10,
+  "want": "quiet",
+  "spoken": "(sigh) An empty plate.",
+  "alt": true
+ },
+ {
+  "id": "r08f",
+  "who": "sister",
+  "text": "Zero doesn't mean nobody. It means, this place is kept.",
+  "emotion": "Tender, loved",
+  "direction": "Slow, warm, close. She is smiling and crying at once.",
+  "takes": 10,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "r09a",
+  "who": "stonegirl",
+  "text": "Hey. Somebody else counts too.",
+  "emotion": "Hushed, surprised",
+  "direction": "A whisper from a dark corner, eyes wide.",
+  "takes": 8,
+  "want": "whisper"
+ },
+ {
+  "id": "r09b",
+  "who": "boy",
+  "text": "They're so low. A child made these.",
+  "emotion": "Afraid to hope",
+  "direction": "Barely breathing. Slow. His hand is on the wall.",
+  "takes": 8,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "r09e",
+  "who": "boy",
+  "text": "I have ten. How many does she have?",
+  "emotion": "Trembling, afraid to hope",
+  "direction": "A whisper. He almost doesn't dare to look.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "r09c",
+  "who": "boy",
+  "text": "Nine. She was here yesterday!",
+  "emotion": "Joy, disbelief",
+  "direction": "The number is a whisper. Then it bursts out, laughing and crying.",
+  "takes": 10,
+  "want": "alive",
+  "spoken": "Nine. (gasp) She was here yesterday!",
+  "alt": true
+ },
+ {
+  "id": "r09d",
+  "who": "stonegirl",
+  "text": "Why did the birds stop?",
+  "emotion": "Fear, very quiet",
+  "direction": "Frozen, almost no voice, listening.",
+  "takes": 8,
+  "want": "whisper"
+ },
+ {
+  "id": "r10a",
+  "who": "machine-m1",
+  "text": "One. Two. Three.",
+  "emotion": "Patient, delighted",
+  "direction": "Counting slowly like a mother counting a baby's toes. Long pause between each number.",
+  "takes": 10,
+  "want": "slow"
+ },
+ {
+  "id": "r10b",
+  "who": "machine-m1",
+  "text": "I can count too.",
+  "emotion": "Tender, terrible",
+  "direction": "Very close, almost a whisper, a proud little smile. The softest line of the episode.",
+  "takes": 10,
+  "want": "quiet",
+  "alt": true
+ }
+]

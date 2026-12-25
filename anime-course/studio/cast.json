@@ -98,5 +98,13 @@
   "coframe": "@look style v2",
   "picture_state": "approved"
  },
- "_coframe_project": "prj_xveso1vzph2ik8nf"
+ "_coframe_project": "prj_xveso1vzph2ik8nf",
+ "stonegirl": {
+  "what": "The girl with the stones, 14: keeps one stone for every person who goes to work. Quick, rude, funny",
+  "coframe": "@stonegirl sheet v1",
+  "picture_state": "chosen by Claude, not judged yet",
+  "voice": "studio/voice/cast/stonegirl",
+  "voice_state": "waiting",
+  "sheet": "characters/stonegirl/sheet.jpg"
+ }
 }

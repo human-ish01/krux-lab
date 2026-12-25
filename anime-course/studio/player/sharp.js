@@ -47,10 +47,11 @@ function place(via) {
 let talk = null;   // the bubble on screen now, and the ones fading away
 const gone = [];
 async function say(id, b = {}) {
-  const line = PACK.lines[id], k = 'v:' + id, { via, many } = b, el = document.createElement('div'); el.className = 'say' + (line.who === 'machine' ? ' m' : '');
+  const line = PACK.lines[id], k = 'v:' + id, { via, many } = b, el = document.createElement('div'); const red = b.as ? b.as === 'machine' : line.who === 'machine'; el.className = 'say' + (red ? ' m' : '');
   const rows = (b.text || line.text).split('|'), all = rows.join(' ').length; let at = 0;
   el.innerHTML = rows.map(r => r.trim().split(' ').map(w => { const i = `<i data-a="${at / all}">${w}</i>`; at += w.length + 1; return i; }).join(' ')).join('<br>'); $('words').append(el);
-  const me = talk = { b: b.at, el, k, words: [...el.querySelectorAll('i')], machine: line.who === 'machine', born: clock, level: 0, live: true, shot };
+  for (const g of gone) if (b.at?.xy && g.b?.xy && Math.hypot(b.at.xy[0] - g.b.xy[0], (b.at.xy[1] - g.b.xy[1]) * 2) < 330) g.hold = Math.min(g.hold, clock - .1); // the old bubble makes room
+  const me = talk = { b: b.at, el, k, words: [...el.querySelectorAll('i')], machine: red, born: clock, level: 0, live: true, shot };
   await wait(.32);
   if (buf[k]) {
     musicBus.gain.setTargetAtTime(.5, ac.currentTime, .12);

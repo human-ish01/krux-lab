@@ -1,0 +1,397 @@
+[
+ {
+  "id": "u01a",
+  "who": "oldman",
+  "text": "Leave me. I'm only slowing you down.",
+  "emotion": "Weak, stubborn",
+  "direction": "Out of breath, on the boy's back.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "u01b",
+  "who": "boy",
+  "text": "No.",
+  "emotion": "Fierce",
+  "direction": "One hard word through gritted teeth.",
+  "takes": 8,
+  "want": "quick"
+ },
+ {
+  "id": "u01c",
+  "who": "stonegirl",
+  "text": "You weigh less than my bag, Grandpa.",
+  "emotion": "Joking so she won't cry",
+  "direction": "Bright, too fast, a crack at the end.",
+  "takes": 8,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "u01d",
+  "who": "guru",
+  "text": "Lights behind us. Four. No, five.",
+  "emotion": "Tense",
+  "direction": "Low, quick.",
+  "takes": 8,
+  "want": "whisper"
+ },
+ {
+  "id": "u01e",
+  "who": "stonegirl",
+  "text": "A cart! There's a cart!",
+  "emotion": "Hope",
+  "direction": "Loud whisper, thrilled.",
+  "takes": 8,
+  "want": "high"
+ },
+ {
+  "id": "u01f",
+  "who": "boy",
+  "text": "It has only one wheel.",
+  "emotion": "Hope falling",
+  "direction": "Flat, tired.",
+  "takes": 8,
+  "want": "flat"
+ },
+ {
+  "id": "u02a",
+  "who": "oldman",
+  "text": "I made wheels for forty years.",
+  "emotion": "Waking up inside",
+  "direction": "Slow. A little pride comes back into an old voice.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "u02b",
+  "who": "oldman",
+  "text": "Wood breaks. So you put an iron ring around it.",
+  "emotion": "Teaching",
+  "direction": "Warm, practical, sure of himself for the first time.",
+  "takes": 8
+ },
+ {
+  "id": "u02c",
+  "who": "oldman",
+  "text": "Cut it short, it won't close. Cut it long, it falls off.",
+  "emotion": "Teaching",
+  "direction": "Enjoying it. A craftsman's rhythm.",
+  "takes": 8
+ },
+ {
+  "id": "u02d",
+  "who": "boy",
+  "text": "I'll measure across. Then cut it twice as long.",
+  "emotion": "Sure of himself",
+  "direction": "Quick, confident.",
+  "takes": 8,
+  "want": "quick"
+ },
+ {
+  "id": "u02e",
+  "who": "stonegirl",
+  "text": "There's a big hole in your ring.",
+  "emotion": "Dry, teasing",
+  "direction": "Deadpan.",
+  "takes": 8,
+  "want": "flat"
+ },
+ {
+  "id": "u02f",
+  "who": "boy",
+  "text": "Three times, then.",
+  "emotion": "Annoyed",
+  "direction": "Muttered.",
+  "takes": 8
+ },
+ {
+  "id": "u02g",
+  "who": "boy",
+  "text": "Still a gap! Why is there always a gap?",
+  "emotion": "Frustrated",
+  "direction": "Throwing it down. Almost shouting.",
+  "takes": 10,
+  "want": "loud",
+  "alt": true
+ },
+ {
+  "id": "u03a",
+  "who": "oldman",
+  "text": "Don't ask me. Ask the wheel. Let it walk.",
+  "emotion": "Twinkle in the eye",
+  "direction": "Gentle, amused, secretive.",
+  "takes": 8
+ },
+ {
+  "id": "u03b",
+  "who": "boy",
+  "text": "One. Two. Three. And a little more.",
+  "emotion": "Discovering",
+  "direction": "Slow and careful, then puzzled.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "u03c",
+  "who": "stonegirl",
+  "text": "Try the plate. It's smaller.",
+  "emotion": "Eager",
+  "direction": "Quick, excited.",
+  "takes": 8,
+  "want": "quick"
+ },
+ {
+  "id": "u03d",
+  "who": "boy",
+  "text": "Three. And a little more. The same little more!",
+  "emotion": "Amazement",
+  "direction": "Rising to a whisper of wonder.",
+  "takes": 10,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "u03e",
+  "who": "boy",
+  "text": "How much is the little more?",
+  "emotion": "Burning to know",
+  "direction": "Close, hungry.",
+  "takes": 8
+ },
+ {
+  "id": "u03f",
+  "who": "oldman",
+  "text": "I looked for the end of it all my life.",
+  "emotion": "Wistful",
+  "direction": "Soft, smiling at himself.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "u03g",
+  "who": "boy",
+  "text": "And where does it end?",
+  "emotion": "Holding his breath",
+  "direction": "Quiet.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "u03h",
+  "who": "oldman",
+  "text": "It doesn't.",
+  "emotion": "Peaceful",
+  "direction": "Two words, very calm.",
+  "takes": 10,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "u04a",
+  "who": "oldman",
+  "text": "Now make the ring hot. Hot things grow.",
+  "emotion": "Giving orders again",
+  "direction": "Alive, almost young.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "u04b",
+  "who": "boy",
+  "text": "The little pieces shake. They push each other apart!",
+  "emotion": "Connecting it",
+  "direction": "Fast, thrilled, remembering his first fire.",
+  "takes": 8,
+  "want": "quick"
+ },
+ {
+  "id": "u04c",
+  "who": "oldman",
+  "text": "Water! Now! Now!",
+  "emotion": "Shouting with joy",
+  "direction": "Strong, commanding, laughing.",
+  "takes": 10,
+  "want": "loud"
+ },
+ {
+  "id": "u04d",
+  "who": "sister",
+  "text": "The ring grabbed the wheel, and it never let go.",
+  "emotion": "Thrilled",
+  "direction": "Close, quick, satisfied.",
+  "takes": 8
+ },
+ {
+  "id": "u05a",
+  "who": "oldman",
+  "text": "Your grandmother talked to me every night in there.",
+  "emotion": "Confessing",
+  "direction": "Slow, under the stars, ashamed.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "u05b",
+  "who": "oldman",
+  "text": "I knew it wasn't her.",
+  "emotion": "Quiet truth",
+  "direction": "A long breath before it.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "u05c",
+  "who": "oldman",
+  "text": "I stayed asleep anyway.",
+  "emotion": "Ashamed, tender",
+  "direction": "Almost nothing.",
+  "takes": 10,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "u05d",
+  "who": "stonegirl",
+  "text": "It's okay. I would too.",
+  "emotion": "Forgiving him",
+  "direction": "Very small, wet voice.",
+  "takes": 10,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "u05e",
+  "who": "oldman",
+  "text": "No. You came and got me.",
+  "emotion": "Pride, love",
+  "direction": "Firm and warm, the strongest he has sounded.",
+  "takes": 8
+ },
+ {
+  "id": "u06a",
+  "who": "stonegirl",
+  "text": "They're right behind us!",
+  "emotion": "Terror",
+  "direction": "Scream over wind.",
+  "takes": 8,
+  "want": "loud"
+ },
+ {
+  "id": "u06b",
+  "who": "boy",
+  "text": "Hold on to him!",
+  "emotion": "Shout",
+  "direction": "Full voice.",
+  "takes": 8,
+  "want": "loud"
+ },
+ {
+  "id": "u06c",
+  "who": "oldman",
+  "text": "She'll hold! She's my wheel! She'll hold!",
+  "emotion": "Wild joy",
+  "direction": "Laughing out loud like a boy, over the noise.",
+  "takes": 10,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "u07a",
+  "who": "stonegirl",
+  "text": "Grandpa. Look. The sun.",
+  "emotion": "Happy, sleepy",
+  "direction": "Soft morning voice.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "u07b",
+  "who": "stonegirl",
+  "text": "Grandpa?",
+  "emotion": "A little louder",
+  "direction": "Still smiling. Not worried yet.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "u07c",
+  "who": "stonegirl",
+  "text": "He's just tired. He's sleeping.",
+  "emotion": "Knowing and not knowing",
+  "direction": "Too bright. The voice starts to shake.",
+  "takes": 10,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "u07d",
+  "who": "boy",
+  "text": "His hand is cold.",
+  "emotion": "Gentle, crushed",
+  "direction": "A whisper he wishes he didn't have to say.",
+  "takes": 8,
+  "want": "whisper",
+  "alt": true
+ },
+ {
+  "id": "u07e",
+  "who": "stonegirl",
+  "text": "Where did his warm go? You said it doesn't disappear.",
+  "emotion": "Crying, angry",
+  "direction": "A child demanding an answer. Breaks at the end.",
+  "takes": 12,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "u07f",
+  "who": "guru",
+  "text": "It's in the wheel. It's in you.",
+  "emotion": "Very soft",
+  "direction": "The gentlest he has ever been.",
+  "takes": 10,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "u07g",
+  "who": "stonegirl",
+  "text": "One comes home. I pick one up.",
+  "emotion": "Reciting through tears",
+  "direction": "Her old rule, said to the stone in her hand.",
+  "takes": 10,
+  "want": "quiet"
+ },
+ {
+  "id": "u07h",
+  "who": "stonegirl",
+  "text": "I don't know what to do with this one.",
+  "emotion": "Lost",
+  "direction": "Empty, tiny.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "u08a",
+  "who": "sister",
+  "text": "That night, everyone slept. Except her.",
+  "emotion": "Hushed, uneasy",
+  "direction": "Slow, close, warning.",
+  "takes": 8,
+  "want": "whisper"
+ },
+ {
+  "id": "u08b",
+  "who": "oldman",
+  "text": "Little one? Are you there?",
+  "emotion": "Warm, close, perfect",
+  "direction": "His voice, healthy and kind, a little too smooth.",
+  "takes": 10,
+  "want": "quiet",
+  "alt": true
+ }
+]
