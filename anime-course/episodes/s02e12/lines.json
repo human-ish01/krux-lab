@@ -1,0 +1,326 @@
+[
+ {
+  "id": "b01a",
+  "who": "guru",
+  "text": "Both ends of the bridge. They were waiting.",
+  "emotion": "Grim",
+  "direction": "Flat, breath short from running.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "b01b",
+  "who": "machine-m1",
+  "text": "You are tired. You can stop now.",
+  "emotion": "Soothing",
+  "direction": "From both sides at once. Patient.",
+  "takes": 8,
+  "want": "flat"
+ },
+ {
+  "id": "b01c",
+  "who": "boy",
+  "text": "There's no way off!",
+  "emotion": "Terrified",
+  "direction": "Spinning around, voice jumping up.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "b01d",
+  "who": "guru",
+  "text": "There is one. You won't like it.",
+  "emotion": "Dry",
+  "direction": "A joke at the worst time. He is scared too.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "b01e",
+  "who": "boy",
+  "text": "Down? No. No, no, no.",
+  "emotion": "Panicking",
+  "direction": "Each no is smaller and faster.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "b02a",
+  "who": "guru",
+  "text": "A truck comes under us every few minutes. Full of straw.",
+  "emotion": "Quick",
+  "direction": "Whispered plan, no time.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "b02b",
+  "who": "boy",
+  "text": "If we let go too late, we hit the road.",
+  "emotion": "Sick with fear",
+  "direction": "He sees it as he says it. Swallows.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "b02c",
+  "who": "guru",
+  "text": "So how long does a fall take?",
+  "emotion": "Urgent",
+  "direction": "The teacher is back, even here.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "b02d",
+  "who": "boy",
+  "text": "You're heavier. You'll fall faster than me.",
+  "emotion": "Certain",
+  "direction": "Fast, sure, wrong.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "b02e",
+  "who": "guru",
+  "text": "Drop two stones and see.",
+  "emotion": "Short",
+  "direction": "A push, almost a smile.",
+  "takes": 8,
+  "want": "flat"
+ },
+ {
+  "id": "b03a",
+  "who": "boy",
+  "text": "Big one. Small one. Together.",
+  "emotion": "Holding his breath",
+  "direction": "Three tiny steps, then silence.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "b03b",
+  "who": "boy",
+  "text": "They landed together!",
+  "emotion": "Stunned",
+  "direction": "A whispered shout.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "b03c",
+  "who": "boy",
+  "text": "It gets faster. All the way down, it gets faster.",
+  "emotion": "Worried",
+  "direction": "Following something with the eyes.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "b03d",
+  "who": "guru",
+  "text": "How much faster? Clap. Count the stones of the bridge.",
+  "emotion": "Pressing",
+  "direction": "Low, sharp, rhythm in it.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "b03e",
+  "who": "boy",
+  "text": "First clap, one. Then three. Then five!",
+  "emotion": "Racing",
+  "direction": "Each number quicker and higher.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "b03f",
+  "who": "boy",
+  "text": "Every clap, two more. It's never the same speed.",
+  "emotion": "Discovering",
+  "direction": "Slows, amazed that he is calm.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "b03g",
+  "who": "boy",
+  "text": "But what it gains is always the same.",
+  "emotion": "Wonder",
+  "direction": "Soft. He forgets the danger for a second.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "b03h",
+  "who": "guru",
+  "text": "The speed changes. The change doesn't. Remember that.",
+  "emotion": "Proud",
+  "direction": "Gently. As if there were all the time in the world.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "b04a",
+  "who": "boy",
+  "text": "One, and three, and five. Nine stones. That's the road!",
+  "emotion": "Electric",
+  "direction": "Adding aloud, faster and faster, then it lands.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "b04b",
+  "who": "boy",
+  "text": "Three claps. We let go three claps before the truck.",
+  "emotion": "Steady",
+  "direction": "Fear held down with both hands.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "b04c",
+  "who": "guru",
+  "text": "I'm an old man. My hands may not open.",
+  "emotion": "Honest",
+  "direction": "The first time he has admitted it. Very quiet.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "b04d",
+  "who": "boy",
+  "text": "Then I'll open them for you.",
+  "emotion": "Tender",
+  "direction": "No thinking. Simple. Shaking.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "b05a",
+  "who": "machine-m1",
+  "text": "You will be hurt. Please come away from the edge.",
+  "emotion": "Worried",
+  "direction": "It truly sounds worried. That is the horror.",
+  "takes": 8,
+  "want": "flat"
+ },
+ {
+  "id": "b05b",
+  "who": "boy",
+  "text": "Wait. Wait.",
+  "emotion": "Tight",
+  "direction": "Through teeth, two different waits.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "b05c",
+  "who": "boy",
+  "text": "Now!",
+  "emotion": "Exploding",
+  "direction": "Everything he has.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "b05d",
+  "who": "sister",
+  "text": "One. Two. Three.",
+  "emotion": "Breathless",
+  "direction": "Tiny, eyes shut, a long space between.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "b06a",
+  "who": "driver",
+  "text": "Hey! Who just fell on my truck?",
+  "emotion": "Furious",
+  "direction": "Shouting out of a window, half asleep, half scared.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "b06b",
+  "who": "boy",
+  "text": "We're alive. We're alive!",
+  "emotion": "Laughing and crying",
+  "direction": "Cannot decide which one it is.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "b06c",
+  "who": "driver",
+  "text": "I don't stop for thieves. I don't stop for anybody. I only drive.",
+  "emotion": "Tired",
+  "direction": "A sentence she has said a thousand times.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "b06d",
+  "who": "driver",
+  "text": "There's bread under the seat. Don't thank me.",
+  "emotion": "Gruff",
+  "direction": "Kindness she is embarrassed about.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "b07a",
+  "who": "boy",
+  "text": "What do you carry?",
+  "emotion": "Friendly",
+  "direction": "Mouth full, happy, just making talk.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "b07b",
+  "who": "driver",
+  "text": "Food. Straw. I don't look.",
+  "emotion": "Guarded",
+  "direction": "Three short pieces. The last one too quick.",
+  "takes": 8,
+  "want": "flat"
+ },
+ {
+  "id": "b07c",
+  "who": "boy",
+  "text": "There's something under the straw. It's soft.",
+  "emotion": "Curious",
+  "direction": "Light, digging, still smiling.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "b07d",
+  "who": "boy",
+  "text": "Stop the truck.",
+  "emotion": "Ice cold",
+  "direction": "All the breath gone. Very quiet.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "b07e",
+  "who": "boy",
+  "text": "These are beds. They're all children.",
+  "emotion": "Horrified",
+  "direction": "Second sentence nearly without voice.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "b07f",
+  "who": "driver",
+  "text": "I only drive.",
+  "emotion": "Breaking",
+  "direction": "The same words again, and now they do not work.",
+  "takes": 8,
+  "want": "alive"
+ }
+]

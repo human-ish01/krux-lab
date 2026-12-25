@@ -106,5 +106,11 @@
   "voice": "studio/voice/cast/stonegirl",
   "voice_state": "waiting",
   "sheet": "characters/stonegirl/sheet.jpg"
+ },
+ "driver": {
+  "what": "The truck driver, 30: funny, tired, never lies; says she only drives",
+  "picture_state": "not drawn yet",
+  "voice": "studio/voice/cast/driver",
+  "voice_state": "waiting"
  }
 }

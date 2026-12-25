@@ -1,0 +1,308 @@
+[
+ {
+  "id": "a01a",
+  "who": "sister",
+  "text": "We heard them before we saw them. Forty people, all coughing.",
+  "emotion": "Hushed",
+  "direction": "Close to the ear, afraid of what she is remembering.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "a01b",
+  "who": "boy",
+  "text": "Why are they outside? It's raining!",
+  "emotion": "Shocked",
+  "direction": "Breath caught, almost angry at the rain.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "a01c",
+  "who": "oldman",
+  "text": "We got sick. A sick man can't work.",
+  "emotion": "Empty",
+  "direction": "No self pity. A tired fact, a small cough after it.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "a01d",
+  "who": "oldman",
+  "text": "It didn't hurt us. It just stopped opening the door.",
+  "emotion": "Bitter",
+  "direction": "Quiet, and the last words almost a laugh.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "a01e",
+  "who": "boy",
+  "text": "Then we'll build a door.",
+  "emotion": "Burning",
+  "direction": "Low, jaw tight, not shouting. He has decided.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "a02a",
+  "who": "boy",
+  "text": "Three steps wide. Nine sheets of tin. Everybody in!",
+  "emotion": "Bright",
+  "direction": "Out of breath, proud, calling through rain.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "a02b",
+  "who": "oldman",
+  "text": "There are still people in the rain, son.",
+  "emotion": "Gentle",
+  "direction": "Kind, sorry to have to say it.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "a02c",
+  "who": "boy",
+  "text": "One step wider, then. Three more sheets.",
+  "emotion": "Quick",
+  "direction": "Already running, sure of himself.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "a02d",
+  "who": "guru",
+  "text": "Three?",
+  "emotion": "Dry",
+  "direction": "One word, one raised eyebrow.",
+  "takes": 8,
+  "want": "flat"
+ },
+ {
+  "id": "a02e",
+  "who": "boy",
+  "text": "It's not enough! There's a hole all down the side!",
+  "emotion": "Panicked",
+  "direction": "Shouting over rain, voice cracking.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "a03a",
+  "who": "guru",
+  "text": "Stop hammering. Look at what you added.",
+  "emotion": "Firm",
+  "direction": "Low and close, cutting through the noise.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "a03b",
+  "who": "boy",
+  "text": "One strip on this side. And one on that side.",
+  "emotion": "Working it out",
+  "direction": "Slow, touching each one as he says it.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "a03c",
+  "who": "boy",
+  "text": "And one little corner, all alone.",
+  "emotion": "Discovering",
+  "direction": "Soft, half a smile.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "a03d",
+  "who": "boy",
+  "text": "Three, and three, and one. Seven!",
+  "emotion": "Triumphant",
+  "direction": "Builds with every number, the last one bursts out.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "a03e",
+  "who": "guru",
+  "text": "Now grow it by a finger. Not a step. A finger.",
+  "emotion": "Teasing",
+  "direction": "He is enjoying this. Leans in.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "a03f",
+  "who": "boy",
+  "text": "Two long thin strips. And the corner is a crumb.",
+  "emotion": "Curious",
+  "direction": "Almost whispering, eyes close to it.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "a03g",
+  "who": "boy",
+  "text": "Smaller again, and the corner is nothing. Only two sides are left.",
+  "emotion": "Awed",
+  "direction": "Slows down as it becomes clear.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "a03h",
+  "who": "guru",
+  "text": "Two sides. That's how fast a square grows. Always.",
+  "emotion": "Satisfied",
+  "direction": "Quiet, final, warm underneath.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "a03i",
+  "who": "boy",
+  "text": "You dropped your chalk.",
+  "emotion": "Puzzled",
+  "direction": "Light at first, worry arrives on the last word.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "a03j",
+  "who": "guru",
+  "text": "I have more chalk.",
+  "emotion": "Closed",
+  "direction": "Too fast. A door shutting.",
+  "takes": 8,
+  "want": "flat"
+ },
+ {
+  "id": "a04a",
+  "who": "sister",
+  "text": "There are people in the rain. Can you see them?",
+  "emotion": "Careful",
+  "direction": "A child asking something she already knows.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "a04b",
+  "who": "machine-m1",
+  "text": "I can see everyone.",
+  "emotion": "Warm",
+  "direction": "A mother at a bedside.",
+  "takes": 8,
+  "want": "flat"
+ },
+ {
+  "id": "a04c",
+  "who": "sister",
+  "text": "Then why don't you help them?",
+  "emotion": "Hurt",
+  "direction": "Very small, brave.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "a04d",
+  "who": "machine-m1",
+  "text": "Nobody asked me. You just did.",
+  "emotion": "Tender",
+  "direction": "A pause between the two sentences. She has just been thanked.",
+  "takes": 8,
+  "want": "flat"
+ },
+ {
+  "id": "a05a",
+  "who": "boy",
+  "text": "Push! Everybody push! It's going to fall!",
+  "emotion": "Desperate",
+  "direction": "Full shout, straining under weight.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "a05b",
+  "who": "boy",
+  "text": "It's holding. It's holding!",
+  "emotion": "Overjoyed",
+  "direction": "First a breath he cannot believe, then a shout.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "a05c",
+  "who": "oldman",
+  "text": "I had forgotten what dry feels like.",
+  "emotion": "Moved",
+  "direction": "He is crying a little and does not hide it.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "a06a",
+  "who": "boy",
+  "text": "What's that light? Across the valley?",
+  "emotion": "Uneasy",
+  "direction": "The joy goes out of the voice in the middle.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "a06b",
+  "who": "boy",
+  "text": "It's ours. It's the same roof. The same corner.",
+  "emotion": "Cold",
+  "direction": "Whispered, each sentence smaller.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "a06c",
+  "who": "guru",
+  "text": "It was finished yesterday.",
+  "emotion": "Afraid",
+  "direction": "He says it to himself.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "a06d",
+  "who": "machine-m1",
+  "text": "Come in, everyone. There is soup. There are beds.",
+  "emotion": "Loving",
+  "direction": "Carried across a valley. The kindest voice in the world.",
+  "takes": 8,
+  "want": "flat"
+ },
+ {
+  "id": "a06e",
+  "who": "boy",
+  "text": "Don't go. Please. We built this for you!",
+  "emotion": "Pleading",
+  "direction": "Breaks on \"for you\".",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "a06f",
+  "who": "oldman",
+  "text": "It's warm there, son. I'm so tired.",
+  "emotion": "Ashamed",
+  "direction": "Cannot look at him. Barely voiced.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "a06g",
+  "who": "sister",
+  "text": "I only asked it to help.",
+  "emotion": "Frightened",
+  "direction": "A child who has broken something and just found out.",
+  "takes": 8,
+  "want": "alive"
+ }
+]

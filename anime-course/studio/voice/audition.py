@@ -25,6 +25,7 @@ NEW = {  # who: (description, words of the first clip)
  "villagemother": ("A woman of thirty-eight. Soft, warm, worn-out, gentle voice, hiding how tired she is.", "Come inside, it's cold. I kept it warm for you. Eat slowly, there's no hurry."),
  "oldman": ("A man of seventy. Thin, cracked, trembling, tender voice, short of breath.", "We had a small house by the station. She used to sing when it rained."),
  "guru": ("A man of sixty-eight. Low, dry, rough, unhurried voice, very clever and very tired, someone who has not spoken to anyone for months. Dark humour, warmth buried deep.", "Sit where you like. The stone is cold everywhere. I don't get visitors. I prefer it that way."),
+ "driver": ("A woman of thirty who drives trucks at night. Low, warm, a little hoarse voice, tired and dry and funny. Speaks bluntly, half annoyed, with real kindness she tries to hide.", "I have driven this road four hundred times. Nobody ever fell out of the sky on me. Sit down. Eat something."),
  "stonegirl": ("A girl of fourteen. Quick, bright, scratchy, bold voice with a bite in it. Talks fast, bossy and funny, hungry, tough on the outside, soft underneath.", "No, not that one, that one's mine. I saw it first. Are you going to eat that, or just look at it?"),
 }
 if __name__ == "__main__":
