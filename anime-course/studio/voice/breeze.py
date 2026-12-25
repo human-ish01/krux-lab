@@ -1,11 +1,12 @@
 """Ask the Breeze server that Cutebot runs for one clip. It only sends requests; it never changes the server."""
-import time, urllib.error, urllib.request, uuid, wave
+import os, time, urllib.error, urllib.request, uuid, wave
 from pathlib import Path
-SERVER, RATE = "http://127.0.0.1:7860", 24000
+# BREEZE_SERVER and BREEZE_CFG choose another server and a stronger guidance; without them it is Cutebot's own at 1.
+SERVER, RATE, CFG = os.environ.get("BREEZE_SERVER", "http://127.0.0.1:7860"), 24000, os.environ.get("BREEZE_CFG", "1")
 
 def speak(text, prompt, seed, ref=None, ref_text=None):
     mark = uuid.uuid4().hex
-    fields = {"text": text, "instruction": prompt, "seed": str(seed), "cfg_scale": "1"}
+    fields = {"text": text, "instruction": prompt, "seed": str(seed), "cfg_scale": CFG}
     if ref: fields["ref_text"] = ref_text
     body = b"".join(f'--{mark}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode() for k, v in fields.items())
     if ref:
@@ -13,12 +14,12 @@ def speak(text, prompt, seed, ref=None, ref_text=None):
                  "Content-Type: audio/wav\r\n\r\n").encode() + Path(ref).read_bytes() + b"\r\n"
     body += f"--{mark}--\r\n".encode()
     req = urllib.request.Request(SERVER + "/v1/audio/speech", body, {"Content-Type": f"multipart/form-data; boundary={mark}"})
-    for _ in range(60):
+    for _ in range(1200):
         try:
             with urllib.request.urlopen(req, timeout=90) as r: return r.read()
         except urllib.error.HTTPError as e:
             if e.code != 409: raise RuntimeError(e.read().decode()) from e
-            time.sleep(1)  # Cutebot is talking; wait for its turn to end
+            time.sleep(.5)  # someone else is using it; wait for the turn to end
     raise RuntimeError("Breeze stayed busy")
 
 def save(path, sound):

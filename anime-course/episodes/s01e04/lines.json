@@ -41,8 +41,8 @@
   "id": "t01e",
   "who": "boy",
   "text": "It called you father!",
-  "emotion": "Shock, out of breath",
-  "direction": "Shouting while running, accusing, scared.",
+  "emotion": "Shock, shouting while running",
+  "direction": "Shouting from the chest over his shoulder while running, lungs burning, voice cracking on 'father'. Accusing.",
   "takes": 8,
   "want": "loud"
  },
@@ -79,7 +79,8 @@
   "text": "He set the whole room on fire. And it stayed to look.",
   "emotion": "Amazed, hushed",
   "direction": "Telling a secret, eyes wide, half laughing.",
-  "takes": 8
+  "takes": 8,
+  "want": "alive"
  },
  {
   "id": "t02b",
@@ -340,8 +341,8 @@
   "id": "t06b",
   "who": "boy",
   "text": "Her marks. And the bed is still warm.",
-  "emotion": "Hope and terror",
-  "direction": "Whisper, breath shaking.",
+  "emotion": "Hope and terror, whispered with no voice at all",
+  "direction": "Only breath, no voice, lips close to the ear. The air shakes as it comes out.",
   "takes": 8,
   "want": "whisper",
   "alt": true

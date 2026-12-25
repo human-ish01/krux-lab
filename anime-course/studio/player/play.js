@@ -82,7 +82,7 @@ const SCENES = {
   // One mark for each cup. Nothing is counted yet, only matched.
   marks: { start(s) { s.n = s.done || 0; s.p = Array(s.goal).fill(0).map((_, i) => i < s.n ? 1 : 0); }, step(s, dt) {
     if (HAND.tapped && s.live) { HAND.tapped = false; if (s.n < s.goal && (!s.n || s.p[s.n - 1] > .6)) { s.n++; play('s:scratch', { gain: 1, speed: rand(.9, 1.12) }); } }
-    for (let i = 0; i < s.n; i++) s.p[i] = Math.min(1, s.p[i] + dt * 5); const [x0, y0] = s.at || [70, 210], gap = s.gap || 46;
+    for (let i = 0; i < s.n; i++) s.p[i] = Math.min(1, (s.p[i] || 0) + dt * 5); const [x0, y0] = s.at || [70, 210], gap = s.gap || 46;
     for (let i = 0; i < s.goal; i++) { scratchDots(x0 + i * gap, y0, 92, i, s.p[i], PALE); if (s.cups && i >= (s.done || 0)) cupDots(x0 + i * gap, y0 + 190, 1, i < s.n ? .3 : 1, i === s.n); } return s.n >= s.goal && s.p[s.goal - 1] >= 1;
   }, end() {} },
   // His marks above, hers below. Join them one to one, and see what is left.

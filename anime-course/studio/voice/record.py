@@ -14,7 +14,7 @@ The checks cannot hear whether the acting is good. The owner's ears decide that.
 import argparse, hashlib, json, re, subprocess, sys, wave
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from breeze import save, speak
+from breeze import CFG, save, speak
 HERE = Path(__file__).resolve().parent
 EPISODES = HERE.parent.parent / "episodes"
 PROJECTS = Path.home() / "Desktop/Projects"
@@ -27,12 +27,25 @@ LAUGH = {"ha", "haha", "hahaha", "hah", "heh", "hehe", "oh", "ah", "ooh", "hmm",
 WANT = {"quiet": lambda d: -d["loud_db"], "loud": lambda d: d["loud_db"], "high": lambda d: d["pitch"], "slow": lambda d: d["seconds"],
         "quick": lambda d: -d["seconds"], "whisper": lambda d: -d["voiced"], "alive": lambda d: d.get("move", 0), "flat": lambda d: -d.get("move", 0)}
 
+# A line that asks for a whisper or for life gets more takes until one really is that, and only such takes may win.
+MUST = {"whisper": lambda d: d["voiced"] <= .5, "alive": lambda d: d.get("move", 0) >= 3}
+
 def read(p, other=None): return json.loads(p.read_text(encoding="utf-8")) if p.exists() else other
 def write(p, x): p.write_text(json.dumps(x, indent=1, ensure_ascii=False), encoding="utf-8")
 
+ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+TENS = "twenty thirty forty fifty sixty seventy eighty ninety".split()
+def words(n):  # 648 -> six hundred forty eight, the way the lines write it
+    if n < 20: return ONES[n]
+    if n < 100: return TENS[n // 10 - 2] + (" " + ONES[n % 10] if n % 10 else "")
+    for size, name in ((10**6, "million"), (1000, "thousand"), (100, "hundred")):
+        if n >= size: return words(n // size) + " " + name + (" " + words(n % size) if n % size else "")
+SAME = {"ok": "okay", "anymore": "any more", "grandad": "grandpa", "granddad": "grandpa"}
 def plain(t):
     t = re.sub(r"\(.*?\)", "", t.lower()).replace("’", "'").replace("+", " plus ")
-    t = re.sub(r"\b(\d+),000\b", r"\1 thousand", t)
+    t = re.sub(r"(?<=\d),(?=\d{3}\b)", "", t)
+    t = re.sub(r"\d+", lambda m: f" {words(int(m[0]))} " if len(m[0]) < 10 else m[0], t)
+    t = re.sub(r"[a-z]+", lambda m: SAME.get(m[0], m[0]), t)
     return [w for w in (NUM.get(w, w) for w in re.sub(r"[^a-z0-9' ]", " ", t).split()) if w not in LAUGH]
 
 def refuse(lines):
@@ -91,7 +104,7 @@ def main():
     todo = []
     for l in lines:
         cast = HERE / "cast" / l["who"]; v = read(cast / "voice.json")
-        key = hashlib.sha256("|".join([l["who"], l["text"], l["emotion"], l["direction"], l.get("want", "")] + ([l["spoken"]] if "spoken" in l else [])).encode() + (cast / v["voice_clip"]).read_bytes()).hexdigest()[:8]
+        key = hashlib.sha256("|".join([l["who"], l["text"], l["emotion"], l["direction"], l.get("want", "")] + ([l["spoken"]] if "spoken" in l else []) + ([f"cfg{CFG}"] if CFG != "1" else [])).encode() + (cast / v["voice_clip"]).read_bytes()).hexdigest()[:8]
         old = report.get(l["id"], {}); l["key"] = key
         if a.only and l["id"] not in a.only: continue
         if a.retake and l["id"] not in a.retake: continue
@@ -122,12 +135,17 @@ def main():
         tone = v.get("tone")
         takes = lambda l: [k for k in data if k.rsplit("~", 1)[0] == stem(l)]
         clean = lambda l: [k for k in takes(l) if not wrong_words(l, data[k]) and not warnings(l, data[k], tone)]
-        while bad := [l for l in mine if not clean(l) and l["upto"] < MOST_TAKES]:
+        real = lambda l, ks: [k for k in ks if MUST.get(l.get("want"), lambda d: True)(data[k])]
+        while bad := [l for l in mine if not real(l, clean(l)) and l["upto"] < MOST_TAKES]:
             for l in bad: l["upto"] = min(l["upto"] + 4, MOST_TAKES)
             make(who, bad); data = check(out / "takes" / who)
         for l in mine:
             ks = takes(l); ok = clean(l) or [k for k in ks if not wrong_words(l, data[k])]
-            row = {k: l[k] for k in ("who", "text", "emotion", "direction", "key")} | {"tried": len(ks), "clean": len(clean(l)), "approved": False}
+            short = not ok and len(plain(l["text"])) <= 2  # speech-to-text is unreliable on one word: go by length and loudness
+            if short: ok = [k for k in ks if not data[k]["clipped"] and .25 < data[k]["seconds"] < 3 and data[k]["loud_db"] > -45]
+            ok = real(l, ok) or ok
+            if l.get("want") == "loud" and ok: top = max(data[k]["loud_db"] for k in ok); ok = [k for k in ok if data[k]["loud_db"] > top - 2.5]
+            row = {k: l[k] for k in ("who", "text", "emotion", "direction", "key")} | {"tried": len(ks), "clean": len(clean(l)), "approved": False, "cfg": CFG}
             if ok:
                 w = WANT.get(l.get("want"), lambda d: 0); dist = [far(data[k]["mfcc"], tone) if tone else 0 for k in ok]
                 score = [x - y + z for x, y, z in zip(zs([data[k]["clear"] for k in ok]), zs(dist), zs([w(data[k]) for k in ok]))]
@@ -138,7 +156,7 @@ def main():
                 with wave.open(str(wav)) as f: row["seconds"] = round(f.getnframes() / f.getframerate(), 2)
                 d = data[best]
                 row |= {"take": int(best.rsplit("~", 1)[1]), "clarity": round(d["clear"], 2), "distance_from_speaker": round(dist[i], 1),
-                        "pitch_hz": round(d["pitch"]), "loudness_db": round(d["loud_db"], 1), "warnings": warnings(l, d, tone)}
+                        "pitch_hz": round(d["pitch"]), "loudness_db": round(d["loud_db"], 1), "warnings": warnings(l, d, tone) + ([f"very short line, words not confirmed (heard: {d['text']})"] if short else [])}
             else:
                 row["warnings"] = ["no take had every word right"]; row["heard"] = [data[k]["text"] for k in ks]
             report[l["id"]] = row; write(out / "report.json", report)

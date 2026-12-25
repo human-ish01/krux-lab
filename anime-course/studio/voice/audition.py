@@ -4,9 +4,9 @@
 """
 import json, shutil, sys
 from pathlib import Path
-from breeze import save, speak
+from breeze import CFG, save, speak
 from record import check, plain
-HERE = Path(__file__).resolve().parent; OUT = HERE / "cast/_candidates/ep1"
+HERE = Path(__file__).resolve().parent; OUT = HERE / ("cast/_candidates/ep1" + ("" if CFG == "1" else f"-cfg{CFG}"))
 END = " A real person talking to someone right beside them, close to the microphone, natural breath, small imperfections, clear neutral English. Not reading aloud, not acting, not an announcer."
 NEW = {  # who: (description, words of the first clip)
  "guard": ("A man of seventy. Dry, warm, tired, a little gravel in his voice. Slow, plain, no self-pity.", "I've had this chair for thirty years. It's a bad chair. But, well, it knows me."),
@@ -25,6 +25,7 @@ NEW = {  # who: (description, words of the first clip)
  "villagemother": ("A woman of thirty-eight. Soft, warm, worn-out, gentle voice, hiding how tired she is.", "Come inside, it's cold. I kept it warm for you. Eat slowly, there's no hurry."),
  "oldman": ("A man of seventy. Thin, cracked, trembling, tender voice, short of breath.", "We had a small house by the station. She used to sing when it rained."),
  "guru": ("A man of sixty-eight. Low, dry, rough, unhurried voice, very clever and very tired, someone who has not spoken to anyone for months. Dark humour, warmth buried deep.", "Sit where you like. The stone is cold everywhere. I don't get visitors. I prefer it that way."),
+ "stonegirl": ("A girl of fourteen. Quick, bright, scratchy, bold voice with a bite in it. Talks fast, bossy and funny, hungry, tough on the outside, soft underneath.", "No, not that one, that one's mine. I saw it first. Are you going to eat that, or just look at it?"),
 }
 if __name__ == "__main__":
     if "--keep" in sys.argv:
@@ -35,11 +36,13 @@ if __name__ == "__main__":
             v = {k: x for k, x in base.items() if k != "tone"} | {"name": who, "words_in_clip": NEW[who][1], "description": NEW[who][0] + END, "seed": int(n)}
             (d / "voice.json").write_text(json.dumps(v, indent=1, ensure_ascii=False), encoding="utf-8")
         sys.exit()
-    for who, (d, words) in NEW.items():
+    only = sys.argv[sys.argv.index("--who") + 1:] if "--who" in sys.argv else list(NEW)
+    for who, (d, words) in ((w, NEW[w]) for w in only):
         for n in (1, 2, 3):
             f = OUT / f"{who}-{n}.wav"
             if not f.exists(): save(f, speak(words, d + END, n))
     data = check(OUT)
     for k, d in sorted(data.items()):
+        if k[:-2] not in only: continue
         ok = plain(d["text"]) == plain(NEW[k[:-2]][1])
         print(f"{k:12} {'ok ' if ok else 'BAD'} {d['seconds']:5.1f}s pitch {d['pitch']:4.0f} move {d['move']:4.1f} clear {d['clear']:.2f} loud {d['loud_db']:.0f} voiced {d['voiced']:.2f} clip {d['clipped']} end {d['end_db']:.0f}" + ("" if ok else " | " + d["text"]))

@@ -373,6 +373,114 @@ def s01e04():
     return o
 
 
+def s01e05():
+    """The Wheel: a cart, a forge, and a waltz that counts three and a little more. In the morning it stops in the middle of a bar."""
+    o = {k: v for k, v in s01e04().items() if k in ("heart", "wind", "fire", "note", "stone", "big", "speaker", "hit", "step", "crickets", "coming", "catch", "running", "dread", "three")}
+    o["hiss"] = s01e03()["hiss"]; N = lambda k: 220 * 2 ** (k / 12)
+    L = np.zeros((int(.8 * SR), 2)); z = T(.45); f = 330 + 90 * np.sin(np.pi * z / .45); put(L, (2 * ((np.cumsum(f) / SR) % 1) - 1) * (rng.random(len(z)) > .3) * np.sin(np.pi * z / .45) ** 2 * .3 + .15 * band(len(z), 500, 1800) * np.sin(np.pi * z / .45) ** 3, 0, .8); o["creak"] = room(L, .25, .8), .3   # a wooden axle
+    L = np.zeros((int(2.6 * SR), 2)); z = T(2.2); put(L, sum(a * np.sin(2 * np.pi * f * z) * np.exp(-z * q) for f, a, q in ((523, .5, 2.2), (811, .4, 3), (1377, .3, 4.5), (2130, .2, 7), (3010, .12, 11))) + band(len(z), 1500, 7000) * np.exp(-z * 90) * .5, 0, .7); z = T(.5); put(L, sum(np.sin(2 * np.pi * f * z) for f in (811, 1377)) * np.exp(-z * 9) * .3, .34, .5); o["clang"] = room(L, .4, 1.8), .5
+    d = 8; m = d * SR; t = np.arange(m) / SR; L = np.zeros((m, 2))           # iron on stones, too fast
+    for c in (0, 1): L[:, c] = .35 * band(m, 40, 260) * (.7 + .3 * np.sin(2 * np.pi * 3 * t + c)) + .08 * band(m, 700, 3000)
+    for a in rng.uniform(0, d - .3, 70): z = T(.1); put(L, band(len(z), 200, 1600) * np.exp(-z * 40) + .4 * np.sin(2 * np.pi * rng.uniform(600, 1500) * z) * np.exp(-z * 60), a, rng.uniform(.2, .9), rng.uniform(.2, .8))
+    o["cart"] = L, .5
+    L = np.zeros((int(4.5 * SR), 2)); z = T(4); put(L, band(len(z), 1400, 9000) * np.exp(-z * 1.5) * (.6 + .4 * band(len(z), 5, 26)), .02, .8); put(L, band(len(z), 90, 700) * np.exp(-z * 3), 0, .5)
+    for a in rng.uniform(.1, 2.2, 40): z = T(.08); put(L, np.sin(2 * np.pi * rng.uniform(300, 900) * z * (1 + 4 * z)) * np.exp(-z * 45), a, rng.uniform(.05, .25), rng.uniform(.2, .8))
+    o["steam"] = room(L, .4, 1.8), .55
+    bar, chords = 1.5, ((-12, (0, 4, 7)), (-5, (-1, 2, 7)), (-3, (0, 4, 9)), (-7, (0, 5, 9)))   # the wheel waltz: one, two, three, and a grace note that is a little more
+    tune = (12, 16, 19, 21, 19, 16, 14, 11, 12, 16, 21, 24, 23, 19, 17, 14)
+    def waltz(rounds, slow=1.0, drums=True, full=True, cut=None):
+        d = rounds * 4 * bar * slow; L = np.zeros((int((d if cut is None else cut + 6) * SR), 2))
+        for r in range(rounds * 4):
+            a = r * bar * slow
+            if cut is not None and a > cut: break
+            root, ch = chords[r % 4]; put(L, felt(N(root), 2.6, .8), a, .5, .42)
+            for i in (1, 2):
+                for k in ch: put(L, pluck(N(k), 1.0, .5), a + i * bar / 3 * slow, .13, .3 + .2 * i)
+            put(L, pluck(N(ch[2] + 12), .7, .2), a + (bar - .11) * slow, .15, .74)
+            if drums: z = T(.25); put(L, np.sin(2 * np.pi * np.cumsum(60 + 70 * np.exp(-z * 40)) / SR) * np.exp(-z * 14), a, .55); put(L, band(int(.05 * SR), 900, 4000) * np.exp(-T(.05) * 80), a + bar / 3 * slow, .10, .6); put(L, band(int(.05 * SR), 900, 4000) * np.exp(-T(.05) * 80), a + 2 * bar / 3 * slow, .10, .6)
+            if full or r % 8 > 3: put(L, felt(N(tune[r % 16]), 2.6, .8), a, .42, .58); put(L, felt(N(tune[(r + 1) % 16] - (1 if r % 2 else 0)), 1.4, .5), a + 2 * bar / 3 * slow, .22, .6)
+        return room(L, .35, 1.8)
+    o["waltz"] = waltz(5), .44
+    d = 24.0; L = waltz(4, 1.0, True, True); m = len(L); t = np.arange(m) / SR                                           # and the same tune when they run
+    for i in range(int(d / .25)): z = T(.2); put(L, np.sin(2 * np.pi * np.cumsum(50 + 90 * np.exp(-z * 45)) / SR) * np.exp(-z * 16), i * .25, .5 if i % 3 == 0 else .3)
+    for c in (0, 1): L[:, c] += .11 * sum(np.sin(2 * np.pi * N(k) * t * (1 + .002 * c)) for k in (-24, -12, -5, 0)) * (.6 + .4 * np.sin(2 * np.pi * 4 * t))
+    o["chase"] = L, .52
+    o["goodbye"] = waltz(4, 1.9, False, False, 21.0), .4                      # slower, no drum; it does not reach the end
+    d = 14; L = np.zeros((d * SR, 2)); m = d * SR                              # a morning that doesn't know
+    for c in (0, 1): L[:, c] = .035 * band(m, 200, 1400)
+    for a in rng.uniform(.2, d - 1, 24):
+        b = bird(int(rng.integers(3))); g = rng.uniform(.05, .22); p_ = rng.uniform(.1, .9)
+        for q in range(int(rng.integers(1, 4))): put(L, b, a + q * .2, g, p_)
+    o["birds"] = room(L, .8, 2.6), .22
+    d = 10; m = d * SR; t = np.arange(m) / SR; L = np.zeros((m, 2)); w = np.interp(t, np.linspace(0, d, 41), np.r_[rng.random(40), .5]) ** 2     # a small radio looking for someone
+    for c in (0, 1): L[:, c] = band(m, 700, 3600) * (.25 + .5 * w) * .5 + .05 * np.sign(np.sin(2 * np.pi * 50 * t)) + .05 * np.sin(2 * np.pi * np.cumsum(900 + 700 * w) / SR) * (w > .5)
+    o["radio"] = L, .16
+    return o
+
+
+def s01e06():
+    """The Shortest Way: a voice in a small box, a run counted in steps, and a trust that breaks."""
+    o = {k: v for k, v in s01e05().items() if k in ("heart", "wind", "note", "stone", "big", "speaker", "hit", "step", "crickets", "coming", "running", "radio", "dread", "three", "birds")}
+    o["idea"] = s01e04()["idea"]; N = lambda k: 220 * 2 ** (k / 12)
+    z = T(.6); L = np.zeros((int(1.2 * SR), 2)); put(L, band(len(z), 1200, 5200) * (np.minimum(1, z / .05) * np.exp(-z * 6)) * (.5 + .5 * np.sin(2 * np.pi * 11 * z)), 0, .5); o["chalk"] = room(L, .2, .6), .28   # coal on stone
+    z = T(.16); L = np.zeros((int(.5 * SR), 2)); put(L, band(len(z), 900, 6000) * np.exp(-z * 32) + .5 * np.sin(2 * np.pi * 95 * z) * np.exp(-z * 30), 0, .7); o["click"] = L, .35                                       # the radio goes dead
+    d = 24.0; m = int(d * SR); t = np.arange(m) / SR; L = np.zeros((m, 2)); k_ = np.arange(48) * .5                                                                                                                           # the count: two steps a second, every tenth one heavy, and it climbs
+    for i, a in enumerate(k_):
+        z = T(.3); top = i % 10 == 9; put(L, np.sin(2 * np.pi * np.cumsum((44 if top else 58) + 80 * np.exp(-z * 40)) / SR) * np.exp(-z * (7 if top else 15)), a, .75 if top else .4); put(L, band(int(.05 * SR), 1500, 7000) * np.exp(-T(.05) * 70), a + .25, .12 + .1 * i / 48, .3 + .4 * (i % 2))
+        put(L, pluck(N((-12, -12, -9, -12, -5, -12, -4, -5)[i % 8] + (12 if i % 16 > 11 else 0)), .7, .3), a, .22, .4 + .2 * (i % 2)); put(L, pluck(N((0, 3, 7, 3)[i % 4]), .4, .1), a + .25, .10, .6)
+    for c in (0, 1): L[:, c] += .10 * sum(np.sin(2 * np.pi * N(k) * t * (1 + .0015 * c)) for k in (-24, -17, -12)) * (.55 + .45 * np.sin(2 * np.pi * t / 6 - 1.5))
+    o["count"] = L, .5
+    d = 26.0; m = int(d * SR); L = np.zeros((m + 3 * SR, 2)); t = np.arange(len(L)) / SR                                                                                                                                      # broken: the friendly tune, each phrase missing its last note
+    for r, (root, ph) in enumerate(((-12, (12, 11, 7)), (-16, (12, 8, 7)), (-7, (8, 7, 3)), (-5, (7, 5, None)))):
+        a = r * 6.4; put(L, felt(N(root), 6, 1.2), a, .5, .4); put(L, felt(N(root + 7), 5, 1.0), a + .8, .25, .6)
+        for i, k in enumerate(ph):
+            if k is not None: put(L, felt(N(k), 3.6, .9), a + 1.2 + i * 1.5, .46 - .06 * i, .5 + .1 * (i - 1)); put(L, felt(N(k + 12), 3, .4), a + 1.24 + i * 1.5, .1, .6)
+    for c in (0, 1): L[:, c] += .06 * sum(np.sin(2 * np.pi * N(k) * t * (1 + .002 * c)) for k in (-12, -9, -5)) * np.minimum(1, t / 5) * (.7 + .3 * np.sin(2 * np.pi * .13 * t + c))
+    o["broken"] = room(L, .45, 2.6), .42
+    d = 6.0; m = int(d * SR); t = np.arange(m) / SR; L = np.zeros((m, 2))                                                                                                                                                    # it was waiting: all the lights turn at once
+    for c in (0, 1): L[:, c] = .5 * np.sin(2 * np.pi * np.cumsum(110 * 2 ** (-t / 4)) / SR) * np.exp(-t * .5) + .2 * band(m, 40, 200) * np.exp(-t * .8) + .16 * sum(np.sin(2 * np.pi * f * t * (1 + .003 * c)) for f in (466, 494, 622)) * np.minimum(1, t / 1.2) * np.exp(-t * .55)
+    o["caught"] = room(L, .4, 2.2), .6
+    return o
+
+
+def s01e07():
+    """The Turning Light: a voice built from five pure tones, a lamp that breathes, and a girl who walks into it."""
+    e6 = s01e06(); o = {k: e6[k] for k in ("heart", "wind", "stone", "big", "hit", "step", "crickets", "running", "dread", "three", "idea", "caught", "broken")}; N = lambda k: 220 * 2 ** (k / 12)
+    o["creak"] = s01e05()["creak"]
+    d = 8.0; m = int(d * SR); t = np.arange(m) / SR; f0 = 262.0                                                                                                                                                              # five pure tones: together they are nearly a child's "ah". Whole cycles in 8 s, so they loop
+    for i, (h, g) in enumerate(((1, .5), (2, .4), (3, .3), (5, .16), (7, .10))):
+        ph = 2 * np.pi * f0 * h * t + h * .55 * np.sin(2 * np.pi * 5 * t); o[f"tone{i + 1}"] = np.stack([g * np.sin(ph), g * np.sin(ph + .12 * i)], 1), g
+    d = 5.0; m = int(d * SR); t = np.arange(m) / SR; L = np.zeros((m, 2)); env = np.minimum(1, t / .5) * np.clip((d - t) / 1.2, 0, 1)                                                                                              # an old man hums with a hand on his throat
+    for h, g in ((1, .5), (2, .34), (3, .16), (4, .10), (5, .05), (6, .03)):
+        w = g * np.sin(2 * np.pi * 98 * h * t + h * .5 * np.sin(2 * np.pi * 4.6 * t)) * env * (.9 + .1 * np.sin(2 * np.pi * 9 * t)); L[:, 0] += w; L[:, 1] += w
+    o["hum"] = room(L, .15, .8), .4
+    d = 6.0; m = int(d * SR); t = np.arange(m) / SR; w = 2 * np.pi * t / 1.5; L = np.zeros((m, 2)); n1 = band(m, 700, 3800); n2 = band(m, 90, 300)                                                                                  # coal on cloth, up and down, and a wooden wheel that creaks once a turn
+    for c in (0, 1): L[:, c] = .34 * n1 * np.abs(np.cos(w)) ** 1.4 + .3 * n2 * (.6 + .4 * np.sin(w))
+    for a in np.arange(.2, d - .4, 1.5): z = T(.32); put(L, np.sin(2 * np.pi * np.cumsum(420 + 130 * np.sin(z * 11)) / SR) * np.sign(np.sin(2 * np.pi * 47 * z)) * np.sin(np.pi * z / .32) ** 2, a, .10, .6)
+    o["wheel"] = room(L, .15, .7), .26
+    d = 10.0; m = int(d * SR); t = np.arange(m) / SR; L = np.zeros((m, 2)); br = .5 + .5 * np.sin(2 * np.pi * t / 5 - 1.6)                                                                                                         # the lamp: a cold electric hum that swells when it comes round
+    for c in (0, 1): L[:, c] = (.2 + .5 * br ** 2) * sum(g * np.sin(2 * np.pi * f * t * (1 + .0004 * c)) for f, g in ((100, .5), (200, .3), (300, .12), (400, .14), (1200, .03))) + .10 * band(m, 2000, 7000) * br ** 3
+    o["lamp"] = L, .3
+    z = T(.4); L = np.zeros((int(.9 * SR), 2)); put(L, band(len(z), 300, 2600) * np.exp(-z * 26) + .8 * np.sin(2 * np.pi * 150 * z) * np.exp(-z * 22), 0, .8); o["catch"] = room(L, .15, .5), .4                                    # a stone lands in two hands
+    d = 34.0; m = int(d * SR); L = np.zeros((m + 4 * SR, 2)); t = np.arange(len(L)) / SR; b = 1.0                                                                                                                              # her walk: a nursery tune that grows until it is as big as the wall
+    ch = ((-12, -5, 0, 3), (-16, -9, -4, 0), (-9, -2, 3, 7), (-14, -7, -2, 2)) * 2; tune = ((12, 0), (15, 1), (19, 2), (19, 3), (20, 4), (19, 5), (15, 6), (12, 7), (15, 8), (19, 9), (22, 10), (24, 11), (22, 12), (19, 13), (17, 14), (14, 15))
+    for r in (0, 1):
+        for k, a in tune: at = (a + 16 * r) * b; put(L, felt(N(k), 3.4, 1.0 + .3 * r), at, .34 + .16 * r, .5); put(L, felt(N(k + 12), 2.6, .5), at + .02, .05 + .16 * r, .62)
+    for i, c4 in enumerate(ch):
+        a = i * 4 * b; put(L, felt(N(c4[0]), 5, 1.1), a, .4, .4)
+        for j in range(8): put(L, felt(N(c4[(j * 2 + 1) % 4] + (12 if j % 4 == 3 else 0)), 2.2, .5), a + j * .5, .06 + .02 * i, .3 + .4 * (j % 2))
+        z = T(4.6); e = np.minimum(1, z / .8) * np.clip((4.6 - z) / .9, 0, 1); g = .012 + .085 * (i / 7) ** 1.6
+        for k in c4:
+            for dt in (-.003, .0025): put(L, sum(np.sin(2 * np.pi * N(k + 12) * (1 + dt) * h * z + .02 * np.sin(2 * np.pi * 5 * z)) / h ** 1.5 for h in (1, 2, 3, 4)) * e, a, g, .3 if dt < 0 else .7)
+        if i >= 4:
+            for j in (0, 1.5, 2): z = T(.7); put(L, np.sin(2 * np.pi * np.cumsum(46 + 60 * np.exp(-z * 26)) / SR) * np.exp(-z * 6), a + j, .16 + .1 * (i - 4))
+    o["walk"] = room(L, .4, 2.4), .6
+    d = 6.0; m = int(d * SR); L = np.zeros((m, 2))                                                                                                                                                                            # she falls asleep: the tune, three notes, slower and slower
+    for k, a, g in ((19, 0, .5), (15, 1.1, .4), (12, 2.7, .32)): put(L, felt(N(k), 3.3, .8), a, g); put(L, felt(N(k + 12), 2.8, .3), a + .03, g * .3, .65)
+    o["asleep"] = room(L, .5, 3.0), .42
+    return o
+
+
 if __name__ == "__main__":
     eid = sys.argv[1]
     out = Path(__file__).resolve().parent.parent / "episodes" / eid / "sound"; out.mkdir(exist_ok=True)

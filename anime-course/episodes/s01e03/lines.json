@@ -30,8 +30,8 @@
   "id": "r01d",
   "who": "guru",
   "text": "Become cold.",
-  "emotion": "Whispered order",
-  "direction": "Two slow words on one breath. Grim. He hates saying it.",
+  "emotion": "Whispered order, no voice at all",
+  "direction": "Only breath, no voice, mouth against the boy's ear. Two slow words pushed out on one long exhale. Grim.",
   "takes": 8,
   "want": "whisper"
  },
@@ -67,8 +67,8 @@
   "id": "r02c",
   "who": "sister",
   "text": "Brother? Are you there?",
-  "emotion": "Small, frightened, lost",
-  "direction": "A little girl calling into a dark tunnel, voice shaking, far away and hopeful.",
+  "emotion": "Small, frightened, calling out",
+  "direction": "A little girl calling up into a dark tunnel. Her voice climbs high on 'Brother' and wobbles, then slides up again, hopeful and scared, at the end.",
   "takes": 8,
   "want": "alive",
   "alt": true
@@ -435,8 +435,8 @@
   "id": "r09d",
   "who": "stonegirl",
   "text": "Why did the birds stop?",
-  "emotion": "Fear, very quiet",
-  "direction": "Frozen, almost no voice, listening.",
+  "emotion": "Fear, whispered with no voice at all",
+  "direction": "Only breath, no voice. Frozen, lips barely moving, air hissing out, holding still so nothing hears her.",
   "takes": 8,
   "want": "whisper"
  },
