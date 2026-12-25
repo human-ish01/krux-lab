@@ -481,6 +481,45 @@ def s01e07():
     return o
 
 
+def s01e08():
+    """The Machine With One Rule: a door that thinks, a hall of a million small machines, the man who built it, and a boy who begins."""
+    e6 = s01e06(); o = {k: e6[k] for k in ("heart", "wind", "note", "stone", "big", "hit", "step", "dread", "three", "idea", "birds", "running")}; N = lambda k: 220 * 2 ** (k / 12)
+    d = 5.0; m = int(d * SR); t = np.arange(m) / SR; L = np.zeros((m, 2)); e = np.minimum(1, t / .4) * np.clip((4.2 - t) / .5, 0, 1); g = band(m, 40, 420) * (.6 + .4 * np.abs(np.sin(2 * np.pi * 7 * t + 2 * np.sin(2 * np.pi * .7 * t))))   # a wall-high door slides on stone and lands
+    for c in (0, 1): L[:, c] = .7 * g * e + .12 * np.sin(2 * np.pi * np.cumsum(74 + 9 * np.sin(2 * np.pi * .9 * t)) / SR) * e
+    z = T(.8); put(L, np.sin(2 * np.pi * np.cumsum(38 + 80 * np.exp(-z * 24)) / SR) * np.exp(-z * 5), 4.15, .9); o["door"] = room(L, .35, 2.2), .55
+    L = np.zeros((int(1.6 * SR), 2))                                                                                                                                                                                           # an iron eye opens: five plates click, a hum wakes
+    for i in range(5): z = T(.09); put(L, band(len(z), 1400, 7000) * np.exp(-z * 60) + .6 * np.sin(2 * np.pi * (420 + 90 * i) * z) * np.exp(-z * 45), .06 + i * .085, .5, .35 + .07 * i)
+    z = T(1.0); put(L, np.sin(2 * np.pi * np.cumsum(60 + 50 * np.minimum(1, z * 2)) / SR) * np.sin(np.pi * z) ** 2, .45, .5); o["eye"] = room(L, .25, 1.0), .4
+    d = 20.0; m = int(d * SR); t = np.arange(m) / SR; L = np.zeros((m, 2)); rng = np.random.default_rng(8)                                                                                                                      # a million small machines: rain made of clicks, over a chord that never moves
+    for a in np.sort(rng.uniform(0, d - .06, 2600)): z = T(.03); far = rng.uniform(.15, 1) ** 2; put(L, np.sin(2 * np.pi * rng.choice([1760, 2093, 2637, 3136, 3520]) * z) * np.exp(-z * 190), a, .10 * far, rng.uniform(.05, .95))
+    for c in (0, 1): L[:, c] += .07 * sum(np.sin(2 * np.pi * round(N(k) * d) / d * t + c * k * .3) * (.7 + .3 * np.sin(2 * np.pi * (1 + i) / d * t + c)) for i, k in enumerate((-24, -17, -10, -5, 2)))
+    o["million"] = room(L, .4, 2.6)[:m], .4
+    d = 32.0; m = int(d * SR); L = np.zeros((m + 3 * SR, 2)); t = np.arange(len(L)) / SR                                                                                                                                        # the student: a polite waltz in a music box, one note always wrong, over a floor that sinks
+    for r in range(4):
+        a = r * 8.0; low = (-24, -25, -26, -29)[r]; put(L, felt(N(low + 12), 7, .7), a, .45, .4)
+        for i, k in enumerate((12, 15, 19, 18, 15, 12, 11, 12, 15, 20, 19, 13)): put(L, bell(N(k + 12), 2.4, .5) if r % 2 == 0 or i % 3 else felt(N(k), 2.4, .6), a + i * .62, .15 if i != 3 else .19, .35 + .3 * (i % 2))
+        z = T(8.4); e = np.minimum(1, z / 2) * np.clip((8.4 - z) / 1.6, 0, 1)
+        for k in (low, low + 7, low + 12 + 3): put(L, sum(np.sin(2 * np.pi * N(k) * (1 + q) * h * z) / h ** 1.3 for h in (1, 2, 3, 5) for q in (-.002, .002)) * e, a, .05, .5)
+    o["student"] = room(L, .4, 2.6), .42
+    d = 26.0; m = int(d * SR); L = np.zeros((m + 3 * SR, 2))                                                                                                                                                                    # she is alive: the nursery tune, whole this time
+    for (k, a), c4 in zip(((12, 0), (15, 1.6), (19, 3.2), (20, 4.8), (19, 6.4), (24, 8.0), (22, 11.2), (19, 12.8), (15, 14.4), (17, 16.0), (19, 17.6), (12, 19.2)), (0, 3, 7, 0, 3, 8, 0, 3, 10, -2, 2, 0)):
+        put(L, felt(N(k), 4.5, .9), a, .44, .5); put(L, felt(N(k + 12), 3.4, .3), a + .03, .11, .62); put(L, felt(N(c4 - 12), 4.6, .8), a, .26, .4); put(L, felt(N(c4 - 5), 3.6, .5), a + .8, .16, .55)
+    o["alive"] = room(L, .45, 2.6), .42
+    d = 40.0; m = int(d * SR); L = np.zeros((m + 4 * SR, 2))                                                                                                                                                                    # one: a single low note, then the whole story starts to climb
+    ch = ((-12, -5, 0, 3), (-16, -9, -4, 0), (-9, -2, 3, 7), (-14, -7, -2, 2), (-12, -5, 0, 3), (-7, 0, 5, 8), (-5, 2, 7, 11), (-12, -5, 0, 4)); tune = ((12, 0), (15, 1), (19, 2), (24, 3), (22, 5), (20, 6), (19, 7), (22, 8), (19, 9), (15, 10), (17, 12), (19, 13), (14, 14), (12, 16), (19, 17), (24, 18), (27, 19), (26, 21), (24, 22), (20, 23), (23, 24), (26, 25), (31, 26), (28, 28))
+    for i, c4 in enumerate(ch):
+        a = i * 4.8; put(L, felt(N(c4[0] - (12 if i > 3 else 0)), 6, 1.2), a, .5, .4)
+        for j in range(8): put(L, felt(N(c4[(0, 2, 3, 2, 1, 2, 3, 2)[j]] + 12), 2.2, .5), a + j * .6, .07 + .012 * i, .3 + .4 * (j % 2))
+        z = T(5.6); e = np.minimum(1, z / .9) * np.clip((5.6 - z) / 1.0, 0, 1); g = .012 + .10 * (i / 7) ** 1.4
+        for k in c4:
+            for q in (-.003, .0025): put(L, sum(np.sin(2 * np.pi * N(k + 12) * (1 + q) * h * z + .02 * np.sin(2 * np.pi * 5 * z)) / h ** 1.5 for h in (1, 2, 3, 4)) * e, a, g, .3 if q < 0 else .7)
+        if i >= 3:
+            for j in (0, 1.8, 2.4, 3.6): z = T(.8); put(L, np.sin(2 * np.pi * np.cumsum(44 + 70 * np.exp(-z * 26)) / SR) * np.exp(-z * 5.5), a + j, .10 + .07 * (i - 3))
+    for k, b in tune: g = .30 + .012 * b; put(L, felt(N(k), 3.6, 1.0), b * 1.2, g, .5); put(L, felt(N(k + 12), 2.8, .4), b * 1.2 + .02, .06 + .007 * b, .62)
+    o["begin"] = room(L, .42, 2.6), .6
+    return o
+
+
 if __name__ == "__main__":
     eid = sys.argv[1]
     out = Path(__file__).resolve().parent.parent / "episodes" / eid / "sound"; out.mkdir(exist_ok=True)

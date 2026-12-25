@@ -3225,7 +3225,7 @@
      }
     },
     {
-     "wait": 1.4
+     "wait": 2.1
     },
     {
      "play": "unroll",
@@ -3257,13 +3257,13 @@
      "text": "Three. And a little more.|The same little more!",
      "at": {
       "xy": [
-       600,
-       190
+       622,
+       322
       ],
       "size": 26,
       "tip": [
-       488,
-       352
+       498,
+       356
       ],
       "tipTall": [
        450,
@@ -3280,13 +3280,13 @@
      "text": "How much is|the little more?",
      "at": {
       "xy": [
-       600,
-       190
+       622,
+       322
       ],
       "size": 28,
       "tip": [
-       488,
-       352
+       498,
+       356
       ],
       "tipTall": [
        450,

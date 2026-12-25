@@ -2234,13 +2234,13 @@
      "text": "And that|light?",
      "at": {
       "xy": [
-       700,
-       200
+       690,
+       190
       ],
-      "size": 20,
+      "size": 24,
       "tip": [
-       560,
-       262
+       590,
+       330
       ],
       "tipTall": [
        540,
@@ -2454,7 +2454,7 @@
       ],
       "tipTall": [
        300,
-       60
+       130
       ]
      },
      "hold": 1.2
@@ -2554,17 +2554,9 @@
      "at": {
       "xy": [
        430,
-       200
+       190
       ],
-      "size": 26,
-      "tip": [
-       760,
-       424
-      ],
-      "tipTall": [
-       740,
-       60
-      ]
+      "size": 28
      },
      "hold": 1.4
     },
@@ -2597,7 +2589,7 @@
      "hold": 1.0
     },
     {
-     "wait": 0.8
+     "wait": 1.9
     },
     {
      "stop": [
@@ -2612,12 +2604,27 @@
      "about": 16
     },
     {
+     "say": "w03d",
+     "text": "The hills are changing.|They're making a shape.",
+     "at": {
+      "xy": [
+       512,
+       505
+      ],
+      "size": 30
+     },
+     "hold": 0.8
+    },
+    {
+     "wait": 1.4
+    },
+    {
      "play": null
     },
     {
      "shot": "struck",
      "mix": 0.01,
-     "wait": 0.2
+     "wait": 0.3
     },
     {
      "say": "w03e",
@@ -2629,15 +2636,15 @@
       ],
       "size": 50
      },
-     "hold": 2.4
+     "hold": 1.6
     },
     {
-     "wait": 2.6
+     "wait": 2.8
     },
     {
      "shot": "struck2",
      "mix": 0.5,
-     "wait": 1.8
+     "wait": 2.2
     },
     {
      "sound": "broken",
@@ -2648,30 +2655,7 @@
     {
      "shot": "cloth",
      "mix": 1.2,
-     "wait": 1.6
-    },
-    {
-     "say": "w03d",
-     "text": "The hills are changing.|They're making a shape.",
-     "at": {
-      "xy": [
-       230,
-       130
-      ],
-      "size": 30,
-      "tip": [
-       668,
-       234
-      ],
-      "tipTall": [
-       680,
-       60
-      ]
-     },
-     "hold": 1.2
-    },
-    {
-     "wait": 1.2
+     "wait": 2.6
     },
     {
      "shot": "cloth2",
@@ -2686,14 +2670,14 @@
        380,
        330
       ],
-      "size": 20,
+      "size": 24,
       "tip": [
        600,
        300
       ],
       "tipTall": [
        560,
-       240
+       330
       ]
      },
      "hold": 2.0
