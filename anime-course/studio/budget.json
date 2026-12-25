@@ -1,7 +1,7 @@
 {
  "currency": "USD",
  "approved": 20.35,
- "spent_estimate": 13.8,
+ "spent_estimate": 25.74,
  "note": "Episode 1 (sharp look): up to $9 approved on 2026-12-25, in Coframe only. Older work: 5.35 approved.",
  "log": [
   {
@@ -28,6 +28,16 @@
    "date": "2026-12-25",
    "what": "Episode 2: the old teacher, 2 places, 23 frames (told: under $6)",
    "usd": 2.82
+  },
+  {
+   "date": "2026-12-25",
+   "what": "Episodes 3 and 4 with their people and places, and 10 places for Episodes 5 to 8 (quoted; pictures approved without a price each time)",
+   "usd": 8.65
+  },
+  {
+   "date": "2026-12-26",
+   "what": "Episode 5: 31 frames (quoted)",
+   "usd": 3.29
   }
  ]
 }

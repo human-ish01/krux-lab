@@ -89,7 +89,7 @@ const SCENES = {
   match: { start(s) { s.n = 0; s.p = Array(s.pairs).fill(0); s.left = 0; }, step(s, dt) {
     if (HAND.tapped && s.live) { HAND.tapped = false; if (s.n < s.pairs) { s.n++; play('s:stone', { gain: .8, speed: 1 + s.n * .035 }); } }
     const [x0, y0] = s.at, gap = s.gap, low = s.low, t = clamp(s.age / 1.6); for (let i = 0; i < s.mine; i++) scratchDots(x0 + i * gap, y0, 74, i, clamp(t * s.mine - i), i === s.mine - 1 && s.n >= s.pairs ? AMBER : PALE);
-    for (let i = 0; i < s.pairs; i++) { scratchDots(x0 + i * gap, low, 46, i + 20, 1, [170, 190, 255]); if (i < s.n) { s.p[i] = Math.min(1, s.p[i] + dt * 6); const [X, Y] = spot(x0 + i * gap, y0 + 46), [, Y1] = spot(0, low - 32); INK = ink(...AMBER); field(X - pc, Y, X + pc, Y + (Y1 - Y) * s.p[i], (a, b) => ((b / pc / 3 | 0) & 1) ? 1.1 : 0); } }
+    for (let i = 0; i < s.pairs; i++) { scratchDots(x0 + i * gap, low, 46, i + 20, 1, [250, 252, 255]); if (i < s.n) { s.p[i] = Math.min(1, s.p[i] + dt * 6); const [X, Y] = spot(x0 + i * gap, y0 + 46), [, Y1] = spot(0, low - 32); INK = ink(...AMBER); field(X - pc, Y, X + pc, Y + (Y1 - Y) * s.p[i], (a, b) => ((b / pc / 3 | 0) & 1) ? 1.1 : 0); } }
     if (s.n >= s.pairs) { s.left += dt; const [X, Y, u] = spot(x0 + (s.mine - 1) * gap, y0); glowDots(X, Y, 90 * u, .5 + .15 * Math.sin(clock * 5)); } return s.left > .5;
   }, end() {} },
   // One stone for each person. One comes home, one stone goes back in the bag.
@@ -130,8 +130,8 @@ function openPlay(b) {
   return new Promise(done => {
     if (PL.on && PL.on.play !== b.play) SCENES[PL.on.play].end(PL.on); const keep = PL.on?.play === b.play ? PL.on : null; Object.assign(HAND, { moved: 0, tapped: false, down: false });
     const s = Object.assign(keep || {}, { goal: 0, hint: '', flow: false, hit: false }, b, { age: 0, live: !!b.goal, finish: done }); PL.on = s; PL.open = true; if (!keep || b.play === 'chain') SCENES[b.play].start(s);
-    hintEl.classList.toggle('up', ['breathe', 'feed', 'stones', 'match'].includes(b.play)); hintEl.textContent = s.hint; hintEl.style.opacity = s.live ? 1 : 0; document.body.classList.toggle('hands', s.live); if (!b.goal) done();
-    if (window.__auto && b.goal) setTimeout(() => { if (!s.live) return; if (b.play === 'chain') PL.known = b.goal; if (b.play === 'plate') { s.put = true; s.k = 1; } if (b.play === 'bundle') { s.big = s.count / 10 | 0; s.g.slice(0, s.big * 10).forEach((g, i) => { g.took = i + 1; g.k = g.z = 1; }); s.t = 5; } if (b.play === 'marks' || b.play === 'match') { s.n = b.pairs || b.goal; s.p.fill(1); } if (b.play === 'stones') { s.n = b.count - 1; s.g.fill(1, 0, s.n); } win(s); }, 400);
+    hintEl.classList.toggle('up', ['breathe', 'feed', 'stones', 'match', 'plate', 'sneak'].includes(b.play)); hintEl.textContent = s.hint; hintEl.style.opacity = s.live ? 1 : 0; document.body.classList.toggle('hands', s.live); if (!b.goal) done();
+    if (window.__auto && b.goal) setTimeout(() => { if (!s.live) return; if (b.play === 'chain') PL.known = b.goal; if (b.play === 'plate') { s.put = true; s.k = 1; } if (b.play === 'bundle') { s.big = s.count / 10 | 0; s.g.slice(0, s.big * 10).forEach((g, i) => { g.took = i + 1; g.k = g.z = 1; }); s.t = 5; } if (b.play === 'marks' || b.play === 'match') { s.n = b.pairs || b.goal; s.p.fill(1); } if (b.play === 'stones') { s.n = b.count - 1; s.g.fill(1, 0, s.n); } AUTO2[b.play]?.(s); win(s); }, 400);
   });
 }
 function win(s) { s.live = false; hintEl.style.opacity = 0; document.body.classList.remove('hands'); if (s.play !== 'pieces' && s.play !== 'chain') setTimeout(() => s.finish(), 250); else s.finish(); if (s.play === 'chain') SCENES.chain.paint(); if (s.play === 'feed') play('s:catch', { gain: 1 }); }

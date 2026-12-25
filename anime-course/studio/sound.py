@@ -336,6 +336,43 @@ def s01e03():
     return o
 
 
+def s01e04():
+    """The Shadow: a shed on fire, an idea that climbs, a lullaby that is slightly wrong, and a rope in the wind."""
+    o = {k: v for k, v in s01e03().items() if k in ("heart", "dread", "wind", "fire", "note", "stone", "big", "speaker", "hit", "coming", "crickets", "three", "four")}
+    o["catch"] = s01e02()["catch"]; N = lambda k: 220 * 2 ** (k / 12)
+    L = np.zeros((int(.5 * SR), 2)); z = T(.2); put(L, band(len(z), 140, 1100) * np.minimum(z / .012, 1) * np.exp(-z * 24), 0, .8); put(L, band(len(z), 1500, 5000) * np.exp(-z * 40), .03, .16); o["step"] = room(L, .2, .6), .38
+    d = 9; m = d * SR; t = np.arange(m) / SR; L = np.zeros((m, 2))           # three people run over dry ground
+    for i in range(52):
+        z = T(.18); put(L, band(len(z), 120, 1200) * np.minimum(z / .01, 1) * np.exp(-z * 26), .05 + i * .165 + rng.uniform(-.03, .03), rng.uniform(.3, .7), .3 + .2 * (i % 3))
+        if i % 4 == 0: z = T(.3); put(L, band(len(z), 700, 3200) * np.sin(np.pi * z / .3) ** 2, .1 + i * .165, .13, .3 + .2 * (i % 3))
+    o["running"] = L, .4
+    d = 24; L = np.zeros((d * SR, 2)); step = .25                             # the idea: four plates become a climb that will not stop
+    for r in range(6):
+        root = (0, -4, 3, -2, 0, 5)[r]
+        for i in range(16):
+            k = root + (0, 7, 12, 14, 16, 12, 7, 14)[i % 8] + (12 if r > 2 and i % 4 == 2 else 0); put(L, pluck(N(k), 1.6, .3), (r * 16 + i) * step, .16 + .04 * r, .3 + .4 * (i % 4) / 3)
+        for k in (root - 12, root - 5, root + 4): put(L, felt(N(k), 5, .5), r * 4, .3 + .03 * r, .45)
+        if r > 1:
+            for i in range(8): z = T(.3); put(L, np.sin(2 * np.pi * np.cumsum(52 + 60 * np.exp(-z * 40)) / SR) * np.exp(-z * 12), r * 4 + i * .5, .3 + .06 * r)
+    for r, (a, k) in enumerate(((8, 7), (9.5, 10), (11, 12), (12.5, 16), (16, 7), (17.5, 12), (19, 14), (20.5, 19))): put(L, felt(N(k + 12), 4, .8), a, .32, .6)
+    o["idea"] = room(L, .4, 2.0), .46
+    d = 28; L = np.zeros((d * SR, 2)); t = np.arange(d * SR) / SR             # its lullaby: a music box, sweet, and every eighth note a hair too low
+    for i, k in enumerate((12, 16, 19, 16, 12, 16, 19, 23, 21, 17, 14, 17, 19, 16, 12, 11, 12, 16, 19, 16, 12, 16, 19, 24, 23, 19, 16, 14, 12)):
+        if i * .92 < d - 3: put(L, bell(N(k) * (2 ** (-.55 / 12) if i % 8 == 7 else 1), 3.4, .5), i * .92 + .05, .34, .4 + .02 * (i % 10))
+    for c in (0, 1): L[:, c] += .05 * sum(np.sin(2 * np.pi * f * t + c) for f in (55, 55.4, 82.4)) * (.7 + .3 * np.sin(2 * np.pi * t / 7)) * np.minimum(t / 3, 1) * np.minimum((d - t) / 3, 1)
+    o["lullaby"] = room(L, 1.0, 3.2), .34
+    d = 8; L = np.zeros((d * SR, 2))                                          # a rope that carries more than it should
+    for a in (.2, 1.7, 2.9, 4.6, 5.8, 7.0):
+        z = T(.55); f = rng.uniform(170, 260) * (1 + .25 * z / .55); saw = 2 * ((np.cumsum(f) / SR) % 1) - 1; put(L, saw * (rng.random(len(z)) > .35) * np.sin(np.pi * z / .55) ** 2 * .3 + .2 * band(len(z), 500, 2200) * np.sin(np.pi * z / .55) ** 4, a, rng.uniform(.4, .9), rng.uniform(.35, .65))
+    o["rope"] = room(L, .3, 1.2), .3
+    d = 15; m = d * SR; t = np.arange(m) / SR; L = np.zeros((m, 2)); rise = np.minimum(t / 6, 1) ** 1.6 * np.clip((d - t) / 4, 0, 1)      # towers to the end of the sky
+    for f, g in ((27.5, 1), (41.2, .6), (55, .6), (65.4, .4), (82.4, .3), (103.8, .22)):
+        for c in (0, 1): L[:, c] += rise * g * .3 * sum(np.sin(2 * np.pi * f * h * t * (1 + (c - .5) * .003)) / h for h in (1, 2, 3, 4, 5))
+    for a in (6.2, 9.2, 12.2): put(L, bell(98, 2.6, 1.6), a, .5)
+    o["vast"] = room(L, .6, 3.4), .72
+    return o
+
+
 if __name__ == "__main__":
     eid = sys.argv[1]
     out = Path(__file__).resolve().parent.parent / "episodes" / eid / "sound"; out.mkdir(exist_ok=True)

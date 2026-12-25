@@ -116,7 +116,7 @@ def build(eid):
     page = (STUDIO / "player" / f"{player}.html").read_text(encoding="utf-8")
     for mark, text in (("@TITLE", data["title"]), ("@ABOUT", data["about"]), ("@NAME", data["name"])):
         page = page.replace(mark, text)
-    code = {"sharp": ["dots", "sharp", "play"]}.get(player, [player])
+    code = {"sharp": ["dots", "sharp", "play", "play2"]}.get(player, [player])
     page = page.replace("/*ENGINE*/", "\n".join((STUDIO / "player" / f"{f}.js").read_text(encoding="utf-8") for f in code))
     page = page.replace('"@PACK"', json.dumps(pack).replace("</", "<\\/"))
     out = ep / "build" / "index.html"
