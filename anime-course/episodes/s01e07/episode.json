@@ -348,6 +348,21 @@
    "hand": 0.0003,
    "mute": true
   },
+  "who": {
+   "picture": "cloth",
+   "seconds": 9,
+   "cam": [
+    0.68,
+    0.36,
+    1.6,
+    0.68,
+    0.36,
+    1.85
+   ],
+   "tall": 0.67,
+   "hand": 0.0003,
+   "mute": true
+  },
   "cloth2": {
    "picture": "cloth",
    "seconds": 10,
@@ -2801,26 +2816,26 @@
      "wait": 2.2
     },
     {
-     "shot": "closed",
-     "mix": 0.01,
-     "wait": 0.3
+     "shot": "who",
+     "mix": 0.9,
+     "wait": 0.5
     },
     {
      "say": "w04c",
      "text": "Who|is he?",
      "at": {
       "xy": [
-       230,
-       150
+       490,
+       170
       ],
-      "size": 44,
+      "size": 32,
       "tip": [
-       640,
-       366
+       664,
+       236
       ],
       "tipTall": [
-       650,
-       60
+       670,
+       100
       ]
      },
      "hold": 1.4
@@ -2838,12 +2853,12 @@
      "text": "The best student|I ever had.",
      "at": {
       "xy": [
-       520,
-       170
+       510,
+       190
       ],
-      "size": 20,
+      "size": 25,
       "tip": [
-       664,
+       660,
        216
       ],
       "tipTall": [
@@ -3039,13 +3054,13 @@
      "text": "It stopped turning.|It knows!",
      "at": {
       "xy": [
-       530,
-       56
+       540,
+       52
       ],
       "size": 30,
       "tip": [
-       352,
-       240
+       430,
+       118
       ],
       "tipTall": [
        345,
