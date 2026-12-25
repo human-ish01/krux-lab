@@ -110,9 +110,9 @@
   "id": "u02g",
   "who": "boy",
   "text": "Still a gap! Why is there always a gap?",
-  "emotion": "Frustrated",
-  "direction": "Throwing it down. Almost shouting.",
-  "takes": 10,
+  "emotion": "Furious",
+  "direction": "He hurls the iron ring at the ground and shouts through clenched teeth, deep from the chest, face hot, breath ragged.",
+  "takes": 12,
   "want": "loud",
   "alt": true
  },
@@ -183,9 +183,9 @@
   "id": "u03h",
   "who": "oldman",
   "text": "It doesn't.",
-  "emotion": "Peaceful",
-  "direction": "Two words, very calm.",
-  "takes": 10,
+  "emotion": "Quiet wonder",
+  "direction": "Head tipped back at the stars, mouth open. He lets out a slow breath, then says it with a tiny smile, amazed, almost to himself.",
+  "takes": 12,
   "want": "slow",
   "alt": true
  },
@@ -211,9 +211,9 @@
   "id": "u04c",
   "who": "oldman",
   "text": "Water! Now! Now!",
-  "emotion": "Shouting with joy",
-  "direction": "Strong, commanding, laughing.",
-  "takes": 10,
+  "emotion": "Roaring",
+  "direction": "An old man's deep, hoarse roar from the bottom of his chest. Low, rough voice, never high. Fists clenched, commanding, a huge grin.",
+  "takes": 12,
   "want": "loud"
  },
  {
@@ -275,8 +275,8 @@
   "who": "stonegirl",
   "text": "They're right behind us!",
   "emotion": "Terror",
-  "direction": "Scream over wind.",
-  "takes": 8,
+  "direction": "Head turned back into the wind, lungs full, she screams it with her throat tight, heart hammering, clinging on with both hands.",
+  "takes": 12,
   "want": "loud"
  },
  {
@@ -293,10 +293,11 @@
   "who": "oldman",
   "text": "She'll hold! She's my wheel! She'll hold!",
   "emotion": "Wild joy",
-  "direction": "Laughing out loud like a boy, over the noise.",
-  "takes": 10,
+  "direction": "Belly laugh shaking his whole chest, wind in his face, shouting between bursts of laughter, voice leaping up and down like a boy on a ride.",
+  "takes": 12,
   "want": "alive",
-  "alt": true
+  "alt": true,
+  "spoken": "(laughing) She'll hold! She's my wheel! (laughing) She'll hold!"
  },
  {
   "id": "u07a",
@@ -331,8 +332,8 @@
   "who": "boy",
   "text": "His hand is cold.",
   "emotion": "Gentle, crushed",
-  "direction": "A whisper he wishes he didn't have to say.",
-  "takes": 8,
+  "direction": "Pure whisper, only air, no voice at all. Lips barely moving, throat closed, eyes on the old man's hand.",
+  "takes": 12,
   "want": "whisper",
   "alt": true
  },
@@ -388,9 +389,9 @@
   "id": "u08b",
   "who": "oldman",
   "text": "Little one? Are you there?",
-  "emotion": "Warm, close, perfect",
-  "direction": "His voice, healthy and kind, a little too smooth.",
-  "takes": 10,
+  "emotion": "Tender, perfectly calm",
+  "direction": "Lips almost touching her ear, hardly any breath, every word even and smooth as glass. No age, no tremble, no hurry.",
+  "takes": 12,
   "want": "quiet",
   "alt": true
  }

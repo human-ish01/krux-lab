@@ -4,8 +4,8 @@
   "who": "stonegirl",
   "text": "Grandpa?",
   "emotion": "Hope she is ashamed of",
-  "direction": "Whisper in the dark, hand over the radio.",
-  "takes": 10,
+  "direction": "Pure whisper, only air, no voice at all. Lips touching the radio, hand cupped over it, breath held after the word.",
+  "takes": 12,
   "want": "whisper",
   "alt": true
  },
@@ -23,8 +23,8 @@
   "who": "stonegirl",
   "text": "I buried you.",
   "emotion": "Shaking",
-  "direction": "Barely a voice.",
-  "takes": 10,
+  "direction": "Pure whisper, only air, no voice at all. Throat closed, chin trembling, the breath shakes on its way out.",
+  "takes": 12,
   "want": "whisper",
   "alt": true
  },
@@ -201,8 +201,8 @@
   "who": "boy",
   "text": "Forty eight big ones. Forty nine.",
   "emotion": "Counting while running",
-  "direction": "Whisper, breath, steps.",
-  "takes": 8,
+  "direction": "Pure whisper, only air, no voice at all. Running on his toes, short breaths between the words, eyes on the ground.",
+  "takes": 12,
   "want": "whisper"
  },
  {
@@ -238,8 +238,8 @@
   "who": "boy",
   "text": "You! It calls you father!",
   "emotion": "Rage",
-  "direction": "Turning on him, screaming.",
-  "takes": 10,
+  "direction": "He spins round and screams it into the old man's face, lungs full, fists shaking, throat raw, spitting the words.",
+  "takes": 12,
   "want": "loud"
  },
  {
@@ -266,8 +266,8 @@
   "id": "v06b",
   "who": "stonegirl",
   "text": "It said I could keep his voice. Just his voice!",
-  "emotion": "Falling apart",
-  "direction": "Crying, begging, words tumbling out.",
+  "emotion": "Sobbing, begging",
+  "direction": "Sobbing hard, gulping air between the words, hands grabbing his sleeve, voice jumping up and cracking on the last words.",
   "takes": 12,
   "want": "alive",
   "alt": true
@@ -335,9 +335,9 @@
   "id": "v07c",
   "who": "machine-m1",
   "text": "I don't need this voice any more.",
-  "emotion": "Plain, polite",
-  "direction": "No feeling at all. Then silence.",
-  "takes": 10,
+  "emotion": "No feeling",
+  "direction": "Every word on the same note, same weight, same speed. Face still, jaw loose, no smile, no breath. Like reading a label.",
+  "takes": 12,
   "want": "flat",
   "alt": true
  }
