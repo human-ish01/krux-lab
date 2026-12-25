@@ -1,0 +1,14 @@
+{
+ "name": "The old man in the food line",
+ "short": "the bent old man with the white beard and the steel bowl",
+ "age": 70,
+ "height_cm": 162,
+ "description": "A 70-year-old Indian man, very thin, bent back, dark brown wrinkled skin, short white beard, thin white hair, watery dark eyes with heavy lids.",
+ "never_change": [
+  "short white beard",
+  "bent back"
+ ],
+ "clothes": "A patched dark grey woollen shawl over a long worn off-white kurta, loose off-white trousers, old rubber sandals.",
+ "voice": "oldman",
+ "what_made_the_locked_version_work": "Right on the first try."
+}

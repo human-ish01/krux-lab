@@ -1,0 +1,3 @@
+// Turns the drawings into pictures: node shot.js folder name...
+const {chromium}=require('/opt/node22/lib/node_modules/playwright');(async()=>{const [dir,...n]=process.argv.slice(2);const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+const p=await b.newPage({viewport:{width:2048,height:1152},deviceScaleFactor:1.25});for(const x of n){await p.setContent('<body style="margin:0;background:#000">'+require('fs').readFileSync(`${dir}/${x}.svg`,'utf8'));await p.screenshot({path:`${dir}/${x}.png`});}await b.close()})()

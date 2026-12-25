@@ -1,0 +1,15 @@
+{
+ "name": "The city mother's son",
+ "short": "the small boy in the white school shirt",
+ "age": 8,
+ "height_cm": 124,
+ "description": "An 8-year-old Indian boy, small, brown skin, short messy black hair, round face, big dark eyes, slightly sticking-out ears. Quiet, hopeful look.",
+ "never_change": [
+  "white school shirt",
+  "short messy black hair",
+  "big dark eyes"
+ ],
+ "clothes": "A white short-sleeved school shirt, navy shorts, white socks, black school shoes.",
+ "voice": "son",
+ "what_made_the_locked_version_work": "Japanese anime feature-film character design in exactly the drawing style of the style picture: hair-thin dark brown lines, one hard-edged shadow shape on face, hair and cloth. No thick black outlines, no western cartoon. Take only the drawing style, not the person, hair or red scarf. Natural proportions of an eight-year-old with a normal-sized head."
+}

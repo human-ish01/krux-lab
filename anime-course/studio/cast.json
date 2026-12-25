@@ -1,0 +1,102 @@
+{
+ "boy": {
+  "what": "The hero, 16",
+  "coframe": "@boy sheet v1",
+  "picture_state": "approved",
+  "voice": "studio/voice/cast/boy",
+  "voice_state": "approved",
+  "sheet": "characters/boy/sheet.jpg"
+ },
+ "sister": {
+  "what": "His sister, 9 or 10",
+  "coframe": "@sister sheet v2",
+  "picture_state": "approved",
+  "voice": "studio/voice/cast/sister",
+  "voice_state": "approved",
+  "sheet": "characters/sister/sheet.jpg"
+ },
+ "machine": {
+  "what": "The machine. The kindest voice in the story",
+  "coframe": "@machine sheet v2",
+  "picture_state": "approved",
+  "voice": "studio/voice/cast/machine-m1 and machine-m2",
+  "voice_state": "approved",
+  "sheet": "characters/machine/sheet.jpg"
+ },
+ "mother": {
+  "what": "The city mother with the phone, 35. Not the hero's mother",
+  "coframe": "@citymother sheet v2",
+  "picture_state": "approved",
+  "voice": "studio/voice/cast/mother",
+  "voice_state": "approved",
+  "sheet": "characters/citymother/sheet.jpg"
+ },
+ "son": {
+  "what": "The city mother's son, 8",
+  "coframe": "@cityson sheet v2",
+  "picture_state": "approved",
+  "voice": "studio/voice/cast/son",
+  "voice_state": "approved",
+  "sheet": "characters/cityson/sheet.jpg"
+ },
+ "host": {
+  "what": "The woman on the big stage, 45",
+  "coframe": "@host sheet v2",
+  "picture_state": "approved",
+  "voice": "studio/voice/cast/host",
+  "voice_state": "approved",
+  "sheet": "characters/host/sheet.jpg"
+ },
+ "hoodman": {
+  "what": "The man in the crowd who isn't surprised, 40",
+  "coframe": "@villain sheet v2",
+  "picture_state": "approved",
+  "voice": "studio/voice/cast/hoodman",
+  "voice_state": "approved",
+  "sheet": "characters/villain/sheet.jpg"
+ },
+ "chamakpur": {
+  "what": "The village",
+  "coframe": "@village wide v2",
+  "picture_state": "approved",
+  "file": "places/village/wide.jpg"
+ },
+ "father": {
+  "what": "The hero's father, 42",
+  "coframe": "@father",
+  "picture_state": "approved",
+  "voice": "studio/voice/cast/father",
+  "voice_state": "approved",
+  "sheet": "characters/father/sheet.jpg"
+ },
+ "villagemother": {
+  "what": "The hero's mother, 38",
+  "coframe": "@mother",
+  "picture_state": "approved",
+  "voice": "studio/voice/cast/villagemother",
+  "voice_state": "approved",
+  "sheet": "characters/mother/sheet.jpg"
+ },
+ "oldman": {
+  "what": "The old man in the food line, 75",
+  "coframe": "@oldman",
+  "picture_state": "approved",
+  "voice": "studio/voice/cast/oldman",
+  "voice_state": "approved",
+  "sheet": "characters/oldman/sheet.jpg"
+ },
+ "guru": {
+  "what": "The old teacher in the mine, once a big name in AI",
+  "coframe": "@guru sheet v1",
+  "picture_state": "chosen by Claude, not judged yet",
+  "voice": "studio/voice/cast/guru",
+  "voice_state": "waiting",
+  "sheet": "characters/guru/sheet.jpg"
+ },
+ "look": {
+  "what": "The painting style",
+  "coframe": "@look style v2",
+  "picture_state": "approved"
+ },
+ "_coframe_project": "prj_xveso1vzph2ik8nf"
+}

@@ -1,0 +1,15 @@
+{
+ "name": "The boy, our hero",
+ "short": "the thin teenage boy with long shaggy black hair and the red scarf",
+ "age": 16,
+ "height_cm": 168,
+ "description": "A 16-year-old Indian village boy, thin, narrow shoulders, warm brown skin. Long shaggy straight-to-wavy black hair in pointed layers, full on top, ending at the base of the neck, a ragged pointed fringe falling to the eyebrows with both eyes visible. Dark brown eyes, straight dark eyebrows, slim face, small straight nose, faint tired shadows under the eyes. Kind, serious, tired look. No facial hair.",
+ "never_change": [
+  "red cotton scarf with a short fringe",
+  "long shaggy black hair ending at the base of the neck",
+  "tired dark brown eyes"
+ ],
+ "clothes": "A worn off-white collarless cotton shirt with a short open neck and sleeves rolled to the elbow; loose dark charcoal trousers; bare feet; a long red cotton scarf with a short fringe wrapped once around the neck, one end hanging down the front.",
+ "voice": "boy",
+ "what_made_the_locked_version_work": "Approved in one try, from the face the owner had already chosen, used as the identity picture."
+}

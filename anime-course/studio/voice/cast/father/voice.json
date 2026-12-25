@@ -1,0 +1,13 @@
+{
+ "name": "father",
+ "voice_clip": "voice.wav",
+ "words_in_clip": "Sit down. The roof will hold. It held last winter, and it will hold this one.",
+ "description": "A man of forty-two. Deep, dry, rough, tired village man's voice, few words, proud, holding things in. A real person talking to someone right beside them, close to the microphone, natural breath, small imperfections, clear neutral English. Not reading aloud, not acting, not an announcer.",
+ "seed": 2,
+ "cfg_scale": 1,
+ "model": "BreezeBlue/Breeze-TTS-2",
+ "model_digest": "dd53c513728ad562e40fb228334536fc91bed96dc3fb2cf64edb600908276794",
+ "breeze_code_commit": "a43d19e718b322e1cb3b2aa66f6d37d7945f4b21",
+ "server": "Cutebot's breeze_lean.py on 127.0.0.1:7860",
+ "licence": "research and non-commercial only"
+}

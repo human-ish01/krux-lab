@@ -1,0 +1,67 @@
+{
+ "name": "Sister, voice B round 2, chosen 2026-12-25",
+ "voice_clip": "sister-voice.wav",
+ "voice_clip_sha256": "90cfd775b24e0ce8da3e4bab1d9a0cb63a0176bb9c5c784408903978dd924faf",
+ "words_in_clip": "I saved you the big piece. Come and sit with me, and tell me what happened today.",
+ "description": "A real nine-year-old girl talking to someone she loves, close to the microphone, in clear, neutral English. Small, light, warm child's voice. Natural and relaxed, not reading aloud, not a cartoon. Soft, gentle and thoughtful, a little breathy, taking her time.",
+ "seed": 103,
+ "cfg_scale": 1,
+ "model": "BreezeBlue/Breeze-TTS-2",
+ "model_digest": "dd53c513728ad562e40fb228334536fc91bed96dc3fb2cf64edb600908276794",
+ "breeze_code_commit": "a43d19e718b322e1cb3b2aa66f6d37d7945f4b21",
+ "server": "Cutebot's breeze_lean.py on 127.0.0.1:7860",
+ "licence": "research and non-commercial only",
+ "feelings": {
+  "playful": {
+   "prompt": "Playful. She is running after her big brother, out of breath and laughing. Quick pace, bright and loud.",
+   "example_line": "Hey! Wait for me! You always walk too fast.",
+   "take_used": 4
+  },
+  "curious": {
+   "prompt": "Curious and sleepy. She is lying down by a small fire next to her brother. Slow, soft, half a yawn, then suddenly interested.",
+   "example_line": "Why is fire hot? No, really. Why?",
+   "take_used": 4
+  },
+  "whisper": {
+   "prompt": "Whispering a secret at night while her parents sleep. Breathy whisper, very quiet, close, excited.",
+   "example_line": "Shh. Don't wake them up. Come here, look.",
+   "take_used": 3
+  },
+  "scared": {
+   "prompt": "Scared. Someone is knocking at night. Shaky, high voice, short quick breaths, hushed and urgent.",
+   "example_line": "Who is that? Don't open the door. Please don't open it.",
+   "take_used": 1
+  },
+  "tears": {
+   "prompt": "Holding back tears, pretending to be fine. Trembling voice, uneven breath, slow and quiet.",
+   "example_line": "I'm fine. I'm not crying. Just go.",
+   "take_used": 4
+  },
+  "angry": {
+   "prompt": "Angry and hurt. She has just learned her brother betrayed her. Starts in shock, gets louder, voice cracking, close to tears.",
+   "example_line": "You told them? Why would you do that? I trusted you!",
+   "take_used": 3
+  }
+ },
+ "tone": [
+  67.80060874091254,
+  -38.32699338595072,
+  8.637461940447489,
+  -29.36019452412923,
+  -12.153980375164085,
+  -4.743280327982372,
+  -25.690099080403645,
+  -13.728475087218815,
+  -25.484659512837727,
+  -17.896591239505344,
+  -15.168814818064371,
+  -9.465970476468405,
+  -11.77873214893043,
+  -13.386204371021854,
+  -3.060114022758272,
+  -10.61756944987509,
+  -10.572602447536257,
+  -6.652771977914704,
+  -2.6351265294684305
+ ]
+}

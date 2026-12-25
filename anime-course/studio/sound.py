@@ -1,0 +1,285 @@
+"""Makes every sound of an episode from maths, so nothing needs a licence. Needs numpy and ffmpeg.
+  python studio/sound.py s01e01"""
+import subprocess, sys
+from pathlib import Path
+import numpy as np
+
+SR = 44100
+rng = np.random.default_rng(7)
+T = lambda s: np.arange(int(s * SR)) / SR
+
+
+def band(n, lo, hi):
+    """Noise between two pitches. Made in a circle, so it can loop with no seam."""
+    F = np.fft.rfft(rng.normal(size=n)); f = np.fft.rfftfreq(n, 1 / SR)
+    F *= 1 / np.sqrt(1 + (lo / np.maximum(f, 1)) ** 6) / np.sqrt(1 + (f / hi) ** 6)
+    y = np.fft.irfft(F, n)
+    return y / y.std()
+
+
+def put(L, s, at, g=1.0, pan=.5):
+    i = int(at * SR); s = s[:max(0, len(L) - i)]
+    L[i:i + len(s), 0] += g * s * np.cos(pan * np.pi / 2) * 1.414
+    L[i:i + len(s), 1] += g * s * np.sin(pan * np.pi / 2) * 1.414
+
+
+def room(L, wet=.25, size=1.4):
+    n = int(size * SR); t = T(size)
+    out = L.copy()
+    for c in (0, 1):
+        ir = band(n, 200, 5000) * np.exp(-t * 6.9 / size); ir[:int(.012 * SR)] = 0; ir /= np.sqrt((ir ** 2).sum())
+        m = len(L) + n
+        out[:, c] += wet * np.fft.irfft(np.fft.rfft(L[:, 1 - c], m) * np.fft.rfft(ir, m), m)[:len(L)]
+    return out
+
+
+def bell(f, d, bright=1.0):
+    t = T(d)
+    return sum(a * np.sin(2 * np.pi * f * k * t) * np.exp(-t * (1.6 + q)) for k, a, q in
+               ((1, 1, 0), (2, .35 * bright, 1.5), (3.01, .12 * bright, 3), (4.2, .05 * bright, 6))) * np.minimum(t / .008, 1)
+
+
+def pluck(f, d=4.0, soft=.5):
+    """A plucked string: a loop of noise that loses its edge each time round."""
+    n = int(SR / f); x = rng.uniform(-1, 1, n)
+    for _ in range(int(3 + soft * 6)): x = .5 * (x + np.roll(x, 1))
+    x -= x.mean(); out = np.empty(int(d * SR)); keep = .9985 ** (220 / f)
+    for i in range(0, len(out), n):
+        m = min(n, len(out) - i); out[i:i + m] = x[:m]; x = keep * .5 * (x + np.roll(x, 1))
+    return out / np.abs(out).max() * np.minimum(T(len(out) / SR + .01)[:len(out)] / .002, 1)
+
+
+def grains(d, n, steel, shape):
+    """Rice falling. steel=1 rings on the empty bowl, steel=0 is rice on rice."""
+    L = np.zeros((int((d + .5) * SR), 2))
+    when = np.interp(rng.random(n), np.linspace(0, 1, 50), np.interp(np.linspace(0, 1, 50), *shape)) * d
+    for a in when:
+        s = steel * (1 - .75 * a / d); m = int((.012 + .06 * s) * SR); t = np.arange(m) / SR
+        tick = rng.normal(size=m) * np.exp(-t * rng.uniform(900, 2200)) * .5
+        ring = sum(np.sin(2 * np.pi * f * rng.uniform(.99, 1.01) * t + rng.random() * 6) * np.exp(-t * q) for f, q in ((2310, 60), (3870, 90), (6120, 140)))
+        put(L, tick + s * .35 * ring, a, rng.uniform(.15, 1) ** 2 * .22, rng.uniform(.3, .7))
+    n2 = len(L); e = np.interp(np.arange(n2) / SR, [0, .1, d * .8, d + .3], [0, 1, .8, 0])
+    for c in (0, 1): L[:, c] += .05 * band(n2, 2500, 9000) * e
+    return room(L, .12, .5)
+
+
+def bird(kind):
+    if kind == 0:
+        t = T(.16); f = 3300 + 900 * np.sin(2 * np.pi * t / .16) - 900 * t / .16
+    elif kind == 1:
+        t = T(.09); f = 4600 - 1500 * t / .09
+    else:
+        t = T(.42); f = 1500 + 260 * np.sin(np.pi * t / .42) ** 2
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.maximum(np.sin(np.pi * t / t[-1]), 0) ** 1.3
+
+
+def rejected_button():
+    o = {}
+    n = 12 * SR; t = np.arange(n) / SR; L = np.zeros((n, 2))
+    for c in (0, 1):
+        L[:, c] = .10 * band(n, 60, 260) + .012 * band(n, 1500, 6000)
+        L[:, c] += .16 * np.sin(2 * np.pi * 55 * t) * (.75 + .25 * np.sin(2 * np.pi * t / 6)) + .06 * np.sin(2 * np.pi * (110.25 if c else 110) * t)
+    o["room"] = L, .35
+    t = T(.35); L = np.zeros((len(t), 2))
+    put(L, np.sin(2 * np.pi * (150 * t + 40 * (1 - np.exp(-t * 60)) / 60)) * np.exp(-t * 34) + .5 * rng.normal(size=len(t)) * np.exp(-t * 600), 0, .8)
+    t2 = T(.1); put(L, rng.normal(size=len(t2)) * np.exp(-t2 * 900), .085, .28); o["click"] = room(L, .12, .4), .7
+    L = np.zeros((int(2.6 * SR), 2)); put(L, bell(392, 2.4), 0, .5, .42); put(L, bell(587.33, 2.4), .17, .5, .58); o["yes"] = room(L, .35, 1.6), .5
+    t = T(.9); L = np.zeros((len(t), 2)); put(L, np.sin(2 * np.pi * np.cumsum(196 * 2 ** (-t * .35)) / SR) * np.exp(-t * 5) * np.minimum(t / .02, 1), 0, .6); o["no"] = room(L, .2, .8), .4
+    o["rice1"] = grains(2.2, 420, 1, ([0, 1], [0, 1])), .75
+    o["rice2"] = grains(2.4, 900, .16, ([0, 1], [0, 1])), .6
+    o["flood"] = grains(5.2, 4200, .12, ([0, .3, 1], [0, .45, 1])), .85
+    n = 4 * SR; L = np.zeros((n, 2))
+    for b in range(4):
+        for off, g in ((0, .9), (.27, .55)):
+            t = T(.5); put(L, np.sin(2 * np.pi * (44 * t + 1.1 * (1 - np.exp(-t * 26)))) * np.exp(-t * 11) * np.minimum(t / .006, 1), b + off, g)
+    o["pulse"] = L, .75
+    t = T(3.2); L = np.zeros((len(t), 2))
+    put(L, np.sin(2 * np.pi * (31 * t + 60 * (1 - np.exp(-t * 9)) / 9)) * np.exp(-t * 1.7) * np.minimum(t / .003, 1), 0, 1)
+    put(L, band(len(t), 80, 900) * np.exp(-t * 14), 0, .3); o["cutdown"] = room(L, .25, 2.5), .95
+    d = 18; n = d * SR; t = np.arange(n) / SR; L = np.zeros((n, 2))
+    for c in (0, 1):
+        slow = .8 + .2 * np.sin(2 * np.pi * t / 5.3 + c * 2)
+        L[:, c] += (.030 * band(n, 350, 1500) + .017 * band(n, 1800, 7000)) * slow
+        L[:, c] += .02 * band(n, 90, 300)
+    for a, k, reps, p, g in ((.9, 0, 3, .2, .05), (2.6, 1, 5, .8, .035), (4.4, 2, 2, .65, .045), (5.9, 0, 2, .15, .05), (7.8, 1, 6, .85, .03), (9.3, 0, 3, .3, .04), (11.2, 2, 2, .7, .045), (12.9, 1, 4, .2, .03), (14.6, 0, 3, .75, .045)):
+        for r in range(reps): put(L, bird(k), a + r * (.2 if k < 2 else .6) * rng.uniform(.9, 1.15), g * rng.uniform(.6, 1), p)
+    for a, f, g in ((1.6, 146.83, .5), (1.62, 220, .3), (2.5, 293.66, .55), (3.3, 369.99, .5), (4.1, 440, .6), (5.5, 392, .45), (6.2, 369.99, .5), (7.4, 293.66, .5), (7.42, 110, .4),
+                    (9.0, 329.63, .5), (9.8, 369.99, .55), (10.7, 293.66, .5), (12.2, 220, .5), (12.22, 146.83, .5), (13.4, 293.66, .4)):
+        put(L, pluck(f, 4.5), a, g * .26, rng.uniform(.38, .62))
+    L = room(L, .3, 1.9); L *= np.interp(t, [0, 1.5, d - 2, d], [0, 1, 1, 0])[:, None]; o["dawn"] = L, .6
+    return o
+
+
+def felt(f, d=5.0, v=1.0):
+    """A soft piano with felt on the strings: slightly sharp overtones, a quiet hammer."""
+    t = T(d); s = np.zeros(len(t))
+    for k in range(1, 9):
+        fk = f * k * np.sqrt(1 + .0004 * k * k)
+        if fk < 6000: s += (.62 ** (k - 1)) * np.sin(2 * np.pi * fk * t + k) * (np.exp(-t * (.55 + .35 * k)) * .7 + .3 * np.exp(-t * (2.2 + k)))
+    return v * (s * np.minimum(t / .006, 1) + .05 * band(len(t), 150, 900) * np.exp(-t * 60))
+
+
+def people(d, near=.5, joy=0.0, n=90):
+    """A crowd: many small voices made of vowels, with no words. joy lifts them into a roar."""
+    m = int(d * SR); L = np.zeros((m, 2)); vow = ((700, 1150), (420, 1900), (520, 900), (320, 2300))
+    for _ in range(n):
+        dur = rng.uniform(.25, .9) * (1 + joy); t = T(dur); f0 = rng.uniform(95, 250) * (1 + .7 * joy) * (1 + .12 * np.sin(2 * np.pi * rng.uniform(1, 4) * t + rng.random() * 6))
+        ph = 2 * np.pi * np.cumsum(f0) / SR; a, b = vow[rng.integers(4)]; v = np.zeros(len(t))
+        for k in range(1, 22):
+            fk = f0.mean() * k; v += np.sin(ph * k) * (np.exp(-((fk - a) / 170) ** 2) + .6 * np.exp(-((fk - b) / 240) ** 2) + .05) / k ** .3
+        put(L, v * np.sin(np.pi * t / dur) ** .6, rng.uniform(0, max(.01, d - dur)), rng.uniform(.03, .12), rng.random())
+    for c in (0, 1): L[:, c] += (.03 + .16 * joy) * band(m, 500, 3500) + .03 * band(m, 150, 600)
+    return room(L, .6 - .3 * near, 2.4)
+
+
+def shape(L, pts):
+    t = np.arange(len(L)) / SR; return L * np.interp(t, *zip(*pts))[:, None]
+
+
+def s01e01():
+    o = {}
+    n2 = lambda name: 440 * 2 ** ((dict(C=-9, D=-7, E=-5, F=-4, G=-2, A=0, B=2)[name[0]] + (1 if "#" in name else 0)) / 12 + int(name[-1]) - 4)
+    # the comfortable morning: four chords that never finish. It is cut off by the episode, not here
+    d = 80; L = np.zeros((d * SR, 2)); at = 1.0
+    bars = [("D2", "F#4 A4 E5"), ("B1", "F#4 D5 E5"), ("G2", "D4 B4 F#5"), ("A2", "E4 A4 D5")]
+    for r in range(5):
+        for k, (bass, top) in enumerate(bars):
+            put(L, felt(n2(bass), 6), at, .30, .4); put(L, felt(n2(bass) * 2, 5), at + .02, .12, .45)
+            for j, x in enumerate(top.split()):
+                put(L, felt(n2(x), 5, rng.uniform(.8, 1.05)), at + .95 * j + rng.uniform(-.02, .03), .17 + .02 * r, .45 + .08 * j)
+                if r > 1: put(L, felt(n2(x) * 2, 3), at + .95 * j + .48, .045, .75 - .1 * j)
+            at += 3.8
+    t = np.arange(len(L)) / SR
+    for f, g in ((n2("D3"), .012), (n2("A3"), .010), (n2("E4"), .006)):
+        for c in (0, 1): L[:, c] += g * np.sin(2 * np.pi * f * (1 + .0008 * (c - .5)) * t) * np.interp(t, [0, 12, 60, 80], [0, .7, 1.6, 1.6])
+    o["morning"] = room(L, .3, 2.2), .55
+    # places
+    d = 14; m = d * SR; t = np.arange(m) / SR; L = np.zeros((m, 2))
+    for c in (0, 1): L[:, c] = .05 * band(m, 60, 240)
+    for a in np.arange(.2, d - 1, .37):
+        q = T(.34); f = 240 + 160 * np.sin(np.pi * q / .34); put(L, np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * q / .34) ** 2 + .3 * band(len(q), 900, 3000) * np.sin(np.pi * q / .34) ** 4, a, .05 * rng.uniform(.4, 1), rng.random())
+        q = T(.12); put(L, rng.normal(size=len(q)) * np.exp(-q * 70) * .4 + np.sin(2 * np.pi * 190 * q) * np.exp(-q * 40), a + .33, .06 * rng.uniform(.3, 1), rng.random())
+    o["factory"] = shape(room(L, .5, 2.8), [(0, 0), (.6, 1), (d - 1, 1), (d, 0)]), .5
+    L = np.zeros((14 * SR, 2)); m = len(L); t = np.arange(m) / SR
+    for c in (0, 1): L[:, c] = .13 * band(m, 45, 200) + .03 * band(m, 400, 2500) * (.7 + .3 * np.sin(2 * np.pi * t / 3))
+    for a in np.arange(.3, 13, 1.32):
+        for off in (0, .15):
+            q = T(.2); put(L, band(len(q), 90, 700) * np.exp(-q * 26), a + off, .16, .5 + .2 * np.sin(a))
+    o["train"] = shape(room(L, .15, .6), [(0, 0), (.5, 1), (13, 1), (14, 0)]), .5
+    q = T(.09); L = np.zeros((int(.35 * SR), 2)); put(L, rng.normal(size=len(q)) * np.exp(-q * 700) + .5 * np.sin(2 * np.pi * 1250 * q) * np.exp(-q * 260), 0, .6); put(L, rng.normal(size=len(q)) * np.exp(-q * 900), .07, .2)
+    o["tap"] = room(L, .15, .4), .45
+    # the arena
+    o["arena"] = shape(people(16, .1, 0, 230), [(0, 0), (2, 1), (15, 1), (16, 0)]), .3
+    o["roar"] = shape(people(9, .5, 1, 420), [(0, 0), (.25, .8), (1, 1), (5, .75), (9, 0)]), .8
+    o["laugh"] = shape(people(3, .4, .35, 120), [(0, 0), (.3, 1), (1.4, .7), (3, 0)]), .4
+    q = T(.35); L = np.zeros((int(3 * SR), 2)); put(L, band(len(q), 300, 1800) * np.exp(-q * 16), 0, .5, .7); put(L, band(len(q), 300, 1500) * np.exp(-q * 18), .32, .35, .7); o["cough"] = room(L, .9, 2.6), .16
+    # it wakes: one note so low it is felt, one so high it is a question
+    d = 7; m = d * SR; t = np.arange(m) / SR; L = np.zeros((m, 2))
+    for c in (0, 1): L[:, c] = .6 * np.sin(2 * np.pi * 36.7 * t) + .2 * np.sin(2 * np.pi * (73.4 + .3 * c) * t) + .015 * np.sin(2 * np.pi * (2349 + 2 * c) * t)
+    o["wake"] = shape(L, [(0, 0), (.15, 1), (2, .7), (7, 0)]), .8
+    d = 26; m = d * SR; t = np.arange(m) / SR; L = np.zeros((m, 2))
+    for f, g in ((36.7, .5), (55.05, .22), (73.8, .2), (77.6, .12), (233.1, .02), (246.9, .02)):
+        for c in (0, 1): L[:, c] += g * np.sin(2 * np.pi * f * (1 + .001 * c) * t + c) * (.8 + .2 * np.sin(2 * np.pi * t / 5 + f))
+    o["dread"] = shape(L, [(0, 0), (6, .5), (18, 1), (24, 1), (26, 0)]), .6
+    # one switch, one city
+    q = T(1.6); L = np.zeros((int(1.8 * SR), 2)); put(L, rng.normal(size=int(.05 * SR)) * np.exp(-T(.05) * 500), 0, .6); f = 120 * 2 ** (-q * 1.6) + 28; put(L, np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-q * 2.2) * np.minimum(q / .004, 1), .01, .8); o["city"] = room(L, .5, 2.6), .7
+    L = np.zeros((5 * SR, 2)); put(L, sum(felt(n2(x), 5) for x in ("D2",)), 0, .5); m = len(L)
+    q = np.arange(m) / SR
+    for c in (0, 1): L[:, c] += .25 * np.sin(2 * np.pi * 29 * q) * np.exp(-q * .8)
+    o["end"] = room(L, .4, 3), .7
+    return o
+
+
+def s01e01_sharp():
+    """Part 2, the world before: a street that hums, a car with nobody in it, a kitchen."""
+    o = {}
+    d = 16; m = d * SR; t = np.arange(m) / SR; L = np.zeros((m, 2))
+    for c in (0, 1): L[:, c] = .20 * band(m, 50, 260) * (.8 + .2 * np.sin(2 * np.pi * t / 8 + c)) + .035 * band(m, 500, 2600)
+    B = np.zeros((m, 2))
+    for a in np.sort(rng.uniform(.5, d - 2, 20)):
+        k = rng.integers(3); pan = rng.random()
+        for j in range(rng.integers(1, 4)): put(B, bird(k), a + .17 * j, .035 * rng.uniform(.4, 1), pan)
+    for a, p in ((3.1, .2), (10.4, .8)):                                    # two short horns, far away
+        q = T(.16); put(B, sum(np.sign(np.sin(2 * np.pi * f * q)) for f in (415, 523)) * np.minimum(q / .01, 1) * np.minimum((.16 - q) / .02, 1) * .3, a, .035, p)
+    o["street"] = L + room(B, .7, 1.8), .30
+    d = 9; m = d * SR; t = np.arange(m) / SR; L = np.zeros((m, 2)); near = np.exp(-((t - 6.6) / 2.3) ** 2)
+    f = 190 + 34 * t / d; ph = 2 * np.pi * np.cumsum(f) / SR
+    hum = np.sin(ph) + .5 * np.sin(2.01 * ph) + .22 * np.sin(5.03 * ph)
+    for c in (0, 1): L[:, c] = near * (.22 * hum + .3 * band(m, 250, 1500))
+    o["car"] = shape(room(L, .2, .8), [(0, 0), (.5, 1), (7.4, 1), (9, 0)]), .34
+    d = 12; m = d * SR; t = np.arange(m) / SR; L = np.zeros((m, 2))
+    for c in (0, 1): L[:, c] = .05 * band(m, 60, 300) + .012 * band(m, 2500, 8000) * (.8 + .2 * np.sin(2 * np.pi * t / 3))
+    for a in rng.uniform(.1, d - .2, 60): q = T(.05); put(L, np.sin(2 * np.pi * (380 + 900 * q / .05 + rng.uniform(0, 200)) * q) * np.sin(np.pi * q / .05), a, .02 * rng.uniform(.3, 1), .72)
+    for a in np.arange(.5, d, 1.0): q = T(.03); put(L, rng.normal(size=len(q)) * np.exp(-q * 500) + .6 * np.sin(2 * np.pi * 2100 * q) * np.exp(-q * 220), a, .05 if int(a) % 2 else .035, .3)
+    o["kitchen"] = room(L, .2, .6), .20
+    d = 16; m = d * SR; t = np.arange(m) / SR; L = np.zeros((m, 2))          # winter wind along a wall
+    for c in (0, 1):
+        g = .55 + .3 * np.sin(2 * np.pi * t / 8 + c) + .15 * np.sin(2 * np.pi * t * 3 / 16 + 2 * c)
+        L[:, c] = .3 * band(m, 70, 380) * g + .05 * band(m, 700, 1500) * g ** 3
+    o["wind"] = L, .30
+    L = np.zeros((int(3.2 * SR), 2))                                         # three polite knocks on an old wooden door
+    for a in (0, .62, 1.24):
+        q = T(.3); put(L, (np.sin(2 * np.pi * 118 * q) + .5 * np.sin(2 * np.pi * 203 * q)) * np.exp(-q * 26) + .35 * band(len(q), 300, 2200) * np.exp(-q * 90), a, .8, .32)
+    o["knock"] = room(L, .3, 1.1), .6
+    q = T(2.6); L = np.zeros((int(3.4 * SR), 2)); f = 150 + 70 * np.sin(2 * np.pi * .45 * q) + 25 * np.sin(2 * np.pi * 7 * q)
+    put(L, np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * band(len(q), 400, 2600) * np.sin(np.pi * q / 2.6) ** 1.5 * (.5 + .5 * np.sin(2 * np.pi * 23 * q)), 0, .4, .3)
+    o["creak"] = room(L, .35, 1.4), .16
+    d = 8; L = np.zeros((d * SR, 2))                                         # a heart, close; eight even seconds so it loops
+    for a in np.arange(0, d, 1.0):
+        for at, g in ((.05, 1), (.33, .7)): q = T(.24); put(L, np.sin(2 * np.pi * (46 * q + 30 * .03 * (1 - np.exp(-q / .03)))) * np.exp(-q * 17) * np.minimum(q / .006, 1), a + at, g, .5)
+    o["heart"] = L, .5
+    d = 12; L = np.zeros((d * SR, 2))                                        # two walkers on dry earth: one heavy and slow, one small and quick
+    for a in np.arange(.2, d - .6, 1.2): q = T(.4); put(L, np.sin(2 * np.pi * 62 * q) * np.exp(-q * 20) + .25 * band(len(q), 200, 1200) * np.exp(-q * 16), a, .8 * (1 - a / d * .6), .42)
+    for a in np.arange(.5, d - .4, .6): q = T(.14); put(L, band(len(q), 700, 3600) * np.exp(-q * 34) * np.minimum(q / .008, 1), a + rng.uniform(-.03, .03), .13 * (1 - a / d * .6), .6)
+    o["steps"] = room(L, .3, 1.6), .34
+    d = 7; L = np.zeros((d * SR, 2))                                         # bare feet running
+    for k, a in enumerate(np.arange(.1, d - .4, .29)): q = T(.16); put(L, .6 * np.sin(2 * np.pi * 88 * q) * np.exp(-q * 34) + .5 * band(len(q), 400, 2600) * np.exp(-q * 30), a + rng.uniform(-.015, .015), .6 * rng.uniform(.8, 1), .45 + .1 * (k % 2))
+    o["running"] = room(L, .25, 1.2), .36
+    return o
+
+
+def s01e02():
+    """Fire: a cave that drips, wood on wood, one careful breath, and a fire that catches."""
+    o = {k: v for k, v in s01e01_sharp().items() if k in ("wind", "steps", "heart")}
+    d = 16; m = d * SR; t = np.arange(m) / SR; L = np.zeros((m, 2))          # the mine: low air and slow drops
+    for c in (0, 1): L[:, c] = .16 * band(m, 40, 160) * (.8 + .2 * np.sin(2 * np.pi * t / 8 + c)) + .012 * band(m, 300, 900)
+    B = np.zeros((m, 2))
+    for a, f, p in ((1.3, 1180, .3), (4.9, 1420, .7), (5.25, 1660, .7), (8.8, 990, .2), (12.6, 1310, .8)):
+        q = T(.22); put(B, np.sin(2 * np.pi * np.cumsum(f * (1 + .5 * np.exp(-q * 40))) / SR) * np.exp(-q * 30) * np.minimum(q / .002, 1), a, .16, p)
+    o["cave"] = L + room(B, 1.1, 2.4), .24
+    d = 4; m = d * SR; t = np.arange(m) / SR; L = np.zeros((m, 2))           # a stick spun between two palms, eight strokes
+    w = np.abs(np.sin(2 * np.pi * t)) ** .6
+    for c in (0, 1): L[:, c] = w * (.5 * band(m, 500, 2300) + .3 * band(m, 160, 420) * (1 + .7 * np.sin(2 * np.pi * 38 * t))) + .1 * band(m, 2600, 6000) * w ** 2
+    o["rub"] = L, .5
+    d = 4; m = d * SR; t = np.arange(m) / SR; L = np.zeros((m, 2))           # breath
+    for c in (0, 1): L[:, c] = band(m, 500, 2400) * (.85 + .15 * np.sin(2 * np.pi * t / 2 + c)) + .3 * band(m, 3000, 7000)
+    o["breath"] = L, .3
+    d = 14; m = d * SR; t = np.arange(m) / SR; L = np.zeros((m, 2))          # fire: a low flutter and many small cracks
+    for c in (0, 1): L[:, c] = .20 * band(m, 60, 330) * (.7 + .3 * np.interp(t * 9 % 126, np.arange(127), np.r_[rng.random(126), 0])) + .035 * band(m, 900, 4200)
+    for a in rng.uniform(0, d - .1, 210): q = T(rng.uniform(.006, .03)); put(L, rng.normal(size=len(q)) * np.exp(-q * rng.uniform(180, 700)), a, rng.uniform(.1, 1) ** 3 * .9, rng.uniform(.25, .75))
+    o["fire"] = L, .42
+    q = T(.5); L = np.zeros((int(.7 * SR), 2)); put(L, band(len(q), 1800, 7000) * np.sin(np.pi * q / .5) ** 2 * (.5 + .5 * np.sin(2 * np.pi * 31 * q)), 0, .5)
+    o["grass"] = L, .28
+    q = T(2.2); L = np.zeros((int(3.6 * SR), 2)); put(L, band(len(q), 70, 900) * np.minimum(q / .16, 1) * np.exp(-q * 2.2) + .7 * np.sin(2 * np.pi * (52 * q + 6 * np.exp(-q * 5))) * np.exp(-q * 3), 0, .8)
+    o["catch"] = room(L, .4, 2), .7
+    L = np.zeros((int(2.6 * SR), 2)); put(L, felt(293.66, 2.4, .7), .01, .7); o["note"] = room(L, .35, 1.8), .4
+    d = 32; L = np.zeros((d * SR, 2)); N = lambda k: 220 * 2 ** (k / 12)      # home: a slow tune on a soft piano
+    tune = [(0, 12), (1.5, 15), (2, 17), (4, 19), (6, 17), (7, 15), (8, 12), (10, 10), (12, 12), (16, 15), (17.5, 17), (18, 19), (20, 24), (22, 22), (23, 19), (24, 17), (26, 15), (28, 12)]
+    for a, k in tune: put(L, felt(N(k), 4.5, .75), a * .98 + .05, .5, .56)
+    for a, ks in ((0, (-12, 0, 7)), (4, (-9, 3, 7)), (8, (-14, -2, 5)), (12, (-12, 0, 3)), (16, (-9, 3, 10)), (20, (-4, 3, 8)), (24, (-7, 0, 5)), (28, (-12, 0, 7))):
+        for i, k in enumerate(ks): put(L, felt(N(k), 5.5, .5), a * .98 + .05 + i * .5, .34, .42)
+    o["home"] = room(L, .5, 2.6), .42
+    d = 12; m = d * SR; t = np.arange(m) / SR; L = np.zeros((m, 2))          # something listens: two low notes that rub against each other
+    for c in (0, 1): L[:, c] = sum(np.sin(2 * np.pi * f * t + c) for f in (49, 49.5, 73.5, 78)) * (.6 + .4 * np.sin(2 * np.pi * t / 12 - 1.57)) * .3 + .05 * band(m, 80, 300)
+    o["dread"] = L, .42
+    return o
+
+
+if __name__ == "__main__":
+    eid = sys.argv[1]
+    out = Path(__file__).resolve().parent.parent / "episodes" / eid / "sound"; out.mkdir(exist_ok=True)
+    for name, (L, peak) in globals()[eid.replace("-", "_")]().items():
+        L = np.tanh(L / np.abs(L).max() * 1.15); L = L / np.abs(L).max() * peak
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", str(SR), "-ac", "2", "-i", "-", "-b:a", "128k", str(out / f"{name}.mp3")],
+                       input=(L * 32767).astype("<i2").tobytes(), check=True)
+        print(name, f"{len(L) / SR:.1f} s")

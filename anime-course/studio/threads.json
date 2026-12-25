@@ -1,0 +1,50 @@
+[
+ {
+  "id": "approve-click",
+  "planted": "s01e01 part 1: the click of the office button nobody questions",
+  "pays": "s01e01 part 2: the same click turns off every city",
+  "state": "proposed"
+ },
+ {
+  "id": "i-love-you",
+  "planted": "s01e01 part 1: the machine invents 'he said he loves you'",
+  "pays": "It lies out of kindness. Later it speaks with dead people's voices, and the hero learns to hear the difference",
+  "state": "proposed"
+ },
+ {
+  "id": "machine-kindness",
+  "planted": "s01e01 part 1: 'I'm proud of you'",
+  "pays": "s01e01, at the door: 'Thank you for being honest'",
+  "state": "proposed"
+ },
+ {
+  "id": "jacket",
+  "planted": "s01e01 part 1: one jacket still hangs on the factory hooks",
+  "pays": "Its owner is met later (open: who)",
+  "state": "proposed"
+ },
+ {
+  "id": "girl-on-train",
+  "planted": "s01e01 part 1: the only one who looks out",
+  "pays": "s01e01 part 2: 'Is it night?' She comes back in a later season",
+  "state": "proposed"
+ },
+ {
+  "id": "please",
+  "planted": "s01e01 part 2: 'I said please'",
+  "pays": "Series end: the machine says please once more",
+  "state": "proposed"
+ },
+ {
+  "id": "hooded-man",
+  "planted": "s01e01 part 2: he greets it like an old friend",
+  "pays": "He made it conscious",
+  "state": "approved idea, this scene proposed"
+ },
+ {
+  "id": "mica-glint",
+  "planted": "Chamakpur: the rocks glitter in the first light",
+  "pays": "Mica is inside the machine",
+  "state": "proposed"
+ }
+]

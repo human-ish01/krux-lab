@@ -1,0 +1,506 @@
+[
+ {
+  "id": "q01a",
+  "who": "sister",
+  "text": "My brother left before the sun came up.",
+  "emotion": "Tender, close",
+  "direction": "Remembering, quiet, slow, as if telling it in the dark.",
+  "takes": 6,
+  "want": "slow",
+  "alt": true,
+  "seconds": 2.57
+ },
+ {
+  "id": "q01b",
+  "who": "villagemother",
+  "text": "Take it. I already ate.",
+  "emotion": "Warm, hiding hunger",
+  "direction": "Quick and light, pushing bread into his hand, a small tired smile. She is lying out of love.",
+  "takes": 6,
+  "seconds": 2.06
+ },
+ {
+  "id": "q01c",
+  "who": "boy",
+  "text": "When?",
+  "emotion": "Gentle, he knows",
+  "direction": "Very soft, looking at her. He knows she is lying.",
+  "takes": 6,
+  "want": "quiet",
+  "seconds": 0.6
+ },
+ {
+  "id": "q01d",
+  "who": "father",
+  "text": "Bring her home.",
+  "emotion": "Heavy, holding back tears",
+  "direction": "Low, rough, slow. A proud man asking for the only thing he wants.",
+  "takes": 6,
+  "want": "slow",
+  "seconds": 1.06
+ },
+ {
+  "id": "q02a",
+  "who": "sister",
+  "text": "He followed my feet for a whole day.",
+  "emotion": "Tender, a storyteller",
+  "direction": "Soft and slow, a little proud of him.",
+  "takes": 6,
+  "seconds": 2.28
+ },
+ {
+  "id": "q02b",
+  "who": "sister",
+  "text": "The small ones are mine.",
+  "emotion": "Small, almost smiling",
+  "direction": "Light, childlike, a tiny smile that fades.",
+  "takes": 6,
+  "seconds": 2.45
+ },
+ {
+  "id": "q02c",
+  "who": "sister",
+  "text": "Then my feet stopped.",
+  "emotion": "Quiet dread",
+  "direction": "Slower, lower, a pause before 'stopped'.",
+  "takes": 6,
+  "want": "quiet",
+  "seconds": 1.32
+ },
+ {
+  "id": "q02d",
+  "who": "boy",
+  "text": "Wheels. They drove her away.",
+  "emotion": "Out of breath, understanding",
+  "direction": "'Wheels' is a whisper of shock. Then flat and hollow.",
+  "takes": 6,
+  "alt": true,
+  "seconds": 2.42
+ },
+ {
+  "id": "q03a",
+  "who": "sister",
+  "text": "That night was the coldest of the year.",
+  "emotion": "Quiet, serious",
+  "direction": "Close and low.",
+  "takes": 6,
+  "seconds": 2.11
+ },
+ {
+  "id": "q03b",
+  "who": "sister",
+  "text": "The cold doesn't hate you. It just takes.",
+  "emotion": "Very quiet, strange, wise",
+  "direction": "Almost a whisper, slow, a real pause between the sentences.",
+  "takes": 6,
+  "want": "slow",
+  "alt": true,
+  "seconds": 3.05
+ },
+ {
+  "id": "q03c",
+  "who": "boy",
+  "text": "Five minutes. Just five minutes.",
+  "emotion": "Freezing, falling asleep",
+  "direction": "Teeth shaking, slurred, weak, sinking into sleep on the last words.",
+  "takes": 6,
+  "want": "quiet",
+  "alt": true,
+  "seconds": 3.05
+ },
+ {
+  "id": "q03d",
+  "who": "guru",
+  "text": "Don't sleep.",
+  "emotion": "Sudden, hard",
+  "direction": "From the dark, low and sharp, an order.",
+  "takes": 6,
+  "alt": true,
+  "seconds": 0.77
+ },
+ {
+  "id": "q03e",
+  "who": "guru",
+  "text": "If you sleep now, you won't wake up.",
+  "emotion": "Flat, honest",
+  "direction": "Dry, no pity, slow.",
+  "takes": 6,
+  "seconds": 2.5
+ },
+ {
+  "id": "q04a",
+  "who": "boy",
+  "text": "Please. Give me fire.",
+  "emotion": "Begging, freezing",
+  "direction": "Shaking with cold, voice nearly gone.",
+  "takes": 6,
+  "alt": true,
+  "seconds": 2.28
+ },
+ {
+  "id": "q04b",
+  "who": "guru",
+  "text": "If I give it to you, you are warm for one night.",
+  "emotion": "Dry, patient",
+  "direction": "Slow, a man who has said this to himself many times.",
+  "takes": 6,
+  "seconds": 3.12
+ },
+ {
+  "id": "q04c",
+  "who": "guru",
+  "text": "If you make it, you are warm for life.",
+  "emotion": "Dry, a little warmer",
+  "direction": "Slower, each word placed. No smile, but he means it kindly.",
+  "takes": 6,
+  "seconds": 2.83
+ },
+ {
+  "id": "q04d",
+  "who": "boy",
+  "text": "I don't know how.",
+  "emotion": "Ashamed",
+  "direction": "Small, honest, looking down.",
+  "takes": 6,
+  "seconds": 1.39
+ },
+ {
+  "id": "q04e",
+  "who": "guru",
+  "text": "Good. Then ask.",
+  "emotion": "A spark of interest",
+  "direction": "Quick, almost pleased for the first time.",
+  "takes": 6,
+  "seconds": 2.02
+ },
+ {
+  "id": "q04f",
+  "who": "boy",
+  "text": "Ask who? You?",
+  "emotion": "Confused, tired",
+  "direction": "A little annoyed, still shaking.",
+  "takes": 6,
+  "seconds": 2.18
+ },
+ {
+  "id": "q04g",
+  "who": "guru",
+  "text": "The wood.",
+  "emotion": "Dry, amused",
+  "direction": "Short and low, as if it is obvious.",
+  "takes": 6,
+  "seconds": 0.7
+ },
+ {
+  "id": "q05a",
+  "who": "boy",
+  "text": "It's not working!",
+  "emotion": "Angry, close to tears",
+  "direction": "Out of breath from hard work, shouting at the wood, voice cracking.",
+  "takes": 6,
+  "want": "loud",
+  "alt": true,
+  "seconds": 1.49
+ },
+ {
+  "id": "q05b",
+  "who": "guru",
+  "text": "Touch it.",
+  "emotion": "Calm",
+  "direction": "Soft, short.",
+  "takes": 6,
+  "seconds": 0.7
+ },
+ {
+  "id": "q05c",
+  "who": "boy",
+  "text": "It's warm.",
+  "emotion": "Surprised",
+  "direction": "Breathless, almost a question, wonder starting.",
+  "takes": 6,
+  "alt": true,
+  "seconds": 0.86
+ },
+ {
+  "id": "q05d",
+  "who": "guru",
+  "text": "Who made it warm?",
+  "emotion": "Gentle, testing",
+  "direction": "Quiet and curious.",
+  "takes": 6,
+  "seconds": 1.18
+ },
+ {
+  "id": "q05e",
+  "who": "boy",
+  "text": "I did.",
+  "emotion": "Wonder",
+  "direction": "Slow, hardly believing it.",
+  "takes": 6,
+  "want": "quiet",
+  "seconds": 0.79
+ },
+ {
+  "id": "q06a",
+  "who": "guru",
+  "text": "Everything is made of tiny pieces.",
+  "emotion": "Telling a secret",
+  "direction": "Low, close, slow, with old love for the idea.",
+  "takes": 6,
+  "seconds": 2.18
+ },
+ {
+  "id": "q06b",
+  "who": "guru",
+  "text": "They never sit still.",
+  "emotion": "A smile in it",
+  "direction": "Quiet, amused.",
+  "takes": 6,
+  "seconds": 1.32
+ },
+ {
+  "id": "q06c",
+  "who": "guru",
+  "text": "Shake them harder. That is all heat is.",
+  "emotion": "Quiet, certain",
+  "direction": "First sentence like a dare, second like a secret.",
+  "takes": 6,
+  "alt": true,
+  "seconds": 2.83
+ },
+ {
+  "id": "q07a",
+  "who": "boy",
+  "text": "Smoke! Look, smoke!",
+  "emotion": "Bursting with joy",
+  "direction": "Bright, breathless, like a little boy again.",
+  "takes": 6,
+  "want": "alive",
+  "alt": true,
+  "seconds": 1.58
+ },
+ {
+  "id": "q07b",
+  "who": "boy",
+  "text": "No. No, no, no.",
+  "emotion": "Panic",
+  "direction": "Quick, desperate, each one smaller than the last.",
+  "takes": 6,
+  "alt": true,
+  "seconds": 1.63
+ },
+ {
+  "id": "q07c",
+  "who": "guru",
+  "text": "You're holding it too tight. It can't breathe.",
+  "emotion": "Calm, close",
+  "direction": "Quiet and steady, slowing the boy down.",
+  "takes": 6,
+  "seconds": 2.88
+ },
+ {
+  "id": "q08a",
+  "who": "boy",
+  "text": "I made fire.",
+  "emotion": "Laughing and crying",
+  "direction": "Out of breath, amazed, a laugh that breaks into tears.",
+  "takes": 6,
+  "want": "alive",
+  "alt": true,
+  "seconds": 1.82
+ },
+ {
+  "id": "q08b",
+  "who": "guru",
+  "text": "Did you?",
+  "emotion": "Soft, playful",
+  "direction": "Very quiet, eyebrow up.",
+  "takes": 6,
+  "seconds": 0.58
+ },
+ {
+  "id": "q08c",
+  "who": "guru",
+  "text": "Where did it come from?",
+  "emotion": "Patient",
+  "direction": "Gentle, waiting for an answer.",
+  "takes": 6,
+  "seconds": 1.08
+ },
+ {
+  "id": "q08d",
+  "who": "boy",
+  "text": "From my arms.",
+  "emotion": "Proud, thinking",
+  "direction": "Simple, sure.",
+  "takes": 6,
+  "seconds": 1.1
+ },
+ {
+  "id": "q08e",
+  "who": "guru",
+  "text": "And what moved your arms?",
+  "emotion": "Very gentle",
+  "direction": "Slow, he already knows where this goes.",
+  "takes": 6,
+  "want": "slow",
+  "seconds": 1.75
+ },
+ {
+  "id": "q09a",
+  "who": "boy",
+  "text": "Bread.",
+  "emotion": "It hits him",
+  "direction": "One word, almost no voice, the breath leaves him.",
+  "takes": 6,
+  "want": "quiet",
+  "alt": true,
+  "seconds": 0.79
+ },
+ {
+  "id": "q09b",
+  "who": "boy",
+  "text": "She said she already ate.",
+  "emotion": "Breaking",
+  "direction": "Trying not to cry and failing, slow.",
+  "takes": 6,
+  "alt": true,
+  "seconds": 1.54
+ },
+ {
+  "id": "q09c",
+  "who": "guru",
+  "text": "Then your mother is keeping you warm tonight.",
+  "emotion": "Tender",
+  "direction": "The kindest thing he says. Low and slow.",
+  "takes": 6,
+  "want": "slow",
+  "alt": true,
+  "seconds": 3.65
+ },
+ {
+  "id": "q10a",
+  "who": "guru",
+  "text": "And the bread? Where did that come from?",
+  "emotion": "Soft, curious",
+  "direction": "Quiet, inviting him to keep going.",
+  "takes": 6,
+  "seconds": 2.35
+ },
+ {
+  "id": "q10b",
+  "who": "boy",
+  "text": "The field. The rain. The sun.",
+  "emotion": "Discovering",
+  "direction": "Three small discoveries, each a little higher, wonder on the last.",
+  "takes": 6,
+  "alt": true,
+  "seconds": 3.17
+ },
+ {
+  "id": "q10c",
+  "who": "guru",
+  "text": "Nobody makes energy. It only moves.",
+  "emotion": "Deep, certain",
+  "direction": "Slow and plain, the most important thing he knows.",
+  "takes": 6,
+  "want": "slow",
+  "alt": true,
+  "seconds": 2.76
+ },
+ {
+  "id": "q10d",
+  "who": "boy",
+  "text": "So nothing just disappears?",
+  "emotion": "Hope starting",
+  "direction": "Quiet, careful, afraid to hope.",
+  "takes": 6,
+  "seconds": 1.87
+ },
+ {
+  "id": "q10e",
+  "who": "guru",
+  "text": "Nothing.",
+  "emotion": "Sure",
+  "direction": "One warm low word.",
+  "takes": 6,
+  "seconds": 0.58
+ },
+ {
+  "id": "q10f",
+  "who": "boy",
+  "text": "Then my sister didn't disappear.",
+  "emotion": "Hope",
+  "direction": "Slow, building, voice trembling.",
+  "takes": 6,
+  "alt": true,
+  "seconds": 2.33
+ },
+ {
+  "id": "q10g",
+  "who": "boy",
+  "text": "She only moved.",
+  "emotion": "Decided",
+  "direction": "Quiet and hard. A promise.",
+  "takes": 6,
+  "want": "quiet",
+  "seconds": 1.13
+ },
+ {
+  "id": "q11a",
+  "who": "guru",
+  "text": "How long has that fire been burning?",
+  "emotion": "Sudden fear",
+  "direction": "Low, quick, the warmth is gone from his voice.",
+  "takes": 6,
+  "seconds": 1.82
+ },
+ {
+  "id": "q11b",
+  "who": "boy",
+  "text": "Why?",
+  "emotion": "Worried",
+  "direction": "Short, small.",
+  "takes": 6,
+  "seconds": 0.65
+ },
+ {
+  "id": "q11c",
+  "who": "guru",
+  "text": "It hunts for warm things.",
+  "emotion": "Afraid, whispering",
+  "direction": "Barely above a breath, looking at the door.",
+  "takes": 6,
+  "want": "whisper",
+  "seconds": 1.58
+ },
+ {
+  "id": "q11d",
+  "who": "boy",
+  "text": "How do you know that?",
+  "emotion": "Suspicious",
+  "direction": "Slow and low.",
+  "takes": 6,
+  "seconds": 1.13
+ },
+ {
+  "id": "q11e",
+  "who": "guru",
+  "text": "Because I taught it.",
+  "emotion": "Shame",
+  "direction": "A long breath, then very quiet, broken.",
+  "takes": 6,
+  "want": "quiet",
+  "alt": true,
+  "seconds": 1.39
+ },
+ {
+  "id": "q11f",
+  "who": "machine-m1",
+  "text": "Good evening. You must be cold.",
+  "emotion": "Tender, kind",
+  "direction": "Warm, close, caring. The kindest voice in the world, at the worst moment.",
+  "takes": 6,
+  "seconds": 2.18
+ }
+]

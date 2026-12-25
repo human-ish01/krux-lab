@@ -1,0 +1,14 @@
+{
+ "name": "The city mother",
+ "short": "the city woman in the denim work jacket",
+ "age": 35,
+ "height_cm": 160,
+ "description": "A 35-year-old Indian woman, brown skin, tired hurried face, black hair in a messy low bun with loose strands around the face, small ear studs.",
+ "never_change": [
+  "blue work jacket",
+  "messy low bun with loose strands"
+ ],
+ "clothes": "A dusty blue work jacket with sleeves pushed up over a plain beige kurta, dark trousers, flat shoes.",
+ "voice": "mother",
+ "what_made_the_locked_version_work": "Japanese anime feature-film character design in exactly the drawing style of the style picture: hair-thin dark brown lines, one hard-edged shadow shape on face, hair and cloth. No thick black outlines, no western cartoon. Take only the drawing style, not the person, hair or red scarf."
+}

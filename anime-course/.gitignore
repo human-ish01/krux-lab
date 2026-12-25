@@ -1,0 +1,8 @@
+__pycache__/
+episodes/*/build/
+episodes/zz-*/
+episodes/*/voice/takes/
+*.wav
+!studio/voice/cast/*/*.wav
+.env
+.dev.vars

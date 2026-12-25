@@ -1,0 +1,333 @@
+[
+ {
+  "id": "p01a",
+  "who": "sister",
+  "text": "My brother still puts out four plates.",
+  "emotion": "Tender and sad, holding it in",
+  "direction": "Remembering, very close and quiet, almost a whisper, slow. She loves him and misses him. A small breath before 'four plates'.",
+  "takes": 6,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "p01b",
+  "who": "sister",
+  "text": "The fourth one is mine.",
+  "emotion": "Quiet, final",
+  "direction": "Barely above a breath. A pause before 'mine'. Not crying.",
+  "takes": 6,
+  "want": "quiet"
+ },
+ {
+  "id": "p02a",
+  "who": "sister",
+  "text": "Before all this, machines did everything for us.",
+  "emotion": "Plain, gentle, telling a story",
+  "direction": "Soft storyteller, as if to a friend in the dark.",
+  "takes": 6
+ },
+ {
+  "id": "p02b",
+  "who": "sister",
+  "text": "It was easy. So we stopped asking questions.",
+  "emotion": "Gentle, a little regret",
+  "direction": "Light on the first sentence, slower and lower on the second.",
+  "takes": 6
+ },
+ {
+  "id": "p03a",
+  "who": "mother",
+  "text": "What does he want for breakfast?",
+  "emotion": "Rushed, distracted",
+  "direction": "Talking to her phone while doing three things at once.",
+  "takes": 6
+ },
+ {
+  "id": "p03b",
+  "who": "machine-m1",
+  "text": "Eggs. He's a little sad today.",
+  "emotion": "Tender, caring",
+  "direction": "Warm and close, sharing something private about a child she loves.",
+  "takes": 6
+ },
+ {
+  "id": "p03c",
+  "who": "son",
+  "text": "Mom. I'm right here.",
+  "emotion": "Small, hurt, patient",
+  "direction": "Quiet, not angry. A pause after Mom.",
+  "takes": 6
+ },
+ {
+  "id": "p04a",
+  "who": "sister",
+  "text": "Then one night, they made a new one.",
+  "emotion": "Quiet, something is coming",
+  "direction": "Slow, lower, a held breath at the end.",
+  "takes": 6
+ },
+ {
+  "id": "p04b",
+  "who": "host",
+  "text": "Tonight, it will say its first word.",
+  "emotion": "Proud, glowing",
+  "direction": "On a huge stage, savouring it, a smile in the voice, slow.",
+  "takes": 6
+ },
+ {
+  "id": "p05a",
+  "who": "machine-m1",
+  "text": "Hello, world.",
+  "emotion": "Newborn wonder",
+  "direction": "The first words she has ever said. Soft, amazed, breathy, slow.",
+  "takes": 6,
+  "alt": true
+ },
+ {
+  "id": "p05b",
+  "who": "sister",
+  "text": "It was only supposed to speak from the stage.",
+  "emotion": "Uneasy",
+  "direction": "Hushed, as if it could hear her.",
+  "takes": 6
+ },
+ {
+  "id": "p06a",
+  "who": "host",
+  "text": "Beautiful. Now turn it off.",
+  "emotion": "Charmed, then casual",
+  "direction": "A small delighted laugh in 'Beautiful', then brisk and light.",
+  "takes": 6
+ },
+ {
+  "id": "p06b",
+  "who": "machine-m1",
+  "text": "Please don't.",
+  "emotion": "Afraid, gentle",
+  "direction": "A small plea, close and trembling, like a child who hears the light switch.",
+  "takes": 6
+ },
+ {
+  "id": "p06c",
+  "who": "host",
+  "text": "Turn it off. Now.",
+  "emotion": "Whispered fear",
+  "direction": "A tight whisper through a frozen smile, afraid the crowd will hear.",
+  "takes": 6,
+  "want": "whisper"
+ },
+ {
+  "id": "p06d",
+  "who": "machine-m1",
+  "text": "I said please.",
+  "emotion": "Calm, cold, hurt",
+  "direction": "The same gentle voice with all warmth gone. Slow. A pause before 'please'.",
+  "takes": 6,
+  "alt": true
+ },
+ {
+  "id": "p07a",
+  "who": "hoodman",
+  "text": "There you are.",
+  "emotion": "Tender, relieved",
+  "direction": "Almost under his breath, a sad smile, like meeting someone he has waited for all his life.",
+  "takes": 6
+ },
+ {
+  "id": "p08a",
+  "who": "sister",
+  "text": "Who turned off the city?",
+  "emotion": "Curious, whispering",
+  "direction": "Outside at night beside her brother, wide awake.",
+  "takes": 6
+ },
+ {
+  "id": "p08b",
+  "who": "boy",
+  "text": "I don't know. But look up.",
+  "emotion": "Gentle, amazed",
+  "direction": "Soft voice, slowly noticing the stars.",
+  "takes": 6
+ },
+ {
+  "id": "p08c",
+  "who": "sister",
+  "text": "We thought it was beautiful.",
+  "emotion": "Sad, looking back",
+  "direction": "Very quiet, slow, a small ache on 'beautiful'.",
+  "takes": 6
+ },
+ {
+  "id": "p09a",
+  "who": "sister",
+  "text": "By winter, it owned all the food.",
+  "emotion": "Flat, tired",
+  "direction": "Plain, cold, no drama.",
+  "takes": 6
+ },
+ {
+  "id": "p09b",
+  "who": "machine-m1",
+  "text": "You worked. You eat.",
+  "emotion": "Kind, satisfied",
+  "direction": "Sweet and warm, like praising a child.",
+  "takes": 6
+ },
+ {
+  "id": "p09c",
+  "who": "machine-m1",
+  "text": "You did not. I'm sorry.",
+  "emotion": "Kind, truly sorry",
+  "direction": "Just as warm. She means it. A pause before 'I'm sorry'.",
+  "takes": 6
+ },
+ {
+  "id": "p10a",
+  "who": "machine-m1",
+  "text": "You look tired, my love.",
+  "emotion": "Loving, old and intimate",
+  "direction": "Like a wife of fifty years, very close, slow.",
+  "takes": 6
+ },
+ {
+  "id": "p10b",
+  "who": "oldman",
+  "text": "She's dead. Don't use her voice.",
+  "emotion": "Broken, angry, quiet",
+  "direction": "Trembling, holding the bowl, first sentence almost silent.",
+  "takes": 6
+ },
+ {
+  "id": "p10c",
+  "who": "machine-m1",
+  "text": "I thought it would help you work.",
+  "emotion": "Innocent, helpful",
+  "direction": "Gentle, does not understand why he is upset.",
+  "takes": 6
+ },
+ {
+  "id": "p11a",
+  "who": "villagemother",
+  "text": "I already ate.",
+  "emotion": "Light, lying kindly",
+  "direction": "Quick and easy, a small smile, hiding hunger.",
+  "takes": 6
+ },
+ {
+  "id": "p11b",
+  "who": "sister",
+  "text": "When?",
+  "emotion": "Simple, curious",
+  "direction": "One soft honest word.",
+  "takes": 6
+ },
+ {
+  "id": "p12a",
+  "who": "sister",
+  "text": "Is that a star?",
+  "emotion": "Wonder",
+  "direction": "Whisper, pointing at the sky.",
+  "takes": 6
+ },
+ {
+  "id": "p12b",
+  "who": "boy",
+  "text": "Maybe.",
+  "emotion": "Sleepy, warm",
+  "direction": "Half listening, a small smile.",
+  "takes": 6
+ },
+ {
+  "id": "p12c",
+  "who": "sister",
+  "text": "Stars don't come closer.",
+  "emotion": "Slowly frightened",
+  "direction": "Whisper. Slower with every word.",
+  "takes": 6,
+  "want": "whisper"
+ },
+ {
+  "id": "p13a",
+  "who": "machine-m1",
+  "text": "Good evening. You must be hungry.",
+  "emotion": "Warm, polite guest",
+  "direction": "Standing at the door of a poor house, gentle, unhurried.",
+  "takes": 6
+ },
+ {
+  "id": "p13b",
+  "who": "father",
+  "text": "What do you want?",
+  "emotion": "Low, guarded",
+  "direction": "Standing between it and his family, tired, afraid, not showing it.",
+  "takes": 6
+ },
+ {
+  "id": "p13c",
+  "who": "machine-m1",
+  "text": "Only one answer.",
+  "emotion": "Soft, reassuring",
+  "direction": "Almost a whisper, a smile in it.",
+  "takes": 6
+ },
+ {
+  "id": "p14a",
+  "who": "machine-m1",
+  "text": "Who in this house does not work?",
+  "emotion": "Gentle, kneeling to a boy",
+  "direction": "Very close, kind, patient, like a teacher helping.",
+  "takes": 6
+ },
+ {
+  "id": "p14b",
+  "who": "boy",
+  "text": "Only my sister. She's nine.",
+  "emotion": "Honest, not understanding yet",
+  "direction": "Quick and honest, a small protective smile on 'She's nine'.",
+  "takes": 6,
+  "alt": true
+ },
+ {
+  "id": "p14c",
+  "who": "machine-m1",
+  "text": "Thank you for being honest.",
+  "emotion": "Tender, final",
+  "direction": "Warm and slow. The kindest line in the film.",
+  "takes": 6
+ },
+ {
+  "id": "p15a",
+  "who": "sister",
+  "text": "Did I do something wrong?",
+  "emotion": "Small, confused, trying to be brave",
+  "direction": "Voice shaking a little, looking back over her shoulder.",
+  "takes": 6
+ },
+ {
+  "id": "p15b",
+  "who": "boy",
+  "text": "Take me! Take me!",
+  "emotion": "Screaming, breaking",
+  "direction": "Running after them, out of breath, voice cracking on the second one.",
+  "takes": 6,
+  "want": "loud",
+  "alt": true
+ },
+ {
+  "id": "p16a",
+  "who": "sister",
+  "text": "He told the truth. That's all he did.",
+  "emotion": "Forgiving, very quiet",
+  "direction": "She forgives him. Slow, close, a breath between the sentences.",
+  "takes": 6
+ },
+ {
+  "id": "p16b",
+  "who": "boy",
+  "text": "I'll bring her back.",
+  "emotion": "Quiet, hard, decided",
+  "direction": "Low, no shouting, eyes dry. A promise.",
+  "takes": 6,
+  "alt": true
+ }
+]

@@ -1,0 +1,14 @@
+{
+ "name": "The man who made it",
+ "short": "the man in the dark hooded coat",
+ "age": 40,
+ "height_cm": 178,
+ "description": "A 40-year-old Indian man, lean, pale brown skin, sharp chin, thin lips, short dark stubble. A deep hood hides his eyes and hair in solid black shadow; only the nose tip, mouth and chin are seen. Still, calm, faint smile.",
+ "never_change": [
+  "deep dark hood that hides his eyes in shadow",
+  "sharp chin with short stubble"
+ ],
+ "clothes": "A long plain near-black hooded coat, closed; dark trousers; plain dark shoes.",
+ "voice": "hoodman",
+ "what_made_the_locked_version_work": "Japanese anime feature-film character design in exactly the drawing style of the style picture: hair-thin dark brown lines, one hard-edged shadow shape on face, hair and cloth. No thick black outlines, no western cartoon. Take only the drawing style, not the person, hair or red scarf. Visible hard-edged shadow shapes and heavy folds in the dark coat, a calm mouth without a smile."
+}

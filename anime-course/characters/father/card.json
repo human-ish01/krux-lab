@@ -1,0 +1,15 @@
+{
+ "name": "Father",
+ "short": "the lean man with the grey-flecked moustache and the brown shawl",
+ "age": 42,
+ "height_cm": 172,
+ "description": "A 42-year-old Indian village man, once strong and now very lean, broad bony shoulders, dark brown weathered skin, deep-set dark eyes, short black hair with grey at the sides, a short thick moustache flecked with grey, light stubble. Large rough hands. Silent, proud, worn-out look.",
+ "never_change": [
+  "short thick moustache flecked with grey",
+  "large rough hands",
+  "brown shawl"
+ ],
+ "clothes": "A worn off-white sleeveless vest under an open faded grey-green cotton shirt; a plain off-white cotton dhoti to the shins; a thin dull brown shawl over the shoulders; bare feet.",
+ "voice": "father",
+ "what_made_the_locked_version_work": "Japanese anime feature-film character design in exactly the drawing style of the style picture: hair-thin dark brown lines, one hard-edged shadow shape on face, hair and cloth. No thick black outlines, no western cartoon. Take only the drawing style, not the person, hair or red scarf. Gentle tired eyes, not angry."
+}

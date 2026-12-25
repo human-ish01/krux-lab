@@ -1,0 +1,33 @@
+{
+ "currency": "USD",
+ "approved": 20.35,
+ "spent_estimate": 13.8,
+ "note": "Episode 1 (sharp look): up to $9 approved on 2026-12-25, in Coframe only. Older work: 5.35 approved.",
+ "log": [
+  {
+   "date": "2026-12-25",
+   "what": "Look, both children, village, hair versions",
+   "usd": 2.35
+  },
+  {
+   "date": "2026-12-25",
+   "what": "2050, first tries (13 + 3 + 1 + 2 pictures; 7 of them are used)",
+   "usd": 1.71
+  },
+  {
+   "date": "2026-12-25",
+   "what": "The last shots of parts 1 and 2",
+   "usd": 0.82
+  },
+  {
+   "date": "2026-12-25",
+   "what": "Episode 1 sharp look, all of it: look, 10 characters, 6 places, frames 3 to 28",
+   "usd": 6.1
+  },
+  {
+   "date": "2026-12-25",
+   "what": "Episode 2: the old teacher, 2 places, 23 frames (told: under $6)",
+   "usd": 2.82
+  }
+ ]
+}
