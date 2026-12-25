@@ -15,7 +15,7 @@ shots = {
     "hope": S("hope", 16, [.5, .5, 1.01, .5, .46, 1.08], [.3, .3]), "hope2": S("hope", 14, [.3, .44, 1.45, .29, .42, 1.65], .25), "hopeguru": S("hope", 10, [.68, .42, 1.4, .69, .4, 1.5], .72),
     "crumb": S("crumb", 14, [.5, .5, 1.01, .57, .6, 1.2], .6), "crumb2": S("crumb", 10, [.55, .78, 1.9, .55, .76, 1.7], .55), "ate": S("alreadyate", 10, [.5, .5, 1.01, .58, .46, 1.12], [.6, .64]), "plates": S("plates", 10, [.5, .5, 1.01, .53, .53, 1.09], .72),
     "field": S("field", 16, [.62, .62, 1.4, .5, .5, 1.01], [.66, .7]), "listens": S("listens", 12, [.5, .5, 1.01, .42, .4, 1.14], [.33, .4]), "listens2": S("listens", 9, [.72, .66, 1.75, .72, .64, 1.9], .73), "hunter": S("hunter", 14, [.85, .42, 2.3, .5, .5, 1.01], [.88, .2]), "hunter2": S("hunter", 10, [.2, .42, 1.7, .14, .38, 2.4], .13),
-    "shame": S("shame", 12, [.5, .5, 1.01, .6, .47, 1.16], .67), "found": S("found", 14, [.5, .5, 1.01, .32, .45, 1.32], [.36, .24], hand=.0004, mute=False)}
+    "shame": S("shame", 12, [.5, .5, 1.01, .6, .47, 1.16], .67), "found": S("found", 14, [.5, .5, 1.01, .32, .45, 1.32], [.3, .24], hand=.0004, mute=False)}
 H = "hand"
 motion = {
     "bread": dict(bounce=[[84, 400, 10, 26]], glow=[[[55, 150], [250, 380], [280, 440], [420, 560], [0, 560], [0, 420], [55, 420]]], sway=[[300, 480, 50, 90], [665, 430, 25, 50], [735, 180, 25, 25]], move=[[370, 330, 90, 130, 0, -1.2, 0, 4.6], [690, 330, 70, 130, 0, -1.2, 0, 4.1, .3], [390, 170, 70, 70, .5, .8, .6, 5.5], [690, 140, 70, 70, -.5, .8, -.5, 6.3, .4]]),
@@ -60,7 +60,7 @@ off = lambda *n, s=1.5: dict(stop=list(n), slow=s)
 R = "room"
 parts = [
  ("p01", ["tender", "hungry", "heavy"], [loop("night", .8), dict(bright=0), sh("bread"), up(1.0, 2.6),
-   say("q01a", "My brother left|before the sun came up.", [545, 50], size=32), W(1.8), say("q01b", "Take it.|I already ate.", [545, 105], [424, 196], [420, 100]), W(1.5), say("q01c", "When?", [528, 118], [640, 190], [650, 80], size=38), W(3.0),
+   say("q01a", "My brother left|before the sun came up.", [880, 95], size=30), W(1.8), say("q01b", "Take it.|I already ate.", [545, 105], [424, 196], [420, 100]), W(1.5), say("q01c", "When?", [528, 118], [640, 190], [650, 80], size=38), W(3.0),
    sh("father", 1.4, 2.6), say("q01d", "Bring her home.", [745, 250], [452, 286], [400, 60], size=38, hold=1.6), W(2.2), off("night"), down()]),
  ("p02", ["lonely", "hopeful", "cold"], [loop("wind", .65), once("steps", .8), sh("follows"), up(.9, 3.4), say("q02a", "He followed my feet|for a whole day.", [330, 95]), W(1.8), say("q02b", "The small ones are mine.", [270, 392], [512, 500], [560, 470], size=32), W(2.6),
    sh("wheels", 1.6, 2.4), say("q02c", "Then my feet stopped.", [690, 505], [458, 534], [430, 500], size=32), W(2.4), say("q02d", "Wheels.|They drove her away.", [660, 82], [436, 236], [420, 150], hold=1.4), W(2.0), sh("wheels2", 1.4, 3.4), down()]),

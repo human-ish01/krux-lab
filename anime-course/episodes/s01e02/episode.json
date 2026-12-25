@@ -644,7 +644,7 @@
     1.32
    ],
    "tall": [
-    0.36,
+    0.3,
     0.24
    ],
    "hand": 0.0004,
@@ -2537,10 +2537,10 @@
      "text": "My brother left|before the sun came up.",
      "at": {
       "xy": [
-       545,
-       50
+       880,
+       95
       ],
-      "size": 32
+      "size": 30
      }
     },
     {

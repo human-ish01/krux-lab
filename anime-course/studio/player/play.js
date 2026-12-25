@@ -43,7 +43,7 @@ const SCENES = {
     for (const n of s.n) { n.e = clamp(n.next, .06, 1.15); sum += n.e; const e = n.e, A = gx * (.035 + .4 * e * e), f = 7 + 24 * e; n.a += dt * f * (.8 + .3 * Math.sin(n.b)); n.b += dt * f * .83; n.up += s.done ? dt * (40 + 260 * e) * (.5 + NT[n.i * 9 + n.j]) : 0;
       const x = ox + n.i * gx + A * Math.sin(n.a), y = oy + n.j * gx + A * Math.cos(n.b) - n.up, R = gx * .27; INK = e < .45 ? mixInk(BLUE, AMBER, clamp((e - .12) / .33)) : mixInk(AMBER, PALE, clamp((e - .45) / .5));
       field(x - R, y - R, x + R, y + R, (a, b) => { const p = (a - x) / R, q = (b - y) / R, d = 1 - Math.hypot(p, q); return d <= 0 ? 0 : d < .22 ? 1.1 : .42 + .5 * d + .45 * (-p - q) * .6; }); }
-    const avg = sum / s.n.length; s.heat = s.goal ? 18 + clamp((avg - .12) / .53) * 382 : 4 + 56 * clamp(avg * 2.2); label(s.heat, [w / 2, h - Math.max(118, h * .17)]); PL.heat = s.heat; if (s.goal && avg > .66) { s.done = true; return true; }
+    const avg = sum / s.n.length; s.heat = s.goal ? 18 + clamp((avg - .12) / .53) * 382 : 4 + 56 * clamp(avg * 2.2); label(s.heat, [w / 2, h - (w > h ? Math.max(76, h * .13) : Math.max(118, h * .17))]); PL.heat = s.heat; if (s.goal && avg > .66) { s.done = true; return true; }
   }, end(s) { s.loop.stop(.3); } },
   // Rubbed long enough: the wood smokes.
   smoke: { start(s) { s.k = 0; }, step(s, dt) { s.k = Math.min(1, s.k + dt * .8); const [x, y, u] = spot(510, 524); glowDots(x, y, 90 * u, .8 + .1 * Math.sin(clock * 7)); smokeDots(x, y - 4 * u, u, s.k * .9, clock); numEl.style.opacity = 0; }, end() {} },
@@ -59,7 +59,7 @@ const SCENES = {
   }, end(s) { s.loop.stop(.2); } },
   // Give it grass, one handful at a time. Too much at once and it can't breathe.
   feed: { start(s) { s.f = .16; s.g = []; s.last = -9; s.smother = 0; s.loop = play('s:fire', { loop: true, gain: .0001 }); }, step(s, dt) {
-    const [x, y, u] = spot(513, 556), t = clock; if (HAND.tapped && s.live) { HAND.tapped = false; if (t - s.last < .5) { s.smother = 1; s.f = Math.max(.1, s.f - .06); } s.last = t; s.g.push({ t: 0, x: (Math.random() - .5) * 70, r: Math.random() * 9 }); play('s:grass', { gain: .8 }); }
+    const [x, y, u] = spot(513, 556), t = clock; if (HAND.tapped && s.live) { HAND.tapped = false; const now = performance.now() / 1000; if (now - s.last < .5 && s.age < 14) { s.smother = 1; s.f = Math.max(.1, s.f - .06); } s.last = now; s.g.push({ t: 0, x: (Math.random() - .5) * 70, r: Math.random() * 9 }); play('s:grass', { gain: .8 }); }
     for (const g of s.g) { const was = g.t; g.t += dt / .55; if (was < 1 && g.t >= 1 && !s.smother) s.grow = (s.grow || 0) + .19; } s.g = s.g.filter(g => g.t < 1.6); s.smother = Math.max(0, s.smother - dt / 1.5); const add = Math.min(s.grow || 0, dt * .3); s.grow = (s.grow || 0) - add; s.f = clamp(s.f + add - (s.live && s.age < 25 ? dt * .012 : 0), .1, 1); s.loop.set?.(.25 + s.f * .9);
     hintEl.textContent = !s.live ? '' : s.smother ? 'Slowly. Let it catch first.' : s.hint; if (s.smother) smokeDots(x, y - 10 * u, u, s.smother * .9, t);
     glowDots(x, y, (150 + 420 * s.f) * u, .45 + .3 * s.f); flameDots(x, y + 4 * u, (26 + 95 * s.f) * u, (46 + 330 * s.f) * u, t);
@@ -85,10 +85,11 @@ function openPlay(b) {
 }
 function win(s) { s.live = false; hintEl.style.opacity = 0; document.body.classList.remove('hands'); if (s.play !== 'pieces' && s.play !== 'chain') setTimeout(() => s.finish(), 250); else s.finish(); if (s.play === 'chain') SCENES.chain.paint(); if (s.play === 'feed') play('s:catch', { gain: 1 }); }
 function closePlay() { if (PL.on) { hintEl.style.opacity = numEl.style.opacity = nodesEl.style.opacity = 0; PL.open = false; X.hand = 0; const s = PL.on; SCENES[s.play].end(s); setTimeout(() => { if (!PL.open) { nodesEl.hidden = true; PL.on = null; numEl.style.opacity = 0; } }, 700); } }
+// dt is real time (up to a fifth of a second), so a slow phone doesn't make the hands-on moments longer.
 function plays(dt) {
   const c = Math.max(2, Math.round(innerWidth / 640)), W = Math.ceil(innerWidth / c), Hh = Math.ceil(innerHeight / c); if (W !== PW || Hh !== PHH || !pim) { PW = pv.width = W; PHH = pv.height = Hh; pc = c; pim = pg.createImageData(W, Hh); pix = new Uint32Array(pim.data.buffer); } pv.style.width = PW * pc + 'px'; pv.style.height = PHH * pc + 'px';
   PL.alpha += ((PL.open ? 1 : 0) - PL.alpha) * Math.min(1, dt * 7); pv.style.opacity = PL.alpha; const s = PL.on; if (!s) { if (PL.was) { pg.clearRect(0, 0, PW, PHH); PL.was = false; } return; }
-  PL.was = true; pix.fill(0); s.age += dt; const lit = X.brightT, ok = SCENES[s.play].step(s, dt); if (!PL.open || (s.goal && !s.live)) X.brightT = lit; pg.putImageData(pim, 0, 0); HAND.moved = 0; HAND.dx = 0; if (ok && s.live) win(s);
+  PL.was = true; pix.fill(0); s.age += dt; const lit = X.brightT, ok = SCENES[s.play].step(s, s.play === 'pieces' ? Math.min(.05, dt) : dt); if (!PL.open || (s.goal && !s.live)) X.brightT = lit; pg.putImageData(pim, 0, 0); HAND.moved = 0; HAND.dx = 0; if (ok && s.live) win(s);
 }
 const hx = e => { if (PL.on?.live) { const d = e.clientX - HAND.x, q = Math.hypot(d, e.clientY - HAND.y); if (HAND.seen) { HAND.moved += Math.min(q, innerWidth * .2); HAND.dx = (HAND.dx || 0) + d; } HAND.seen = true; } HAND.x = e.clientX; HAND.y = e.clientY; };
 addEventListener('pointermove', hx); addEventListener('pointerdown', e => { HAND.x = e.clientX; HAND.y = e.clientY; HAND.seen = true; HAND.down = true; HAND.tapped = true; HAND.key = false; });

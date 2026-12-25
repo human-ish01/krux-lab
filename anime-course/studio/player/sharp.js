@@ -204,6 +204,6 @@ async function start() {
 $('go').onclick = start;
 document.addEventListener('visibilitychange', () => { if (ac) document.hidden ? ac.suspend() : ac.resume(); });
 addEventListener('resize', fit); fit();
-let last = 0; const loop = t => { const dt = Math.min(.05, (t - last) / 1000 || 0); last = t; if (!window.__hold) { frame(dt); plays(dt); bubbles(dt); } requestAnimationFrame(loop); };
+let last = 0; const loop = t => { const real = (t - last) / 1000 || 0, dt = Math.min(.05, real); last = t; if (!window.__hold) { frame(dt); plays(Math.min(.2, real)); bubbles(dt); } requestAnimationFrame(loop); };
 requestAnimationFrame(loop);
 window.__t = { bubbles, level: () => { if (!tap) return 0; const d = new Float32Array(2048); tap.getFloatTimeDomainData(d); return d.reduce((m, x) => Math.max(m, Math.abs(x)), 0); }, X, shots: PACK.episode.shots, frame, openPicture, beat, openAll: () => Promise.all(Object.keys(PACK.pictures).map(openPicture)), show: (name, at) => { shot = { seconds: 9, ...PACK.episode.shots[name], t: at || 0 }; before = null; mixT = 1; } };
