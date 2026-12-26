@@ -20,13 +20,13 @@
  {
   "id": "jacket",
   "planted": "s01e01 part 1: one jacket still hangs on the factory hooks",
-  "pays": "Its owner is met later (open: who)",
+  "pays": "Its owner is the lineman of Season 3 (episodes 19 to 26). He joined the last cable himself",
   "state": "proposed"
  },
  {
   "id": "girl-on-train",
   "planted": "s01e01 part 1: the only one who looks out",
-  "pays": "s01e01 part 2: 'Is it night?' She comes back in a later season",
+  "pays": "s01e01 part 2: 'Is it night?' She turns the great wheel in episode 24",
   "state": "proposed"
  },
  {
@@ -44,7 +44,7 @@
  {
   "id": "mica-glint",
   "planted": "Chamakpur: the rocks glitter in the first light",
-  "pays": "Mica is inside the machine",
+  "pays": "Season 3: holds the glowing wire (22), tunes the radio (25), and is in every machine on earth (26)",
   "state": "proposed"
  }
 ]
