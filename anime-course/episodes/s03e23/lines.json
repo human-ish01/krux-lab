@@ -55,7 +55,7 @@
   "text": "Sit down. There is a thing in my ear.",
   "emotion": "He can't carry it any more",
   "direction": "Heavy. A long gap after the first two words.",
-  "takes": 12,
+  "takes": 14,
   "want": "slow",
   "alt": true
  },
@@ -65,7 +65,7 @@
   "text": "It hears every word you say. Since the first night.",
   "emotion": "Confession",
   "direction": "Quiet, does not look at him.",
-  "takes": 12,
+  "takes": 14,
   "want": "quiet",
   "alt": true
  },
@@ -75,7 +75,7 @@
   "text": "You told it where I was.",
   "emotion": "Betrayed",
   "direction": "Not a shout. Small and flat, the breath gone.",
-  "takes": 12,
+  "takes": 14,
   "want": "quiet",
   "alt": true
  },
@@ -85,7 +85,7 @@
   "text": "It asked me to find you. And I found you.",
   "emotion": "No excuse",
   "direction": "Plain. The voice nearly breaks on the last word.",
-  "takes": 12,
+  "takes": 14,
   "want": "slow",
   "alt": true
  },
@@ -95,7 +95,7 @@
   "text": "Why do you tell me now?",
   "emotion": "Anger under tears",
   "direction": "Tight, shaking.",
-  "takes": 10,
+  "takes": 14,
   "want": "alive",
   "alt": true
  },
@@ -115,7 +115,7 @@
   "text": "Go away. No. Stay there. Don't talk.",
   "emotion": "Torn",
   "direction": "Three short pushes. Hurt, not cruel.",
-  "takes": 12,
+  "takes": 14,
   "want": "alive",
   "alt": true
  },
@@ -195,7 +195,7 @@
   "text": "No. People walk further when somebody is kind.",
   "emotion": "Honest, and terrible",
   "direction": "Same gentle voice. No threat at all.",
-  "takes": 12,
+  "takes": 14,
   "want": "slow",
   "alt": true
  },
@@ -334,7 +334,7 @@
   "who": "boy",
   "text": "It's moving! The door is moving!",
   "emotion": "Joy",
-  "direction": "Breathless, loud, never shrill.",
+  "direction": "Breathless, loud, never shrill. A teenage boy's rough voice, from the chest, hoarse and cracking.",
   "takes": 10,
   "want": "loud",
   "alt": true
@@ -375,7 +375,7 @@
   "text": "Feet.",
   "emotion": "He knows",
   "direction": "One word. Dead flat.",
-  "takes": 12,
+  "takes": 14,
   "want": "quiet",
   "alt": true
  },
