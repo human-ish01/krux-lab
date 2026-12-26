@@ -520,6 +520,88 @@ def s01e08():
     return o
 
 
+def s02e09():
+    """The Frozen Moment: a steel ball, a second that stops, numbers that get calm, and a catch."""
+    e6 = s01e06(); e8 = s01e08(); o = {k: e6[k] for k in ("wind", "note", "stone", "big", "hit", "step", "dread", "birds", "three", "idea")}; o["student"] = e8["student"]; o["million"] = e8["million"]; N = lambda k: 220 * 2 ** (k / 12)
+    d = 1.1; m = int(d * SR); t = np.arange(m) / SR; L = np.zeros((m, 2)); e = np.exp(-((t - .34) / .13) ** 2)                                                                                                                  # thrown: air torn open, from far to right past the ear
+    for c in (0, 1): L[:, c] = band(m, 300, 5200) * e * (.4 + .6 * np.clip(t / .5 if c else 1.2 - t / .5, 0, 1)) + .3 * np.sin(2 * np.pi * np.cumsum(520 - 330 * np.clip(t / .7, 0, 1)) / SR) * e
+    o["throw"] = room(L, .15, .7), .6
+    L = np.zeros((int(1.4 * SR), 2)); z = T(.12); put(L, band(len(z), 200, 2600) * np.exp(-z * 46), .0, .9)                                                                                                                     # caught: skin slaps steel, and the steel sings a little
+    z = T(1.2); put(L, sum(a * np.sin(2 * np.pi * f * z) * np.exp(-z * q) for f, a, q in ((1310, .22, 5), (2740, .12, 7), (4160, .06, 10))), .01, .8); z = T(.4); put(L, np.sin(2 * np.pi * np.cumsum(60 + 90 * np.exp(-z * 30)) / SR) * np.exp(-z * 9), 0, .9); o["catch"] = room(L, .2, .9), .65
+    d = 4.0; m = int(d * SR); t = np.arange(m) / SR; L = np.zeros((m, 2)); w = .5 + .5 * np.sin(2 * np.pi * 6 * t) ** 2                                                                                                         # steel rolling on wood
+    for c in (0, 1): L[:, c] = band(m, 90, 900) * w + .25 * band(m, 1500, 3800) * w ** 3
+    o["roll"] = L, .4
+    L = np.zeros((int(.7 * SR), 2)); z = T(.3); put(L, np.sin(2 * np.pi * np.cumsum(46 + 60 * np.exp(-z * 34)) / SR) * np.exp(-z * 12), 0, 1); put(L, np.sin(2 * np.pi * np.cumsum(42 + 44 * np.exp(-z * 34)) / SR) * np.exp(-z * 14), .2, .6); o["thump"] = L, .7
+    L = np.zeros((int(.2 * SR), 2)); z = T(.1); put(L, np.sin(2 * np.pi * 1760 * z) * np.exp(-z * 60) + .3 * band(len(z), 3000, 8000) * np.exp(-z * 120), 0, .6); o["tick"] = L, .35
+    d = 24.0; m = int(d * SR); L = np.zeros((m + 2 * SR, 2))                                                                                                                                                                    # the hunt: a clock under a low string, and the four notes played too fast
+    for r in range(6):
+        a = r * 4.0; low = (-24, -24, -21, -28, -24, -25)[r]
+        for j in range(16): z = T(.07); put(L, np.sin(2 * np.pi * (1500 if j % 4 else 2100) * z) * np.exp(-z * 90) + .4 * band(len(z), 2500, 7000) * np.exp(-z * 150), a + j * .25, .10 if j % 4 else .2, .3 + .4 * (j % 2))
+        for j in (0, 1.5, 2.25, 3): z = T(.6); put(L, np.sin(2 * np.pi * np.cumsum(42 + 70 * np.exp(-z * 28)) / SR) * np.exp(-z * 7), a + j, .5)
+        z = T(4.4); e = np.minimum(1, z / .5) * np.clip((4.4 - z) / .6, 0, 1); put(L, sum(np.sin(2 * np.pi * N(low + k) * h * (1 + q) * z) / h ** 1.2 for k in (0, 7, 13) for h in (1, 2, 3, 4) for q in (-.003, .003)) * e * (.7 + .3 * np.sin(2 * np.pi * 4 * z)), a, .05)
+        for i, k in enumerate((12, 15, 19, 24)): put(L, felt(N(k + (1 if r == 5 else 0)), 1.6, .7), a + 2 + i * .25, .16, .4 + .1 * i)
+    o["hunt"] = room(L, .25, 1.6), .5
+    d = 20.0; m = int(d * SR); t = np.arange(m) / SR; L = np.zeros((m, 2))                                                                                                                                                      # a second that has stopped: one high glass chord that never moves, and one drop
+    for i, k in enumerate((12, 19, 26, 31, 38)):
+        f = round(N(k) * d) / d
+        for c in (0, 1): L[:, c] += .12 / (1 + .4 * i) * np.sin(2 * np.pi * f * t + c * i * .5) * (.6 + .4 * np.sin(2 * np.pi * (1 + i % 3) / d * t + i))
+    for a, k in ((3, 31), (9.5, 26), (15, 34)): put(L, bell(N(k), 3.4, .5), a, .16, .3 + .05 * a / 2)
+    o["frozen"] = room(L, .45, 2.8)[:m], .4
+    d = 16.0; m = int(d * SR); L = np.zeros((m + 3 * SR, 2)); a = .0; k = 0                                                                                                                                                    # getting calm: a note that jumps around one pitch, less each time, until it stays
+    while a < d - .4: gap = 9 * np.exp(-a / 3.6); put(L, felt(N(12 + (gap if k % 2 == 0 else -gap)), 2.2, .7), a, .3, .5 + (.3 if k % 2 else -.3) * np.exp(-a / 5)); a += .4; k += 1
+    t = np.arange(len(L)) / SR; e = np.clip(t / 6, 0, 1) * np.clip((d + 1 - t) / 2, 0, 1)
+    for c in (0, 1): L[:, c] += .05 * e * sum(np.sin(2 * np.pi * N(q) * t + c * q) for q in (-12, -5, 0, 7))
+    o["settle"] = room(L, .35, 2.2), .45
+    d = 27.0; m = int(d * SR); L = np.zeros((m + 4 * SR, 2)); ch = ((0, 4, 7), (-3, 0, 4), (5, 9, 12), (7, 11, 14), (0, 4, 7), (-7, -3, 0), (-5, -1, 2), (0, 4, 7))                                                               # he laughs: the first time the tune is in major
+    for i, c3 in enumerate(ch):
+        a = i * 3.2; put(L, felt(N(c3[0] - 12), 5, 1.1), a, .45, .4)
+        for j in range(8): put(L, felt(N(c3[(0, 1, 2, 1, 2, 1, 2, 1)[j]] + 12), 1.8, .5), a + j * .4, .13, .3 + .4 * (j % 2))
+        z = T(3.8); e = np.minimum(1, z / .8) * np.clip((3.8 - z) / .8, 0, 1)
+        for k in c3: put(L, sum(np.sin(2 * np.pi * N(k) * h * (1 + q) * z) / h ** 1.6 for h in (1, 2, 3) for q in (-.002, .002)) * e, a, .03 + .006 * i)
+    for k, b in ((12, 0), (16, 1), (19, 2), (24, 3), (23, 4.5), (19, 5), (16, 6), (21, 8), (24, 9), (28, 10), (26, 12), (23, 13), (19, 14), (24, 16), (28, 17), (31, 18), (28, 20), (24, 21), (21, 22), (19, 24), (23, 25), (26, 26), (24, 28)): put(L, felt(N(k), 3.4, 1), b * .8, .38, .5); put(L, bell(N(k + 12), 1.6, .4), b * .8 + .01, .05, .6)
+    o["laugh"] = room(L, .4, 2.4), .5
+    return o
+
+
+def s02e10():
+    """The Curve: fog that swallows everything, two hearts, a cliff, the stars, and a lullaby that comes too close."""
+    e6 = s01e06(); e9 = s02e09(); o = {k: e6[k] for k in ("note", "stone", "step", "hit", "dread", "three", "idea")}; o["catch"] = e9["catch"]; o["tick"] = e9["tick"]; o["thump"] = e9["thump"]; N = lambda k: 220 * 2 ** (k / 12)
+    d = 20.0; m = int(d * SR); t = np.arange(m) / SR; L = np.zeros((m, 2))                                                                                                                                                      # fog: breath without a mouth, and one far bell that nobody rings
+    for c in (0, 1): L[:, c] = .5 * band(m, 120, 700) * (.55 + .45 * np.sin(2 * np.pi * 2 / d * t + c * 1.3)) + .12 * sum(np.sin(2 * np.pi * round(N(k) * d) / d * t + c) for k in (-36, -29, -24)) * (.7 + .3 * np.sin(2 * np.pi / d * t))
+    for a, k in ((4, 14), (12.5, 7)): put(L, bell(N(k), 5, .3), a, .05, .3 if k > 8 else .75)
+    o["fog"] = room(L, .5, 3.0)[:m], .4
+    d = 12.0; m = int(d * SR); L = np.zeros((m, 2)); z = T(.35)                                                                                                                                                                 # two hearts: a young one on the left, a tired one on the right that sometimes forgets
+    for i in range(16):
+        for q, g in ((0, 1), (.17, .6)): put(L, np.sin(2 * np.pi * np.cumsum(50 + 60 * np.exp(-z * 34)) / SR) * np.exp(-z * 12), i * .75 + q, .5 * g, .25)
+    for i, late in enumerate((0, .05, .3, .1, 0, .42, .1)):
+        for q, g in ((0, 1), (.26, .5)): put(L, np.sin(2 * np.pi * np.cumsum(38 + 40 * np.exp(-z * 26)) / SR) * np.exp(-z * 8), min(11.2, i * 1.65 + late + q), .8 * g, .75)
+    o["hearts"] = L, .6
+    L = np.zeros((int(4.5 * SR), 2)); z = T(1.1)                                                                                                                                                                                # the ground ends: a pull of air, nothing, then stones that never land
+    put(L, band(len(z), 80, 1800) * (z / 1.1) ** 3, 0, .8); q = T(1.2); put(L, np.sin(2 * np.pi * np.cumsum(30 + 60 * np.exp(-q * 9)) / SR) * np.exp(-q * 3), 1.1, 1.0)
+    for i in range(9): z = T(.12); put(L, band(len(z), 900, 5000) * np.exp(-z * 50) + .5 * np.sin(2 * np.pi * (900 - 60 * i) * z) * np.exp(-z * 60), 1.5 + i * .26 + .05 * (i % 3), .5 * .72 ** i, .4 + .05 * i)
+    o["cliff"] = room(L, .5, 3.2), .65
+    d = 24.0; m = int(d * SR); L = np.zeros((m + 3 * SR, 2))                                                                                                                                                                    # climbing blind: small careful steps upward, one slips back, the next goes higher
+    run = (0, 3, 2, 5, 3, 7, 5, 8, 7, 10, 8, 12, 10, 14, 12, 15); 
+    for r in range(3):
+        for i, k in enumerate(run): a = r * 8 + i * .5; put(L, pluck(N(k + (0, 0, 3)[r]), 2.0, .6), a, .34, .3 + .03 * i); put(L, felt(N(k - 12 + (0, 0, 3)[r]), 1.4, .5), a, .16, .5) if i % 2 == 0 else None
+        z = T(8.4); e = np.minimum(1, z / 2.5) * np.clip((8.4 - z) / 1.4, 0, 1)
+        for k in ((-24, -17, -12), (-24, -17, -9), (-21, -14, -9))[r]: put(L, sum(np.sin(2 * np.pi * N(k) * h * (1 + q) * z) / h ** 1.4 for h in (1, 2, 3) for q in (-.002, .002)) * e, r * 8, .05)
+    o["climb"] = room(L, .35, 2.2), .45
+    d = 36.0; m = int(d * SR); L = np.zeros((m + 5 * SR, 2)); ch = ((-12, 0, 4, 7), (-8, -1, 4, 7), (-7, 0, 5, 9), (-7, -4, 0, 5), (-12, 0, 4, 7), (-10, -3, 2, 6), (-5, 2, 7, 11), (-12, 0, 4, 12))                              # above the fog: the sky opens, wide and slow
+    for i, c4 in enumerate(ch):
+        a = i * 4.4; put(L, felt(N(c4[0] - 12), 7, 1.2), a, .5, .4); z = T(5.4); e = np.minimum(1, z / 1.3) * np.clip((5.4 - z) / 1.3, 0, 1)
+        for k in c4: put(L, sum(np.sin(2 * np.pi * N(k) * h * (1 + q) * z + .015 * np.sin(2 * np.pi * 5.2 * z)) / h ** 1.4 for h in (1, 2, 3, 4) for q in (-.003, .002)) * e, a, .034 + .004 * i, .3 + .1 * (k % 5))
+        for j in range(11): put(L, bell(N(c4[1 + j % 3] + 24 + 12 * (j % 2)), 1.6, .6), a + j * .4, .028, .15 + .07 * j)
+    for k, b in ((12, 0), (19, 2), (24, 3), (28, 5), (26, 7), (24, 8), (23, 9), (19, 10), (21, 12), (24, 13), (29, 15), (28, 17), (24, 18), (26, 20), (30, 22), (31, 24), (28, 26), (36, 28)): put(L, felt(N(k), 5, 1.0), b * 1.1, .42, .5)
+    o["stars"] = room(L, .45, 3.0), .55
+    d = 24.0; m = int(d * SR); L = np.zeros((m + 4 * SR, 2)); t = np.arange(len(L)) / SR                                                                                                                                        # come home, father: a cradle song from a thing that has never slept
+    for i, k in enumerate((12, 15, 19, 15, 12, 15, 20, 15, 12, 14, 17, 14, 11, 14, 17, 11)): put(L, bell(N(k + 12), 3.0, .35), i * 1.5, .2, .35 + .3 * (i % 2)); put(L, felt(N(k), 3, .4), i * 1.5 + .02, .12, .5)
+    e = np.clip(t / 5, 0, 1) * np.clip((d + 2 - t) / 3, 0, 1)
+    for c in (0, 1): L[:, c] += .11 * e * sum(np.sin(2 * np.pi * N(k) * t * (1 + .001 * c) + c) for k in (-36, -24, -17, -11)) * (.75 + .25 * np.sin(2 * np.pi * .25 * t))
+    o["lullaby"] = room(L, .5, 3.0), .5
+    return o
+
+
 if __name__ == "__main__":
     eid = sys.argv[1]
     out = Path(__file__).resolve().parent.parent / "episodes" / eid / "sound"; out.mkdir(exist_ok=True)
