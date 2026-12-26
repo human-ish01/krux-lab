@@ -5,7 +5,7 @@
   "text": "It's one wheel. One enormous wheel.",
   "emotion": "He can't take it in",
   "direction": "A whisper that gets smaller.",
-  "takes": 10,
+  "takes": 14,
   "want": "quiet",
   "alt": true
  },
@@ -44,10 +44,11 @@
   "who": "wheelgirl",
   "text": "Push, or they'll see you. Here. Next to me.",
   "emotion": "Saves a stranger",
-  "direction": "Fast whisper, out of breath from walking.",
+  "direction": "Out of breath, close to his ear, urgent and low. The first word is a hard push of air with a clear sh, then a tiny stop. Every word clear.",
   "takes": 12,
   "want": "quick",
-  "alt": true
+  "alt": true,
+  "spoken": "Push! Or they'll see you. Here. Next to me."
  },
  {
   "id": "e02b",
@@ -85,7 +86,7 @@
   "text": "By train. Everybody slept. I looked out of the window.",
   "emotion": "A treasure she keeps",
   "direction": "Warm, slower, far away for a moment.",
-  "takes": 12,
+  "takes": 14,
   "want": "slow",
   "alt": true
  },
@@ -95,7 +96,7 @@
   "text": "Lamps. So many lamps. I thought they were beautiful.",
   "emotion": "And now she knows who makes them",
   "direction": "Soft, and then it goes bitter.",
-  "takes": 12,
+  "takes": 14,
   "want": "quiet",
   "alt": true
  },
@@ -114,10 +115,11 @@
   "who": "lineman",
   "text": "There's the wire. Here is the magnet. Nothing happens.",
   "emotion": "Shows it",
-  "direction": "Dry, patient.",
-  "takes": 8,
+  "direction": "Dry, patient old teacher. Slow. Points at one thing, waits, points at the next. Says every small word on its own.",
+  "takes": 12,
   "want": "slow",
-  "alt": true
+  "alt": true,
+  "spoken": "There's the wire. Here... is the magnet. Nothing happens."
  },
  {
   "id": "e03c",
@@ -145,7 +147,7 @@
   "text": "Not the magnet. Not the wire. The moving.",
   "emotion": "The purest form",
   "direction": "Slow, exact, full of wonder.",
-  "takes": 12,
+  "takes": 14,
   "want": "slow",
   "alt": true
  },
@@ -215,7 +217,7 @@
   "text": "Up, and down, and up. I know this hill! It's the searchlight!",
   "emotion": "An old enemy comes back",
   "direction": "Slow start, then fast.",
-  "takes": 12,
+  "takes": 14,
   "want": "alive",
   "alt": true
  },
@@ -224,10 +226,11 @@
   "who": "wheelgirl",
   "text": "What searchlight?",
   "emotion": "Curious",
-  "direction": "Quick, breathless.",
-  "takes": 8,
+  "direction": "Curious, a little out of breath. The first word ends hard on the t, then the long word, clear, going up at the end.",
+  "takes": 12,
   "want": "quick",
-  "alt": true
+  "alt": true,
+  "spoken": "What? Searchlight?"
  },
  {
   "id": "e05e",
@@ -315,7 +318,7 @@
   "text": "You lie like a mother.",
   "emotion": "He saw it",
   "direction": "Low, rough, tender.",
-  "takes": 12,
+  "takes": 14,
   "want": "quiet",
   "alt": true
  },
@@ -324,8 +327,8 @@
   "who": "boy",
   "text": "Listen to me! Let go! Everybody, let go!",
   "emotion": "He risks everything",
-  "direction": "Shouted across a huge hall, hoarse, never shrill.",
-  "takes": 12,
+  "direction": "Shouted across a huge hall, hoarse, never shrill. A teenage boy's rough voice, from the chest, hoarse and cracking.",
+  "takes": 14,
   "want": "loud",
   "alt": true
  },
@@ -334,10 +337,11 @@
   "who": "wheelgirl",
   "text": "It stopped. I can hear my own breath.",
   "emotion": "Unbelieving",
-  "direction": "Whisper, almost a laugh.",
+  "direction": "A hushed, breathy half-voice, close and low, with real voice in it so every word carries. She stops between the first two words, not believing it. A small breath of laughter behind the words.",
   "takes": 12,
   "want": "quiet",
-  "alt": true
+  "alt": true,
+  "spoken": "It. Stopped. I can hear my own breath."
  },
  {
   "id": "e08c",
@@ -355,7 +359,7 @@
   "text": "I am not dark. I saved enough for nine days.",
   "emotion": "Calm",
   "direction": "Soft and very close, no triumph.",
-  "takes": 12,
+  "takes": 14,
   "want": "slow",
   "alt": true
  },
@@ -375,7 +379,7 @@
   "text": "The street. You let go, so I let go.",
   "emotion": "Fair, it thinks",
   "direction": "Gentle, reasonable.",
-  "takes": 12,
+  "takes": 14,
   "want": "slow",
   "alt": true
  },
@@ -404,8 +408,8 @@
   "who": "boy",
   "text": "Then turn it on again!",
   "emotion": "Desperate",
-  "direction": "Shouted, the voice breaks.",
-  "takes": 12,
+  "direction": "Shouted, the voice breaks. A teenage boy's rough voice, from the chest, hoarse and cracking.",
+  "takes": 14,
   "want": "loud",
   "alt": true
  },
@@ -425,7 +429,7 @@
   "text": "You told us to let go.",
   "emotion": "No blame, and that is worse",
   "direction": "Very quiet.",
-  "takes": 12,
+  "takes": 14,
   "want": "quiet",
   "alt": true
  },

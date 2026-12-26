@@ -274,7 +274,7 @@
   "who": "stonegirl",
   "text": "Hello? Is anybody there? We are alive! All of us!",
   "emotion": "A voice from the dead",
-  "direction": "Through a bad radio. Calling for hours, tired, still loud.",
+  "direction": "Calling for hours, tired, still loud. Hoarse, from the chest, never shrill.",
   "takes": 14,
   "want": "loud",
   "alt": true
@@ -284,7 +284,7 @@
   "who": "boy",
   "text": "It's me! It's me! I'm behind the wall!",
   "emotion": "Overflowing",
-  "direction": "Laughing and crying at once, hoarse, never shrill.",
+  "direction": "A teenage boy's low rough voice, from the chest. He starts choked, close to tears, then laughs through it, hoarse and cracking. Deep breaths between the sentences. The voice stays low, it breaks but it never goes up into a scream.",
   "takes": 12,
   "want": "alive",
   "alt": true
@@ -354,8 +354,8 @@
   "who": "sister",
   "text": "One. Two. Three. Are you there? One. Two. Three.",
   "emotion": "She has done this for days",
-  "direction": "Far away, tiny, brave, very tired. A little song that nobody answers.",
-  "takes": 16,
+  "direction": "Tiny, brave, very tired. A little song that nobody answers.",
+  "takes": 14,
   "want": "quiet",
   "alt": true
  },
@@ -365,7 +365,7 @@
   "text": "That's my sister.",
   "emotion": "The end",
   "direction": "A breath. Hardly any voice left.",
-  "takes": 16,
+  "takes": 14,
   "want": "quiet",
   "alt": true
  }
