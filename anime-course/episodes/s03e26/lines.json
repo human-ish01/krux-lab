@@ -314,10 +314,11 @@
   "who": "boy",
   "text": "It's shut. It's shut! Why is it still running?",
   "emotion": "From triumph to cold",
-  "direction": "Loud whisper, then falling.",
+  "direction": "A teenage boy's own low voice, held down but with full voice in it, not a whisper. The word shut is short, with an open uh and a hard t. First breathless joy, then a stop, then the last sentence falls, slow and cold.",
   "takes": 12,
   "want": "alive",
-  "alt": true
+  "alt": true,
+  "spoken": "It's shut. It's shut! ... Why is it still running?"
  },
  {
   "id": "g08a",
@@ -374,7 +375,7 @@
   "who": "boy",
   "text": "Who told you I would come here?",
   "emotion": "Shouts into the empty room",
-  "direction": "Hoarse, angry, afraid.",
+  "direction": "Hoarse, angry, afraid. A teenage boy's rough voice, from the chest, hoarse and cracking.",
   "takes": 12,
   "want": "loud",
   "alt": true
@@ -405,7 +406,7 @@
   "text": "You are on time.",
   "emotion": "The end of the season",
   "direction": "Soft, almost happy.",
-  "takes": 18,
+  "takes": 14,
   "want": "slow",
   "alt": true
  }
