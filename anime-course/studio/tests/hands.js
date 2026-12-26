@@ -24,9 +24,12 @@ if(g){const t1=Date.now();let k=0;const live=()=>p.evaluate(()=>!!window.__t.PL.
   else if(g[1]==='roll'){await p.waitForFunction(()=>{const s=window.__t.PL.on;if(!s?.live||s.end)return true;const q=Math.round(s.t);return q>=0&&s.t-q>.02&&s.t-q<.3&&!s.marks[q]?.me},null,{timeout:9000}).catch(()=>{});await p.mouse.click(W/2,H/2);if(k===3||k===5)await snap('rolling');if(k>5){await p.waitForTimeout(700);if(k%3===0)await snap('gaps')}}
   else if(g[1]==='closer'){if(k===1)await snap('closer ask');await p.mouse.move(W*.3,H/2);await p.mouse.down();await p.mouse.move(W*.62,H/2,{steps:7});await p.mouse.up();if([3,7,11,16].includes(k))await snap('closing in '+k)}
   else if(g[1]==='aim'){const x=await p.evaluate(()=>{const s=window.__t.PL.on;return[470,250,380,120][0],[[640,250],[30,470],[640,120],[30,380]][((s?.n||0)+(s?.miss||0))%4][1]});const u=Math.min(W/680,H*.92/480);if(k===1){await p.mouse.move(W/2+260*u,H/2);await p.waitForTimeout(4600);await snap('missed')}await p.mouse.move(W/2+(x-340)*u,H*.6,{steps:4});await p.waitForTimeout(700);if(k===3||k===5||k===8)await snap('aiming')}
+  else if(g[1]==='feel'){const right=await p.evaluate(()=>{const s=window.__t.PL.on;return s?s.seq[s.n%s.seq.length]<0:true});if(k===1)await snap('feel ask');await p.mouse.click(W*((k===2?!right:right)?.75:.25),H*.55);await p.waitForTimeout(k===2?180:650);if(k===2)await snap('feel wrong')}
+  else if(g[1]==='zoom'){if(k===1){await snap('zoom ask');await p.mouse.move(W/2,H/2);await p.mouse.down()}await p.waitForTimeout(700);if(k===3||k===6)await snap('zooming')}
+  else if(g[1]==='climb'){if(k===1){await snap('climb ask');await p.mouse.move(W*.55,H*.5);await p.mouse.down()}const x=await p.evaluate(()=>{const s=window.__t.PL.on;return s?.x||0}),u=Math.min(W/680,H*.92/480);await p.mouse.move(W/2+((k<7?x+80:420)-340)*u,H*.5,{steps:3});await p.waitForTimeout(500);if(k===4||k===9||k===13)await snap('climbing')}
   else {await snap('chain ask');await p.click('.node.next',{timeout:3000}).catch(e=>console.log('noclick',e.message.slice(0,200)));await p.waitForTimeout(700)}
   if((g[1]==="rub"||g[1]==="pieces")?k===6||k===24:k===3&&g[1]!=='snuff')await snap(g[1]+' '+k)}
- if(['snuff','shadow','sneak','unroll','wave','forge'].includes(g[1]))await p.mouse.up();await snap(g[1]+' done');
+ if(['snuff','shadow','sneak','unroll','wave','forge','zoom','climb'].includes(g[1]))await p.mouse.up();await snap(g[1]+' done');
  console.log(g[1],'took',((Date.now()-t1)/1000).toFixed(1));}
 else if(o){await p.waitForTimeout(1300);await snap('show '+o[1])}
 else if(m||q){await p.waitForTimeout(m?1000:900);await snap(m?m[1]:q[1])}}await p.waitForTimeout(60)}

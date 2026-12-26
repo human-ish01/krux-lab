@@ -67,7 +67,7 @@ function loudness() { if (!meter) return 0; meter.getFloatTimeDomainData(meterDa
 // ---------- paintings ----------
 const cv = $('c'), gl = cv.getContext('webgl', { antialias: false, alpha: false, preserveDrawingBuffer: true });
 const VS = 'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0,1);}';
-const FS = `precision highp float;varying vec2 v;uniform sampler2D P,M,N;uniform float t,m,asp,pa,talk,red,out_,al,push,unred,steamy,bright;uniform float blink;uniform vec4 eye[2],mv[6];uniform vec3 md[6];uniform float flick,cell,mixd;uniform vec3 cam;uniform vec2 shake,steam,hole;
+const FS = `precision highp float;varying vec2 v;uniform sampler2D P,M,N;uniform float t,m,asp,pa,talk,red,out_,al,push,unred,steamy,bright;uniform float blink;uniform vec4 eye[2],mv[6];uniform vec3 md[6];uniform float flick,cell,mixd;uniform vec3 cam;uniform vec2 shake,steam,hole;uniform vec4 haze;
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
 float fbm(vec2 p){return .5*n(p)+.3*n(p*2.1+3.)+.2*n(p*4.3+7.);}
@@ -93,6 +93,7 @@ c*=1.+b.r*warm*flick;c+=hot*mix(vec3(1.,.72,.36),vec3(1.,.10,.06),max(red,smooth
 c+=b.r*(.06+.16*talk)*mix(vec3(.5,.3,.12),vec3(.7,.03,.02),red)*(.3+talk);
 float tw=n(u*vec2(170.,96.)+vec2(0.,t*1.6))*.6+.4*n(u*vec2(90.,50.)-vec2(t*1.1,0.));c*=1.+b.g*m*smoothstep(.38,.6,l)*(tw-.45)*.9;
 if(steamy>0.){vec2 w=(u-steam)*vec2(1.78,1.);float up=-w.y;float wd=.02+.16*up;float pl=smoothstep(wd,0.,abs(w.x+.05*(n(vec2(up*7.-t*.5,1.))-.5)))*smoothstep(0.,.05,up)*smoothstep(.42,.05,up);c+=pl*fbm(vec2(w.x*13.,up*9.-t*.45)+vec2(0.,-t*.4))*vec3(.95,.88,.8)*.34*steamy;}
+if(haze.a>0.){vec2 w=u*vec2(2.6,3.4)-vec2(t*.045,-t*.008);float cool=0.;for(int i=0;i<4;i++){float an=float(i)*1.571+.7;vec3 k=texture2D(P,q+px*9.*vec2(cos(an),sin(an))).rgb;cool+=.25*smoothstep(.05,.16,k.b-k.r);}cool*=smoothstep(.02,.09,c.b-c.r);float d=smoothstep(.34,.72,fbm(w+.7*fbm(w*1.3+t*.03)));c=mix(c,haze.rgb*(.96+.08*d),haze.a*d*(.03+.97*cool)*smoothstep(.02,.5,u.y));}
 if(unred>0.){vec3 w=vec3(c.r,max(c.g,c.r*.58),max(c.b,c.r*.36));c=mix(c,w,unred);}
 c=mix(c,vec3(l*1.05,l*.30,l*.26),red*.55);
 if(out_>0.){float d=length((u-hole)*vec2(1.78,1.))+.10*(fbm(u*9.)-.5);float gone=1.-smoothstep(out_-.03,out_+.012,d);vec3 night=vec3(.050,.058,.105)+l*vec3(.10,.12,.22);c=mix(c,night,gone*smoothstep(.0,.35,warm));c+=vec3(.9,.35,.1)*smoothstep(.035,0.,abs(d-out_))*warm*.35*l;}
@@ -118,7 +119,7 @@ async function openPicture(name) {
     return g.getImageData(0, 0, W / 2, H / 2).data;
   };
   const pack = (a, b, c) => { const o = new Uint8Array(a.length); for (let i = 0; i < o.length; i += 4) { o[i] = a[i]; o[i + 1] = b[i]; o[i + 2] = c[i]; o[i + 3] = 255; } return tex(o, W / 2, H / 2); };
-  ready[name] = { P: tex(im), M: pack(layer('water', 4), layer('sway', 7), layer('near', 9)), N: pack(layer('glow', 5), layer('twinkle', 8), layer('bounce', 7)), pa: W / H, steam: mo.steam, hole: mo.hole, eyes: mo.eyes, move: mo.move, layers: await Promise.all((mo.layers || []).map(async l => { const i = new Image; i.src = PACK.pictures[l.picture]; await i.decode(); return { ...l, tex: tex(i) }; })) };
+  ready[name] = { P: tex(im), M: pack(layer('water', 4), layer('sway', 7), layer('near', 9)), N: pack(layer('glow', 5), layer('twinkle', 8), layer('bounce', 7)), pa: W / H, steam: mo.steam, haze: mo.haze, hole: mo.hole, eyes: mo.eyes, move: mo.move, layers: await Promise.all((mo.layers || []).map(async l => { const i = new Image; i.src = PACK.pictures[l.picture]; await i.decode(); return { ...l, tex: tex(i) }; })) };
 }
 const X = { red: 0, redT: 0, out: 0, outT: 0, bright: 1, brightT: 1, talk: 0, lid: 0, hand: 0, next: 1.5, b0: -9 };
 let shot = null, before = null, mixT = 1, clock = 0;
@@ -137,7 +138,7 @@ function drawShot(s, alpha) {
   gl.uniform4fv(U['eye[0]'], flat(r.eyes, 2, 4, ([x, y, a, b]) => [x / 1024, y / 576, a / 1024, b / 576])); f('blink', X.lid);
   gl.uniform4fv(U['mv[0]'], flat(r.move, 6, 4, ([x, y, a, b]) => [x / 1024, y / 576, a / 1024, b / 576])); gl.uniform3fv(U['md[0]'], flat(r.move, 6, 3, m => { const [dx, dy, turn = 0, secs = 0, late = 0] = m.slice(4), w = secs === 'hand' ? X.hand : calm ? 0 : secs ? Math.sin((T / secs + late) * 6.283) : mixv(0, 1); return [dx / 1024 * w, dy / 576 * w, turn * .01745 * w]; }));
   f('flick', calm ? 0 : .10 * Math.sin(T * 7.1) * Math.sin(T * 2.3) + .05 * Math.sin(T * 13.7)); f('cell', Math.max(2, Math.round(cv.width / 640))); f('mixd', alpha < 1 && s.mix ? 1 : 0);
-  f('steamy', r.steam ? 1 : 0); gl.uniform2f(U.steam, ...(r.steam || [0, 0])); gl.uniform2f(U.hole, ...(r.hole || [.5, .5])); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  gl.uniform4fv(U.haze, r.haze || [0, 0, 0, 0]); f('steamy', r.steam ? 1 : 0); gl.uniform2f(U.steam, ...(r.steam || [0, 0])); gl.uniform2f(U.hole, ...(r.hole || [.5, .5])); gl.drawArrays(gl.TRIANGLES, 0, 3);
   const kx = Math.min(1, cv.width / cv.height / r.pa), ky = Math.min(1, r.pa / (cv.width / cv.height)), cz = mixv(z0, z1), hx = .5 * kx / cz, hy = .5 * ky / cz, cx = Math.min(1 - hx - .004, Math.max(hx + .004, tall ? (s.tall.length ? mixv(...s.tall) : s.tall) : mixv(x0, x1))), cy = Math.min(1 - hy - .004, Math.max(hy + .004, mixv(y0, y1)));
   s.view = { cx, cy, hx, hy }; if (r.layers.length) drawLayers(s, r, alpha, T);
 }
