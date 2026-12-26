@@ -61,7 +61,7 @@
   "text": "How many were red one hour ago?",
   "emotion": "Careful",
   "direction": "Too calm. He already smells it.",
-  "takes": 8,
+  "takes": 12,
   "want": "slow"
  },
  {
@@ -87,9 +87,10 @@
   "who": "boy",
   "text": "Two. It isn't adding.",
   "emotion": "Cold understanding",
-  "direction": "Two comes easily. Then a long pause, and the rest falls out of him.",
-  "takes": 8,
-  "want": "slow"
+  "direction": "'Two' is quick and easy. A long silent breath. Then, low and cold, he leans hard on 'isn't', and the last word falls away.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "f02g",
@@ -143,9 +144,10 @@
   "who": "boy",
   "text": "Wake up! You have to leave before sunrise!",
   "emotion": "Shouting",
-  "direction": "Hammering and shouting, voice cracks. Hoarse, from the chest, cracking, never shrill.",
-  "takes": 8,
-  "want": "loud"
+  "direction": "Banging on a door, fast and urgent. A hoarse young man's shout from a full chest, throat raw, pushing every word out. It cracks on 'sunrise'. Loud, not high.",
+  "takes": 12,
+  "want": "loud",
+  "alt": true
  },
  {
   "id": "f04b",
