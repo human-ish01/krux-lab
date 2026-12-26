@@ -1,0 +1,816 @@
+[
+ {
+  "handle": "k20_zz",
+  "type": "scene",
+  "name": "e24wheel",
+  "description": "Extremely wide, from high above into a gigantic round dark hall of stone: in the middle lies one enormous flat wooden wheel, as big as a village square, on a thick iron axle that goes up into the darkness. From the axle many long wooden bars reach outwards like the spokes of a cart wheel. At every bar many tiny tired people in dusty clothes walk behind each other and push the bar with both hands, all in the same direction, in a circle. A worn round path in the floor.",
+  "must": [
+   "One enormous flat wheel with many long wooden bars",
+   "Many tiny people push the bars and walk in a circle",
+   "A round stone hall"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "camera": "front",
+  "shot_size": "extreme_wide",
+  "light": "Dim dusty warm brown light falls from a few small yellow bulbs high above, deep dark shadows. No flame.",
+  "place": "stage",
+  "locked": true
+ },
+ {
+  "handle": "h01_zz",
+  "type": "scene",
+  "name": "e24girlpush",
+  "description": "Close: a thin brown-skinned Indian girl of fifteen with very short cropped black hair like a boy's, big dark tired eyes, a small gap between the front teeth, a faded sky blue cotton work shirt with elbow long sleeves, closed up to the neck, a little too big, strips of grey cloth wrapped around both palms. She stands at the right half of the picture, turned to the left, leans with the chest against a thick wooden bar and pushes it with both hands, looks to the left at somebody beside with quick clever eyes and a small crooked smile. Sweat on the forehead. Behind, out of focus, thick wooden bars and the tired walking people of the dark wheel hall.",
+  "must": [
+   "A girl of fifteen with very short cropped black hair pushes a wooden bar",
+   "Grey cloth strips around the palms",
+   "No round platform, no walls full of small white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Dim dusty warm brown light falls from a few small yellow bulbs high above, deep dark shadows. No flame.",
+  "place": "zq_million",
+  "previous": "k20_zz",
+  "locked": true
+ },
+ {
+  "handle": "h02_zz",
+  "type": "scene",
+  "name": "e24seesit",
+  "description": "Close: @boy at the left half of the picture, turned to the right, mouth open, eyes wide with horror and wonder, looks down into something enormous, warm dusty light from below on the face, a small old cut on the forehead. Black behind him.",
+  "must": [
+   "Eyes wide with horror and wonder, light from below",
+   "No audience, no stage, no round platform, no white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Dim dusty warm brown light falls from a few small yellow bulbs high above, deep dark shadows. No flame.",
+  "place": "stage",
+  "previous": "k20_zz"
+ },
+ {
+  "handle": "k21_zz",
+  "type": "scene",
+  "name": "e24horses",
+  "description": "Very close: the face of @lineman at the right half of the picture, turned to the left, looks down, bitter and dark. Weathered brown face, grey stubble, short dark hair with grey sides. Black behind him, warm dusty light from below.",
+  "must": [
+   "Looks down, bitter",
+   "No audience, no stage, no round platform, no white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "lineman"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Dim dusty warm brown light falls from a few small yellow bulbs high above, deep dark shadows. No flame.",
+  "place": "stage",
+  "previous": "k20_zz"
+ },
+ {
+  "handle": "p21_zz",
+  "type": "scene",
+  "name": "e24legs",
+  "description": "Extreme close view at floor height: many bare dusty feet and thin brown legs walk behind each other from left to right on a deep worn round path of stone, dust. No faces.",
+  "must": [
+   "Many bare dusty walking feet on a worn stone path",
+   "No faces",
+   "No audience, no stage, no round platform, no white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "camera": "front",
+  "shot_size": "extreme_close_up",
+  "light": "Dim dusty warm brown light falls from a few small yellow bulbs high above, deep dark shadows. No flame.",
+  "place": "stage",
+  "previous": "k20_zz"
+ },
+ {
+  "handle": "r02_zz",
+  "type": "scene",
+  "name": "e24spoon",
+  "description": "A big dented steel pot of thin yellow lentil soup stands on a stone block beside the round path. An old iron spoon gives one spoonful into a small steel bowl held by two thin brown hands. No faces. Behind, only a plain dark brown stone wall of big blocks.",
+  "must": [
+   "One spoon of soup goes into a small bowl held by two thin hands",
+   "No faces",
+   "No audience, no stage, no spotlight, no light beam, no round platform, no white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "camera": "front",
+  "shot_size": "medium",
+  "light": "Dim dusty warm brown light falls from a few small yellow bulbs high above, deep dark shadows. No flame.",
+  "place": "stage",
+  "previous": "k20_zz"
+ },
+ {
+  "handle": "r07_zz",
+  "type": "scene",
+  "name": "e24boypush",
+  "description": "Close: @boy at the left half of the picture, turned to the right, leans with the chest against a thick wooden bar and pushes it with both hands, teeth together, looks to the right at somebody beside him, a small old cut on the forehead. Behind, out of focus, thick wooden bars and the tired walking people of the dark wheel hall.",
+  "must": [
+   "Pushes a thick wooden bar with both hands, looks to the side",
+   "No round platform, no walls full of small white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Dim dusty warm brown light falls from a few small yellow bulbs high above, deep dark shadows. No flame.",
+  "place": "zq_million",
+  "previous": "k20_zz"
+ },
+ {
+  "handle": "k28_zz",
+  "type": "scene",
+  "name": "e24train",
+  "description": "Wide, inside an old Indian railway carriage at night: many poor people sleep on wooden benches, wrapped in shawls. Only one thin girl with very short cropped black hair sits awake at the window at the right, forehead against the glass. Outside the window shine hundreds of tiny yellow lamps of a far city. Seen from the side.",
+  "must": [
+   "People asleep on wooden benches in a railway carriage",
+   "One girl with very short hair looks out of the window at many far lamps"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "camera": "front",
+  "shot_size": "wide",
+  "light": "Dark blue night in the carriage, tiny yellow lamps outside the window, their weak shine on the face of the girl.",
+  "place": "zq_yard"
+ },
+ {
+  "handle": "r17_zz",
+  "type": "scene",
+  "name": "e24bucket",
+  "description": "Close: @boy at the left half of the picture, turned to the right, holds a short red and blue bar magnet in one hand and looks at it with a slow smile, a thought comes, a small old cut on the forehead. Dark stone wall behind him, warm dusty light.",
+  "must": [
+   "Holds a short bar magnet, half red and half blue",
+   "A slow smile",
+   "No audience, no stage, no round platform, no white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Dim dusty warm brown light falls from a few small yellow bulbs high above, deep dark shadows. No flame.",
+  "place": "stage",
+  "previous": "k20_zz"
+ },
+ {
+  "handle": "h21_zz",
+  "type": "scene",
+  "name": "e24coilman",
+  "description": "Close: @lineman at the right half of the picture, turned to the left, crouches and holds a thick ring of wound copper wire in both hands, a tiny lamp bulb hangs from its two ends, dark, not lit. Dry patient look, grey blanket on the shoulders. Weathered brown face, grey stubble, short dark hair with grey sides. Dark stone wall behind him.",
+  "must": [
+   "Holds a thick ring of copper wire with a tiny dark bulb",
+   "No audience, no stage, no round platform, no white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "lineman"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Dim dusty warm brown light falls from a few small yellow bulbs high above, deep dark shadows. No flame.",
+  "place": "stage",
+  "previous": "k20_zz"
+ },
+ {
+  "handle": "h22_zz",
+  "type": "scene",
+  "name": "e24wakes",
+  "description": "Close: @boy at the left half of the picture, turned to the right, holds a ring of copper wire and pushes a bar magnet through it. A tiny bulb on the ring glows bright and lights his amazed laughing face, a small old cut on the forehead. Dark stone wall behind him.",
+  "must": [
+   "A tiny bulb glows bright on a copper ring",
+   "Pushes a magnet through the ring, laughs",
+   "No audience, no stage, no round platform, no white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Dim dusty warm brown light falls from a few small yellow bulbs high above, deep dark shadows. No flame.",
+  "place": "stage",
+  "previous": "k20_zz"
+ },
+ {
+  "handle": "n23_zz",
+  "type": "scene",
+  "name": "e24understands",
+  "description": "Very close: the face of the same girl, a thin brown-skinned Indian girl of fifteen with very short cropped black hair like a boy's, big dark tired eyes, a small gap between the front teeth, a faded sky blue cotton work shirt with elbow long sleeves, closed up to the neck, a little too big, strips of grey cloth wrapped around both palms, at the right half of the picture, turned to the left, looks down at the own wrapped hands, a cold thought, lips a little open. Behind, out of focus, thick wooden bars and the tired walking people of the dark wheel hall.",
+  "must": [
+   "The girl with very short cropped hair looks down, a cold thought",
+   "No round platform, no walls full of small white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Dim dusty warm brown light falls from a few small yellow bulbs high above, deep dark shadows. No flame.",
+  "place": "zq_million",
+  "previous": "h01_zz"
+ },
+ {
+  "handle": "n29_zz",
+  "type": "scene",
+  "name": "e24moving",
+  "description": "Very close: the face of @boy at the left half of the picture, turned to the right, quiet wonder, a tiny warm lamp shines on his cheek from below, a small old cut on the forehead. Dark behind him. Behind, only a plain dark brown stone wall of big blocks.",
+  "must": [
+   "Quiet wonder, a tiny warm light on the cheek",
+   "No audience, no stage, no spotlight, no light beam, no round platform, no white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Dim dusty warm brown light falls from a few small yellow bulbs high above, deep dark shadows. No flame.",
+  "place": "stage",
+  "previous": "k20_zz"
+ },
+ {
+  "handle": "n24_zz",
+  "type": "scene",
+  "name": "e24cooks",
+  "description": "Close: @sister at the left half of the picture sits on the round platform and holds an empty steel bowl in both hands, looks up to the right, curious.",
+  "must": [
+   "Holds an empty steel bowl, looks up"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "sister"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Soft red light, tiny white points far behind. No flame, no orange light.",
+  "place": "zq_million"
+ },
+ {
+  "handle": "n25_zz",
+  "type": "scene",
+  "name": "e24eats",
+  "description": "@machine at the right half of the picture, turned to the left, sits upright with both plain white hands folded like a guest at a table, the one red ring glows calmly.",
+  "must": [
+   "Both white hands folded, one red ring"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "machine"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Dark blue, only the red ring gives light. No flame.",
+  "place": "zq_million"
+ },
+ {
+  "handle": "n26_zz",
+  "type": "scene",
+  "name": "e24tired",
+  "description": "Very close: the face of @sister at the left half of the picture, turned to the right, sad worried eyes that hope for a good answer, the rim of a steel bowl at the chin.",
+  "must": [
+   "Sad hoping eyes, the rim of a bowl at the chin"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "sister"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Soft red light, tiny white points far behind. No flame, no orange light.",
+  "place": "zq_million"
+ },
+ {
+  "handle": "n27_zz",
+  "type": "scene",
+  "name": "e24counts",
+  "description": "Very close: the smooth white head of @machine at the right half of the picture, turned to the left, tilted a little like a child that is proud of an answer, one red ring.",
+  "must": [
+   "The white head tilted a little, one red ring"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "machine"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Dark blue, only the red ring gives light. No flame.",
+  "place": "zq_million"
+ },
+ {
+  "handle": "p08_zz",
+  "type": "scene",
+  "name": "e24lamp",
+  "description": "Close: the same girl, a thin brown-skinned Indian girl of fifteen with very short cropped black hair like a boy's, big dark tired eyes, a small gap between the front teeth, a faded sky blue cotton work shirt with elbow long sleeves, closed up to the neck, a little too big, strips of grey cloth wrapped around both palms, at the right half of the picture, turned to the left, one hand on the wooden bar, the other hand shows a tiny glowing yellow bulb that is tied to the bar with thread, a small secret smile. Behind, out of focus, thick wooden bars and the tired walking people of the dark wheel hall.",
+  "must": [
+   "The girl with very short cropped hair shows a tiny glowing bulb tied to a wooden bar",
+   "A small smile",
+   "No round platform, no walls full of small white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Dim dusty warm brown light falls from a few small yellow bulbs high above, deep dark shadows. No flame.",
+  "place": "zq_million",
+  "previous": "h01_zz"
+ },
+ {
+  "handle": "p11_zz",
+  "type": "scene",
+  "name": "e24ends",
+  "description": "Wide, inside the dark round stone hall: at the side of the enormous wooden wheel stands a giant block of wound copper wire, high as a house. The rim of the wheel carries giant iron magnets, painted red and blue in turns, which pass very close to the copper block. Small tired people push the wooden bars.",
+  "must": [
+   "A giant block of wound copper wire beside the rim of a wheel",
+   "Iron magnets painted red and blue in turns on the rim",
+   "No audience, no stage, no round platform, no white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "camera": "front",
+  "shot_size": "wide",
+  "light": "Dim dusty warm brown light falls from a few small yellow bulbs high above, deep dark shadows. No flame.",
+  "place": "stage",
+  "previous": "k20_zz"
+ },
+ {
+  "handle": "p12_zz",
+  "type": "scene",
+  "name": "e24wavehand",
+  "description": "Close: @boy at the left half of the picture, turned to the right, one hand on the wooden bar, draws a wave in the air with the other hand, eyes wide with recognition, a small old cut on the forehead. Behind, out of focus, thick wooden bars and the tired walking people of the dark wheel hall.",
+  "must": [
+   "Draws a wave in the air with one hand, eyes wide",
+   "No round platform, no walls full of small white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Dim dusty warm brown light falls from a few small yellow bulbs high above, deep dark shadows. No flame.",
+  "place": "zq_million",
+  "previous": "k20_zz"
+ },
+ {
+  "handle": "p16_zz",
+  "type": "scene",
+  "name": "e24what",
+  "description": "Very close: the face of the same girl, a thin brown-skinned Indian girl of fifteen with very short cropped black hair like a boy's, big dark tired eyes, a small gap between the front teeth, a faded sky blue cotton work shirt with elbow long sleeves, closed up to the neck, a little too big, strips of grey cloth wrapped around both palms, at the right half of the picture, turned to the left, curious, one eyebrow up, sweat on the skin. Behind, out of focus, thick wooden bars and the tired walking people of the dark wheel hall. A new pose: the head is turned and leaned to one side, mouth closed, no smile.",
+  "must": [
+   "The girl with very short cropped hair, curious, one eyebrow up",
+   "No audience, no stage, no round platform, no white lights",
+   "Mouth closed, no smile, head leaned to one side"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Dim dusty warm brown light falls from a few small yellow bulbs high above, deep dark shadows. No flame.",
+  "place": "stage",
+  "previous": "h01_zz"
+ },
+ {
+  "handle": "p17_zz",
+  "type": "scene",
+  "name": "e24hunted",
+  "description": "Very close: the face of @boy at the left half of the picture, turned to the right, the smile goes away, dark memory in the eyes, a small old cut on the forehead. Behind, out of focus, thick wooden bars and the tired walking people of the dark wheel hall.",
+  "must": [
+   "The smile goes away, dark memory",
+   "No round platform, no walls full of small white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Dim dusty warm brown light falls from a few small yellow bulbs high above, deep dark shadows. No flame.",
+  "place": "zq_million",
+  "previous": "k20_zz"
+ },
+ {
+  "handle": "p18_zz",
+  "type": "scene",
+  "name": "e24careful",
+  "description": "Very close: the face of the same girl, a thin brown-skinned Indian girl of fifteen with very short cropped black hair like a boy's, big dark tired eyes, a small gap between the front teeth, a faded sky blue cotton work shirt with elbow long sleeves, closed up to the neck, a little too big, strips of grey cloth wrapped around both palms, at the right half of the picture, turned to the left, tense, looks up to the ceiling, holds the breath. Behind, out of focus, thick wooden bars and the tired walking people of the dark wheel hall.",
+  "must": [
+   "The girl with very short cropped hair looks up, tense",
+   "No round platform, no walls full of small white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Dim dusty warm brown light falls from a few small yellow bulbs high above, deep dark shadows. No flame.",
+  "place": "zq_million",
+  "previous": "h01_zz"
+ },
+ {
+  "handle": "p19_zz",
+  "type": "scene",
+  "name": "e24strain",
+  "description": "Close: @boy at the left half of the picture, turned to the right, pushes a wooden bar with all his weight, shoulder against the wood, teeth clenched, sweat, a small old cut on the forehead. Behind, out of focus, thick wooden bars and the tired walking people of the dark wheel hall.",
+  "must": [
+   "Shoulder against the wood, teeth clenched, sweat",
+   "No round platform, no walls full of small white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Dim dusty warm brown light falls from a few small yellow bulbs high above, deep dark shadows. No flame.",
+  "place": "zq_million",
+  "previous": "k20_zz"
+ },
+ {
+  "handle": "p20_zz",
+  "type": "scene",
+  "name": "e24city",
+  "description": "Wide: an ordinary Indian city street early in the morning before sunrise, dark blue. One window after the other shines warm yellow, small shops, hanging wires, parked scooters, a tea stall with a steaming kettle. Nobody.",
+  "must": [
+   "Many warm yellow windows in a dark blue street",
+   "Nobody is in the picture"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "camera": "front",
+  "shot_size": "wide",
+  "light": "Dark blue before sunrise, many warm yellow windows.",
+  "place": "citystreet"
+ },
+ {
+  "handle": "p22_zz",
+  "type": "scene",
+  "name": "e24breath",
+  "description": "Very close: the face of @boy at the left half of the picture, turned to the right, cheek on the wooden bar, out of breath, sudden understanding, a small old cut on the forehead. Behind, out of focus, thick wooden bars and the tired walking people of the dark wheel hall.",
+  "must": [
+   "Cheek on the wooden bar, sudden understanding",
+   "No round platform, no walls full of small white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Dim dusty warm brown light falls from a few small yellow bulbs high above, deep dark shadows. No flame.",
+  "place": "zq_million",
+  "previous": "k20_zz"
+ },
+ {
+  "handle": "p27_zz",
+  "type": "scene",
+  "name": "e24tea",
+  "description": "Close: the same girl, a thin brown-skinned Indian girl of fifteen with very short cropped black hair like a boy's, big dark tired eyes, a small gap between the front teeth, a faded sky blue cotton work shirt with elbow long sleeves, closed up to the neck, a little too big, strips of grey cloth wrapped around both palms, at the right half of the picture, turned to the left, both arms stretched on the wooden bar, head between the arms, looks up from below with a tired crooked smile. Behind, out of focus, thick wooden bars and the tired walking people of the dark wheel hall. A new pose: the forehead almost touches the bar, exhausted, eyes half closed.",
+  "must": [
+   "The girl with very short cropped hair leans on the bar, a tired crooked smile",
+   "No audience, no stage, no round platform, no white lights",
+   "Exhausted, eyes half closed, forehead near the wooden bar"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Dim dusty warm brown light falls from a few small yellow bulbs high above, deep dark shadows. No flame.",
+  "place": "stage",
+  "previous": "h01_zz"
+ },
+ {
+  "handle": "p28_zz",
+  "type": "scene",
+  "name": "e24bread",
+  "description": "Close: @boy at the left half of the picture, turned to the right, holds out one last small piece of flat bread on his open palm, shy warm look, a small old cut on the forehead. Behind, out of focus, thick wooden bars and the tired walking people of the dark wheel hall.",
+  "must": [
+   "Holds out one small piece of flat bread on his palm",
+   "No round platform, no walls full of small white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Dim dusty warm brown light falls from a few small yellow bulbs high above, deep dark shadows. No flame.",
+  "place": "zq_million",
+  "previous": "k20_zz"
+ },
+ {
+  "handle": "p30_zz",
+  "type": "scene",
+  "name": "e24andyou",
+  "description": "Very close: the face of the same girl, a thin brown-skinned Indian girl of fifteen with very short cropped black hair like a boy's, big dark tired eyes, a small gap between the front teeth, a faded sky blue cotton work shirt with elbow long sleeves, closed up to the neck, a little too big, strips of grey cloth wrapped around both palms, at the right half of the picture, turned to the left, holds a small piece of flat bread before the mouth and does not dare to bite, wet eyes. Behind, out of focus, thick wooden bars and the tired walking people of the dark wheel hall.",
+  "must": [
+   "The girl with very short cropped hair holds a small piece of flat bread, wet eyes",
+   "No round platform, no walls full of small white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Dim dusty warm brown light falls from a few small yellow bulbs high above, deep dark shadows. No flame.",
+  "place": "zq_million",
+  "previous": "h01_zz"
+ },
+ {
+  "handle": "p31_zz",
+  "type": "scene",
+  "name": "e24lie",
+  "description": "Very close: the face of @boy at the left half of the picture, turned to the right, a quick light smile, but hungry eyes, a small old cut on the forehead. Behind, out of focus, thick wooden bars and the tired walking people of the dark wheel hall.",
+  "must": [
+   "A quick light smile, hungry eyes",
+   "No round platform, no walls full of small white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Dim dusty warm brown light falls from a few small yellow bulbs high above, deep dark shadows. No flame.",
+  "place": "zq_million",
+  "previous": "k20_zz"
+ },
+ {
+  "handle": "p32_zz",
+  "type": "scene",
+  "name": "e24mother",
+  "description": "Very close: the face of @lineman at the right half of the picture, turned to the left, rough and tender, a sad small smile. Weathered brown face, grey stubble, short dark hair with grey sides. Behind, out of focus, thick wooden bars and the tired walking people of the dark wheel hall.",
+  "must": [
+   "Rough and tender, a sad small smile",
+   "No round platform, no walls full of small white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "lineman"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Dim dusty warm brown light falls from a few small yellow bulbs high above, deep dark shadows. No flame.",
+  "place": "zq_million",
+  "previous": "k20_zz"
+ },
+ {
+  "handle": "r01_zz",
+  "type": "scene",
+  "name": "e24shout",
+  "description": "@boy stands high on top of a thick wooden bar in the middle of the enormous wheel, legs apart, both arms thrown up, and shouts over a crowd of tired people who look up at him, a small old cut on the forehead.",
+  "must": [
+   "Stands on top of a wooden bar with both arms up and shouts",
+   "A crowd of tired people looks up",
+   "No round platform, no walls full of small white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium",
+  "light": "Dim dusty warm brown light falls from a few small yellow bulbs high above, deep dark shadows. No flame.",
+  "place": "zq_million",
+  "previous": "k20_zz"
+ },
+ {
+  "handle": "r05_zz",
+  "type": "scene",
+  "name": "e24stopped",
+  "description": "Wide: the enormous wooden wheel in the dark round hall stands completely still. All the tired people have let go of the wooden bars and stand upright, hands empty, look around. The small yellow bulbs are going out, most of the hall lies in darkness.",
+  "must": [
+   "People stand beside the bars with empty hands",
+   "The wheel stands still, almost dark",
+   "No audience, no stage, no spotlight, no light beam, no round platform, no white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "camera": "front",
+  "shot_size": "wide",
+  "light": "Almost dark, dark blue, only one last weak yellow bulb.",
+  "place": "stage",
+  "previous": "k20_zz"
+ },
+ {
+  "handle": "r06_zz",
+  "type": "scene",
+  "name": "e24silence",
+  "description": "Very close in the dark: the face of the same girl, a thin brown-skinned Indian girl of fifteen with very short cropped black hair like a boy's, big dark tired eyes, a small gap between the front teeth, a faded sky blue cotton work shirt with elbow long sleeves, closed up to the neck, a little too big, strips of grey cloth wrapped around both palms, at the right half of the picture, turned to the left, listens to the silence, unbelieving, almost a laugh. A new pose: the head is lifted, eyes wide open and look up, one wrapped hand at the ear. Everything behind is plain black darkness, empty, every lamp is out.",
+  "must": [
+   "The girl with very short cropped hair in the dark, unbelieving smile",
+   "No audience, no stage, no spotlight, no light beam, no crowd",
+   "Eyes wide open, look up, one wrapped hand at the ear, no wide grin"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Almost dark, dark blue, only a weak pale light on the face.",
+  "place": "stage",
+  "previous": "h01_zz"
+ },
+ {
+  "handle": "r08_zz",
+  "type": "scene",
+  "name": "e24won",
+  "description": "Close in the dark: @boy at the left half of the picture, turned to the right, both fists up in front of him, laughing, wild with joy, a small old cut on the forehead. Dark hall behind him. Everything behind is plain black darkness, every lamp is out.",
+  "must": [
+   "Both fists up, wild joy, dark hall",
+   "No audience, no stage, no spotlight, no light beam, no round platform, no white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Almost dark, dark blue, only a weak pale light on the face.",
+  "place": "stage",
+  "previous": "k20_zz"
+ },
+ {
+  "handle": "r09_zz",
+  "type": "scene",
+  "name": "e24redlamp",
+  "description": "Looking straight up into black darkness: one single red ring of light glows high above on the thick iron axle of the wheel. Everything else is black. Nobody.",
+  "must": [
+   "One single glowing red ring high in the darkness",
+   "Nobody is in the picture",
+   "No round platform, no walls full of small white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "camera": "front",
+  "shot_size": "extreme_close_up",
+  "light": "Black, only the red ring glows. No flame.",
+  "place": "zq_million",
+  "previous": "k20_zz"
+ },
+ {
+  "handle": "r12_zz",
+  "type": "scene",
+  "name": "e24whodid",
+  "description": "Very close in the dark: the face of @lineman at the right half of the picture, turned to the left, looks up, a terrible thought, red light on the cheek. Weathered brown face, grey stubble, short dark hair with grey sides. Everything behind is plain black darkness, every lamp is out.",
+  "must": [
+   "A terrible thought, red light on the cheek",
+   "No audience, no stage, no spotlight, no light beam, no round platform, no white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "lineman"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Almost black, a soft red light from above on the face. No flame.",
+  "place": "stage",
+  "previous": "k20_zz"
+ },
+ {
+  "handle": "r13_zz",
+  "type": "scene",
+  "name": "e24dark",
+  "description": "Wide: an ordinary Indian city street at night, completely dark. Every window is black, every lamp is off, hanging wires, parked scooters, only weak blue moonlight. Nobody.",
+  "must": [
+   "Every window is black, no lamp is lit",
+   "Nobody is in the picture"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "camera": "front",
+  "shot_size": "wide",
+  "light": "Weak blue moonlight, no lamp, no yellow light at all.",
+  "place": "citystreet"
+ },
+ {
+  "handle": "r18_zz",
+  "type": "scene",
+  "name": "e24child",
+  "description": "Close, in a completely dark small kitchen: @cityson stands at the left half of the picture, arms stretched out into the darkness, mouth open, crying with fear, wide eyes.",
+  "must": [
+   "Arms stretched out into the darkness, crying with fear"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "cityson"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Almost black, only weak blue moonlight from one side. No lamp.",
+  "place": "citykitchen"
+ },
+ {
+  "handle": "r19_zz",
+  "type": "scene",
+  "name": "e24turniton",
+  "description": "Close in the dark: @boy at the left half of the picture, turned to the right, head thrown back, screams up at something above him, tears, red light on the face, a small old cut on the forehead. Everything behind is plain black darkness, every lamp is out.",
+  "must": [
+   "Screams upwards, tears, red light on the face",
+   "No audience, no stage, no spotlight, no light beam, no round platform, no white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Almost black, a soft red light from above on the face. No flame.",
+  "place": "stage",
+  "previous": "k20_zz"
+ },
+ {
+  "handle": "r20_zz",
+  "type": "scene",
+  "name": "e24letgo",
+  "description": "Very close in the dark: the face of the same girl, a thin brown-skinned Indian girl of fifteen with very short cropped black hair like a boy's, big dark tired eyes, a small gap between the front teeth, a faded sky blue cotton work shirt with elbow long sleeves, closed up to the neck, a little too big, strips of grey cloth wrapped around both palms, at the right half of the picture, turned to the left, looks straight at somebody, no anger, only sadness. A new pose: the mouth is closed, eyes wet. Everything behind is plain black darkness, empty, every lamp is out.",
+  "must": [
+   "The girl with very short cropped hair, sad, no anger",
+   "No audience, no stage, no spotlight, no light beam, no crowd",
+   "Mouth closed, no smile, wet eyes"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Almost dark, dark blue, only a weak pale light on the face.",
+  "place": "stage",
+  "previous": "h01_zz"
+ },
+ {
+  "handle": "r26_zz",
+  "type": "scene",
+  "name": "e24pushes",
+  "description": "In the dark hall @boy alone throws his whole weight against a thick wooden bar, bare feet slip on the stone, head down, tears. Beside him the wrapped hands of a girl take hold of the same bar. Everything behind is plain black darkness, every lamp is out.",
+  "must": [
+   "Throws his whole weight against a wooden bar, head down",
+   "Two hands wrapped in grey cloth hold the same bar beside him",
+   "No audience, no stage, no spotlight, no light beam, no round platform, no white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium",
+  "light": "Almost dark, dark blue, the first weak yellow shine of a small bulb above.",
+  "place": "stage",
+  "previous": "k20_zz"
+ }
+]

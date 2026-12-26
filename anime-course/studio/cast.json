@@ -120,5 +120,12 @@
   "voice": "studio/voice/cast/lineman",
   "voice_state": "waiting",
   "sheet": "characters/lineman/sheet.jpg"
+ },
+ "wheelgirl": {
+  "what": "The girl from the train, 15: turns the great wheel (Episode 24 on). Very short black hair, gap between the front teeth, grey strips around both palms. She alone looked out of the window.",
+  "coframe": "no sheet (the project is full): locked scene card @h01_zz v6, use it as `previous`",
+  "picture_state": "chosen by Claude, not judged yet",
+  "voice": "studio/voice/cast/wheelgirl",
+  "voice_state": "waiting"
  }
 }

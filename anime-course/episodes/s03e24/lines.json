@@ -1,0 +1,442 @@
+[
+ {
+  "id": "e01a",
+  "who": "boy",
+  "text": "It's one wheel. One enormous wheel.",
+  "emotion": "He can't take it in",
+  "direction": "A whisper that gets smaller.",
+  "takes": 10,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "e01b",
+  "who": "lineman",
+  "text": "And the horses are people.",
+  "emotion": "Bitter",
+  "direction": "Dry, dark, no joke left in it.",
+  "takes": 10,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "e01c",
+  "who": "boy",
+  "text": "Why don't they just stop?",
+  "emotion": "Shocked",
+  "direction": "Quick, low.",
+  "takes": 8,
+  "want": "quick",
+  "alt": true
+ },
+ {
+  "id": "e01d",
+  "who": "lineman",
+  "text": "One round, one spoon. Stop, and you don't eat.",
+  "emotion": "The rule",
+  "direction": "Flat, slow. He has seen it before.",
+  "takes": 10,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "e02a",
+  "who": "wheelgirl",
+  "text": "Push, or they'll see you. Here. Next to me.",
+  "emotion": "Saves a stranger",
+  "direction": "Fast whisper, out of breath from walking.",
+  "takes": 12,
+  "want": "quick",
+  "alt": true
+ },
+ {
+  "id": "e02b",
+  "who": "boy",
+  "text": "What does it make?",
+  "emotion": "Pushing now",
+  "direction": "Strained, breath between the words.",
+  "takes": 8,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "e02c",
+  "who": "wheelgirl",
+  "text": "Light. Don't ask me how. I only walk.",
+  "emotion": "Tired and funny",
+  "direction": "Dry, breathless, a small smile.",
+  "takes": 10,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "e02d",
+  "who": "boy",
+  "text": "How did you get here?",
+  "emotion": "Wants to know",
+  "direction": "Soft, strained.",
+  "takes": 8,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "e02e",
+  "who": "wheelgirl",
+  "text": "By train. Everybody slept. I looked out of the window.",
+  "emotion": "A treasure she keeps",
+  "direction": "Warm, slower, far away for a moment.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "e02f",
+  "who": "wheelgirl",
+  "text": "Lamps. So many lamps. I thought they were beautiful.",
+  "emotion": "And now she knows who makes them",
+  "direction": "Soft, and then it goes bitter.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "e03a",
+  "who": "boy",
+  "text": "A river turned my needle. Can a needle wake a river?",
+  "emotion": "The question",
+  "direction": "Slow, to himself, almost smiling.",
+  "takes": 10,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "e03b",
+  "who": "lineman",
+  "text": "There's the wire. Here is the magnet. Nothing happens.",
+  "emotion": "Shows it",
+  "direction": "Dry, patient.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "e03c",
+  "who": "boy",
+  "text": "It only wakes when it moves!",
+  "emotion": "Got it",
+  "direction": "Bright, a burst.",
+  "takes": 10,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "e03d",
+  "who": "wheelgirl",
+  "text": "So that's why we are never allowed to stand still.",
+  "emotion": "It lands",
+  "direction": "Quiet, cold.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "e03e",
+  "who": "boy",
+  "text": "Not the magnet. Not the wire. The moving.",
+  "emotion": "The purest form",
+  "direction": "Slow, exact, full of wonder.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "e04a",
+  "who": "sister",
+  "text": "Who cooks for you?",
+  "emotion": "Careful game",
+  "direction": "Light, curious.",
+  "takes": 8,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "e04b",
+  "who": "machine-m1",
+  "text": "Eleven thousand people. They walk, and I eat.",
+  "emotion": "Honest",
+  "direction": "Gentle, grateful.",
+  "takes": 10,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "e04c",
+  "who": "sister",
+  "text": "Do they get tired?",
+  "emotion": "She hopes it cares",
+  "direction": "Small, slow.",
+  "takes": 8,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "e04d",
+  "who": "machine-m1",
+  "text": "Yes. I count that too.",
+  "emotion": "It does not understand the question",
+  "direction": "Kind, simple, proud of being exact.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "e05a",
+  "who": "wheelgirl",
+  "text": "Look at my lamp. It breathes. Bright, dark, bright.",
+  "emotion": "Her only toy",
+  "direction": "Whisper, a little wonder.",
+  "takes": 10,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "e05b",
+  "who": "boy",
+  "text": "One end comes close, then goes. Then the other end.",
+  "emotion": "Watching the wheel",
+  "direction": "Slow, his eyes follow it round.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "e05c",
+  "who": "boy",
+  "text": "Up, and down, and up. I know this hill! It's the searchlight!",
+  "emotion": "An old enemy comes back",
+  "direction": "Slow start, then fast.",
+  "takes": 12,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "e05d",
+  "who": "wheelgirl",
+  "text": "What searchlight?",
+  "emotion": "Curious",
+  "direction": "Quick, breathless.",
+  "takes": 8,
+  "want": "quick",
+  "alt": true
+ },
+ {
+  "id": "e05e",
+  "who": "boy",
+  "text": "The one that was looking for me.",
+  "emotion": "Quiet",
+  "direction": "Low. A half smile that goes away.",
+  "takes": 10,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "e06a",
+  "who": "wheelgirl",
+  "text": "Careful now. The city is waking up.",
+  "emotion": "A warning",
+  "direction": "Tense whisper.",
+  "takes": 10,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "e06b",
+  "who": "boy",
+  "text": "Why is it so heavy? Nothing changed!",
+  "emotion": "Straining",
+  "direction": "Through the teeth, pushing hard.",
+  "takes": 10,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "e06c",
+  "who": "boy",
+  "text": "Every lamp they light pulls back on us.",
+  "emotion": "It connects",
+  "direction": "Out of breath, certain.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "e06d",
+  "who": "wheelgirl",
+  "text": "Somebody up there makes tea. And my arms know it.",
+  "emotion": "Tired humour",
+  "direction": "Dry, breathless, no anger.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "e07a",
+  "who": "boy",
+  "text": "Here. It's the last one. From a friend.",
+  "emotion": "Gives his last bread",
+  "direction": "Soft, quick, a bit shy.",
+  "takes": 10,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "e07b",
+  "who": "wheelgirl",
+  "text": "And you?",
+  "emotion": "Nobody ever gave her anything",
+  "direction": "Tiny, suspicious.",
+  "takes": 8,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "e07c",
+  "who": "boy",
+  "text": "I already ate.",
+  "emotion": "His mother's lie",
+  "direction": "Light and quick, a small smile, hiding hunger. Like his mother in Episode 1.",
+  "takes": 14,
+  "want": "quick",
+  "alt": true
+ },
+ {
+  "id": "e07d",
+  "who": "lineman",
+  "text": "You lie like a mother.",
+  "emotion": "He saw it",
+  "direction": "Low, rough, tender.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "e08a",
+  "who": "boy",
+  "text": "Listen to me! Let go! Everybody, let go!",
+  "emotion": "He risks everything",
+  "direction": "Shouted across a huge hall, hoarse, never shrill.",
+  "takes": 12,
+  "want": "loud",
+  "alt": true
+ },
+ {
+  "id": "e08b",
+  "who": "wheelgirl",
+  "text": "It stopped. I can hear my own breath.",
+  "emotion": "Unbelieving",
+  "direction": "Whisper, almost a laugh.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "e08c",
+  "who": "boy",
+  "text": "No wheel, no food. It's starving. We did it!",
+  "emotion": "He has won",
+  "direction": "Rising joy, breathless.",
+  "takes": 10,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "e08d",
+  "who": "machine-m1",
+  "text": "I am not dark. I saved enough for nine days.",
+  "emotion": "Calm",
+  "direction": "Soft and very close, no triumph.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "e08e",
+  "who": "lineman",
+  "text": "Then who did you turn off?",
+  "emotion": "He understands first",
+  "direction": "Low, afraid of the answer.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "e08f",
+  "who": "machine-m1",
+  "text": "The street. You let go, so I let go.",
+  "emotion": "Fair, it thinks",
+  "direction": "Gentle, reasonable.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "e09a",
+  "who": "son",
+  "text": "Mama? Mama, I can't see you!",
+  "emotion": "A child in the dark",
+  "direction": "Small boy, terrified, close to crying.",
+  "takes": 14,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "e09b",
+  "who": "machine-m1",
+  "text": "He is seven. He is afraid of the dark.",
+  "emotion": "Just a fact",
+  "direction": "Gentle, almost tender.",
+  "takes": 10,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "e09c",
+  "who": "boy",
+  "text": "Then turn it on again!",
+  "emotion": "Desperate",
+  "direction": "Shouted, the voice breaks.",
+  "takes": 12,
+  "want": "loud",
+  "alt": true
+ },
+ {
+  "id": "e09d",
+  "who": "machine-m1",
+  "text": "I can't. Only hands can make light.",
+  "emotion": "It is simply true",
+  "direction": "Quiet, kind. The most terrible line of the episode.",
+  "takes": 14,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "e09e",
+  "who": "wheelgirl",
+  "text": "You told us to let go.",
+  "emotion": "No blame, and that is worse",
+  "direction": "Very quiet.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "e09f",
+  "who": "boy",
+  "text": "I know. Push. Please, push.",
+  "emotion": "Broken",
+  "direction": "Small, then pushing with all his weight. Tears in it, no sobbing.",
+  "takes": 14,
+  "want": "alive",
+  "alt": true
+ }
+]

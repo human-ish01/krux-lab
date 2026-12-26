@@ -1,7 +1,7 @@
 {
  "currency": "USD",
  "approved": 20.35,
- "spent_estimate": 102.54,
+ "spent_estimate": 109.59,
  "note": "Episode 1 (sharp look): up to $9 approved on 2026-12-25, in Coframe only. Older work: 5.35 approved.",
  "log": [
   {
@@ -138,6 +138,11 @@
    "date": "2026-12-26",
    "what": "Episode 23: 44 frames, 53 painted with repaints, local Coframe (quoted)",
    "usd": 5.6
+  },
+  {
+   "date": "2026-12-26",
+   "what": "Episode 24: 42 frames, 71 painted with repaints (new wheel hall and wheel girl), local Coframe (quoted)",
+   "usd": 7.05
   }
  ]
 }

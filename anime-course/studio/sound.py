@@ -991,6 +991,33 @@ def s03e23():
     return o
 
 
+def s03e24():
+    """The Hand That Makes Light: the great wheel sings one low note, the music lives on that note, and when the wheel stops the music falls with it."""
+    o = {k: "s03e23" for k in ("note", "step", "hit", "dread", "three", "tick", "lullaby", "big", "thump", "hum", "alone", "feet", "truth", "steel")}; N = lambda k: 220 * 2 ** (k / 12); g = np.random.default_rng(24)
+    def groan(t, ph, c): return .5 * np.sin(ph) + .28 * np.sin(2 * ph + c) + .12 * np.sin(3 * ph + 2 * c) + .06 * np.sin(6 * ph)
+    d = 12.0; m = int(d * SR); t = np.arange(m) / SR; L = np.zeros((m, 2))                                     # the great wheel, loops: its note, and old wood that complains once a round
+    for c in (0, 1): L[:, c] = groan(t, 2 * np.pi * 55 * t, c) * (.8 + .2 * np.sin(2 * np.pi * t / 3)) + .25 * band(m, 60, 240)
+    for a, f in ((2.2, 310), (5.3, 270), (8.1, 340), (11.0, 250)): q = T(.8); put(L, np.sign(np.sin(2 * np.pi * (f + 40 * np.sin(2 * np.pi * 3 * q)) * q)) * np.sin(np.pi * q / .8) ** 2 * (.5 + .5 * np.sin(2 * np.pi * 31 * q)), a % (d - .9), .05, .3 + .4 * g.random())
+    o["wheelhum"] = room(L, .4, 3.0), .42
+    d = 24.0; L = np.zeros((int(d * SR), 2))                                                                   # walk, loops: four notes over the wheel's note, one step each second, like people who do not stop
+    for i in range(24): q = T(.7); put(L, np.sin(2 * np.pi * (62 - 24 * q) * q) * np.exp(-q * 8), i, .5, .5); put(L, band(len(T(.12)), 300, 1400) * np.exp(-T(.12) * 40), i + .5, .16, .35 + .3 * (i % 2))
+    for a, k in ((0, 0), (2, 3), (4, 7), (6, 12), (8, 10), (10, 7), (12, 0), (14, 3), (16, 8), (18, 12), (20, 14), (22, 11)): put(L, felt(N(k), 3.4, .8), a, .55, .35 + .05 * (a % 7)); put(L, felt(N(k - 12), 3.4, .6), a + .02, .3, .6)
+    o["walk"] = room(L, .4, 2.6), .5
+    d = 6.5; m = int(d * SR); t = np.arange(m) / SR; f = 55 * np.maximum(.04, 1 - t / 5.6) ** 1.3; ph = 2 * np.pi * np.cumsum(f) / SR; L = np.zeros((m, 2))   # the stop: the note sinks until it is only wood, then one knock, then nothing
+    for c in (0, 1): L[:, c] = (groan(t, ph, c) + .2 * band(m, 60, 260)) * np.minimum(1, np.maximum(0, 5.7 - t) / 1.2) * np.minimum(1, t / .05)
+    for a in (1.1, 2.3, 3.7, 5.1): q = T(.7); put(L, np.sign(np.sin(2 * np.pi * (240 - 25 * a) * q)) * np.sin(np.pi * q / .7) ** 2 * (.5 + .5 * np.sin(2 * np.pi * (26 - 4 * a) * q)), a, .07, .5)
+    q = T(1.2); put(L, np.sin(2 * np.pi * 48 * q) * np.exp(-q * 6), 5.25, .9, .5); o["stop"] = room(L, .4, 3.2), .62
+    d = 9.0; m = int(d * SR); t = np.arange(m) / SR; f = 6 + 49 * np.clip(t / 7.5, 0, 1) ** 1.6; ph = 2 * np.pi * np.cumsum(f) / SR; L = np.zeros((m, 2))   # again: bare feet, wood, and the note climbs back
+    for c in (0, 1): L[:, c] = (groan(t, ph, c) + .2 * band(m, 60, 240)) * np.minimum(1, t / 2.5) * np.minimum(1, (d - t) / .8)
+    for i in range(9): q = T(.5); put(L, np.sin(2 * np.pi * (60 - 20 * q) * q) * np.exp(-q * 9) + .3 * g.standard_normal(len(q)) * np.exp(-q * 30), .3 + i * (1.25 - .045 * i) * .8, .6, .5)
+    o["again"] = room(L, .4, 3.0), .55
+    d = 14.0; m = int(d * SR); L = np.zeros((m, 2))                                                            # dark, loops: a street without a hum. Air, one dog far away, and a high thin note
+    for c in (0, 1): L[:, c] = .3 * band(m, 150, 500) + .035 * np.sin(2 * np.pi * 880 * np.arange(m) / SR) * (.5 + .5 * np.sin(2 * np.pi * 2 * np.arange(m) / m + c))
+    for a in (4.0, 4.5, 9.8): q = T(.22); put(L, np.sin(2 * np.pi * (420 - 500 * q) * q + 3 * np.sin(2 * np.pi * 210 * q)) * np.sin(np.pi * q / .22) ** 2, a, .07, .8)
+    o["dark"] = room(L, .5, 3.4), .3
+    return o
+
+
 if __name__ == "__main__":
     eid = sys.argv[1]
     out = Path(__file__).resolve().parent.parent / "episodes" / eid / "sound"; out.mkdir(exist_ok=True)
