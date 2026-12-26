@@ -1,5 +1,7 @@
 # Where the series stands, 26 December 2026
 
+If a new chat has to take over again, `NEXT-CHAT-PROMPT.md` is the text to paste. Keep this page up to date after every finished step.
+
 Read this after `AGENTS.md` and `CLAUDE.md`. It is written by the Claude that made Episodes 1 to 17 in the cloud, for the Claude that carries on, on the owner's own computer. Where this page and an older page differ, this page is right.
 
 ## The owner's standing order
@@ -20,7 +22,7 @@ Read this after `AGENTS.md` and `CLAUDE.md`. It is written by the Claude that ma
 | 2 to 6 (`s01e02` to `s01e06`) | done, sent to the owner, no verdict yet | done | done |
 | 7 The Turning Light, 8 The Machine With One Rule | done | **missing here**, being recorded on the PC | done |
 | 9 to 13 (`s02e09` to `s02e13`) | done | **missing** | done |
-| 14 The River | done | **missing** | 24 of 35 still soft |
+| 14 The River | done | **missing** | 22 still soft |
 | 15 Two Sides of One Coin | done | **missing** | 28 still soft |
 | 16 The Spread | done | **missing** | 39 still soft |
 | 17 The Gears | done and played through once, wide and phone | **missing** | 35 still soft |
@@ -63,6 +65,7 @@ What was learned the expensive way:
 - Never use the place `@zq_door` for the iron gate: a round yellow lamp appears behind people.
 - Night turns orange unless the light says "No lamp, no flame, no orange light."
 - A picture that is right except for one thing: ask for a `change` of that version. It works very well.
+- A close-up of only hands often gets a stranger's face. Make it as a `change` of a wider picture (Episode 18: `spark`).
 - Look at every picture yourself: teeth, hands, rings or lamps behind heads, extra people.
 - A picture cost about $0.06 to $0.10.
 
