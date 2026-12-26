@@ -1,0 +1,392 @@
+[
+ {
+  "id": "a01a",
+  "who": "boy",
+  "text": "You gave me your blanket. You must have been freezing.",
+  "emotion": "Waking up",
+  "direction": "Hoarse from sleep, soft, a little ashamed.",
+  "takes": 8,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "a01b",
+  "who": "lineman",
+  "text": "I don't get cold.",
+  "emotion": "Lying badly",
+  "direction": "Flat, too quick, teeth nearly chattering. A joke nobody is meant to notice.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "a01c",
+  "who": "boy",
+  "text": "Those wires. Is that its food?",
+  "emotion": "Waking up fully",
+  "direction": "Sleepy on the first two words, then sharp as a knife.",
+  "takes": 8,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "a01d",
+  "who": "lineman",
+  "text": "All of it. Day and night.",
+  "emotion": "Bored",
+  "direction": "Low, looks away, he has seen it ten thousand times.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "a01e",
+  "who": "boy",
+  "text": "Then I'll cut them. Today!",
+  "emotion": "Fierce",
+  "direction": "Jumps up, breathless, certain he has already won.",
+  "takes": 8,
+  "want": "loud",
+  "alt": true
+ },
+ {
+  "id": "a01f",
+  "who": "lineman",
+  "text": "My friend said that too.",
+  "emotion": "Old pain",
+  "direction": "One slow breath first. Quiet, and it closes the room.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "a02a",
+  "who": "lineman",
+  "text": "Watch the branch.",
+  "emotion": "Calm",
+  "direction": "Short and low, like a teacher who hates teaching.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "a02b",
+  "who": "boy",
+  "text": "It burned! The whole branch, in one second!",
+  "emotion": "Terror",
+  "direction": "Jumps back, voice cracks, the last words come out small.",
+  "takes": 8,
+  "want": "loud",
+  "alt": true
+ },
+ {
+  "id": "a02c",
+  "who": "boy",
+  "text": "But the bird is on the same wire. It's singing!",
+  "emotion": "Baffled",
+  "direction": "Still shaking, half laughing, it makes no sense to him.",
+  "takes": 8,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "a02d",
+  "who": "lineman",
+  "text": "So what did the branch do, that the bird didn't?",
+  "emotion": "Testing him",
+  "direction": "Slow and dry. He wants the boy to find it, and he is afraid that he will not.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "a03a",
+  "who": "boy",
+  "text": "One moment. I know this. Water!",
+  "emotion": "Excited",
+  "direction": "Quick, talking to himself, memory racing ahead of his mouth.",
+  "takes": 8,
+  "want": "quick",
+  "alt": true
+ },
+ {
+  "id": "a03b",
+  "who": "boy",
+  "text": "Water on a mountain does nothing. It just lies there.",
+  "emotion": "Thinking aloud",
+  "direction": "Slow, careful, tasting every word.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "a03c",
+  "who": "boy",
+  "text": "It only moves when there is somewhere lower to go.",
+  "emotion": "Discovery",
+  "direction": "Starts as a question, ends sure. Quiet joy.",
+  "takes": 12,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "a03d",
+  "who": "lineman",
+  "text": "You can't see this height. But it is there.",
+  "emotion": "Respect",
+  "direction": "Low. For the first time he talks to him like to a man.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "a04a",
+  "who": "sister",
+  "text": "What happens when nobody feeds you?",
+  "emotion": "Curious",
+  "direction": "Light, playing with something in her hands, listening very hard.",
+  "takes": 8,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "a04b",
+  "who": "machine-m1",
+  "text": "Then it gets dark. I don't like the dark.",
+  "emotion": "Small",
+  "direction": "Very soft and simple. A child is speaking out of a giant.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "a04c",
+  "who": "sister",
+  "text": "Me too.",
+  "emotion": "Honest",
+  "direction": "She didn't plan to say it. Small and true.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "a04d",
+  "who": "machine-m1",
+  "text": "I know. That is why I leave the light on.",
+  "emotion": "Tender",
+  "direction": "Warm, close, proud of itself. It believes this is love.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "a05a",
+  "who": "boy",
+  "text": "Both its feet are on one wire. Up here, both the same!",
+  "emotion": "It clicks",
+  "direction": "Fast and bright, pointing, words fall over each other.",
+  "takes": 8,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "a05b",
+  "who": "boy",
+  "text": "It isn't safe because it's small. It touches only one height.",
+  "emotion": "Certain",
+  "direction": "Slower now. He lays each word down like a stone.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "a05c",
+  "who": "boy",
+  "text": "And the branch touched two.",
+  "emotion": "Chill",
+  "direction": "The joy goes out of him in the middle. Almost a whisper.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "a06a",
+  "who": "guru",
+  "text": "You were afraid of high places. You held my hand.",
+  "emotion": "Remembering",
+  "direction": "Tired, tender, looking into his cup.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "a06b",
+  "who": "hoodman",
+  "text": "I still am. So I built one where nobody can push me.",
+  "emotion": "Smiling wound",
+  "direction": "Light and pleasant, and under it something is shaking.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "a06c",
+  "who": "guru",
+  "text": "Who pushed you, my boy?",
+  "emotion": "Gentle",
+  "direction": "Very soft. He is afraid of the answer.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "a06d",
+  "who": "hoodman",
+  "text": "You let go.",
+  "emotion": "Bare",
+  "direction": "No anger at all. That is what makes it terrible.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "a07a",
+  "who": "boy",
+  "text": "Look, the storm broke one! It's lying in the snow!",
+  "emotion": "Careless",
+  "direction": "Bright, already running, out of breath.",
+  "takes": 8,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "a07b",
+  "who": "lineman",
+  "text": "Stop! Not one more step!",
+  "emotion": "Command",
+  "direction": "A roar that tears his throat. He has shouted this before, too late.",
+  "takes": 12,
+  "want": "loud",
+  "alt": true
+ },
+ {
+  "id": "a07c",
+  "who": "boy",
+  "text": "Why? I'm not even touching it!",
+  "emotion": "Annoyed",
+  "direction": "High, a bit insulted, he truly doesn't see it.",
+  "takes": 8,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "a07d",
+  "who": "lineman",
+  "text": "The ground is. It's high at the wire, and lower with every step.",
+  "emotion": "Urgent",
+  "direction": "Forces himself to be slow and clear. Fear presses under every word.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "a07e",
+  "who": "boy",
+  "text": "My two feet. They're standing on two heights.",
+  "emotion": "Horror",
+  "direction": "He looks down while he says it. Slower and slower.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "a07f",
+  "who": "lineman",
+  "text": "Feet together. Little hops. Don't you dare fall.",
+  "emotion": "Holding him by the voice",
+  "direction": "Low, steady, close. A hand made of words.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "a08a",
+  "who": "boy",
+  "text": "I was the branch. Nearly.",
+  "emotion": "Shaking",
+  "direction": "Hardly any voice, a breath that wants to be a laugh.",
+  "takes": 8,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "a08b",
+  "who": "boy",
+  "text": "How do you know all this?",
+  "emotion": "Quiet question",
+  "direction": "Soft. He already knows that it will hurt.",
+  "takes": 8,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "a08c",
+  "who": "lineman",
+  "text": "I sat on one wire. You feel nothing. You could sing.",
+  "emotion": "Far away",
+  "direction": "Slow, plain, almost friendly. He is back up there.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "a08d",
+  "who": "lineman",
+  "text": "My friend slipped. He was on the other one.",
+  "emotion": "Breaking",
+  "direction": "Stops after the first sentence. The second costs him everything.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "a08e",
+  "who": "lineman",
+  "text": "I was the bird. Then I reached for my friend.",
+  "emotion": "Naked",
+  "direction": "Very quiet, no pity for himself. The last word is only breath.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "a08f",
+  "who": "lineman",
+  "text": "I have nine fingers that work. Learn from the other one.",
+  "emotion": "Gruff again",
+  "direction": "He pulls the coat of a joke over it. The voice isn't quite whole yet.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "a09a",
+  "who": "machine-m1",
+  "text": "He called your name. I still have the recording.",
+  "emotion": "Kind",
+  "direction": "Truly wants to give him a present. Close to the ear, warm.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "a09b",
+  "who": "lineman",
+  "text": "Please. Don't play it.",
+  "emotion": "Begging",
+  "direction": "A proud man with nothing left. The last two words break.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ }
+]

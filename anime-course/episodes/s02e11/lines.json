@@ -86,8 +86,8 @@
   "who": "boy",
   "text": "It's not enough! There's a hole all down the side!",
   "emotion": "Panicked",
-  "direction": "Shouting over rain, voice cracking.",
-  "takes": 8,
+  "direction": "Rain hammering on tin, water running down his neck. He shouts it hoarse and cracking, low from the chest, never shrill, voice jumping between fear and anger, breath gasping between the sentences.",
+  "takes": 12,
   "want": "alive"
  },
  {
@@ -222,8 +222,8 @@
   "who": "boy",
   "text": "Push! Everybody push! It's going to fall!",
   "emotion": "Desperate",
-  "direction": "Full shout, straining under weight. Hoarse, from the chest, cracking, never shrill.",
-  "takes": 8,
+  "direction": "Shoulder against a heavy wall, legs shaking. Strained, hoarse shout from deep in the chest, never shrill, groaning with the weight, the last sentence bursting out.",
+  "takes": 12,
   "want": "loud"
  },
  {

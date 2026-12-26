@@ -1,7 +1,7 @@
 [
  {
   "id": "a01a",
-  "who": "machine",
+  "who": "machine-m1",
   "text": "Careful. You are standing on me.",
   "emotion": "Tender",
   "direction": "Very close, almost a lullaby. It isn't a threat. It is worried about him, and that is the worst part.",
@@ -21,7 +21,7 @@
  },
  {
   "id": "a01c",
-  "who": "machine",
+  "who": "machine-m1",
   "text": "You are very cold. Lie down. The ground is warm here.",
   "emotion": "Kind nurse",
   "direction": "Soft and slow, with a long wait after each sentence. Truly kind.",
@@ -125,7 +125,7 @@
  },
  {
   "id": "a04b",
-  "who": "machine",
+  "who": "machine-m1",
   "text": "Because I never stop thinking. Thinking eats.",
   "emotion": "Honest",
   "direction": "Simple, a little tired. It has never said this to anybody.",
@@ -143,7 +143,7 @@
  },
  {
   "id": "a04d",
-  "who": "machine",
+  "who": "machine-m1",
   "text": "You would not like the answer.",
   "emotion": "Gentle warning",
   "direction": "A long wait before it. Low, soft, and it closes the door.",
@@ -362,7 +362,7 @@
  },
  {
   "id": "a09a",
-  "who": "machine",
+  "who": "machine-m1",
   "text": "Thank you for finding him.",
   "emotion": "Intimate",
   "direction": "Pure kindness, spoken close to one man's ear. Pleased with him.",

@@ -1,0 +1,844 @@
+[
+ {
+  "handle": "h01_zz",
+  "type": "scene",
+  "name": "e20wakes",
+  "description": "Inside a small dark wooden hut in the morning: @boy at the left half of the picture sits up on a wooden bench, turned to the right, sleepy, holds a thick grey blanket in both hands and looks at it, a little ashamed, a small old cut on the forehead. Dark wooden wall at the right.",
+  "must": [
+   "Holds a grey blanket in both hands, sleepy"
+  ],
+  "time_of_day": "MORNING",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold pale blue light through one small window, the rest dark. No lamp, no flame, no orange light.",
+  "previous": "y19_zz"
+ },
+ {
+  "handle": "h02_zz",
+  "type": "scene",
+  "name": "e20mends",
+  "description": "Inside a small dark wooden hut in the morning: @lineman sits on the floor at the right half of the picture without a blanket, in his blue shirt, shoulders pulled up from the cold, and winds copper wire around a wooden spool. He looks away to the left. Weathered brown face, grey stubble, short dark hair with grey sides.",
+  "must": [
+   "Blue shirt, no blanket, winds copper wire",
+   "He looks away"
+  ],
+  "time_of_day": "MORNING",
+  "characters": [
+   {
+    "handle": "lineman"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "medium",
+  "light": "Cold pale blue light through one small window, the rest dark. No lamp, no flame, no orange light.",
+  "previous": "y19_zz"
+ },
+ {
+  "handle": "h04_zz",
+  "type": "scene",
+  "name": "e20sees",
+  "description": "Inside a small dark wooden hut: @boy at the left half of the picture, turned to the right, wipes the ice from a small square window with his sleeve. Through the glass, far away, a row of tall wooden poles with two black wires in the snow. Suddenly awake, sharp eyes. a small old cut on the forehead.",
+  "must": [
+   "Poles with wires behind the glass",
+   "Sharp awake eyes"
+  ],
+  "time_of_day": "MORNING",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold pale blue light through one small window, the rest dark. No lamp, no flame, no orange light."
+ },
+ {
+  "handle": "h09_zz",
+  "type": "scene",
+  "name": "e20cuts",
+  "description": "Inside a small dark wooden hut: @boy at the left half of the picture has jumped up and holds a big pair of pliers with red handles high in one fist, turned to the right, shouting, fierce and sure of victory, a small old cut on the forehead. Dark at the right.",
+  "must": [
+   "Pliers with red handles high in one fist, shouting"
+  ],
+  "time_of_day": "MORNING",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold pale blue light through one small window, the rest dark. No lamp, no flame, no orange light."
+ },
+ {
+  "handle": "k20_zz",
+  "type": "scene",
+  "name": "e20friend",
+  "description": "Very close: the face of @lineman at the right half of the picture, turned to the left, looks down, mouth closed, an old pain. Weathered brown face, grey stubble, short dark hair with grey sides. Blue shirt collar. Inside a dark wooden hut, black at the left.",
+  "must": [
+   "Looks down, old pain, mouth closed"
+  ],
+  "time_of_day": "MORNING",
+  "characters": [
+   {
+    "handle": "lineman"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Cold pale blue light through one small window, the rest dark. No lamp, no flame, no orange light."
+ },
+ {
+  "handle": "k21_zz",
+  "type": "scene",
+  "name": "e20throws",
+  "description": "Seen from low in the snow: @lineman at the left with his grey blanket on the shoulders throws a long dry branch up into the air with his left arm. High above, two black wires run on a wooden pole with a crossbar. The whole sky is one flat pale grey blue, without stars.",
+  "must": [
+   "A long branch flies up toward two wires",
+   "One man, one arm up"
+  ],
+  "time_of_day": "MORNING",
+  "characters": [
+   {
+    "handle": "lineman"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "wide",
+  "light": "Cold pale grey blue morning light, one hard shadow. No lamp, no flame, no orange light.",
+  "previous": "y14_zz"
+ },
+ {
+  "handle": "k28_zz",
+  "type": "scene",
+  "name": "e20burst",
+  "description": "From below: a long dry branch lies across two black wires, touches the upper and the lower wire at the same time, and bursts into a blinding blue white flash with orange flames and flying black splinters. The whole sky is one flat pale grey blue, without stars. Nobody.",
+  "must": [
+   "The branch touches both wires at once",
+   "A blue white flash and flames",
+   "Nobody is in the picture"
+  ],
+  "time_of_day": "MORNING",
+  "characters": [],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "medium",
+  "light": "Blinding blue white flash in the middle, pale morning sky."
+ },
+ {
+  "handle": "n24_zz",
+  "type": "scene",
+  "name": "e20back",
+  "description": "@boy has fallen backwards into the snow at the right half of the picture, leans on both elbows, his feet wrapped in strips of grey cloth, looks up to the left in terror, mouth open. Small black burning splinters lie in the snow before him. The whole sky is one flat pale grey blue, without stars.",
+  "must": [
+   "Fallen backwards on both elbows, terror",
+   "Black splinters in the snow"
+  ],
+  "time_of_day": "MORNING",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "medium_wide",
+  "light": "Cold pale grey blue morning light, one hard shadow. No lamp, no flame, no orange light."
+ },
+ {
+  "handle": "n25_zz",
+  "type": "scene",
+  "name": "e20stillsings",
+  "description": "One small fluffy brown sparrow sits on the left part of a black wire and sings with an open beak, both feet on the same wire. Behind it at the right hang a few black burned pieces of a branch from the wires, thin grey smoke rises. The whole sky is one flat pale grey blue, without stars.",
+  "must": [
+   "One small bird sings, both feet on one wire",
+   "Black burned wood and thin smoke behind it"
+  ],
+  "time_of_day": "MORNING",
+  "characters": [],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "medium",
+  "light": "Cold pale grey blue morning light, one hard shadow. No lamp, no flame, no orange light."
+ },
+ {
+  "handle": "n26_zz",
+  "type": "scene",
+  "name": "e20baffled",
+  "description": "Close: @boy at the left half of the picture, turned to the right, looks up with wide eyes and points up with one finger, half laughing, half shaking, snow on the red scarf, a small old cut on the forehead. The whole sky is one flat pale grey blue, without stars.",
+  "must": [
+   "Points up, half laughing, confused"
+  ],
+  "time_of_day": "MORNING",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold pale grey blue morning light, one hard shadow. No lamp, no flame, no orange light."
+ },
+ {
+  "handle": "n27_zz",
+  "type": "scene",
+  "name": "e20tests",
+  "description": "Close: @lineman at the right half of the picture, turned to the left, grey blanket on the shoulders, arms folded under the blanket, one eyebrow up, waits for an answer. Weathered brown face, grey stubble, short dark hair with grey sides. The whole sky is one flat pale grey blue, without stars.",
+  "must": [
+   "One eyebrow up, waiting"
+  ],
+  "time_of_day": "MORNING",
+  "characters": [
+   {
+    "handle": "lineman"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold pale grey blue morning light, one hard shadow. No lamp, no flame, no orange light."
+ },
+ {
+  "handle": "p08_zz",
+  "type": "scene",
+  "name": "e20recalls",
+  "description": "Very close: the face of @boy at the right half of the picture, turned to the left, eyes shut tight, one fist on the forehead, he hunts for a memory and almost has it, a small old cut on the forehead. The whole sky is one flat pale grey blue, without stars.",
+  "must": [
+   "Eyes shut, fist on the forehead"
+  ],
+  "time_of_day": "MORNING",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Cold pale grey blue morning light, one hard shadow. No lamp, no flame, no orange light."
+ },
+ {
+  "handle": "p11_zz",
+  "type": "scene",
+  "name": "e20draws",
+  "description": "@boy kneels in the snow at the right half of the picture and draws two round lakes joined by a groove with one finger in the snow, his feet wrapped in strips of grey cloth, excited face, a small old cut on the forehead. The whole sky is one flat pale grey blue, without stars.",
+  "must": [
+   "Two round shapes joined by a groove, drawn in snow with one finger"
+  ],
+  "time_of_day": "MORNING",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "medium",
+  "light": "Cold pale grey blue morning light, one hard shadow. No lamp, no flame, no orange light."
+ },
+ {
+  "handle": "p12_zz",
+  "type": "scene",
+  "name": "e20finds",
+  "description": "Close: @boy at the left half of the picture, turned to the right, lifts his face with a slow growing smile and very bright eyes, snow on the fingers, a small old cut on the forehead. The whole sky is one flat pale grey blue, without stars.",
+  "must": [
+   "A slow smile and bright eyes"
+  ],
+  "time_of_day": "MORNING",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold pale grey blue morning light, one hard shadow. No lamp, no flame, no orange light."
+ },
+ {
+  "handle": "p16_zz",
+  "type": "scene",
+  "name": "e20respect",
+  "description": "Close: @lineman at the right half of the picture crouches, turned to the left, looks straight ahead at eye height, serious, for the first time with respect. Grey blanket on the shoulders. Weathered brown face, grey stubble, short dark hair with grey sides. The whole sky is one flat pale grey blue, without stars.",
+  "must": [
+   "Crouches at eye height, serious"
+  ],
+  "time_of_day": "MORNING",
+  "characters": [
+   {
+    "handle": "lineman"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold pale grey blue morning light, one hard shadow. No lamp, no flame, no orange light."
+ },
+ {
+  "handle": "p17_zz",
+  "type": "scene",
+  "name": "e20plays",
+  "description": "Close: @sister at the left half of the picture sits on the round platform and winds one long thin white thread around the fingers, a harmless game, but the eyes look up to the right, listening very hard.",
+  "must": [
+   "A thin white thread around the fingers",
+   "The eyes look up, listening"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "sister"
+   }
+  ],
+  "place": "zq_million",
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Soft red light, tiny white points far behind. No flame, no orange light."
+ },
+ {
+  "handle": "p18_zz",
+  "type": "scene",
+  "name": "e20small",
+  "description": "@machine at the right half of the picture, turned to the left, the smooth white head with the one red ring pulled down between the white shoulders, both long white hands around its own arms, like a child that is afraid. Nearly everything around is black, only three tiny white points.",
+  "must": [
+   "The white arms hug its own body",
+   "Nearly everything is black"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "machine"
+   }
+  ],
+  "place": "zq_million",
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold pale white light from above, the rest black. No flame, no orange light, no pink."
+ },
+ {
+  "handle": "p19_zz",
+  "type": "scene",
+  "name": "e20metoo",
+  "description": "Very close: the face of @sister at the left half of the picture, turned to the right, suddenly honest and small, eyes wet, lips just closed after a word. Soft red light from the right.",
+  "must": [
+   "Honest wet eyes, closed lips"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "sister"
+   }
+  ],
+  "place": "zq_million",
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Soft red light, tiny white points far behind. No flame, no orange light."
+ },
+ {
+  "handle": "p20_zz",
+  "type": "scene",
+  "name": "e20lamp",
+  "description": "@machine kneels at the right and holds one tiny warm white point of light between two long white fingers above @sister, who lies on the round platform under a small white cloth and looks up at it. Everything else is dark.",
+  "must": [
+   "One tiny light between two white fingers",
+   "A small girl lies below and looks up"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "machine"
+   },
+   {
+    "handle": "sister"
+   }
+  ],
+  "place": "zq_million",
+  "camera": "front",
+  "shot_size": "medium",
+  "light": "One tiny warm white point of light, a little red, everything else dark. No flame."
+ },
+ {
+  "handle": "p21_zz",
+  "type": "scene",
+  "name": "e20points",
+  "description": "@boy at the left half of the picture stands in the snow under two black wires, points up at one small brown bird on the upper wire with one arm and at his own two feet with the other, laughing, his feet wrapped in strips of grey cloth, a small old cut on the forehead. The whole sky is one flat pale grey blue, without stars.",
+  "must": [
+   "One arm points up at the bird, one points at his feet"
+  ],
+  "time_of_day": "MORNING",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "medium",
+  "light": "Cold pale grey blue morning light, one hard shadow. No lamp, no flame, no orange light.",
+  "previous": "y14_zz"
+ },
+ {
+  "handle": "p22_zz",
+  "type": "scene",
+  "name": "e20sure",
+  "description": "Very close: the face of @boy at the right half of the picture, turned to the left, calm, certain, a small proud smile, a small old cut on the forehead. The whole sky is one flat pale grey blue, without stars.",
+  "must": [
+   "Calm certain face, a small smile"
+  ],
+  "time_of_day": "MORNING",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Cold pale grey blue morning light, one hard shadow. No lamp, no flame, no orange light."
+ },
+ {
+  "handle": "p27_zz",
+  "type": "scene",
+  "name": "e20chill",
+  "description": "Close: @boy at the left half of the picture, turned to the right, holds one short black burned piece of wood in his open hand and looks at it, the smile is gone, a small old cut on the forehead. The whole sky is one flat pale grey blue, without stars.",
+  "must": [
+   "One black burned piece of wood in an open hand",
+   "The smile is gone"
+  ],
+  "time_of_day": "MORNING",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold pale grey blue morning light, one hard shadow. No lamp, no flame, no orange light."
+ },
+ {
+  "handle": "p28_zz",
+  "type": "scene",
+  "name": "e20cup",
+  "description": "Close: @guru at the right half of the picture at a small wooden table, turned to the left, looks down into a white cup in both hands, tired, tender, remembering. Dark hall at the left.",
+  "must": [
+   "Looks down into a cup, tender"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "guru"
+   }
+  ],
+  "place": "zq_hall",
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold blue moonlight, the rest dark. No lamp, no flame, no orange light."
+ },
+ {
+  "handle": "p30_zz",
+  "type": "scene",
+  "name": "e20ledge",
+  "description": "Wide: @villain sits on the sill of the tall open window, seen from the side, one leg hanging out over the deep night, relaxed, a white cup in one hand. Dark hall at the left. Far below only darkness.",
+  "must": [
+   "Sits in an open window over the deep night, a cup in one hand"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "villain"
+   }
+  ],
+  "place": "zq_hall",
+  "camera": "front",
+  "shot_size": "wide",
+  "light": "Cold blue moonlight, the rest dark. No lamp, no flame, no orange light."
+ },
+ {
+  "handle": "p31_zz",
+  "type": "scene",
+  "name": "e20gentle",
+  "description": "Very close: the face of @guru at the right half of the picture, turned to the left, eyebrows up in worry, lips a little open, afraid of an answer. Black at the left.",
+  "must": [
+   "Worried face, afraid of an answer"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "guru"
+   }
+  ],
+  "place": "zq_hall",
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Cold blue moonlight, the rest dark. No lamp, no flame, no orange light."
+ },
+ {
+  "handle": "p32_zz",
+  "type": "scene",
+  "name": "e20bare",
+  "description": "Very close: the lower half of the face of @villain at the left half of the picture, the hood shades the eyes, the mouth just closed, no smile at all, one tear at the corner of the mouth. Black at the right.",
+  "must": [
+   "No smile, one tear, the eyes in shade"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "villain"
+   }
+  ],
+  "place": "zq_hall",
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Cold blue moonlight, the rest dark. No lamp, no flame, no orange light."
+ },
+ {
+  "handle": "r01_zz",
+  "type": "scene",
+  "name": "e20letgo",
+  "description": "Extreme close view just outside a high open window at night, black air behind and tiny town lights far below: the big brown hand of a man at the top and the small brown hand of a child at the bottom, the fingertips have just come apart, a finger width of air between them. Only the two hands and dark air, no room, no snow, no faces.",
+  "must": [
+   "Two hands that have just come apart, one big, one small",
+   "Tiny town lights far below, no room, no snow, no faces"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "place": "zq_hall",
+  "camera": "front",
+  "shot_size": "extreme_close_up",
+  "light": "Cold blue night light from the left. No flame, no orange light."
+ },
+ {
+  "handle": "r02_zz",
+  "type": "scene",
+  "name": "e20fallen",
+  "description": "Wide: a tall wooden pole in the snow plain leans, broken. One black wire hangs down from it and its end lies on the snow. Around the end the snow has melted in a small dark ring and tiny blue sparks jump. The whole sky is one flat pale grey blue, without stars. Nobody.",
+  "must": [
+   "The end of one black wire lies on the snow with tiny blue sparks",
+   "Nobody is in the picture"
+  ],
+  "time_of_day": "MORNING",
+  "characters": [],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "wide",
+  "light": "Cold pale grey blue morning light, one hard shadow. No lamp, no flame, no orange light.",
+  "previous": "y14_zz"
+ },
+ {
+  "handle": "r05_zz",
+  "type": "scene",
+  "name": "e20running",
+  "description": "@boy runs through the snow from left to right toward us, one arm pointing ahead, laughing, careless, red scarf flying, his feet wrapped in strips of grey cloth, a small old cut on the forehead. The whole sky is one flat pale grey blue, without stars.",
+  "must": [
+   "Runs and points ahead, careless"
+  ],
+  "time_of_day": "MORNING",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "medium_wide",
+  "light": "Cold pale grey blue morning light, one hard shadow. No lamp, no flame, no orange light."
+ },
+ {
+  "handle": "r06_zz",
+  "type": "scene",
+  "name": "e20roar",
+  "description": "Very close: the face of @lineman at the right half of the picture, turned to the left, roars with all his strength, eyes wide with terror. Weathered brown face, grey stubble, short dark hair with grey sides. Grey blanket. The whole sky is one flat pale grey blue, without stars.",
+  "must": [
+   "Roars, eyes wide with terror"
+  ],
+  "time_of_day": "MORNING",
+  "characters": [
+   {
+    "handle": "lineman"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Cold pale grey blue morning light, one hard shadow. No lamp, no flame, no orange light."
+ },
+ {
+  "handle": "r07_zz",
+  "type": "scene",
+  "name": "e20why",
+  "description": "@boy stands still in the snow at the left half of the picture in the middle of a big step, legs wide apart, his feet wrapped in strips of grey cloth, looks back over the shoulder, annoyed, both palms up. Near him at the right the end of a black wire lies on the snow with tiny blue sparks. The whole sky is one flat pale grey blue, without stars.",
+  "must": [
+   "Legs wide apart in the middle of a step",
+   "A sparking wire end on the snow near him"
+  ],
+  "time_of_day": "MORNING",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "medium",
+  "light": "Cold pale grey blue morning light, one hard shadow. No lamp, no flame, no orange light.",
+  "previous": "y14_zz"
+ },
+ {
+  "handle": "r08_zz",
+  "type": "scene",
+  "name": "e20explains",
+  "description": "@lineman at the right half of the picture stands bent forward in the snow with both open hands stretched out low to the left, he forces himself to be calm, fear in the eyes. Weathered brown face, grey stubble, short dark hair with grey sides. Grey blanket. The whole sky is one flat pale grey blue, without stars.",
+  "must": [
+   "Both open hands stretched out, calm voice, fear in the eyes"
+  ],
+  "time_of_day": "MORNING",
+  "characters": [
+   {
+    "handle": "lineman"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "medium",
+  "light": "Cold pale grey blue morning light, one hard shadow. No lamp, no flame, no orange light."
+ },
+ {
+  "handle": "r09_zz",
+  "type": "scene",
+  "name": "e20twofeet",
+  "description": "Extreme close view of the ground: two feet of @boy wrapped in strips of grey cloth stand far apart in the snow, one near, one far. Thin pale blue rings spread through the snow under them like rings in water. No face.",
+  "must": [
+   "Two feet far apart on the snow",
+   "Pale blue rings in the snow, no face"
+  ],
+  "time_of_day": "MORNING",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "extreme_close_up",
+  "light": "Cold pale grey blue morning light, one hard shadow. No lamp, no flame, no orange light."
+ },
+ {
+  "handle": "r12_zz",
+  "type": "scene",
+  "name": "e20looksdown",
+  "description": "Very close: the face of @boy at the left half of the picture looks straight down, frozen with horror, breath stopped, a small old cut on the forehead. The whole sky is one flat pale grey blue, without stars.",
+  "must": [
+   "Looks down, frozen with horror"
+  ],
+  "time_of_day": "MORNING",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Cold pale grey blue morning light, one hard shadow. No lamp, no flame, no orange light."
+ },
+ {
+  "handle": "r13_zz",
+  "type": "scene",
+  "name": "e20steady",
+  "description": "Close: @lineman at the right half of the picture on one knee, turned to the left, both hands held out like for a small child, eyes locked on somebody, steady. Weathered brown face, grey stubble, short dark hair with grey sides. Grey blanket. The whole sky is one flat pale grey blue, without stars.",
+  "must": [
+   "On one knee, both hands held out, steady eyes"
+  ],
+  "time_of_day": "MORNING",
+  "characters": [
+   {
+    "handle": "lineman"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold pale grey blue morning light, one hard shadow. No lamp, no flame, no orange light."
+ },
+ {
+  "handle": "r18_zz",
+  "type": "scene",
+  "name": "e20safe",
+  "description": "@lineman kneels in the snow in the middle and holds @boy tight against his chest with both arms, his eyes shut, the grey blanket around both. The boy stares ahead, pale, shaking, a small old cut on the forehead. The whole sky is one flat pale grey blue, without stars.",
+  "must": [
+   "The man holds the boy tight, eyes shut"
+  ],
+  "time_of_day": "MORNING",
+  "characters": [
+   {
+    "handle": "lineman"
+   },
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "medium",
+  "light": "Cold pale grey blue morning light, one hard shadow. No lamp, no flame, no orange light."
+ },
+ {
+  "handle": "r19_zz",
+  "type": "scene",
+  "name": "e20asks",
+  "description": "Very close: the face of @boy at the left half of the picture, turned to the right, looks up softly, he already knows that it will hurt, grey blanket around the shoulders, a small old cut on the forehead. The whole sky is one flat pale grey blue, without stars.",
+  "must": [
+   "A soft careful look up"
+  ],
+  "time_of_day": "MORNING",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Cold pale grey blue morning light, one hard shadow. No lamp, no flame, no orange light."
+ },
+ {
+  "handle": "r20_zz",
+  "type": "scene",
+  "name": "e20faraway",
+  "description": "Close: @lineman at the right half of the picture, sits in the snow in his blue shirt, turned to the left, face lifted to the wires in the sky, almost a smile, far away in his thoughts. Weathered brown face, grey stubble, short dark hair with grey sides. The whole sky is one flat pale grey blue, without stars.",
+  "must": [
+   "Face lifted to the sky, almost a smile"
+  ],
+  "time_of_day": "MORNING",
+  "characters": [
+   {
+    "handle": "lineman"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold pale grey blue morning light, one hard shadow. No lamp, no flame, no orange light."
+ },
+ {
+  "handle": "r21_zz",
+  "type": "scene",
+  "name": "e20reach",
+  "description": "Wide, at night in snowfall, high above the ground: a young lean Indian man with dark brown skin, short black hair and a brown work jacket sits on the upper of two wires at the left and stretches one arm down as far as he can. At the right a second young Indian man with dark brown skin, a black moustache and a brown work jacket hangs by one hand from the lower wire and stretches the other arm up. Between their fingers is a gap of one hand. No blood, no spark.",
+  "must": [
+   "Two young Indian men with dark brown skin, one on the upper wire, one on the lower wire",
+   "A small gap between their hands"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "wide",
+  "light": "Cold dark blue night light, snowfall. No lamp, no flame, no orange light."
+ },
+ {
+  "handle": "r22_zz",
+  "type": "scene",
+  "name": "e20flash",
+  "description": "Extreme close view: two brown hands reach for each other in the dark, a finger width apart, and one blinding blue white spark jumps between the fingertips. No faces, no blood.",
+  "must": [
+   "A blinding spark between two fingertips",
+   "No faces, no blood"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "extreme_close_up",
+  "light": "Only the blinding blue white spark. Everything else black."
+ },
+ {
+  "handle": "r23_zz",
+  "type": "scene",
+  "name": "e20naked",
+  "description": "Very close: the face of @lineman at the right half of the picture, looks straight at us, wet eyes, no pity for himself. Weathered brown face, grey stubble, short dark hair with grey sides. Blue shirt collar. The whole sky is one flat pale grey blue, without stars.",
+  "must": [
+   "Wet eyes look straight at us"
+  ],
+  "time_of_day": "MORNING",
+  "characters": [
+   {
+    "handle": "lineman"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Cold pale grey blue morning light, one hard shadow. No lamp, no flame, no orange light."
+ },
+ {
+  "handle": "r24_zz",
+  "type": "scene",
+  "name": "e20nine",
+  "description": "Close: @lineman at the right half of the picture lifts his open right hand beside his face, palm to us: thumb and three fingers, the little finger is missing, old healed scars. A crooked tired smile, wet eyes. Weathered brown face, grey stubble, short dark hair with grey sides. The whole sky is one flat pale grey blue, without stars.",
+  "must": [
+   "Thumb and three fingers, the little finger is missing, healed",
+   "A crooked tired smile"
+  ],
+  "time_of_day": "MORNING",
+  "characters": [
+   {
+    "handle": "lineman"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold pale grey blue morning light, one hard shadow. No lamp, no flame, no orange light."
+ },
+ {
+  "handle": "r25_zz",
+  "type": "scene",
+  "name": "e20nightwalk",
+  "description": "Extremely wide, night: @lineman stands alone and tiny under the row of tall wooden poles with two wires in the endless snow plain, one hand at his ear, head down. The small dark wooden hut with one dim window far behind.",
+  "must": [
+   "One tiny man alone under the poles, a hand at his ear"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "lineman"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "extreme_wide",
+  "light": "Very dark cold blue night. No flame, no orange light."
+ },
+ {
+  "handle": "r26_zz",
+  "type": "scene",
+  "name": "e20begs",
+  "description": "Very close: the face of @lineman at the left half of the picture, turned to the right, one hand pressed over his ear, eyes shut, tears on the cheeks, lips open in a plea. Weathered brown face, grey stubble, short dark hair with grey sides. Black night at the right.",
+  "must": [
+   "A hand over his ear, eyes shut, tears"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "lineman"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Very dark cold blue, one tiny red shine between the fingers. No lamp, no flame."
+ }
+]

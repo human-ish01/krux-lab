@@ -41,13 +41,11 @@ Read this after `AGENTS.md` and `CLAUDE.md`. It is written by the Claude that ma
 | 2 to 6 (`s01e02` to `s01e06`) | done, sent to the owner, no verdict yet | done | done |
 | 7 The Turning Light | done, played wide and phone with voices | done (weak: w01e and w05b are quiet, not whispered) | done |
 | 8 The Machine With One Rule | done, played wide and phone with voices | done | done |
-| 9 to 13 (`s02e09` to `s02e13`) | done | **missing** | done |
-| 14 The River | done | **missing** | 22 still soft |
-| 15 Two Sides of One Coin | done | **missing** | 28 still soft |
-| 16 The Spread | done | **missing** | 39 still soft |
-| 17 The Gears | done and played through once, wide and phone | **missing** | 35 still soft |
-| 18 The Rocket | **only the plan, the 40 lines and the 41 picture cards** | missing | not painted |
-| 19 to 72 | one row each in `story/seasons.md` | | |
+| 9 to 11 (`s02e09` to `s02e11`) | done, played wide and phone with voices (check the last lines of `git log`) | done | done |
+| 12 to 18 (`s02e12` to `s02e18`) | done, played silent | being recorded, one after the other | done, all sharp |
+| 19 The Spark (`s03e19`) | done, played silent and looked at | in the queue, after 18 | done |
+| 20 The Height You Cannot See (`s03e20`) | done, being played silent | in the queue, after 19 | done |
+| 21 to 72 | one row each in `story/seasons.md` | | |
 
 "Done" means it was built and played by a simulated hand on a wide screen and a phone, and the saved pictures were looked at. Nobody has judged the acting by ear since Episode 2.
 
@@ -56,7 +54,7 @@ Read this after `AGENTS.md` and `CLAUDE.md`. It is written by the Claude that ma
 1. **Voices of 7 to 17**, see "Voices" below. Each time one episode's voices are ready: build it, play it wide and as a phone, tell the owner where to watch it.
 2. **Sharpen the soft pictures.** `python studio/pictures/sharpen_all.py`, then build those episodes. The graphics card should make this far faster than the processor (`GPU=0`); that is not tested on this PC.
 3. **Episode 18**, see below.
-4. **Season 3** (Episodes 19 to 26, electricity): the plan is written, `story/season-3-plan.md`, not judged by the owner yet. The 40 lines of Episode 19 with acting directions are in `episodes/s03e19/lines.json`. The lineman (`@lineman`) and the snow plain (`@e19_snow`) are locked. Next for 19: a voice for the lineman, the cards, the sounds, the edit. Its hands-on scenes are made and played wide and as a phone: `cling` (rub the scarf, pull apart), `shove` (two of the same), `lure` (the spark takes the rocket). Then make the episodes one after another, then Season 4 and on. **Episode 19 is painted, scored and cut (26 December):** 46 pictures, `cards.json`, `studio/edit/s03e19.py`, sounds `s03e19()` in `sound.py`. Still missing: every voice. The lineman's voice has to be invented first (`audition.py`, about 45, dry, tired, gruff). Don't show the episode to the owner before the voices are in.
+4. **Season 3** (Episodes 19 to 26, electricity): the plan is `story/season-3-plan.md`, not judged by the owner yet. **19 The Spark** and **20 The Height You Cannot See** are painted, scored and cut (`studio/edit/s03e19.py`, `s03e20.py`, `cards.json` beside each episode); 19 is played silent and looked at, 20 is being played. Their voices are jobs 19 and 20 of the recording queue; the lineman's voice is auditioned after Episode 12. When NOTES.md has FINAL: copy voices and lines.json, build, play, look. Then add Season 3 to `studio/series.json`. Don't show an episode to the owner before its voices are in. Hands-on scenes: `cling`, `shove`, `lure` (play3.js), `basins`, `stick`, `hops` (play4.js). Next: Episode 21, then on in order. The Coframe project is full (300 cards): give old unlocked scene cards without `extras` new texts, and keep the old texts in `studio/pictures/reused_cards.txt`.
 
 ## Voices
 

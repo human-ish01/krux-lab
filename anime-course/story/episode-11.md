@@ -50,7 +50,7 @@ The old teacher: **Three?** (Dry. One word, one raised eyebrow.) `a02d`
 
 *Picture: panic*
 
-Boy: **It's not enough! There's a hole all down the side!** (Panicked. Shouting over rain, voice cracking.) `a02e`
+Boy: **It's not enough! There's a hole all down the side!** (Panicked. Rain hammering on tin, water running down his neck. He shouts it hoarse and cracking, low from the chest, never shrill, voice jumping between fear and anger, breath gasping between the sentences.) `a02e`
 
 ## Part 3: a hand on his wrist, then looking, then play, then joy, then a smaller step, then play, then awe, then a dropped chalk
 
@@ -120,7 +120,7 @@ The machine: **Nobody asked me. You just did.** (Tender. A pause between the two
 
 *Picture: push*
 
-Boy: **Push! Everybody push! It's going to fall!** (Desperate. Full shout, straining under weight.) `a05a`
+Boy: **Push! Everybody push! It's going to fall!** (Desperate. Shoulder against a heavy wall, legs shaking. Strained, hoarse shout from deep in the chest, never shrill, groaning with the weight, the last sentence bursting out.) `a05a`
 
 **You play:** Tap fast. Every tap is a pair of hands.
 
@@ -138,7 +138,7 @@ Grandfather: **I had forgotten what dry feels like.** (Moved. He is crying a lit
 
 Boy: **What's that light? Across the valley?** (Uneasy. The joy goes out of the voice in the middle.) `a06a`
 
-Boy: **It's ours. It's the same roof. The same corner.** (Cold. Whispered, each sentence smaller.) `a06b`
+Boy: **It's ours. It's the same roof. The same corner.** (Cold. Pure whisper, only air, no voice at all. Whispered, each sentence smaller.) `a06b`
 
 *Picture: away*
 

@@ -908,6 +908,25 @@ def s03e19():
     return o
 
 
+def s03e20():
+    """The Height You Cannot See: a branch that bursts, a theme that climbs a mountain and steps down again, and a tape in one man's ear."""
+    o = {k: "s03e19" for k in ("note", "step", "hit", "dread", "three", "tick", "lullaby", "big", "thump", "rustle", "hum", "wind", "spark", "fire", "alone", "bird", "crackle")} | {"river": "s02e14"}; N = lambda k: 220 * 2 ** (k / 12); rng = np.random.default_rng(20)
+    d = 5.0; L = np.zeros((int(d * SR), 2)); q = T(.5); put(L, band(len(q), 500, 13000) * np.exp(-q * 16), 0, 2.0); put(L, band(len(q), 50, 700) * np.exp(-q * 10), 0, 2.2); q = T(1.1); put(L, (np.sign(np.sin(2 * np.pi * 100 * q)) * .5 + band(len(q), 1500, 9000)) * np.exp(-q * 4), .02, .9)
+    for a in rng.uniform(.2, 3.6, 70): q = T(.03); put(L, band(len(q), 1500, 9000) * np.exp(-q * 250), a, rng.random() * (1 - a / 4.4), rng.uniform(.2, .8))
+    o["burst"] = room(L, .3, 1.8), .92                                                                           # one second of too much
+    d = 24.0; m = int(d * SR); t = np.arange(m) / SR; L = np.zeros((m, 2))                                      # height, loops: up a mountain in steps, a held breath at the top, then the water finds its way down
+    for c in (0, 1): L[:, c] = .09 * np.sin(2 * np.pi * 110 * t + c) * (.7 + .3 * np.sin(2 * np.pi * 2 / d * t)) + .05 * np.sin(2 * np.pi * 165 * t) + .01 * band(m, 400, 1400)
+    for i, k in enumerate((0, 2, 4, 7, 9, 12)): put(L, felt(N(k), 4.0, .7), 1.0 + i * 1.0, .32 + .03 * i, .35 + .05 * i)
+    for i, k in enumerate((16, 14, 12, 9, 7, 4, 2, 0)): put(L, felt(N(k), 4.0, .7), 10.0 + i * .5, .42 - .02 * i, .65 - .04 * i)
+    for a, k in ((16.0, -12), (18.0, -5), (20.0, 0)): put(L, felt(N(k), 5.0, .5), a, .3, .5)
+    o["height"] = room(L, .4, 2.6), .5
+    d = 10.0; m = int(d * SR); t = np.arange(m) / SR; L = np.zeros((m, 2)); h = band(m, 700, 3200) * (.35 + .25 * np.sin(2 * np.pi * 4 / d * t)) + .10 * np.sin(2 * np.pi * 1000 * t) * (np.sin(2 * np.pi * 2 / d * t) > .8)
+    for c in (0, 1): L[:, c] = h
+    for a in rng.uniform(0, d - .1, 60): q = T(.02); put(L, band(len(q), 1200, 6000) * np.exp(-q * 300), a, .8 * rng.random())
+    o["tape"] = L, .2                                                                                            # an old recording that waits: hiss, clicks, a thin far tone, loops
+    return o
+
+
 if __name__ == "__main__":
     eid = sys.argv[1]
     out = Path(__file__).resolve().parent.parent / "episodes" / eid / "sound"; out.mkdir(exist_ok=True)
