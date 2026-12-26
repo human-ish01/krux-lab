@@ -841,6 +841,48 @@ def s02e17():
     return o
 
 
+def s02e18():
+    """The Rocket: an engine that lights and roars, wind, a fall, one blue spark, a million small hums that wake one after the other, and the four notes, whole again."""
+    o = {k: "s02e17" for k in ("note", "stone", "step", "hit", "dread", "three", "tick", "lullaby", "big", "thump", "rustle", "high", "door", "ink", "feet", "hum", "grind", "gate", "shut")} | {"roll": "s02e09"}; N = lambda k: 220 * 2 ** (k / 12); rng = np.random.default_rng(18)
+    d = 6.0; z = T(d); L = np.zeros((len(z), 2)); rise = np.minimum(1, z / .06) * np.exp(-z * .55)              # it coughs twice, then it catches
+    for a, g in ((0, .5), (.42, .7)): q = T(.3); put(L, band(len(q), 50, 1400) * np.exp(-q * 18), a, g)
+    q = T(5.0); put(L, band(len(q), 28, 300) * np.minimum(1, q / .05) * np.exp(-q * .5), .95, 1.1); put(L, band(len(q), 300, 5200) * np.minimum(1, q / .12) * np.exp(-q * 1.1), .95, .35, .4); put(L, np.sin(2 * np.pi * (34 + 22 * np.exp(-q * 5)) * q) * np.exp(-q * 1.2), .95, 1.3)
+    o["ignite"] = room(L, .3, 2.4), .95
+    d = 8.0; m = int(d * SR); t = np.arange(m) / SR; L = np.zeros((m, 2))                                      # the roar, loops: low body, crackle on top
+    for c in (0, 1):
+        slow = 1 + .22 * np.sin(2 * np.pi * 5 / d * t + c) + .12 * np.sin(2 * np.pi * 13 / d * t + 2 * c); crack = band(m, 700, 6000) * np.clip(band(m, 8, 40), 0, 3) ** 2
+        L[:, c] = band(m, 30, 220) * slow * .9 + band(m, 200, 1500) * .22 + crack * .10 + .35 * np.sin(2 * np.pi * 41 * t + .8 * np.sin(2 * np.pi * 3 / d * t))
+    o["burn"] = L, .7
+    L = np.zeros((m, 2))                                                                                       # wind at a speed nobody should have, loops
+    for c in (0, 1): L[:, c] = band(m, 250, 1100) * (.6 + .4 * np.sin(2 * np.pi * 3 / d * t + c)) + band(m, 1500, 5000) * .22 * (.6 + .4 * np.sin(2 * np.pi * 7 / d * t + 2 * c))
+    o["wind"] = L, .4
+    d = 6.0; z = T(4.4); L = np.zeros((int(d * SR), 2)); f = 900 * np.exp(-z * .42)                            # the engine is out: a long falling whistle, a blow, and snow that settles
+    put(L, np.sin(2 * np.pi * np.cumsum(f) / SR) * np.minimum(1, z / .8) * np.minimum(1, (4.4 - z) / .05), 0, .16); put(L, band(len(z), 200, 1800) * (z / 4.4) ** 1.6, 0, .4)
+    q = T(1.4); put(L, band(len(q), 25, 240) * np.exp(-q * 5), 4.4, 1.6); put(L, band(len(q), 900, 6000) * np.exp(-q * 4) * np.minimum(1, q / .1), 4.5, .16)
+    o["fall"] = room(L, .2, 1.4), .92
+    L = np.zeros((int(2.4 * SR), 2)); q = T(.05)                                                               # one small blue spark
+    for a, g in ((0, 1), (.03, .5), (.075, .3)): put(L, band(len(q), 1800, 11000) * np.exp(-q * 150), a, g)
+    put(L, bell(1760, 1.6, .5), .02, .12); put(L, bell(2637, 1.4, .3), .05, .05, .65); o["spark"] = room(L, .3, 1.6), .6
+    d = 14.0; m = int(d * SR); t = np.arange(m) / SR; L = np.zeros((m, 2)); base = np.array((49, 98, 147, 196, 98.4, 146.6, 294))   # a million small hums, one after the other, near ones first, then the whole dark plain
+    for i in range(170):
+        a = 11.0 * (1 - (1 - i / 170) ** .5); z = t[:m - int(a * SR)]; fr = base[i % 7] * rng.uniform(.994, 1.006); put(L, np.sin(2 * np.pi * fr * z + rng.random() * 6) * np.minimum(1, z / .25) + .5 * np.sin(4 * np.pi * fr * z) * np.minimum(1, z / .25), a, .05 + .06 * np.exp(-i / 12), rng.uniform(.05, .95))
+        if i < 60 or i % 3 == 0: q = T(.03); put(L, band(len(q), 1500, 7000) * np.exp(-q * 220), a, .25 * np.exp(-i / 40) + .03, rng.uniform(.1, .9))
+    L *= np.minimum(1, (d - t) / 1.2)[:, None]; o["everyone"] = room(L, .3, 2.2), .8
+    d = 44.0; L = np.zeros((int((d + 4) * SR), 2)); base = (0, -4, -7, -5, 0, 3, -2, 5, 0, 0, 0); tune = (0, 7, 12, 4)        # the flight: quiet pulse, then the four notes, each time around fuller and higher
+    for r in range(11):
+        a = r * 4; k0 = base[r]; g = .35 + .65 * min(1, r / 8); z = T(4.8); swell = np.sin(np.pi * np.minimum(1, z / 4.8)) ** .7
+        put(L, sum(np.sin(2 * np.pi * N(k0 + k - 12) * (1 + e) * z) * w for k, w in ((0, 1), (7, .6), (12, .5), (16, .35)) for e in (-.0015, .0015)) * swell, a, .06 * g)
+        for i in range(16 if r > 1 else 8): put(L, pluck(N(k0 + (0, 7, 12, 7)[i % 4]), .7, .7), a + i * (.25 if r > 1 else .5), .07 * g * (1.3 if i % 4 == 0 else .8), .3 + .4 * (i % 2))
+        if r > 0:
+            for i, k in enumerate(tune): put(L, felt(N(k + k0), 4.0, .9), a + i * 1.0, .24 * g + .05, .42 + .05 * i)
+        if r > 4:
+            for i, k in enumerate(tune): put(L, felt(N(k + k0 + 12), 3.4, .8), a + i * 1.0 + .5, .13 * g, .62)
+        if r > 2:
+            for i in range(4): q = T(.4); put(L, np.sin(2 * np.pi * (46 + 60 * np.exp(-q * 30)) * q) * np.exp(-q * 9), a + i, .24 * g)
+    o["flight"] = room(L, .4, 2.6), .7
+    return o
+
+
 if __name__ == "__main__":
     eid = sys.argv[1]
     out = Path(__file__).resolve().parent.parent / "episodes" / eid / "sound"; out.mkdir(exist_ok=True)

@@ -108,7 +108,7 @@ Sister: **You're late.** (Calm, a little cross. A small girl who has been waitin
 
 *Picture: runs*
 
-Boy: **You're alive. You're alive!** (Joy. Crying, laughing, running.) `x05b`
+Boy: **You're alive. You're alive!** (Overwhelming relief. A boy of sixteen, low husky voice. The first time it is only breath, knees giving way. The second time it bursts out of his chest, half sob, half laugh, voice cracking, never shrill.) `x05b`
 
 *Picture: hug*
 
@@ -146,7 +146,7 @@ The man in the hood: **Hello, teacher. You look cold.** (Kind, cruel. Gentle, al
 
 *Picture: shield*
 
-Boy: **Turn it off! Give her back!** (Fury. Screaming.) `x06d`
+Boy: **Turn it off! Give her back!** (Fury. Hoarse shout from the bottom of his chest, low and torn, never shrill. Fists hammering on the machine, breath ragged between the two sentences.) `x06d`
 
 *Picture: hood*
 
@@ -172,7 +172,7 @@ Sister: **Go. I'll count for you.** (Brave, loving. Smiling and crying at once.)
 
 *Picture: drags*
 
-Boy: **I'll learn all of it. Every single one. I'm coming back!** (A vow. Starts broken, ends like thunder.) `x07b`
+Boy: **I'll learn all of it. Every single one. I'm coming back!** (A vow. Running backwards, tears on his face. He starts in a broken, wet voice, breathes in hard, and each sentence is stronger, until the last one is a deep full shout from the chest.) `x07b`
 
 *Picture: closing*
 
@@ -184,6 +184,6 @@ Sister: **And my brother, who never asked questions, made one mark on the wall.*
 
 *Picture: mark*
 
-Boy: **One.** (The beginning. Low, steady, unafraid.) `x08b`
+Boy: **One.** (The beginning. Standing straight, jaw set, breath let out first. One low, full, steady word, held a little long, like a stone put on a table.) `x08b`
 
 *Picture: sunrise*

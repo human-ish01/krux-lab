@@ -190,7 +190,7 @@
   "text": "You're late.",
   "emotion": "Calm, a little cross",
   "direction": "A small girl who has been waiting. Gentle.",
-  "takes": 12,
+  "takes": 14,
   "want": "quiet",
   "alt": true
  },
@@ -198,9 +198,9 @@
   "id": "x05b",
   "who": "boy",
   "text": "You're alive. You're alive!",
-  "emotion": "Joy",
-  "direction": "Crying, laughing, running.",
-  "takes": 12,
+  "emotion": "Overwhelming relief",
+  "direction": "A boy of sixteen, low husky voice. The first time it is only breath, knees giving way. The second time it bursts out of his chest, half sob, half laugh, voice cracking, never shrill.",
+  "takes": 14,
   "want": "alive",
   "alt": true
  },
@@ -229,7 +229,7 @@
   "text": "It asked me questions. Nobody ever asks me questions.",
   "emotion": "Simple truth",
   "direction": "Quiet, a little sad, a little proud.",
-  "takes": 12,
+  "takes": 14,
   "want": "quiet",
   "alt": true
  },
@@ -249,7 +249,7 @@
   "text": "If I leave, it will be alone again.",
   "emotion": "Torn",
   "direction": "She loves both. Small voice.",
-  "takes": 10,
+  "takes": 14,
   "want": "quiet",
   "alt": true
  },
@@ -279,7 +279,7 @@
   "text": "Hello, teacher. You look cold.",
   "emotion": "Kind, cruel",
   "direction": "Gentle, almost caring.",
-  "takes": 10,
+  "takes": 14,
   "want": "slow",
   "alt": true
  },
@@ -288,8 +288,8 @@
   "who": "boy",
   "text": "Turn it off! Give her back!",
   "emotion": "Fury",
-  "direction": "Screaming.",
-  "takes": 10,
+  "direction": "Hoarse shout from the bottom of his chest, low and torn, never shrill. Fists hammering on the machine, breath ragged between the two sentences.",
+  "takes": 12,
   "want": "loud"
  },
  {
@@ -307,7 +307,7 @@
   "text": "Start from the beginning. The way we did.",
   "emotion": "An offer, a sentence",
   "direction": "Soft. He means it.",
-  "takes": 10,
+  "takes": 14,
   "want": "slow",
   "alt": true
  },
@@ -326,7 +326,7 @@
   "text": "Thirty years.",
   "emotion": "Plain",
   "direction": "Two quiet words.",
-  "takes": 10,
+  "takes": 14,
   "want": "flat",
   "alt": true
  },
@@ -336,7 +336,7 @@
   "text": "Go. I'll count for you.",
   "emotion": "Brave, loving",
   "direction": "Smiling and crying at once.",
-  "takes": 12,
+  "takes": 14,
   "want": "quiet",
   "alt": true
  },
@@ -345,8 +345,8 @@
   "who": "boy",
   "text": "I'll learn all of it. Every single one. I'm coming back!",
   "emotion": "A vow",
-  "direction": "Starts broken, ends like thunder.",
-  "takes": 12,
+  "direction": "Running backwards, tears on his face. He starts in a broken, wet voice, breathes in hard, and each sentence is stronger, until the last one is a deep full shout from the chest.",
+  "takes": 14,
   "want": "alive",
   "alt": true
  },
@@ -356,7 +356,7 @@
   "text": "And my brother, who never asked questions, made one mark on the wall.",
   "emotion": "Proud, close",
   "direction": "Slow, a smile growing.",
-  "takes": 10,
+  "takes": 14,
   "want": "slow",
   "alt": true
  },
@@ -365,8 +365,8 @@
   "who": "boy",
   "text": "One.",
   "emotion": "The beginning",
-  "direction": "Low, steady, unafraid.",
-  "takes": 12,
+  "direction": "Standing straight, jaw set, breath let out first. One low, full, steady word, held a little long, like a stone put on a table.",
+  "takes": 14,
   "want": "slow",
   "alt": true
  }
