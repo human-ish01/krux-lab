@@ -1,6 +1,6 @@
 [
  {
-  "handle": "h09_zz",
+  "handle": "e18_yard",
   "type": "scene",
   "name": "yard",
   "description": "Very wide: a forgotten old launch yard behind the first wall. In the middle stands one small old rocket, ten metres tall, on a simple rusty iron stand with a ladder: dull grey steel with rivets, a pointed nose, three triangular fins, one small round dark window near the top, a few rusty patches, no writing. Behind it a second pale concrete wall, twice as high as the rocket, crosses the whole picture. Flat empty concrete ground with two thin rails and dry weeds. Huge empty dark blue sky above. Nobody.",
@@ -14,8 +14,7 @@
   "place": "ridge",
   "camera": "front",
   "shot_size": "extreme_wide",
-  "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light.",
-  "_saved_in_deployed_coframe": true
+  "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light."
  },
  {
   "handle": "h10_zz",
@@ -32,8 +31,7 @@
   "camera": "front",
   "shot_size": "wide",
   "light": "Almost black, only thin red light from the gap. No lamp, no flame, no orange light.",
-  "extras": 24,
-  "_saved_in_deployed_coframe": true
+  "extras": 24
  },
  {
   "handle": "h11_zz",
@@ -52,8 +50,7 @@
   "place": "ridge",
   "camera": "front",
   "shot_size": "medium_close",
-  "light": "Dark cold blue with a thin red edge of light from the left. No lamp, no flame, no orange light.",
-  "_saved_in_deployed_coframe": true
+  "light": "Dark cold blue with a thin red edge of light from the left. No lamp, no flame, no orange light."
  },
  {
   "handle": "h12_zz",
@@ -73,8 +70,7 @@
   "place": "ridge",
   "camera": "front",
   "shot_size": "medium_close",
-  "light": "Dark cold blue with a thin red edge of light from the right. No lamp, no flame, no orange light.",
-  "_saved_in_deployed_coframe": true
+  "light": "Dark cold blue with a thin red edge of light from the right. No lamp, no flame, no orange light."
  },
  {
   "handle": "h13_zz",
@@ -93,8 +89,7 @@
   "place": "ridge",
   "camera": "front",
   "shot_size": "medium_close",
-  "light": "Dark cold blue with a thin red edge of light from the right. No lamp, no flame, no orange light.",
-  "_saved_in_deployed_coframe": true
+  "light": "Dark cold blue with a thin red edge of light from the right. No lamp, no flame, no orange light."
  },
  {
   "handle": "h14_zz",
@@ -110,8 +105,7 @@
   "place": "ridge",
   "camera": "front",
   "shot_size": "extreme_close_up",
-  "light": "Only the small red ring glows. Everything else is black. No lamp, no flame, no orange light.",
-  "_saved_in_deployed_coframe": true
+  "light": "Only the small red ring glows. Everything else is black. No lamp, no flame, no orange light."
  },
  {
   "handle": "h15_zz",
@@ -128,11 +122,10 @@
   "shot_size": "medium_close",
   "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light.",
   "previous": "g06_eyes",
-  "extras": 1,
-  "_saved_in_deployed_coframe": true
+  "extras": 1
  },
  {
-  "handle": "h16_zz",
+  "handle": "r17_zz",
   "type": "scene",
   "name": "rocketlow",
   "description": "Seen from the ground straight up: the old grey steel rocket with three fins and one small round window rises huge against the dark blue sky. At its foot, small, @boy and @stonegirl stand side by side and look up.",
@@ -153,8 +146,7 @@
   "camera": "front",
   "shot_size": "wide",
   "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light.",
-  "previous": "h09_zz",
-  "_saved_in_deployed_coframe": false
+  "previous": "e18_yard"
  },
  {
   "handle": "h17_zz",
@@ -171,8 +163,7 @@
   "place": "ridge",
   "camera": "front",
   "shot_size": "medium",
-  "light": "Pale cold blue light through the one round window, the rest dark. No lamp, no flame, no orange light.",
-  "_saved_in_deployed_coframe": true
+  "light": "Pale cold blue light through the one round window, the rest dark. No lamp, no flame, no orange light."
  },
  {
   "handle": "h18_zz",
@@ -191,8 +182,7 @@
   "place": "ridge",
   "camera": "front",
   "shot_size": "medium_close",
-  "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light.",
-  "_saved_in_deployed_coframe": true
+  "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light."
  },
  {
   "handle": "h19_zz",
@@ -209,8 +199,7 @@
   "shot_size": "medium_close",
   "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light.",
   "previous": "g06_eyes",
-  "extras": 1,
-  "_saved_in_deployed_coframe": true
+  "extras": 1
  },
  {
   "handle": "h20_zz",
@@ -229,8 +218,7 @@
   "place": "ridge",
   "camera": "front",
   "shot_size": "medium_close",
-  "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light.",
-  "_saved_in_deployed_coframe": false
+  "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light."
  },
  {
   "handle": "h21_zz",
@@ -251,8 +239,7 @@
   "camera": "front",
   "shot_size": "wide",
   "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light.",
-  "previous": "h09_zz",
-  "_saved_in_deployed_coframe": false
+  "previous": "e18_yard"
  },
  {
   "handle": "h22_zz",
@@ -272,8 +259,7 @@
   "camera": "front",
   "shot_size": "medium_wide",
   "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light.",
-  "previous": "h09_zz",
-  "_saved_in_deployed_coframe": false
+  "previous": "e18_yard"
  },
  {
   "handle": "h23_zz",
@@ -292,8 +278,7 @@
   "place": "ridge",
   "camera": "front",
   "shot_size": "medium_close",
-  "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light.",
-  "_saved_in_deployed_coframe": false
+  "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light."
  },
  {
   "handle": "h24_zz",
@@ -313,8 +298,7 @@
   "place": "ridge",
   "camera": "front",
   "shot_size": "medium",
-  "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light.",
-  "_saved_in_deployed_coframe": false
+  "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light."
  },
  {
   "handle": "h25_zz",
@@ -334,8 +318,7 @@
   "place": "ridge",
   "camera": "front",
   "shot_size": "medium_wide",
-  "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light.",
-  "_saved_in_deployed_coframe": false
+  "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light."
  },
  {
   "handle": "h26_zz",
@@ -352,8 +335,7 @@
   "shot_size": "medium_close",
   "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light.",
   "previous": "g06_eyes",
-  "extras": 1,
-  "_saved_in_deployed_coframe": false
+  "extras": 1
  },
  {
   "handle": "h27_zz",
@@ -372,8 +354,7 @@
   "place": "ridge",
   "camera": "front",
   "shot_size": "medium",
-  "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light.",
-  "_saved_in_deployed_coframe": false
+  "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light."
  },
  {
   "handle": "h28_zz",
@@ -392,8 +373,7 @@
   "place": "ridge",
   "camera": "front",
   "shot_size": "close_up",
-  "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light.",
-  "_saved_in_deployed_coframe": false
+  "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light."
  },
  {
   "handle": "n14_zz",
@@ -412,8 +392,7 @@
   "place": "ridge",
   "camera": "front",
   "shot_size": "medium_close",
-  "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light.",
-  "_saved_in_deployed_coframe": false
+  "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light."
  },
  {
   "handle": "n15_zz",
@@ -432,8 +411,7 @@
   "place": "zq_million",
   "camera": "front",
   "shot_size": "medium_close",
-  "light": "Red light from the left, tiny white points far behind. No flame, no orange light.",
-  "_saved_in_deployed_coframe": true
+  "light": "Red light from the left, tiny white points far behind. No flame, no orange light."
  },
  {
   "handle": "n16_zz",
@@ -452,8 +430,7 @@
   "place": "zq_million",
   "camera": "front",
   "shot_size": "medium_close",
-  "light": "Soft red light from the ring, everything else near black. No flame, no orange light.",
-  "_saved_in_deployed_coframe": true
+  "light": "Soft red light from the ring, everything else near black. No flame, no orange light."
  },
  {
   "handle": "n18_zz",
@@ -472,8 +449,7 @@
   "place": "zq_million",
   "camera": "front",
   "shot_size": "extreme_wide",
-  "light": "Countless tiny cold white points of light. No flame, no orange light.",
-  "_saved_in_deployed_coframe": true
+  "light": "Countless tiny cold white points of light. No flame, no orange light."
  },
  {
   "handle": "n19_zz",
@@ -489,8 +465,7 @@
   "camera": "front",
   "shot_size": "wide",
   "light": "Dark cold blue with red light from the left. No lamp, no flame, no orange light.",
-  "extras": 16,
-  "_saved_in_deployed_coframe": true
+  "extras": 16
  },
  {
   "handle": "n20_zz",
@@ -509,8 +484,7 @@
   "place": "ridge",
   "camera": "front",
   "shot_size": "medium_close",
-  "light": "Dark cold blue with a thin red edge of light from the left. No lamp, no flame, no orange light.",
-  "_saved_in_deployed_coframe": true
+  "light": "Dark cold blue with a thin red edge of light from the left. No lamp, no flame, no orange light."
  },
  {
   "handle": "n21_zz",
@@ -531,8 +505,7 @@
   "shot_size": "medium",
   "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light.",
   "previous": "g06_eyes",
-  "extras": 1,
-  "_saved_in_deployed_coframe": false
+  "extras": 1
  },
  {
   "handle": "n22_zz",
@@ -551,8 +524,7 @@
   "place": "ridge",
   "camera": "front",
   "shot_size": "medium_close",
-  "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light.",
-  "_saved_in_deployed_coframe": false
+  "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light."
  },
  {
   "handle": "n23_zz",
@@ -571,8 +543,7 @@
   "place": "ridge",
   "camera": "front",
   "shot_size": "medium",
-  "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light.",
-  "_saved_in_deployed_coframe": false
+  "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light."
  },
  {
   "handle": "n29_zz",
@@ -592,8 +563,7 @@
   "place": "ridge",
   "camera": "front",
   "shot_size": "medium_close",
-  "light": "Pale cold blue light from the round window, the rest dark. No lamp, no flame, no orange light.",
-  "_saved_in_deployed_coframe": true
+  "light": "Pale cold blue light from the round window, the rest dark. No lamp, no flame, no orange light."
  },
  {
   "handle": "n30_zz",
@@ -609,9 +579,8 @@
   "camera": "front",
   "shot_size": "extreme_wide",
   "light": "Blinding white light from under the rocket, long hard black shadows, dark blue sky.",
-  "previous": "h09_zz",
-  "extras": 12,
-  "_saved_in_deployed_coframe": false
+  "previous": "e18_yard",
+  "extras": 12
  },
  {
   "handle": "n31_zz",
@@ -630,8 +599,7 @@
   "place": "ridge",
   "camera": "front",
   "shot_size": "medium_close",
-  "light": "Hard white light from the round window at the left, the rest dark blue. No lamp, no flame, no orange light.",
-  "_saved_in_deployed_coframe": true
+  "light": "Hard white light from the round window at the left, the rest dark blue. No lamp, no flame, no orange light."
  },
  {
   "handle": "o27_zz",
@@ -647,8 +615,7 @@
   "place": "ridge",
   "camera": "front",
   "shot_size": "extreme_wide",
-  "light": "Dark blue night from high above, countless small red points of light, one white streak.",
-  "_saved_in_deployed_coframe": false
+  "light": "Dark blue night from high above, countless small red points of light, one white streak."
  },
  {
   "handle": "o28_zz",
@@ -664,8 +631,7 @@
   "place": "ridge",
   "camera": "front",
   "shot_size": "wide",
-  "light": "Dark blue night, white fire of the rocket on the top edge of the wall.",
-  "_saved_in_deployed_coframe": false
+  "light": "Dark blue night, white fire of the rocket on the top edge of the wall."
  },
  {
   "handle": "o29_zz",
@@ -684,8 +650,7 @@
   "place": "ridge",
   "camera": "front",
   "shot_size": "medium_close",
-  "light": "Cold dark blue with white light from high above. No lamp, no flame, no orange light.",
-  "_saved_in_deployed_coframe": true
+  "light": "Cold dark blue with white light from high above. No lamp, no flame, no orange light."
  },
  {
   "handle": "o30_zz",
@@ -704,8 +669,7 @@
   "place": "ridge",
   "camera": "front",
   "shot_size": "medium_close",
-  "light": "Cold dark blue with white light from high above. No lamp, no flame, no orange light.",
-  "_saved_in_deployed_coframe": true
+  "light": "Cold dark blue with white light from high above. No lamp, no flame, no orange light."
  },
  {
   "handle": "o31_zz",
@@ -724,8 +688,7 @@
   "place": "ridge",
   "camera": "front",
   "shot_size": "close_up",
-  "light": "Cold dark blue with white light from high above. No lamp, no flame, no orange light.",
-  "_saved_in_deployed_coframe": true
+  "light": "Cold dark blue with white light from high above. No lamp, no flame, no orange light."
  },
  {
   "handle": "o32_zz",
@@ -745,8 +708,7 @@
   "place": "ridge",
   "camera": "front",
   "shot_size": "wide",
-  "light": "Very dark cold blue, one thin pale light on the snow. No lamp, no flame, no orange light.",
-  "_saved_in_deployed_coframe": false
+  "light": "Very dark cold blue, one thin pale light on the snow. No lamp, no flame, no orange light."
  },
  {
   "handle": "o33_zz",
@@ -766,8 +728,7 @@
   "place": "ridge",
   "camera": "front",
   "shot_size": "medium_close",
-  "light": "Very dark cold blue, one thin pale edge of light from the left. No lamp, no flame, no orange light.",
-  "_saved_in_deployed_coframe": true
+  "light": "Very dark cold blue, one thin pale edge of light from the left. No lamp, no flame, no orange light."
  },
  {
   "handle": "r15_zz",
@@ -787,8 +748,7 @@
   "place": "ridge",
   "camera": "front",
   "shot_size": "extreme_close_up",
-  "light": "Only the tiny blue white spark lights the hand and metal, the rest is black. No lamp, no flame, no orange light.",
-  "_saved_in_deployed_coframe": true
+  "light": "Only the tiny blue white spark lights the hand and metal, the rest is black. No lamp, no flame, no orange light."
  },
  {
   "handle": "r16_zz",
@@ -808,7 +768,6 @@
   "place": "ridge",
   "camera": "front",
   "shot_size": "extreme_wide",
-  "light": "Countless tiny cold white points of light under a black sky. No flame, no orange light.",
-  "_saved_in_deployed_coframe": false
+  "light": "Countless tiny cold white points of light under a black sky. No flame, no orange light."
  }
 ]
