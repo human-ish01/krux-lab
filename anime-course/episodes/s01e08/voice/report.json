@@ -52,7 +52,8 @@
   "distance_from_speaker": 3.3,
   "pitch_hz": 357,
   "loudness_db": -26.1,
-  "warnings": []
+  "warnings": [],
+  "alt_take": "5a3c5252/5"
  },
  "x05e": {
   "who": "sister",
@@ -395,14 +396,15 @@
   "clean": 14,
   "approved": false,
   "cfg": "2.5",
-  "alt_take": 13,
-  "seconds": 2.18,
-  "take": 12,
-  "clarity": -0.35,
-  "distance_from_speaker": 3.8,
-  "pitch_hz": 118,
-  "loudness_db": -27.4,
-  "warnings": []
+  "alt_take": "74f7ccc7/13",
+  "seconds": 3.07,
+  "take": 1,
+  "clarity": -0.63,
+  "distance_from_speaker": 5.0,
+  "pitch_hz": 128,
+  "loudness_db": -21.4,
+  "warnings": [],
+  "picked_by_hand": true
  },
  "x05d": {
   "who": "boy",
@@ -451,13 +453,14 @@
   "clean": 9,
   "approved": false,
   "cfg": "2.5",
-  "seconds": 2.25,
-  "take": 5,
-  "clarity": -0.36,
-  "distance_from_speaker": 5.3,
-  "pitch_hz": 189,
+  "seconds": 2.03,
+  "take": 11,
+  "clarity": -0.38,
+  "distance_from_speaker": 4.9,
+  "pitch_hz": 214,
   "loudness_db": -19.7,
-  "warnings": []
+  "warnings": [],
+  "picked_by_hand": true
  },
  "x06g": {
   "who": "boy",
@@ -487,7 +490,7 @@
   "clean": 14,
   "approved": false,
   "cfg": "2.5",
-  "alt_take": 6,
+  "alt_take": "b33cdfe8/5",
   "seconds": 5.78,
   "take": 2,
   "clarity": -0.38,

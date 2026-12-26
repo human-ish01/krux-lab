@@ -45,7 +45,7 @@ Read this after `AGENTS.md` and `CLAUDE.md`. It is written by the Claude that ma
 | 19 The Spark (`s03e19`) | done, played wide and phone with voices | done | done |
 | 20 The Height You Cannot See (`s03e20`) | done, played wide and phone with voices | done | done |
 | 21 The Slow River (`s03e21`) | done, played wide and phone with voices | done | done |
-| 22 The Heat (`s03e22`) | done, not played yet | done | done |
+| 22 The Heat (`s03e22`) | done, played wide and phone with voices | done | done |
 | 23 The Hidden Twin (`s03e23`) | done, not played yet | done | done |
 | 24 The Hand That Makes Light (`s03e24`) | done, not played yet | in the queue, after 23 | done |
 | 25 Through the Air (`s03e25`) | done, not played yet | in the queue, after 24 | done |
