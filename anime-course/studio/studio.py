@@ -14,7 +14,7 @@ load = lambda p: json.loads(p.read_text(encoding="utf-8"))
 BEATS = {"sound", "stop", "wait", "say", "shot", "hush", "red", "out", "bright", "title", "play"}
 
 
-ENGINE = ["dots", "sharp", "play", "play2", "play3", "play4"]   # the files of the sharp player, in this order
+ENGINE = ["dots", "sharp", "play", "play2", "play3", "play4", "play5"]   # the files of the sharp player, in this order
 
 
 def banned():

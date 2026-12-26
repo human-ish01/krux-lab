@@ -105,9 +105,10 @@
   "who": "boy",
   "text": "Higher, then. As high as I can!",
   "emotion": "Wild",
-  "direction": "Laughing with effort, throwing at the sky. Hoarse, from the chest, cracking, never shrill.",
-  "takes": 8,
-  "want": "loud"
+  "direction": "Leaning far back, whole arm swinging. Low husky voice, a breathless laugh first, then a hoarse shout from the belly that climbs with the throw, never shrill.",
+  "takes": 12,
+  "want": "loud",
+  "spoken": "(laughing) Higher, then. As high as I can!"
  },
  {
   "id": "c03d",

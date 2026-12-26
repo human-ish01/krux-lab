@@ -69,18 +69,20 @@
   "who": "driver",
   "text": "Wait. It writes things down. It can't help itself.",
   "emotion": "Excited whisper",
-  "direction": "She has found something. Faster and faster.",
-  "takes": 8,
-  "want": "quick"
+  "direction": "Leaning close, hushed and thrilled. 'Wait' is caught on a sharp breath in, then the words tumble out faster and higher, a grin breaking into the last one.",
+  "takes": 12,
+  "want": "quick",
+  "alt": true
  },
  {
   "id": "d02e",
   "who": "boy",
   "text": "Does it say which door?",
   "emotion": "Desperate hope",
-  "direction": "Breath held.",
-  "takes": 8,
-  "want": "slow"
+  "direction": "Holding his breath, then it rushes out, trembling. The voice climbs on 'which door', close to begging.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "d02f",
@@ -159,9 +161,10 @@
   "who": "boy",
   "text": "Thin ones.",
   "emotion": "Realising",
-  "direction": "Pure whisper, only air, no voice at all. Almost only breath.",
-  "takes": 8,
-  "want": "whisper"
+  "direction": "Pure whisper, only air, no voice at all. Mouth almost touching the ear, long soft breath on both words, eyes wide.",
+  "takes": 12,
+  "want": "whisper",
+  "alt": true
  },
  {
   "id": "d04d",
@@ -261,7 +264,7 @@
   "who": "oldman",
   "text": "Mother.",
   "emotion": "Asleep",
-  "direction": "Pure whisper, only air, no voice at all. A whisper out of deep sleep. Almost no voice, only breath. A little boy inside an old man.",
+  "direction": "Pure whisper, only air, no voice at all. Asleep on his back, lips barely moving. One long breath out that carries the whole word, longing for her.",
   "takes": 12,
   "want": "whisper",
   "alt": true

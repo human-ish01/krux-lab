@@ -15,8 +15,9 @@
   "text": "Run! What are you waiting for? Run!",
   "emotion": "Shouting",
   "direction": "Full shout across the night. Fear, not anger. Hoarse, full throat, from the chest, never shrill.",
-  "takes": 8,
-  "want": "loud"
+  "takes": 12,
+  "want": "loud",
+  "alt": true
  },
  {
   "id": "e02a",

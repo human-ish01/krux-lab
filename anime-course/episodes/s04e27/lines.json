@@ -1,0 +1,442 @@
+[
+ {
+  "id": "h01a",
+  "who": "boy",
+  "text": "The house is gone. Where are the walls?",
+  "emotion": "Wakes up in a strange bed",
+  "direction": "Hoarse, half asleep, then afraid.",
+  "takes": 10,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "h01b",
+  "who": "lineman",
+  "text": "There was no house. Only painted boards. It packed them up.",
+  "emotion": "He is sorry to say it",
+  "direction": "Dry, low.",
+  "takes": 10,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "h01c",
+  "who": "boy",
+  "text": "Is the door locked?",
+  "emotion": "Wants to run",
+  "direction": "Quick whisper.",
+  "takes": 8,
+  "want": "quick",
+  "alt": true
+ },
+ {
+  "id": "h01d",
+  "who": "wheelgirl",
+  "text": "No. Try it. It opens before you touch it.",
+  "emotion": "She has tried it",
+  "direction": "Flat, tired.",
+  "takes": 10,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "h01e",
+  "who": "wheelgirl",
+  "text": "It knows which way you'll walk.",
+  "emotion": "It frightens her more than a lock",
+  "direction": "Whisper.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "h02a",
+  "who": "oldman",
+  "text": "You again, boy. Sit. You're standing on my table.",
+  "emotion": "Pleased, hides it",
+  "direction": "Old, rough, warm under it.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "h02b",
+  "who": "boy",
+  "text": "The wheel maker! You're alive!",
+  "emotion": "Joy, the first in days",
+  "direction": "Bursts out of him.",
+  "takes": 12,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "h02c",
+  "who": "oldman",
+  "text": "One bread a day, each. It isn't enough. So we play.",
+  "emotion": "A plain fact",
+  "direction": "Slow, without shame.",
+  "takes": 10,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "h02d",
+  "who": "lineman",
+  "text": "And who wins?",
+  "emotion": "He already guesses",
+  "direction": "Dry.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "h02e",
+  "who": "oldman",
+  "text": "Me.",
+  "emotion": "Tiny pause, tiny smile",
+  "direction": "One short word.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "h02f",
+  "who": "wheelgirl",
+  "text": "Four breads, every evening. I counted.",
+  "emotion": "Hungry, suspicious",
+  "direction": "Low.",
+  "takes": 10,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "h03a",
+  "who": "oldman",
+  "text": "Say a number. If the two dice make it, you eat.",
+  "emotion": "The rule",
+  "direction": "Slow, like a story he has told often.",
+  "takes": 10,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "h03b",
+  "who": "boy",
+  "text": "Twelve! The biggest one.",
+  "emotion": "Sure of himself",
+  "direction": "Bright, quick.",
+  "takes": 10,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "h03c",
+  "who": "oldman",
+  "text": "Seven. Always seven.",
+  "emotion": "Calm",
+  "direction": "Soft and dry.",
+  "takes": 10,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "h03d",
+  "who": "boy",
+  "text": "Again? He won again! How do you do that?",
+  "emotion": "Hungry and angry",
+  "direction": "Loud, almost laughing.",
+  "takes": 12,
+  "want": "loud",
+  "alt": true
+ },
+ {
+  "id": "h03e",
+  "who": "oldman",
+  "text": "I'm old. The dice feel sorry for me.",
+  "emotion": "Teases him",
+  "direction": "A smile in the voice.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "h04a",
+  "who": "boy",
+  "text": "The dice are bad. They must be.",
+  "emotion": "Can't sleep",
+  "direction": "Angry whisper.",
+  "takes": 10,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "h04b",
+  "who": "lineman",
+  "text": "I turned them in my fingers all night. They're fair.",
+  "emotion": "He trusts his hands",
+  "direction": "Low, sure.",
+  "takes": 10,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "h04c",
+  "who": "wheelgirl",
+  "text": "Then it isn't the dice. It's the number.",
+  "emotion": "It comes to her in the dark",
+  "direction": "Slow, awake.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "h04d",
+  "who": "boy",
+  "text": "How many ways can two dice fall? Let's lay them all out.",
+  "emotion": "The right question",
+  "direction": "Quick whisper, getting faster.",
+  "takes": 10,
+  "want": "quick",
+  "alt": true
+ },
+ {
+  "id": "h05a",
+  "who": "boy",
+  "text": "Twelve has one way. Six and six. That's all.",
+  "emotion": "Sees it",
+  "direction": "Quiet, amazed.",
+  "takes": 10,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "h05b",
+  "who": "wheelgirl",
+  "text": "And seven has six.",
+  "emotion": "Counts on her fingers",
+  "direction": "Slow, a breath of a laugh.",
+  "takes": 10,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "h05c",
+  "who": "boy",
+  "text": "He doesn't know what comes. He knows how many ways there are.",
+  "emotion": "The purest form",
+  "direction": "Slow and clear.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "h05d",
+  "who": "boy",
+  "text": "It isn't luck. He counted.",
+  "emotion": "Respect",
+  "direction": "Very quiet, a smile in it.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "h06a",
+  "who": "sister",
+  "text": "How did you know my brother would come?",
+  "emotion": "Careful question",
+  "direction": "Light, on guard.",
+  "takes": 10,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "h06b",
+  "who": "machine-m1",
+  "text": "I didn't. I counted his ways. Most of them came here.",
+  "emotion": "Honest",
+  "direction": "Gentle, simple.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "h06c",
+  "who": "sister",
+  "text": "And if he had taken another one?",
+  "emotion": "Holds her breath",
+  "direction": "Very small.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "h06d",
+  "who": "machine-m1",
+  "text": "Then my dinner would be cold. I am wrong sometimes.",
+  "emotion": "It doesn't mind",
+  "direction": "Warm, calm.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "h06e",
+  "who": "sister",
+  "text": "Sometimes.",
+  "emotion": "She has found something",
+  "direction": "Almost no voice. Hope.",
+  "takes": 14,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "h07a",
+  "who": "boy",
+  "text": "Seven.",
+  "emotion": "He knows now",
+  "direction": "Quiet, sure.",
+  "takes": 10,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "h07b",
+  "who": "oldman",
+  "text": "Ah. Who told you?",
+  "emotion": "Proud of him",
+  "direction": "Low, pleased.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "h07c",
+  "who": "boy",
+  "text": "Nobody told me. I counted.",
+  "emotion": "Proud. He doesn't hear whose words these are",
+  "direction": "Light, a little too pleased.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "h07d",
+  "who": "lineman",
+  "text": "Careful. I've heard somebody say that before.",
+  "emotion": "A cold feeling",
+  "direction": "Very dry, low.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "h07e",
+  "who": "boy",
+  "text": "I won! Look! Two breads! I won!",
+  "emotion": "Pure joy",
+  "direction": "Shouts, laughs.",
+  "takes": 12,
+  "want": "loud",
+  "alt": true
+ },
+ {
+  "id": "h08a",
+  "who": "mother",
+  "text": "You play well.",
+  "emotion": "No anger left",
+  "direction": "Tired, flat, kind.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "h08b",
+  "who": "boy",
+  "text": "Whose bread is this?",
+  "emotion": "The joy stops",
+  "direction": "Slow, afraid of the answer.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "h08c",
+  "who": "mother",
+  "text": "Mine. Three days of it. I was saving it for my son.",
+  "emotion": "Plain truth",
+  "direction": "Very tired, soft.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "h08d",
+  "who": "boy",
+  "text": "Where is he?",
+  "emotion": "He begins to know",
+  "direction": "Hardly a voice.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "h08e",
+  "who": "mother",
+  "text": "At home. Alone. One night his lamp went out.",
+  "emotion": "She doesn't know who did it",
+  "direction": "Soft. The last words shake.",
+  "takes": 14,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "h08f",
+  "who": "boy",
+  "text": "Take it. Please. Take all of it.",
+  "emotion": "He can't tell her",
+  "direction": "Broken, fast.",
+  "takes": 14,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "h09a",
+  "who": "oldman",
+  "text": "Now you know why I win. And who pays.",
+  "emotion": "No pride in it",
+  "direction": "Very low.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "h09b",
+  "who": "wheelgirl",
+  "text": "It plays like him. And all of us say twelve.",
+  "emotion": "Understands the machine",
+  "direction": "Whisper, cold.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "h09c",
+  "who": "boy",
+  "text": "And tomorrow? What will I say tomorrow?",
+  "emotion": "Asks the dark",
+  "direction": "Defiant whisper.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "h09d",
+  "who": "machine-m1",
+  "text": "Seven.",
+  "emotion": "It has already counted him",
+  "direction": "Gentle, from a loudspeaker in the dark.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ }
+]
