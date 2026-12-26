@@ -125,13 +125,14 @@
   "approved": false,
   "cfg": "2.5",
   "alt_take": "cce71114/4",
-  "seconds": 2.1,
-  "take": 3,
-  "clarity": -0.31,
-  "distance_from_speaker": 6.3,
-  "pitch_hz": 0,
-  "loudness_db": -29.6,
-  "warnings": []
+  "seconds": 2.05,
+  "take": 1,
+  "clarity": -0.28,
+  "distance_from_speaker": 3.8,
+  "pitch_hz": 258,
+  "loudness_db": -30.0,
+  "warnings": [],
+  "picked_by_hand": true
  },
  "h01b": {
   "who": "guru",

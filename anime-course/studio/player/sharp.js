@@ -26,7 +26,7 @@ async function openSound() {
 function level(k) {
   const d = buf[k].getChannelData(0); let e = 0, n = 0, peak = 0;
   for (let i = 0; i < d.length; i += 512) { let s = 0; const m = Math.min(512, d.length - i); for (let j = 0; j < m; j++) { s += d[i + j] ** 2; peak = Math.max(peak, Math.abs(d[i + j])); } if (s / m > 1e-4) { e += s / m; n++; } }
-  buf[k].gain = n ? Math.min(.12 / Math.sqrt(e / n), .95 / peak) : 1;
+  buf[k].gain = n ? Math.min(.12 / Math.sqrt(e / n), 1.5 / peak) : 1;
   const step = buf[k].sampleRate / 50 | 0, on = []; let sum = 0; for (let i = 0; i + step < d.length; i += step) { let s = 0; for (let j = 0; j < step; j++) s += d[i + j] ** 2; const v = Math.sqrt(s / step) > peak * .045 ? 1 : 0; sum += v; on.push(sum); } buf[k].spoken = on.map(x => x / (sum || 1));
 }
 function play(k, { gain = 1, loop, fade = 0, to = musicBus, speed = 1, late = 0, pan } = {}) {

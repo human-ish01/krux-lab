@@ -82,13 +82,14 @@
   "clean": 11,
   "approved": false,
   "cfg": "2.5",
-  "seconds": 2.7,
-  "take": 10,
-  "clarity": -0.22,
-  "distance_from_speaker": 4.8,
-  "pitch_hz": 162,
-  "loudness_db": -39.1,
-  "warnings": []
+  "seconds": 2.33,
+  "take": 8,
+  "clarity": -0.27,
+  "distance_from_speaker": 3.8,
+  "pitch_hz": 163,
+  "loudness_db": -28.6,
+  "warnings": [],
+  "picked_by_hand": true
  },
  "z02c": {
   "who": "boy",

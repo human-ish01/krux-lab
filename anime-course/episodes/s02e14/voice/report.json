@@ -581,15 +581,14 @@
   "approved": false,
   "cfg": "2.5",
   "alt_take": "f4f5526d/11",
-  "seconds": 1.47,
-  "take": 3,
+  "seconds": 2.05,
+  "take": 11,
   "clarity": -0.86,
-  "distance_from_speaker": 7.5,
-  "pitch_hz": 113,
-  "loudness_db": -38.3,
+  "distance_from_speaker": 7.3,
+  "pitch_hz": 103,
+  "loudness_db": -37.4,
   "warnings": [
-   "odd length",
-   "sounds unlike the speaker"
+   "odd length"
   ],
   "picked_by_hand": true
  },

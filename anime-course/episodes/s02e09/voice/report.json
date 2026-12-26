@@ -358,13 +358,14 @@
   "approved": false,
   "cfg": "2.5",
   "alt_take": 13,
-  "seconds": 1.68,
-  "take": 9,
-  "clarity": -0.39,
-  "distance_from_speaker": 5.2,
-  "pitch_hz": 286,
-  "loudness_db": -39.4,
-  "warnings": []
+  "seconds": 1.15,
+  "take": 12,
+  "clarity": -0.42,
+  "distance_from_speaker": 4.9,
+  "pitch_hz": 237,
+  "loudness_db": -37.3,
+  "warnings": [],
+  "picked_by_hand": true
  },
  "y01d": {
   "who": "boy",
