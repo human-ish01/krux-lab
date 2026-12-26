@@ -194,7 +194,7 @@ async function beat(b) {
   if (b.shot === null) { shot = before = null; } else if (b.shot) { const def = { ...PACK.episode.shots[b.shot] }; before = b.mix ? shot : null; mixT = b.mix ? 0 : 1; shot = def.follow && before ? { ...before, picture: def.picture, mix: b.mix, most: def.most } : { seconds: 9, ...def, mix: b.mix, t: 0 }; if (!b.mix) X.redT === 0 && (X.red = 0); }
   if (b.bright != null) { X.fast = b.speed; X.brightT = b.bright; }
   if (b.title != null) { const [h, s] = $('title').children; if (b.title) { h.textContent = b.title; s.textContent = b.sub || ''; } $('title').style.opacity = b.title ? 1 : 0; }
-  if (b.play !== undefined) { if (!b.play) closePlay(); else { const p = openPlay(b); if (!b.over) await p; } }
+  if (b.play !== undefined) { if (!b.play) closePlay(); else { if (!b.over) for (const g of gone) g.hold = Math.min(g.hold, clock - .1); const p = openPlay(b); if (!b.over) await p; } }
   if (b.wait && b.first) await wait(b.wait);
   if (b.say) { const p = say(b.say, b); if (!b.over) await p; }
   if (b.wait && !b.first) await wait(b.wait);

@@ -142,7 +142,7 @@
     "handle": "stonegirl"
    }
   ],
-  "place": "ridge",
+  "place": "e18_yp",
   "camera": "front",
   "shot_size": "wide",
   "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light.",
@@ -235,7 +235,7 @@
     "handle": "boy"
    }
   ],
-  "place": "ridge",
+  "place": "e18_yp",
   "camera": "front",
   "shot_size": "wide",
   "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light.",
@@ -255,7 +255,7 @@
     "handle": "boy"
    }
   ],
-  "place": "ridge",
+  "place": "e18_yp",
   "camera": "front",
   "shot_size": "medium_wide",
   "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light.",
@@ -500,7 +500,7 @@
     "handle": "boy"
    }
   ],
-  "place": "ridge",
+  "place": "e18_yp",
   "camera": "front",
   "shot_size": "medium",
   "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light.",
@@ -521,7 +521,7 @@
     "handle": "stonegirl"
    }
   ],
-  "place": "ridge",
+  "place": "e18_yp",
   "camera": "front",
   "shot_size": "medium_close",
   "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light."
@@ -530,7 +530,7 @@
   "handle": "n23_zz",
   "type": "scene",
   "name": "ladder",
-  "description": "@boy stands high on a thin iron ladder at a steel rocket at the right half of the picture, looks back down over the shoulder to the left, one hand on the ladder, one small smooth grey stone in the other open hand, a shy smile. Huge dark blue sky at the left.",
+  "description": "@boy stands high on a thin iron ladder at a steel rocket at the right half of the picture, looks back down over the shoulder to the left, one hand on the ladder, one small smooth grey stone in the other open hand, a shy smile. The gigantic plain wall fills the left.",
   "must": [
    "One small grey stone in an open hand"
   ],
@@ -540,10 +540,11 @@
     "handle": "boy"
    }
   ],
-  "place": "ridge",
+  "place": "e18_yp",
   "camera": "front",
   "shot_size": "medium",
-  "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light."
+  "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light.",
+  "previous": "e18_yard"
  },
  {
   "handle": "n29_zz",
@@ -560,10 +561,11 @@
     "handle": "boy"
    }
   ],
-  "place": "ridge",
+  "place": "e18_yp",
   "camera": "front",
   "shot_size": "medium_close",
-  "light": "Pale cold blue light from the round window, the rest dark. No lamp, no flame, no orange light."
+  "light": "Pale cold blue light from the round window, the rest dark. No lamp, no flame, no orange light.",
+  "previous": "h17_zz"
  },
  {
   "handle": "n30_zz",
@@ -575,7 +577,7 @@
   ],
   "time_of_day": "NIGHT",
   "characters": [],
-  "place": "ridge",
+  "place": "e18_yp",
   "camera": "front",
   "shot_size": "extreme_wide",
   "light": "Blinding white light from under the rocket, long hard black shadows, dark blue sky.",
@@ -596,10 +598,11 @@
     "handle": "boy"
    }
   ],
-  "place": "ridge",
+  "place": "e18_yp",
   "camera": "front",
   "shot_size": "medium_close",
-  "light": "Hard white light from the round window at the left, the rest dark blue. No lamp, no flame, no orange light."
+  "light": "Hard white light from the round window at the left, the rest dark blue. No lamp, no flame, no orange light.",
+  "previous": "h17_zz"
  },
  {
   "handle": "o27_zz",
@@ -612,10 +615,11 @@
   ],
   "time_of_day": "NIGHT",
   "characters": [],
-  "place": "ridge",
+  "place": "e18_yp",
   "camera": "front",
   "shot_size": "extreme_wide",
-  "light": "Dark blue night from high above, countless small red points of light, one white streak."
+  "light": "Dark blue night from high above, countless small red points of light, one white streak.",
+  "previous": "e18_yard"
  },
  {
   "handle": "o28_zz",
@@ -628,10 +632,11 @@
   ],
   "time_of_day": "NIGHT",
   "characters": [],
-  "place": "ridge",
+  "place": "e18_yp",
   "camera": "front",
   "shot_size": "wide",
-  "light": "Dark blue night, white fire of the rocket on the top edge of the wall."
+  "light": "Dark blue night, white fire of the rocket on the top edge of the wall.",
+  "previous": "e18_yard"
  },
  {
   "handle": "o29_zz",
@@ -647,7 +652,7 @@
     "handle": "guru"
    }
   ],
-  "place": "ridge",
+  "place": "e18_yp",
   "camera": "front",
   "shot_size": "medium_close",
   "light": "Cold dark blue with white light from high above. No lamp, no flame, no orange light."
@@ -666,7 +671,7 @@
     "handle": "villain"
    }
   ],
-  "place": "ridge",
+  "place": "e18_yp",
   "camera": "front",
   "shot_size": "medium_close",
   "light": "Cold dark blue with white light from high above. No lamp, no flame, no orange light."
@@ -685,7 +690,7 @@
     "handle": "villain"
    }
   ],
-  "place": "ridge",
+  "place": "e18_yp",
   "camera": "front",
   "shot_size": "close_up",
   "light": "Cold dark blue with white light from high above. No lamp, no flame, no orange light."
@@ -705,7 +710,7 @@
     "handle": "boy"
    }
   ],
-  "place": "ridge",
+  "place": "e19_snow",
   "camera": "front",
   "shot_size": "wide",
   "light": "Very dark cold blue, one thin pale light on the snow. No lamp, no flame, no orange light."
@@ -725,7 +730,7 @@
     "handle": "boy"
    }
   ],
-  "place": "ridge",
+  "place": "e19_snow",
   "camera": "front",
   "shot_size": "medium_close",
   "light": "Very dark cold blue, one thin pale edge of light from the left. No lamp, no flame, no orange light."
@@ -745,7 +750,7 @@
     "handle": "boy"
    }
   ],
-  "place": "ridge",
+  "place": "e19_snow",
   "camera": "front",
   "shot_size": "extreme_close_up",
   "light": "Only the tiny blue white spark lights the hand and metal, the rest is black. No lamp, no flame, no orange light."
@@ -765,7 +770,7 @@
     "handle": "boy"
    }
   ],
-  "place": "ridge",
+  "place": "e19_snow",
   "camera": "front",
   "shot_size": "extreme_wide",
   "light": "Countless tiny cold white points of light under a black sky. No flame, no orange light."
