@@ -1,4 +1,4 @@
-// Hands-on moments of Season 3: basins, stick, hops (Episode 20), march, fold, call (Episode 21). Same box of 680 by 480 as play2.js.
+// Hands-on moments of Season 3: basins, stick, hops (Episode 20), march, fold, call (Episode 21), glow, crowd, think (Episode 22). Same box of 680 by 480 as play2.js.
 const WATER = [84, 134, 226], SOIL = [70, 80, 118];
 Object.assign(SCENES, {
   // Two lakes on two mountains, equally high: nothing moves. Pull one down, and the difference wakes the water. High alone does nothing.
@@ -67,3 +67,31 @@ Object.assign(SCENES, {
   }, end: wipe }
 });
 Object.assign(AUTO2, { march: s => { s.n = 12; s.out = 5; s.t = .5; }, fold: s => { s.n = s.f = 2; s.t = .5; }, call: s => { s.r = 3; s.t = .4; } });
+const HOT = k => k < .5 ? [90 + 330 * k, 60 + 40 * k, 60 - 40 * k] : [255, 80 + 300 * (k - .5), 40 + 300 * (k - .5) ** 1.5];   // dark metal, red, orange, nearly white
+Object.assign(SCENES, {
+  // One thin wire between two flakes of mica. Push 1, 2, 3, 4: the heat is 1, 4, 9, 16, a square that grows.
+  glow: { start(s) { s.n = 1; s.k = 1; s.w = 0; s.t = 0; s.loop = play('s:hum', { loop: true, gain: .15 }); }, step(s, dt) {
+    const S = stage(); let tap = HAND.tapped; HAND.tapped = false; s.w += dt; if (s.live && s.age > 14 && s.w > 1.6) tap = true; if (tap && s.live && s.n < 4 && s.w > .55) { s.n++; s.w = 0; play('s:note', { gain: .8, speed: .8 + .15 * s.n }); play('s:tick', { gain: .8 }); } s.k += (s.n - s.k) * Math.min(1, dt * 4); if (s.n >= 4 && s.w > .8) s.t += dt; s.loop.set?.(.1 + .2 * s.k);
+    const h = (s.k * s.k) / 16, col = HOT(.12 + .88 * h), jig = () => (Math.random() - .5) * 2.4 * h; for (const [x, w] of [[70, 34], [236, 34]]) { box(S, x, 96, x + w, 330, [150, 158, 176], .8); for (let i = 0; i < 7; i++) box(S, x + 4 + (i * 11) % 22, 106 + i * 32, x + 8 + (i * 11) % 22, 109 + i * 32, PALE, 1.5); } glowDots(...S.P(170, 213), (40 + 150 * h) * S.u, 1.1 * h + .05);
+    let a = [104, 116]; for (let i = 0; i < 9; i++) { const b = [i % 2 ? 104 : 236, 116 + (i + 1) * 22]; bar(S, a[0] + jig(), a[1] + jig(), b[0] + jig(), b[1] + jig(), 5, col, 1.2 + h); a = b; } put('m', 'mica', S.P(87, 350), 1, Math.max(11, 14 * S.u), '#9fb0dc');
+    for (let i = 0; i < s.n; i++) { const y = 420, x = 96 + i * 36; bar(S, x, y, x + 20, y, 6, AMBER, 1.4); poly(S, [[x + 18, y - 9], [x + 30, y], [x + 18, y + 9]], AMBER, 1.5); } put('p', 'push ' + s.n, S.P(170, 452), 1, Math.max(14, 18 * S.u), '#ffc06a');
+    const u = 52, X0 = 400, Y0 = 330; for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) { const on = i < s.n && j < s.n, q = Math.max(i, j) === s.n - 1 && s.w < .5 ? smooth(s.w * 2) : 1; box(S, X0 + i * u + 2, Y0 - j * u - u + 2, X0 + i * u + u - 2, Y0 - j * u - 2, on ? HOT(.35 + .16 * s.n * q) : [24, 28, 46], on ? .5 + .8 * q : .8); } put('h', s.n * s.n, S.P(X0 + 2 * u, 82), 1, Math.max(30, 52 * S.u), '#ff9a66'); put('w', 'heat', S.P(X0 + 2 * u, 354), 1, Math.max(13, 17 * S.u), '#9fb0dc');
+    ask(!s.live || s.n >= 4 ? '' : s.hint); return s.t > 1.6;
+  }, end(s) { wipe(); s.loop?.stop?.(.5); } },
+  // Inside the wire: atoms that shiver, and bits pushed through the crowd. Every bump leaves a little heat.
+  crowd: { start(s) { s.h = 0; s.v = 0; s.t = 0; s.hits = 0; s.p = Array.from({ length: 16 }, (_, i) => ({ x: 60 + 36 * i, y: 110 + (i * 83) % 200, vx: 0, vy: 0 })); s.f = []; }, step(s, dt) {
+    const S = stage(), on = s.live && (HAND.down || s.age > 14), atoms = []; s.v += ((on ? 1 : 0) - s.v) * Math.min(1, dt * 3); for (let r = 0; r < 4; r++) for (let c = 0; c < 8; c++) atoms.push([78 + c * 74 + (r % 2) * 36, 112 + r * 62]); const jig = 1 + 6 * s.h; box(S, 20, 66, 660, 72, GREY, .9); box(S, 20, 344, 660, 350, GREY, .9);
+    INK = ink(255, 90, 40); field(...S.P(20, 72), ...S.P(660, 344), () => .5 * s.h); for (const [i, [x, y]] of atoms.entries()) ring(S, x + jig * Math.sin(clock * (17 + i % 5) + i), y + jig * Math.cos(clock * (19 + i % 7) + 2 * i), 7, 15, s.h < .1 ? [96, 110, 160] : HOT(.2 + .6 * s.h), 1.1);
+    for (const p of s.p) { p.vx += (260 * s.v - 1.6 * p.vx) * dt; p.vy += (Math.random() - .5) * 500 * dt - p.vy * dt; p.x += p.vx * dt; p.y += p.vy * dt; if (p.y < 82 || p.y > 334) { p.vy *= -1; p.y = clamp(p.y, 82, 334); } if (p.x > 670) p.x -= 660; for (const [x, y] of atoms) { const a = p.x - x, b = p.y - y, q = Math.hypot(a, b); if (q < 21 && q > 0) { p.x = x + a / q * 21; p.y = y + b / q * 21; const d = (p.vx * a + p.vy * b) / q; if (d < 0) { p.vx -= 1.7 * d * a / q; p.vy -= 1.7 * d * b / q + (Math.random() - .5) * 30; if (d < -25) { s.hits++; s.h = Math.min(1, s.h + .0065); s.f.push([x, y, .3]); if (s.hits % 6 === 0) play('s:tick', { gain: .25 }); } } } } ring(S, p.x, p.y, 3, 7, AMBER, 1.7); }
+    for (const f of s.f) { f[2] -= dt; if (f[2] > 0) ring(S, f[0], f[1], 1, 24 * (1 - f[2] * 2), [255, 180, 90], f[2] * 3); } s.f = s.f.filter(f => f[2] > 0); if (!on) s.h = Math.max(0, s.h - dt * .06); if (s.h >= .98) s.t += dt; box(S, 120, 396, 560, 412, [30, 34, 54], 1); box(S, 120, 396, 120 + 440 * s.h, 412, HOT(.3 + .6 * s.h), 1.3); put('w', 'heat', S.P(340, 376), 1, Math.max(13, 17 * S.u), '#9fb0dc');
+    ask(!s.live || s.t ? '' : s.hint); return s.t > 1.2;
+  }, end: wipe },
+  // A small thinking thing: a row of switches that counts. Every switch that flips leaves one bit of heat in the wall.
+  think: { start(s) { s.n = 0; s.h = 0; s.w = 1; s.t = 0; s.fl = [0, 0, 0, 0]; s.s = []; }, step(s, dt) {
+    const S = stage(); let tap = HAND.tapped; HAND.tapped = false; s.w += dt; if (s.live && s.age > 14 && s.w > .7) tap = true; if (tap && s.live && s.n < 8 && s.w > .22) { const a = s.n, b = ++s.n; s.w = 0; let c = 0; for (let i = 0; i < 4; i++) if ((a >> i & 1) !== (b >> i & 1)) { s.fl[i] = 1; c++; s.s.push([520 - i * 120, 210, (Math.random() - .5) * 60, -60 - 60 * Math.random(), 0]); } s.h += c; play('s:tick', { gain: .8 }); play('s:note', { gain: .35, speed: 1 + .05 * b }); } if (s.n >= 8 && s.w > .8) s.t += dt;
+    const heat = s.h / 15; box(S, 60, 350, 620, 400, s.h ? HOT(.05 + .7 * heat) : [52, 66, 110], 1.1); glowDots(...S.P(340, 372), 60 * S.u + 200 * S.u * heat, heat); for (let i = 0; i < 4; i++) { const x = 520 - i * 120, on = s.n >> i & 1; s.fl[i] = Math.max(0, s.fl[i] - dt * 3); box(S, x - 34, 150, x + 34, 250, [40, 46, 72], 1.1); const k = on ? 1 : -1; box(S, x - 22, 200 - k * 22 - 18, x + 22, 200 - k * 22 + 18, on ? AMBER : [110, 120, 150], on ? 1.6 : 1.1); if (s.fl[i]) glowDots(...S.P(x, 200), 70 * S.u, s.fl[i]); }
+    for (const p of s.s) { p[4] += dt; p[3] += 420 * dt; p[0] += p[2] * dt; p[1] += p[3] * dt; if (p[1] < 352) ring(S, p[0], p[1], 2, 6, [255, 130, 60], 1.8); } s.s = s.s.filter(p => p[1] < 352); put('d', s.n, S.P(340, 92), 1, Math.max(36, 62 * S.u), '#ffc06a'); put('w', 'the wall: ' + (s.h ? s.h + ' bits of heat' : 'cold'), S.P(340, 424), 1, Math.max(13, 17 * S.u), heat > .3 ? '#ff9a66' : '#9fb0dc');
+    ask(!s.live || s.n >= 8 ? '' : s.hint); return s.t > 1.8;
+  }, end: wipe }
+});
+Object.assign(AUTO2, { glow: s => { s.n = 4; s.w = 1; s.t = .4; }, crowd: s => { s.h = 1; s.t = .2; }, think: s => { s.n = 8; s.h = 15; s.w = 1; s.t = .4; } });

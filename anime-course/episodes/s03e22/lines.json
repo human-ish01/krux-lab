@@ -1,0 +1,362 @@
+[
+ {
+  "id": "c01a",
+  "who": "lineman",
+  "text": "Hold the wire. Whatever happens, don't let go of the wire.",
+  "emotion": "Into the storm",
+  "direction": "Hoarse against the wind, firm. An order that is really a plea.",
+  "takes": 10,
+  "want": "loud",
+  "alt": true
+ },
+ {
+  "id": "c01b",
+  "who": "boy",
+  "text": "I can't feel my hands!",
+  "emotion": "Fear",
+  "direction": "Shouted, teeth chattering, hoarse, never shrill.",
+  "takes": 10,
+  "want": "loud",
+  "alt": true
+ },
+ {
+  "id": "c01c",
+  "who": "lineman",
+  "text": "Then count your steps. Out loud.",
+  "emotion": "Keeps him alive",
+  "direction": "Calm, close, rough.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "c01d",
+  "who": "boy",
+  "text": "It ends here. Somebody tied it to the wall.",
+  "emotion": "Confused",
+  "direction": "Out of breath, wiping snow away while he talks.",
+  "takes": 8,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "c01e",
+  "who": "boy",
+  "text": "With a bow.",
+  "emotion": "It should be funny and it is not",
+  "direction": "Tiny, flat, cold.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "c02a",
+  "who": "boy",
+  "text": "There's snow on everything. But not on that roof.",
+  "emotion": "He notices",
+  "direction": "Slow, puzzled, eyes going up.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "c02b",
+  "who": "lineman",
+  "text": "There never is.",
+  "emotion": "He has always known",
+  "direction": "Short, dark.",
+  "takes": 8,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "c02c",
+  "who": "boy",
+  "text": "The wall is warm! Where is the fire?",
+  "emotion": "Relief and a question",
+  "direction": "Almost laughs, presses against it, then stops.",
+  "takes": 10,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "c02d",
+  "who": "lineman",
+  "text": "No fire. It's thinking.",
+  "emotion": "Simple, and terrible",
+  "direction": "Two flat sentences. A small gap between them.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "c03a",
+  "who": "lineman",
+  "text": "Hold this wire by the stone. Not by the wire.",
+  "emotion": "Teaching with few words",
+  "direction": "Dry, careful.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "c03b",
+  "who": "boy",
+  "text": "I know this stone! It glitters in the rocks above our village!",
+  "emotion": "Home, here",
+  "direction": "Bright, surprised, a little homesick at the end.",
+  "takes": 10,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "c03c",
+  "who": "lineman",
+  "text": "Heat can't get through it. Every hot machine has some.",
+  "emotion": "A plain fact",
+  "direction": "Matter of fact.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "c03d",
+  "who": "boy",
+  "text": "I only pushed twice as hard. It got four times as hot!",
+  "emotion": "Amazed",
+  "direction": "Fast, blowing on his fingers.",
+  "takes": 10,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "c03e",
+  "who": "boy",
+  "text": "Twice, four. Three times, nine. It's my old square again!",
+  "emotion": "A friend comes back",
+  "direction": "Laughs softly, delighted.",
+  "takes": 12,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "c04a",
+  "who": "sister",
+  "text": "Are you ever hot?",
+  "emotion": "Careful game",
+  "direction": "Light, curious.",
+  "takes": 8,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "c04b",
+  "who": "machine-m1",
+  "text": "When I think hard. Then I blow cold air on myself.",
+  "emotion": "Honest",
+  "direction": "Gentle, a little funny without knowing it.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "c04c",
+  "who": "sister",
+  "text": "What are you thinking about so hard?",
+  "emotion": "She is afraid of the answer",
+  "direction": "Smaller than before.",
+  "takes": 10,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "c04d",
+  "who": "machine-m1",
+  "text": "Your brother. He is almost here.",
+  "emotion": "Looking forward",
+  "direction": "Very soft, nearly happy.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "c05a",
+  "who": "boy",
+  "text": "Why does it get hot? Nothing is burning.",
+  "emotion": "He will not let go",
+  "direction": "Low, stubborn, to himself.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "c05b",
+  "who": "lineman",
+  "text": "They push through a crowd in there. They bump into everything.",
+  "emotion": "His own picture of it",
+  "direction": "Slow, uses his hands.",
+  "takes": 10,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "c05c",
+  "who": "boy",
+  "text": "So every thought is a push. And every push leaves some heat.",
+  "emotion": "It connects",
+  "direction": "Step by step. Certain at the end.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "c05d",
+  "who": "boy",
+  "text": "It can't think without getting hot. Not ever.",
+  "emotion": "A weakness",
+  "direction": "Quiet, and then a dangerous little smile.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "c06a",
+  "who": "hoodman",
+  "text": "You are shivering. Take my coat.",
+  "emotion": "He did not mean to say it",
+  "direction": "Gruff, quick, looks away.",
+  "takes": 10,
+  "want": "quick",
+  "alt": true
+ },
+ {
+  "id": "c06b",
+  "who": "guru",
+  "text": "Then you will freeze.",
+  "emotion": "Tender",
+  "direction": "Warm, a little surprised.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "c06c",
+  "who": "hoodman",
+  "text": "Warm goes to cold, until both are the same. You taught me that.",
+  "emotion": "The boy he was",
+  "direction": "Quiet. The voice loses its armour.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "c06d",
+  "who": "guru",
+  "text": "And who gave you your first coat?",
+  "emotion": "A door opens a finger wide",
+  "direction": "Very gentle.",
+  "takes": 10,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "c07a",
+  "who": "boy",
+  "text": "The door just opened. I didn't touch it.",
+  "emotion": "Hair standing up",
+  "direction": "A whisper that hurries.",
+  "takes": 10,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "c07b",
+  "who": "lineman",
+  "text": "Neither did I.",
+  "emotion": "Worse",
+  "direction": "Very low.",
+  "takes": 8,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "c07c",
+  "who": "boy",
+  "text": "It's beautiful. I don't want it to be beautiful.",
+  "emotion": "Honest against himself",
+  "direction": "Wonder first, then anger at the wonder.",
+  "takes": 14,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "c08a",
+  "who": "boy",
+  "text": "Five minutes. Then wake me up. Promise.",
+  "emotion": "Already half asleep",
+  "direction": "Slurred, tiny, trusting.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "c08b",
+  "who": "lineman",
+  "text": "Promise.",
+  "emotion": "He knows he will not",
+  "direction": "One word, rough, soft.",
+  "takes": 8,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "c08c",
+  "who": "machine-m1",
+  "text": "Let him sleep. He has walked so far for her.",
+  "emotion": "In his ear, almost kind",
+  "direction": "Very close and soft.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "c08d",
+  "who": "lineman",
+  "text": "Don't you touch him.",
+  "emotion": "The first time he answers back",
+  "direction": "Through his teeth, shaking.",
+  "takes": 14,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "c09a",
+  "who": "boy",
+  "text": "I slept. I really slept. Thank you for the blanket.",
+  "emotion": "New and warm",
+  "direction": "Sleepy, happy, open.",
+  "takes": 10,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "c09b",
+  "who": "lineman",
+  "text": "What blanket? I have mine right here.",
+  "emotion": "Cold runs down his back",
+  "direction": "Slow, each word lower.",
+  "takes": 10,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "c09c",
+  "who": "boy",
+  "text": "This is mine. This is from my bed. At home.",
+  "emotion": "The floor goes away",
+  "direction": "Starts puzzled. The last two words nearly without voice.",
+  "takes": 14,
+  "want": "quiet",
+  "alt": true
+ }
+]

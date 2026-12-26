@@ -945,6 +945,24 @@ def s03e21():
     return o
 
 
+def s03e22():
+    """The Heat: the storm from outside, a building that breathes, a theme too warm to trust, and a small wooden music box at the end."""
+    o = {k: "s03e21" for k in ("note", "step", "hit", "dread", "three", "tick", "lullaby", "big", "thump", "rustle", "hum", "wind", "alone", "height", "storm")} | {"door": "s03e19"}; N = lambda k: 220 * 2 ** (k / 12)
+    d = 16.0; m = int(d * SR); t = np.arange(m) / SR; L = np.zeros((m, 2))                                      # the building, loops: a thousand fans far away, and a slow breath, four to a loop
+    for c in (0, 1): g = .6 + .4 * np.sin(2 * np.pi * 4 / d * t - 1.2); L[:, c] = .22 * np.sin(2 * np.pi * 55 * t + c) + .10 * np.sin(2 * np.pi * 110 * t) * g + .05 * np.sin(2 * np.pi * 220 * t + c) * g + .5 * band(m, 120, 420) * g + .10 * band(m, 700, 1800)
+    o["breath"] = L, .42
+    d = 32.0; m = int(d * SR); t = np.arange(m) / SR; L = np.zeros((m, 2))                                      # warm, loops: the lullaby's notes in wide soft chords, one note always a little wrong
+    for a, ks in ((0, (-12, -5, 0, 4)), (8, (-15, -8, -3, 0)), (16, (-10, -3, 2, 5)), (24, (-17, -5, -1, 2))):
+        for i, k in enumerate(ks): q = T(9.5); put(L, (np.sin(2 * np.pi * N(k) * q) + .3 * np.sin(2 * np.pi * N(k) * 2.003 * q)) * np.minimum(1, q / 2.4) * np.minimum(1, (9.5 - q) / 2.6), a % d, .16, .3 + .13 * i)
+    for a, k in ((2, 12), (4, 16), (6, 19), (10, 12), (12, 16), (18, 14), (20, 17), (22, 21), (26, 14), (28, 11)): put(L, felt(N(k), 5.0, .6), a, .3, .5)
+    o["warm"] = room(L, .5, 3.0), .5
+    d = 12.0; L = np.zeros((int(d * SR), 2))                                                                     # the blanket: four notes from home on a toy that runs down
+    a = .2
+    for i, k in enumerate((12, 16, 19, 24, 12, 16, 19, 23)): q = T(2.4); f = N(k) * 2 * (1 - .012 * i); put(L, (np.sin(2 * np.pi * f * q) + .35 * np.sin(2 * np.pi * f * 2.76 * q) * np.exp(-q * 6)) * np.exp(-q * 2.6), a, .7, .45 + .02 * i); a += .5 * 1.14 ** i
+    o["home"] = room(L, .4, 2.4), .5
+    return o
+
+
 if __name__ == "__main__":
     eid = sys.argv[1]
     out = Path(__file__).resolve().parent.parent / "episodes" / eid / "sound"; out.mkdir(exist_ok=True)

@@ -1,0 +1,3253 @@
+{
+ "player": "sharp",
+ "title": "Episode 22: The Heat",
+ "about": "An anime episode you play: a building with no snow on its roof, a wire that glows, and a blanket that should not be there.",
+ "name": "The Heat",
+ "target_seconds": 477,
+ "end": {
+  "title": "The Heat",
+  "text": "Episode 22 of the story."
+ },
+ "shots": {
+  "rope": {
+   "picture": "rope",
+   "seconds": 18,
+   "cam": [
+    0.46,
+    0.4,
+    1.25,
+    0.56,
+    0.45,
+    1.04
+   ],
+   "tall": [
+    0.66,
+    0.5
+   ],
+   "hand": 0.0016,
+   "mute": true
+  },
+  "shoutsback": {
+   "picture": "shoutsback",
+   "seconds": 12,
+   "cam": [
+    0.5,
+    0.5,
+    1.01,
+    0.56,
+    0.47,
+    1.12
+   ],
+   "tall": 0.68,
+   "hand": 0.0022,
+   "mute": true
+  },
+  "numb": {
+   "picture": "numb",
+   "seconds": 14,
+   "cam": [
+    0.5,
+    0.5,
+    1.01,
+    0.44,
+    0.47,
+    1.12
+   ],
+   "tall": 0.38,
+   "hand": 0.0026,
+   "mute": true
+  },
+  "count": {
+   "picture": "shoutsback",
+   "seconds": 14,
+   "cam": [
+    0.6,
+    0.42,
+    1.25,
+    0.64,
+    0.4,
+    1.45
+   ],
+   "tall": 0.68,
+   "hand": 0.0016,
+   "mute": true
+  },
+  "endsat": {
+   "picture": "endsat",
+   "seconds": 14,
+   "cam": [
+    0.5,
+    0.5,
+    1.02,
+    0.54,
+    0.52,
+    1.12
+   ],
+   "tall": [
+    0.4,
+    0.6
+   ],
+   "hand": 0.0012,
+   "mute": true
+  },
+  "bow": {
+   "picture": "bow",
+   "seconds": 18,
+   "cam": [
+    0.5,
+    0.5,
+    1.02,
+    0.5,
+    0.68,
+    1.6
+   ],
+   "tall": 0.5,
+   "hand": 0.0003,
+   "mute": true
+  },
+  "bowface": {
+   "picture": "bowface",
+   "seconds": 18,
+   "cam": [
+    0.5,
+    0.5,
+    1.01,
+    0.44,
+    0.47,
+    1.12
+   ],
+   "tall": 0.33,
+   "hand": 0.0004,
+   "mute": true
+  },
+  "house": {
+   "picture": "house",
+   "seconds": 26,
+   "cam": [
+    0.5,
+    0.72,
+    1.7,
+    0.5,
+    0.5,
+    1.01
+   ],
+   "tall": 0.5,
+   "hand": 0.0004,
+   "mute": true
+  },
+  "looksroof": {
+   "picture": "looksroof",
+   "seconds": 16,
+   "cam": [
+    0.5,
+    0.5,
+    1.01,
+    0.44,
+    0.47,
+    1.12
+   ],
+   "tall": 0.36,
+   "hand": 0.0008,
+   "mute": true
+  },
+  "never": {
+   "picture": "never",
+   "seconds": 16,
+   "cam": [
+    0.5,
+    0.5,
+    1.01,
+    0.56,
+    0.47,
+    1.12
+   ],
+   "tall": 0.7,
+   "hand": 0.0003,
+   "mute": true
+  },
+  "cheek": {
+   "picture": "cheek",
+   "seconds": 16,
+   "cam": [
+    0.5,
+    0.5,
+    1.01,
+    0.56,
+    0.46,
+    1.15
+   ],
+   "tall": 0.58,
+   "hand": 0.0002,
+   "mute": true
+  },
+  "nofire": {
+   "picture": "nofire",
+   "seconds": 20,
+   "cam": [
+    0.5,
+    0.5,
+    1.01,
+    0.5,
+    0.47,
+    1.12
+   ],
+   "tall": 0.6,
+   "hand": 0.0001,
+   "mute": true
+  },
+  "teach": {
+   "picture": "teach",
+   "seconds": 16,
+   "cam": [
+    0.5,
+    0.5,
+    1.02,
+    0.5,
+    0.47,
+    1.1
+   ],
+   "tall": [
+    0.4,
+    0.62
+   ],
+   "hand": 0.0002,
+   "mute": true
+  },
+  "knowsstone": {
+   "picture": "knowsstone",
+   "seconds": 16,
+   "cam": [
+    0.5,
+    0.5,
+    1.01,
+    0.44,
+    0.46,
+    1.14
+   ],
+   "tall": [
+    0.54,
+    0.42
+   ],
+   "hand": 0.0003,
+   "mute": true
+  },
+  "mica": {
+   "picture": "mica",
+   "seconds": 18,
+   "cam": [
+    0.5,
+    0.5,
+    1.02,
+    0.5,
+    0.5,
+    1.4
+   ],
+   "tall": 0.46,
+   "hand": 0.0002,
+   "mute": true
+  },
+  "blows": {
+   "picture": "blows",
+   "seconds": 14,
+   "cam": [
+    0.5,
+    0.5,
+    1.01,
+    0.44,
+    0.47,
+    1.12
+   ],
+   "tall": 0.38,
+   "hand": 0.0008,
+   "mute": true
+  },
+  "square": {
+   "picture": "square",
+   "seconds": 20,
+   "cam": [
+    0.6,
+    0.46,
+    1.12,
+    0.46,
+    0.54,
+    1.05
+   ],
+   "tall": [
+    0.68,
+    0.3
+   ],
+   "hand": 0.0002,
+   "mute": true
+  },
+  "askhot": {
+   "picture": "askhot",
+   "seconds": 16,
+   "cam": [
+    0.5,
+    0.5,
+    1.01,
+    0.44,
+    0.47,
+    1.12
+   ],
+   "tall": 0.32,
+   "hand": 0.0002,
+   "mute": true
+  },
+  "coolair": {
+   "picture": "coolair",
+   "seconds": 20,
+   "cam": [
+    0.5,
+    0.5,
+    1.01,
+    0.56,
+    0.47,
+    1.12
+   ],
+   "tall": 0.66,
+   "hand": 0.0001,
+   "mute": true
+  },
+  "afraidask": {
+   "picture": "afraidask",
+   "seconds": 16,
+   "cam": [
+    0.5,
+    0.5,
+    1.01,
+    0.44,
+    0.47,
+    1.12
+   ],
+   "tall": 0.32,
+   "hand": 0.0001,
+   "mute": true
+  },
+  "almost": {
+   "picture": "almost",
+   "seconds": 22,
+   "cam": [
+    0.5,
+    0.5,
+    1.01,
+    0.56,
+    0.47,
+    1.12
+   ],
+   "tall": 0.64,
+   "hand": 0.0001,
+   "mute": true
+  },
+  "stubborn": {
+   "picture": "stubborn",
+   "seconds": 16,
+   "cam": [
+    0.5,
+    0.5,
+    1.01,
+    0.56,
+    0.47,
+    1.12
+   ],
+   "tall": 0.56,
+   "hand": 0.0001,
+   "mute": true
+  },
+  "pushing": {
+   "picture": "pushing",
+   "seconds": 18,
+   "cam": [
+    0.5,
+    0.5,
+    1.02,
+    0.5,
+    0.47,
+    1.12
+   ],
+   "tall": [
+    0.56,
+    0.4
+   ],
+   "hand": 0.0002,
+   "mute": true
+  },
+  "connects": {
+   "picture": "connects",
+   "seconds": 18,
+   "cam": [
+    0.5,
+    0.5,
+    1.01,
+    0.44,
+    0.47,
+    1.12
+   ],
+   "tall": 0.4,
+   "hand": 0.0002,
+   "mute": true
+  },
+  "danger": {
+   "picture": "danger",
+   "seconds": 22,
+   "cam": [
+    0.5,
+    0.5,
+    1.01,
+    0.56,
+    0.47,
+    1.12
+   ],
+   "tall": 0.6,
+   "hand": 0.0001,
+   "mute": true
+  },
+  "mycoat": {
+   "picture": "mycoat",
+   "seconds": 16,
+   "cam": [
+    0.5,
+    0.5,
+    1.01,
+    0.44,
+    0.47,
+    1.12
+   ],
+   "tall": 0.36,
+   "hand": 0.0002,
+   "mute": true
+  },
+  "tender": {
+   "picture": "tender",
+   "seconds": 16,
+   "cam": [
+    0.5,
+    0.5,
+    1.01,
+    0.56,
+    0.47,
+    1.12
+   ],
+   "tall": 0.62,
+   "hand": 0.0001,
+   "mute": true
+  },
+  "same": {
+   "picture": "same",
+   "seconds": 20,
+   "cam": [
+    0.5,
+    0.5,
+    1.01,
+    0.44,
+    0.47,
+    1.12
+   ],
+   "tall": 0.32,
+   "hand": 0.0001,
+   "mute": true
+  },
+  "firstcoat": {
+   "picture": "firstcoat",
+   "seconds": 20,
+   "cam": [
+    0.5,
+    0.5,
+    1.02,
+    0.56,
+    0.45,
+    1.14
+   ],
+   "tall": [
+    0.4,
+    0.66
+   ],
+   "hand": 0.0001,
+   "mute": true
+  },
+  "house2": {
+   "picture": "house",
+   "seconds": 14,
+   "cam": [
+    0.5,
+    0.5,
+    1.02,
+    0.5,
+    0.66,
+    1.5
+   ],
+   "tall": 0.5,
+   "hand": 0.0004,
+   "mute": true
+  },
+  "dooropens": {
+   "picture": "dooropens",
+   "seconds": 22,
+   "cam": [
+    0.5,
+    0.74,
+    1.9,
+    0.5,
+    0.5,
+    1.02
+   ],
+   "tall": 0.5,
+   "hand": 0.0003,
+   "mute": true
+  },
+  "startled": {
+   "picture": "startled",
+   "seconds": 14,
+   "cam": [
+    0.5,
+    0.5,
+    1.01,
+    0.44,
+    0.47,
+    1.12
+   ],
+   "tall": 0.37,
+   "hand": 0.0008,
+   "mute": true
+  },
+  "neither": {
+   "picture": "neither",
+   "seconds": 16,
+   "cam": [
+    0.5,
+    0.5,
+    1.01,
+    0.56,
+    0.47,
+    1.12
+   ],
+   "tall": 0.72,
+   "hand": 0.0002,
+   "mute": true
+  },
+  "hall": {
+   "picture": "hall",
+   "seconds": 30,
+   "cam": [
+    0.48,
+    0.64,
+    2.0,
+    0.5,
+    0.5,
+    1.02
+   ],
+   "tall": 0.5,
+   "hand": 0.0001,
+   "mute": true
+  },
+  "beautiful": {
+   "picture": "beautiful",
+   "seconds": 24,
+   "cam": [
+    0.5,
+    0.5,
+    1.01,
+    0.44,
+    0.47,
+    1.12
+   ],
+   "tall": 0.32,
+   "hand": 0.0001,
+   "mute": true
+  },
+  "lies": {
+   "picture": "lies",
+   "seconds": 20,
+   "cam": [
+    0.5,
+    0.5,
+    1.02,
+    0.46,
+    0.54,
+    1.12
+   ],
+   "tall": [
+    0.4,
+    0.62
+   ],
+   "hand": 0.0001,
+   "mute": true
+  },
+  "halfasleep": {
+   "picture": "halfasleep",
+   "seconds": 20,
+   "cam": [
+    0.5,
+    0.5,
+    1.01,
+    0.44,
+    0.47,
+    1.12
+   ],
+   "tall": 0.34,
+   "hand": 0.0001,
+   "mute": true
+  },
+  "promise": {
+   "picture": "promise",
+   "seconds": 18,
+   "cam": [
+    0.5,
+    0.5,
+    1.01,
+    0.56,
+    0.47,
+    1.12
+   ],
+   "tall": 0.68,
+   "hand": 0.0001,
+   "mute": true
+  },
+  "lies2": {
+   "picture": "lies",
+   "seconds": 22,
+   "cam": [
+    0.42,
+    0.58,
+    1.4,
+    0.5,
+    0.5,
+    1.04
+   ],
+   "tall": [
+    0.36,
+    0.66
+   ],
+   "hand": 0.0001,
+   "mute": true
+  },
+  "inhisear": {
+   "picture": "inhisear",
+   "seconds": 20,
+   "cam": [
+    0.5,
+    0.5,
+    1.02,
+    0.66,
+    0.4,
+    1.25
+   ],
+   "tall": 0.7,
+   "hand": 0.0002,
+   "mute": true
+  },
+  "teeth": {
+   "picture": "teeth",
+   "seconds": 20,
+   "cam": [
+    0.5,
+    0.5,
+    1.01,
+    0.56,
+    0.47,
+    1.12
+   ],
+   "tall": 0.64,
+   "hand": 0.0006,
+   "mute": true
+  },
+  "wakes": {
+   "picture": "wakes",
+   "seconds": 18,
+   "cam": [
+    0.4,
+    0.5,
+    1.1,
+    0.5,
+    0.5,
+    1.02
+   ],
+   "tall": 0.3,
+   "hand": 0.0003,
+   "mute": true
+  },
+  "thanks": {
+   "picture": "thanks",
+   "seconds": 18,
+   "cam": [
+    0.5,
+    0.5,
+    1.01,
+    0.44,
+    0.47,
+    1.12
+   ],
+   "tall": 0.34,
+   "hand": 0.0001,
+   "mute": true
+  },
+  "hisown": {
+   "picture": "hisown",
+   "seconds": 18,
+   "cam": [
+    0.5,
+    0.5,
+    1.01,
+    0.56,
+    0.47,
+    1.12
+   ],
+   "tall": 0.68,
+   "hand": 0.0001,
+   "mute": true
+  },
+  "stitch": {
+   "picture": "stitch",
+   "seconds": 18,
+   "cam": [
+    0.5,
+    0.5,
+    1.02,
+    0.66,
+    0.62,
+    1.6
+   ],
+   "tall": 0.66,
+   "hand": 0.0003,
+   "mute": true
+  },
+  "fromhome": {
+   "picture": "fromhome",
+   "seconds": 28,
+   "cam": [
+    0.5,
+    0.5,
+    1.01,
+    0.44,
+    0.47,
+    1.12
+   ],
+   "tall": 0.34,
+   "hand": 0.0001,
+   "mute": true
+  }
+ },
+ "motion": {
+  "rope": {
+   "sway": [
+    [
+     480,
+     200,
+     60,
+     110
+    ],
+    [
+     230,
+     230,
+     40,
+     40
+    ]
+   ],
+   "twinkle": [
+    [
+     512,
+     180,
+     510,
+     180
+    ]
+   ]
+  },
+  "shoutsback": {
+   "sway": [
+    [
+     760,
+     60,
+     120,
+     40
+    ]
+   ],
+   "move": [
+    [
+     640,
+     420,
+     60,
+     110,
+     0,
+     2.0,
+     0,
+     2.2
+    ]
+   ],
+   "twinkle": [
+    [
+     250,
+     200,
+     240,
+     190
+    ]
+   ]
+  },
+  "count": {
+   "sway": [
+    [
+     760,
+     60,
+     120,
+     40
+    ]
+   ],
+   "twinkle": [
+    [
+     250,
+     200,
+     240,
+     190
+    ]
+   ]
+  },
+  "numb": {
+   "sway": [
+    [
+     300,
+     50,
+     120,
+     40
+    ]
+   ],
+   "move": [
+    [
+     430,
+     430,
+     260,
+     60,
+     0,
+     1.6,
+     0,
+     7
+    ]
+   ],
+   "twinkle": [
+    [
+     760,
+     200,
+     250,
+     190
+    ]
+   ]
+  },
+  "endsat": {
+   "sway": [
+    [
+     220,
+     120,
+     60,
+     90
+    ]
+   ],
+   "move": [
+    [
+     640,
+     260,
+     90,
+     80,
+     2.0,
+     1.6,
+     1.1,
+     1.3
+    ]
+   ]
+  },
+  "bow": {
+   "sway": [
+    [
+     455,
+     445,
+     60,
+     40
+    ],
+    [
+     565,
+     445,
+     60,
+     40
+    ]
+   ]
+  },
+  "bowface": {
+   "sway": [
+    [
+     80,
+     150,
+     60,
+     80
+    ]
+   ],
+   "twinkle": [
+    [
+     770,
+     200,
+     240,
+     190
+    ]
+   ]
+  },
+  "house": {
+   "sway": [
+    [
+     260,
+     340,
+     160,
+     50
+    ],
+    [
+     520,
+     340,
+     160,
+     50
+    ],
+    [
+     800,
+     340,
+     160,
+     50
+    ]
+   ],
+   "twinkle": [
+    [
+     512,
+     150,
+     510,
+     140
+    ]
+   ]
+  },
+  "looksroof": {
+   "sway": [
+    [
+     160,
+     100,
+     60,
+     60
+    ]
+   ],
+   "twinkle": [
+    [
+     770,
+     200,
+     240,
+     190
+    ]
+   ]
+  },
+  "never": {
+   "sway": [
+    [
+     840,
+     40,
+     90,
+     30
+    ]
+   ],
+   "twinkle": [
+    [
+     250,
+     200,
+     240,
+     190
+    ]
+   ]
+  },
+  "cheek": {
+   "sway": [
+    [
+     420,
+     130,
+     60,
+     60
+    ]
+   ],
+   "move": [
+    [
+     400,
+     440,
+     150,
+     110,
+     0,
+     -1.8,
+     0,
+     0.5
+    ]
+   ]
+  },
+  "nofire": {
+   "move": [
+    [
+     660,
+     420,
+     180,
+     110,
+     0,
+     -1.6,
+     0,
+     0.35
+    ]
+   ]
+  },
+  "teach": {
+   "glow": [
+    [
+     246,
+     308,
+     34,
+     18
+    ]
+   ],
+   "move": [
+    [
+     240,
+     310,
+     100,
+     50,
+     0.5,
+     1.6,
+     0.4,
+     0.5
+    ]
+   ]
+  },
+  "knowsstone": {
+   "glow": [
+    [
+     520,
+     236,
+     20,
+     28
+    ]
+   ],
+   "move": [
+    [
+     580,
+     260,
+     60,
+     110,
+     1.4,
+     0.8,
+     0.7,
+     0.9
+    ]
+   ]
+  },
+  "mica": {
+   "glow": [
+    [
+     536,
+     250,
+     130,
+     30
+    ],
+    [
+     536,
+     350,
+     130,
+     30
+    ]
+   ]
+  },
+  "blows": {
+   "glow": [
+    [
+     370,
+     290,
+     90,
+     110
+    ]
+   ],
+   "sway": [
+    [
+     170,
+     130,
+     60,
+     80
+    ]
+   ]
+  },
+  "square": {
+   "sway": [
+    [
+     700,
+     380,
+     30,
+     70
+    ]
+   ],
+   "move": [
+    [
+     500,
+     470,
+     50,
+     60,
+     2.6,
+     0.8,
+     0.8,
+     0.7
+    ]
+   ]
+  },
+  "askhot": {
+   "sway": [
+    [
+     110,
+     220,
+     50,
+     80
+    ]
+   ],
+   "twinkle": [
+    [
+     780,
+     180,
+     240,
+     170
+    ]
+   ]
+  },
+  "coolair": {
+   "glow": [
+    [
+     560,
+     302,
+     44,
+     44
+    ]
+   ],
+   "sway": [
+    [
+     330,
+     330,
+     200,
+     130
+    ],
+    [
+     860,
+     100,
+     150,
+     80
+    ]
+   ]
+  },
+  "afraidask": {
+   "twinkle": [
+    [
+     780,
+     180,
+     240,
+     170
+    ]
+   ],
+   "move": [
+    [
+     330,
+     340,
+     80,
+     60,
+     0,
+     1.2,
+     0,
+     1.4
+    ]
+   ]
+  },
+  "almost": {
+   "glow": [
+    [
+     640,
+     279,
+     90,
+     90
+    ]
+   ],
+   "twinkle": [
+    [
+     220,
+     250,
+     220,
+     240
+    ]
+   ]
+  },
+  "stubborn": {
+   "sway": [
+    [
+     330,
+     100,
+     60,
+     60
+    ]
+   ],
+   "move": [
+    [
+     420,
+     520,
+     220,
+     50,
+     0,
+     -1.6,
+     0,
+     0.4
+    ]
+   ]
+  },
+  "pushing": {
+   "move": [
+    [
+     430,
+     290,
+     130,
+     60,
+     6,
+     0.8,
+     0.7,
+     0.5
+    ]
+   ]
+  },
+  "connects": {
+   "move": [
+    [
+     430,
+     390,
+     60,
+     90,
+     2.0,
+     1.4,
+     0.6,
+     0.7
+    ],
+    [
+     530,
+     390,
+     60,
+     90,
+     -2.0,
+     1.4,
+     0.6,
+     0.7
+    ]
+   ]
+  },
+  "danger": {
+   "sway": [
+    [
+     830,
+     180,
+     50,
+     90
+    ]
+   ]
+  },
+  "mycoat": {
+   "move": [
+    [
+     220,
+     430,
+     80,
+     80,
+     1.0,
+     2.2,
+     0.7,
+     0.9
+    ]
+   ]
+  },
+  "tender": {
+   "sway": [
+    [
+     430,
+     278,
+     70,
+     30
+    ]
+   ],
+   "move": [
+    [
+     640,
+     520,
+     240,
+     50,
+     0,
+     -1.8,
+     0,
+     0.35
+    ]
+   ]
+  },
+  "same": {
+   "move": [
+    [
+     300,
+     520,
+     260,
+     50,
+     0,
+     -1.4,
+     0,
+     0.3
+    ]
+   ]
+  },
+  "firstcoat": {
+   "sway": [
+    [
+     160,
+     460,
+     80,
+     90
+    ]
+   ],
+   "move": [
+    [
+     200,
+     340,
+     110,
+     80,
+     0.8,
+     1.6,
+     0.4,
+     0.5
+    ]
+   ]
+  },
+  "house2": {
+   "sway": [
+    [
+     260,
+     340,
+     160,
+     50
+    ],
+    [
+     520,
+     340,
+     160,
+     50
+    ],
+    [
+     800,
+     340,
+     160,
+     50
+    ]
+   ],
+   "twinkle": [
+    [
+     512,
+     150,
+     510,
+     140
+    ]
+   ]
+  },
+  "dooropens": {
+   "glow": [
+    [
+     515,
+     400,
+     40,
+     60
+    ],
+    [
+     515,
+     520,
+     160,
+     50
+    ]
+   ],
+   "twinkle": [
+    [
+     512,
+     150,
+     510,
+     140
+    ]
+   ]
+  },
+  "startled": {
+   "move": [
+    [
+     215,
+     440,
+     60,
+     90,
+     0.8,
+     2.0,
+     0.9,
+     1.1
+    ],
+    [
+     510,
+     420,
+     60,
+     90,
+     0.8,
+     2.0,
+     0.9,
+     1.1,
+     0.4
+    ]
+   ],
+   "glow": [
+    [
+     370,
+     200,
+     40,
+     70
+    ]
+   ]
+  },
+  "neither": {
+   "glow": [
+    [
+     840,
+     230,
+     50,
+     90
+    ]
+   ]
+  },
+  "hall": {
+   "twinkle": [
+    [
+     170,
+     220,
+     160,
+     220
+    ],
+    [
+     860,
+     220,
+     160,
+     220
+    ],
+    [
+     512,
+     170,
+     160,
+     130
+    ]
+   ]
+  },
+  "beautiful": {
+   "twinkle": [
+    [
+     770,
+     280,
+     240,
+     270
+    ]
+   ],
+   "glow": [
+    [
+     330,
+     178,
+     26,
+     16
+    ],
+    [
+     432,
+     178,
+     22,
+     16
+    ]
+   ]
+  },
+  "lies": {
+   "twinkle": [
+    [
+     90,
+     160,
+     80,
+     150
+    ],
+    [
+     330,
+     160,
+     130,
+     140
+    ]
+   ],
+   "move": [
+    [
+     340,
+     430,
+     190,
+     100,
+     0,
+     -2.2,
+     0,
+     0.3
+    ]
+   ]
+  },
+  "halfasleep": {
+   "twinkle": [
+    [
+     790,
+     280,
+     220,
+     270
+    ]
+   ],
+   "move": [
+    [
+     330,
+     480,
+     260,
+     90,
+     0,
+     -2.0,
+     0,
+     0.28
+    ]
+   ]
+  },
+  "promise": {
+   "twinkle": [
+    [
+     220,
+     280,
+     210,
+     270
+    ]
+   ],
+   "move": [
+    [
+     700,
+     500,
+     240,
+     70,
+     0,
+     -1.6,
+     0,
+     0.3
+    ]
+   ]
+  },
+  "lies2": {
+   "twinkle": [
+    [
+     90,
+     160,
+     80,
+     150
+    ],
+    [
+     330,
+     160,
+     130,
+     140
+    ]
+   ],
+   "move": [
+    [
+     340,
+     430,
+     190,
+     100,
+     0,
+     -2.2,
+     0,
+     0.3
+    ]
+   ]
+  },
+  "inhisear": {
+   "twinkle": [
+    [
+     250,
+     280,
+     240,
+     270
+    ]
+   ],
+   "glow": [
+    [
+     780,
+     200,
+     20,
+     26
+    ]
+   ]
+  },
+  "teeth": {
+   "twinkle": [
+    [
+     250,
+     280,
+     240,
+     270
+    ]
+   ],
+   "move": [
+    [
+     614,
+     286,
+     50,
+     24,
+     0.6,
+     0.8,
+     5,
+     6
+    ]
+   ]
+  },
+  "wakes": {
+   "twinkle": [
+    [
+     860,
+     160,
+     150,
+     150
+    ],
+    [
+     90,
+     200,
+     80,
+     180
+    ]
+   ],
+   "move": [
+    [
+     470,
+     60,
+     60,
+     70,
+     2.0,
+     1.6,
+     0.7,
+     0.9
+    ]
+   ]
+  },
+  "thanks": {
+   "twinkle": [
+    [
+     780,
+     280,
+     240,
+     270
+    ]
+   ],
+   "move": [
+    [
+     330,
+     450,
+     230,
+     110,
+     0,
+     -1.8,
+     0,
+     0.35
+    ]
+   ]
+  },
+  "hisown": {
+   "twinkle": [
+    [
+     260,
+     280,
+     240,
+     270
+    ]
+   ],
+   "move": [
+    [
+     660,
+     460,
+     70,
+     70,
+     0.8,
+     1.2,
+     0.5,
+     0.6
+    ]
+   ]
+  },
+  "stitch": {
+   "move": [
+    [
+     840,
+     290,
+     120,
+     100,
+     0.8,
+     1.6,
+     0.5,
+     0.6
+    ]
+   ]
+  },
+  "fromhome": {
+   "twinkle": [
+    [
+     800,
+     280,
+     220,
+     270
+    ]
+   ],
+   "move": [
+    [
+     370,
+     500,
+     200,
+     70,
+     0,
+     1.2,
+     0,
+     4
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "p01",
+   "target_seconds": 46,
+   "feel": [
+    "don't let go",
+    "I can't feel my hands",
+    "count your steps",
+    "the wire has an end",
+    "a bow"
+   ],
+   "threads": [],
+   "beats": [
+    {
+     "sound": "storm",
+     "loop": true,
+     "gain": 1.0,
+     "fade": 2
+    },
+    {
+     "shot": "rope",
+     "mix": 0.01,
+     "wait": 0.3
+    },
+    {
+     "bright": 1,
+     "speed": 1.2,
+     "wait": 2.0
+    },
+    {
+     "say": "c01a",
+     "text": "Hold the wire. Whatever happens,|don't let go of the wire.",
+     "at": {
+      "xy": [
+       340,
+       80
+      ],
+      "size": 22,
+      "tip": [
+       737,
+       197
+      ],
+      "tipTall": [
+       737,
+       180
+      ]
+     },
+     "hold": 2.6
+    },
+    {
+     "wait": 2.2
+    },
+    {
+     "shot": "numb",
+     "mix": 0.5,
+     "wait": 0.8
+    },
+    {
+     "say": "c01b",
+     "text": "I can't feel|my hands!",
+     "at": {
+      "xy": [
+       760,
+       110
+      ],
+      "size": 27,
+      "tip": [
+       408,
+       265
+      ],
+      "tipTall": [
+       400,
+       12
+      ]
+     },
+     "hold": 1.8
+    },
+    {
+     "wait": 1.4
+    },
+    {
+     "shot": "count",
+     "mix": 0.6,
+     "wait": 0.7
+    },
+    {
+     "say": "c01c",
+     "text": "Then count your|steps. Out loud.",
+     "at": {
+      "xy": [
+       390,
+       130
+      ],
+      "size": 22,
+      "tip": [
+       649,
+       224
+      ],
+      "tipTall": [
+       670,
+       40
+      ]
+     },
+     "hold": 2.2
+    },
+    {
+     "wait": 1.6
+    },
+    {
+     "sound": "step",
+     "once": true,
+     "gain": 0.8,
+     "wait": 0.7
+    },
+    {
+     "sound": "step",
+     "once": true,
+     "gain": 0.8,
+     "wait": 0.7
+    },
+    {
+     "sound": "step",
+     "once": true,
+     "gain": 0.7,
+     "wait": 0
+    },
+    {
+     "shot": "rope",
+     "mix": 1.2,
+     "wait": 3.6
+    },
+    {
+     "stop": [
+      "storm"
+     ],
+     "slow": 2.0
+    },
+    {
+     "sound": "wind",
+     "loop": true,
+     "gain": 0.4,
+     "fade": 2
+    },
+    {
+     "shot": "endsat",
+     "mix": 1.0,
+     "wait": 1.4
+    },
+    {
+     "say": "c01d",
+     "text": "It ends here. Somebody|tied it to the wall.",
+     "at": {
+      "xy": [
+       770,
+       490
+      ],
+      "size": 23,
+      "tip": [
+       456,
+       352
+      ],
+      "tipTall": [
+       440,
+       12
+      ]
+     },
+     "hold": 2.6
+    },
+    {
+     "wait": 2.0
+    },
+    {
+     "sound": "tick",
+     "once": true,
+     "gain": 1,
+     "wait": 0
+    },
+    {
+     "shot": "bow",
+     "mix": 0.9,
+     "wait": 4.0
+    },
+    {
+     "shot": "bowface",
+     "mix": 0.8,
+     "wait": 1.4
+    },
+    {
+     "say": "c01e",
+     "text": "With a bow.",
+     "at": {
+      "xy": [
+       760,
+       150
+      ],
+      "size": 34,
+      "tip": [
+       358,
+       329
+      ],
+      "tipTall": [
+       340,
+       12
+      ]
+     },
+     "hold": 3.0
+    },
+    {
+     "sound": "thump",
+     "once": true,
+     "gain": 0.8,
+     "wait": 0
+    },
+    {
+     "wait": 3.0
+    }
+   ]
+  },
+  {
+   "id": "p02",
+   "target_seconds": 37,
+   "feel": [
+    "no snow on that roof",
+    "there never is",
+    "the wall is warm",
+    "it is thinking"
+   ],
+   "threads": [],
+   "beats": [
+    {
+     "sound": "wind",
+     "loop": true,
+     "gain": 0.35,
+     "fade": 1
+    },
+    {
+     "sound": "breath",
+     "loop": true,
+     "gain": 0.4,
+     "fade": 3
+    },
+    {
+     "shot": "house",
+     "mix": 1.0,
+     "wait": 5.6
+    },
+    {
+     "shot": "looksroof",
+     "mix": 0.9,
+     "wait": 1.2
+    },
+    {
+     "say": "c02a",
+     "text": "There's snow on everything.|But not on that roof.",
+     "at": {
+      "xy": [
+       780,
+       120
+      ],
+      "size": 24,
+      "tip": [
+       349,
+       234
+      ],
+      "tipTall": [
+       350,
+       12
+      ]
+     },
+     "hold": 2.8
+    },
+    {
+     "wait": 2.2
+    },
+    {
+     "shot": "never",
+     "mix": 0.9,
+     "wait": 1.2
+    },
+    {
+     "say": "c02b",
+     "text": "There never is.",
+     "at": {
+      "xy": [
+       220,
+       170
+      ],
+      "size": 30,
+      "tip": [
+       649,
+       311
+      ],
+      "tipTall": [
+       680,
+       12
+      ]
+     },
+     "hold": 2.2
+    },
+    {
+     "wait": 2.2
+    },
+    {
+     "sound": "breath",
+     "loop": true,
+     "gain": 0.8,
+     "fade": 2
+    },
+    {
+     "shot": "cheek",
+     "mix": 0.9,
+     "wait": 2.2
+    },
+    {
+     "say": "c02c",
+     "text": "The wall is warm!|Where is the fire?",
+     "at": {
+      "xy": [
+       190,
+       130
+      ],
+      "size": 25,
+      "tip": [
+       649,
+       265
+      ],
+      "tipTall": [
+       620,
+       12
+      ]
+     },
+     "hold": 2.4
+    },
+    {
+     "wait": 2.2
+    },
+    {
+     "shot": "nofire",
+     "mix": 1.0,
+     "wait": 1.6
+    },
+    {
+     "say": "c02d",
+     "text": "No fire.|It's thinking.",
+     "at": {
+      "xy": [
+       190,
+       450
+      ],
+      "size": 27,
+      "tip": [
+       574,
+       182
+      ],
+      "tipTall": [
+       610,
+       12
+      ]
+     },
+     "hold": 3.4
+    },
+    {
+     "sound": "big",
+     "once": true,
+     "gain": 0.4,
+     "wait": 0
+    },
+    {
+     "wait": 3.4
+    }
+   ]
+  },
+  {
+   "id": "p03",
+   "target_seconds": 76,
+   "feel": [
+    "hold it by the stone",
+    "the stone from home",
+    "heat can't get through",
+    "push, and push harder",
+    "my old square"
+   ],
+   "threads": [],
+   "beats": [
+    {
+     "sound": "breath",
+     "loop": true,
+     "gain": 0.45,
+     "fade": 1
+    },
+    {
+     "shot": "teach",
+     "mix": 0.8,
+     "wait": 1.2
+    },
+    {
+     "say": "c03a",
+     "text": "Hold this wire by the stone.|Not by the wire.",
+     "at": {
+      "xy": [
+       230,
+       110
+      ],
+      "size": 23,
+      "tip": [
+       648,
+       131
+      ],
+      "tipTall": [
+       640,
+       14
+      ]
+     },
+     "hold": 2.6
+    },
+    {
+     "wait": 1.8
+    },
+    {
+     "shot": "knowsstone",
+     "mix": 0.8,
+     "wait": 1.2
+    },
+    {
+     "sound": "height",
+     "loop": true,
+     "gain": 0.4,
+     "fade": 2
+    },
+    {
+     "say": "c03b",
+     "text": "I know this stone! It glitters|in the rocks above our village!",
+     "at": {
+      "xy": [
+       790,
+       76
+      ],
+      "size": 22,
+      "tip": [
+       354,
+       247
+      ],
+      "tipTall": [
+       430,
+       12
+      ]
+     },
+     "hold": 2.8
+    },
+    {
+     "wait": 2.4
+    },
+    {
+     "shot": "mica",
+     "mix": 0.9,
+     "wait": 1.0
+    },
+    {
+     "say": "c03c",
+     "text": "Heat can't get through it.|Every hot machine has some.",
+     "at": {
+      "xy": [
+       760,
+       130
+      ],
+      "size": 23
+     },
+     "hold": 2.8
+    },
+    {
+     "wait": 2.2
+    },
+    {
+     "stop": [
+      "height"
+     ],
+     "slow": 1
+    },
+    {
+     "play": "glow",
+     "goal": 1,
+     "hint": "Tap to push harder.",
+     "about": 16
+    },
+    {
+     "wait": 0.3
+    },
+    {
+     "play": null
+    },
+    {
+     "sound": "three",
+     "loop": true,
+     "gain": 0.45,
+     "fade": 1
+    },
+    {
+     "shot": "blows",
+     "mix": 0.5,
+     "wait": 0.7
+    },
+    {
+     "say": "c03d",
+     "text": "I only pushed twice|as hard. It got|four times as hot!",
+     "at": {
+      "xy": [
+       770,
+       150
+      ],
+      "size": 24,
+      "tip": [
+       363,
+       318
+      ],
+      "tipTall": [
+       380,
+       12
+      ]
+     },
+     "hold": 2.4
+    },
+    {
+     "wait": 1.8
+    },
+    {
+     "shot": "square",
+     "mix": 0.9,
+     "wait": 1.4
+    },
+    {
+     "say": "c03e",
+     "text": "Twice, four. Three times, nine.|It's my old square again!",
+     "at": {
+      "xy": [
+       270,
+       130
+      ],
+      "size": 24,
+      "tip": [
+       666,
+       170
+      ],
+      "tipTall": [
+       680,
+       14
+      ]
+     },
+     "hold": 3.0
+    },
+    {
+     "sound": "note",
+     "once": true,
+     "gain": 0.8,
+     "wait": 0
+    },
+    {
+     "wait": 2.8
+    },
+    {
+     "stop": [
+      "three"
+     ],
+     "slow": 2.5
+    },
+    {
+     "bright": 0,
+     "speed": 2.5,
+     "wait": 0.6
+    }
+   ]
+  },
+  {
+   "id": "p04",
+   "target_seconds": 44,
+   "feel": [
+    "are you ever hot",
+    "I blow cold air on myself",
+    "what about",
+    "he is almost here"
+   ],
+   "threads": [],
+   "beats": [
+    {
+     "sound": "lullaby",
+     "loop": true,
+     "gain": 0.45,
+     "fade": 2
+    },
+    {
+     "shot": "askhot",
+     "mix": 0.01,
+     "wait": 0.4
+    },
+    {
+     "bright": 1,
+     "speed": 1.4,
+     "wait": 1.8
+    },
+    {
+     "say": "c04a",
+     "text": "Are you|ever hot?",
+     "at": {
+      "xy": [
+       760,
+       110
+      ],
+      "size": 28,
+      "tip": [
+       377,
+       297
+      ],
+      "tipTall": [
+       350,
+       12
+      ]
+     },
+     "hold": 2.0
+    },
+    {
+     "wait": 2.0
+    },
+    {
+     "shot": "coolair",
+     "mix": 1.0,
+     "wait": 1.8
+    },
+    {
+     "say": "c04b",
+     "text": "When I think hard. Then I blow|cold air on myself.",
+     "at": {
+      "xy": [
+       230,
+       130
+      ],
+      "size": 24,
+      "tip": [
+       560,
+       302
+      ],
+      "tipTall": [
+       640,
+       14
+      ]
+     },
+     "as": "machine",
+     "hold": 2.8
+    },
+    {
+     "wait": 2.6
+    },
+    {
+     "shot": "afraidask",
+     "mix": 0.9,
+     "wait": 1.4
+    },
+    {
+     "say": "c04c",
+     "text": "What are you thinking|about so hard?",
+     "at": {
+      "xy": [
+       760,
+       120
+      ],
+      "size": 25,
+      "tip": [
+       322,
+       300
+      ],
+      "tipTall": [
+       330,
+       12
+      ]
+     },
+     "hold": 2.6
+    },
+    {
+     "wait": 2.6
+    },
+    {
+     "stop": [
+      "lullaby"
+     ],
+     "slow": 1.5
+    },
+    {
+     "shot": "almost",
+     "mix": 1.0,
+     "wait": 1.8
+    },
+    {
+     "say": "c04d",
+     "text": "Your brother.|He is almost here.",
+     "at": {
+      "xy": [
+       220,
+       150
+      ],
+      "size": 26,
+      "tip": [
+       640,
+       279
+      ],
+      "tipTall": [
+       640,
+       12
+      ]
+     },
+     "as": "machine",
+     "hold": 3.4
+    },
+    {
+     "sound": "thump",
+     "once": true,
+     "gain": 0.6,
+     "wait": 0
+    },
+    {
+     "wait": 3.4
+    },
+    {
+     "bright": 0,
+     "speed": 3,
+     "wait": 0.8
+    }
+   ]
+  },
+  {
+   "id": "p05",
+   "target_seconds": 88,
+   "feel": [
+    "nothing is burning",
+    "a crowd in there",
+    "every thought is a push",
+    "count, and feel the wall",
+    "it can't think without heat"
+   ],
+   "threads": [],
+   "beats": [
+    {
+     "sound": "breath",
+     "loop": true,
+     "gain": 0.7,
+     "fade": 1
+    },
+    {
+     "shot": "stubborn",
+     "mix": 0.01,
+     "wait": 0.3
+    },
+    {
+     "bright": 1,
+     "speed": 1.0,
+     "wait": 1.4
+    },
+    {
+     "say": "c05a",
+     "text": "Why does it get hot?|Nothing is burning.",
+     "at": {
+      "xy": [
+       170,
+       150
+      ],
+      "size": 23,
+      "tip": [
+       542,
+       408
+      ],
+      "tipTall": [
+       560,
+       12
+      ]
+     },
+     "hold": 2.4
+    },
+    {
+     "wait": 2.0
+    },
+    {
+     "shot": "pushing",
+     "mix": 0.8,
+     "wait": 1.0
+    },
+    {
+     "say": "c05b",
+     "text": "They push through a crowd in there.|They bump into everything.",
+     "at": {
+      "xy": [
+       250,
+       70
+      ],
+      "size": 23,
+      "tip": [
+       680,
+       216
+      ],
+      "tipTall": [
+       660,
+       14
+      ]
+     },
+     "hold": 2.8
+    },
+    {
+     "wait": 1.8
+    },
+    {
+     "stop": [
+      "breath"
+     ],
+     "slow": 0.8
+    },
+    {
+     "play": "crowd",
+     "goal": 1,
+     "hint": "Hold to push them through.",
+     "about": 20
+    },
+    {
+     "wait": 0.3
+    },
+    {
+     "play": null
+    },
+    {
+     "sound": "breath",
+     "loop": true,
+     "gain": 0.4,
+     "fade": 1
+    },
+    {
+     "shot": "connects",
+     "mix": 0.7,
+     "wait": 1.0
+    },
+    {
+     "say": "c05c",
+     "text": "So every thought is a push.|And every push leaves|some heat.",
+     "at": {
+      "xy": [
+       780,
+       120
+      ],
+      "size": 24,
+      "tip": [
+       399,
+       279
+      ],
+      "tipTall": [
+       400,
+       12
+      ]
+     },
+     "hold": 2.8
+    },
+    {
+     "wait": 2.2
+    },
+    {
+     "play": "think",
+     "goal": 1,
+     "hint": "Tap. Let it count one more.",
+     "about": 18
+    },
+    {
+     "wait": 0.3
+    },
+    {
+     "play": null
+    },
+    {
+     "sound": "dread",
+     "loop": true,
+     "gain": 0.2,
+     "fade": 2
+    },
+    {
+     "shot": "danger",
+     "mix": 1.0,
+     "wait": 2.0
+    },
+    {
+     "say": "c05d",
+     "text": "It can't think without|getting hot. Not ever.",
+     "at": {
+      "xy": [
+       200,
+       180
+      ],
+      "size": 24,
+      "tip": [
+       537,
+       394
+      ],
+      "tipTall": [
+       600,
+       12
+      ]
+     },
+     "hold": 3.4
+    },
+    {
+     "sound": "note",
+     "once": true,
+     "gain": 0.6,
+     "wait": 0
+    },
+    {
+     "wait": 3.2
+    }
+   ]
+  },
+  {
+   "id": "p06",
+   "target_seconds": 44,
+   "feel": [
+    "take my coat",
+    "then you will freeze",
+    "you taught me that",
+    "your first coat"
+   ],
+   "threads": [],
+   "beats": [
+    {
+     "stop": [
+      "breath"
+     ],
+     "slow": 1.5
+    },
+    {
+     "sound": "dread",
+     "loop": true,
+     "gain": 0.22,
+     "fade": 2
+    },
+    {
+     "shot": "mycoat",
+     "mix": 1.2,
+     "wait": 2.2
+    },
+    {
+     "say": "c06a",
+     "text": "You are shivering.|Take my coat.",
+     "at": {
+      "xy": [
+       780,
+       430
+      ],
+      "size": 25,
+      "tip": [
+       399,
+       268
+      ],
+      "tipTall": [
+       380,
+       12
+      ]
+     },
+     "hold": 2.4
+    },
+    {
+     "wait": 2.0
+    },
+    {
+     "shot": "tender",
+     "mix": 0.9,
+     "wait": 1.4
+    },
+    {
+     "say": "c06b",
+     "text": "Then you|will freeze.",
+     "at": {
+      "xy": [
+       190,
+       120
+      ],
+      "size": 27,
+      "tip": [
+       617,
+       268
+      ],
+      "tipTall": [
+       630,
+       12
+      ]
+     },
+     "hold": 2.4
+    },
+    {
+     "wait": 2.4
+    },
+    {
+     "stop": [
+      "dread"
+     ],
+     "slow": 2
+    },
+    {
+     "sound": "lullaby",
+     "loop": true,
+     "gain": 0.3,
+     "fade": 3
+    },
+    {
+     "shot": "same",
+     "mix": 1.0,
+     "wait": 1.8
+    },
+    {
+     "say": "c06c",
+     "text": "Warm goes to cold, until|both are the same.|You taught me that.",
+     "at": {
+      "xy": [
+       770,
+       170
+      ],
+      "size": 23,
+      "tip": [
+       372,
+       304
+      ],
+      "tipTall": [
+       330,
+       12
+      ]
+     },
+     "hold": 3.2
+    },
+    {
+     "wait": 2.8
+    },
+    {
+     "shot": "firstcoat",
+     "mix": 1.0,
+     "wait": 1.6
+    },
+    {
+     "say": "c06d",
+     "text": "And who gave you|your first coat?",
+     "at": {
+      "xy": [
+       210,
+       110
+      ],
+      "size": 25,
+      "tip": [
+       680,
+       184
+      ],
+      "tipTall": [
+       680,
+       14
+      ]
+     },
+     "hold": 3.2
+    },
+    {
+     "wait": 3.4
+    },
+    {
+     "stop": [
+      "lullaby"
+     ],
+     "slow": 2
+    },
+    {
+     "bright": 0,
+     "speed": 3,
+     "wait": 0.8
+    }
+   ]
+  },
+  {
+   "id": "p07",
+   "target_seconds": 52,
+   "feel": [
+    "it opens by itself",
+    "neither did I",
+    "a million small lights",
+    "I don't want it to be beautiful"
+   ],
+   "threads": [],
+   "beats": [
+    {
+     "sound": "wind",
+     "loop": true,
+     "gain": 0.5,
+     "fade": 1
+    },
+    {
+     "shot": "house2",
+     "mix": 0.01,
+     "wait": 0.3
+    },
+    {
+     "bright": 1,
+     "speed": 1.0,
+     "wait": 3.4
+    },
+    {
+     "sound": "door",
+     "once": true,
+     "gain": 1,
+     "wait": 0
+    },
+    {
+     "stop": [
+      "wind"
+     ],
+     "slow": 2.0
+    },
+    {
+     "sound": "breath",
+     "loop": true,
+     "gain": 0.9,
+     "fade": 1
+    },
+    {
+     "shot": "dooropens",
+     "mix": 1.0,
+     "wait": 4.0
+    },
+    {
+     "shot": "startled",
+     "mix": 0.6,
+     "wait": 0.7
+    },
+    {
+     "say": "c07a",
+     "text": "The door just opened.|I didn't touch it.",
+     "at": {
+      "xy": [
+       760,
+       130
+      ],
+      "size": 24,
+      "tip": [
+       343,
+       211
+      ],
+      "tipTall": [
+       370,
+       12
+      ]
+     },
+     "hold": 2.4
+    },
+    {
+     "wait": 2.0
+    },
+    {
+     "shot": "neither",
+     "mix": 0.8,
+     "wait": 1.2
+    },
+    {
+     "say": "c07b",
+     "text": "Neither did I.",
+     "at": {
+      "xy": [
+       250,
+       160
+      ],
+      "size": 30,
+      "tip": [
+       739,
+       288
+      ],
+      "tipTall": [
+       740,
+       12
+      ]
+     },
+     "hold": 2.2
+    },
+    {
+     "wait": 2.2
+    },
+    {
+     "sound": "warm",
+     "loop": true,
+     "gain": 0.8,
+     "fade": 3
+    },
+    {
+     "shot": "hall",
+     "mix": 1.6,
+     "wait": 8.4
+    },
+    {
+     "shot": "beautiful",
+     "mix": 1.2,
+     "wait": 2.6
+    },
+    {
+     "say": "c07c",
+     "text": "It's beautiful. I don't want|it to be beautiful.",
+     "at": {
+      "xy": [
+       760,
+       120
+      ],
+      "size": 24,
+      "tip": [
+       407,
+       287
+      ],
+      "tipTall": [
+       350,
+       12
+      ]
+     },
+     "hold": 3.6
+    },
+    {
+     "wait": 4.0
+    }
+   ]
+  },
+  {
+   "id": "p08",
+   "target_seconds": 40,
+   "feel": [
+    "five minutes",
+    "promise",
+    "a voice for him alone",
+    "don't you touch him"
+   ],
+   "threads": [],
+   "beats": [
+    {
+     "sound": "warm",
+     "loop": true,
+     "gain": 0.6,
+     "fade": 1
+    },
+    {
+     "sound": "breath",
+     "loop": true,
+     "gain": 0.4,
+     "fade": 1
+    },
+    {
+     "shot": "lies",
+     "mix": 1.0,
+     "wait": 3.0
+    },
+    {
+     "shot": "halfasleep",
+     "mix": 1.0,
+     "wait": 1.6
+    },
+    {
+     "say": "c08a",
+     "text": "Five minutes. Then|wake me up. Promise.",
+     "at": {
+      "xy": [
+       760,
+       130
+      ],
+      "size": 25,
+      "tip": [
+       362,
+       473
+      ],
+      "tipTall": [
+       350,
+       12
+      ]
+     },
+     "hold": 2.8
+    },
+    {
+     "wait": 2.4
+    },
+    {
+     "shot": "promise",
+     "mix": 1.0,
+     "wait": 1.4
+    },
+    {
+     "say": "c08b",
+     "text": "Promise.",
+     "at": {
+      "xy": [
+       230,
+       170
+      ],
+      "size": 32,
+      "tip": [
+       676,
+       324
+      ],
+      "tipTall": [
+       690,
+       12
+      ]
+     },
+     "hold": 2.6
+    },
+    {
+     "wait": 2.8
+    },
+    {
+     "shot": "lies2",
+     "mix": 1.4,
+     "wait": 5.0
+    },
+    {
+     "stop": [
+      "warm"
+     ],
+     "slow": 2.5
+    },
+    {
+     "sound": "tick",
+     "once": true,
+     "gain": 0.9,
+     "wait": 0
+    },
+    {
+     "shot": "inhisear",
+     "mix": 1.0,
+     "wait": 1.4
+    },
+    {
+     "say": "c08c",
+     "text": "Let him sleep. He has|walked so far for her.",
+     "at": {
+      "xy": [
+       840,
+       76
+      ],
+      "size": 20,
+      "tip": [
+       782,
+       200
+      ],
+      "tipTall": [
+       790,
+       150
+      ]
+     },
+     "as": "machine",
+     "hold": 3.2
+    },
+    {
+     "wait": 2.4
+    },
+    {
+     "shot": "teeth",
+     "mix": 0.7,
+     "wait": 1.2
+    },
+    {
+     "say": "c08d",
+     "text": "Don't you|touch him.",
+     "at": {
+      "xy": [
+       200,
+       170
+      ],
+      "size": 28,
+      "tip": [
+       614,
+       286
+      ],
+      "tipTall": [
+       650,
+       12
+      ]
+     },
+     "hold": 3.4
+    },
+    {
+     "sound": "thump",
+     "once": true,
+     "gain": 0.7,
+     "wait": 0
+    },
+    {
+     "wait": 3.0
+    },
+    {
+     "bright": 0,
+     "speed": 3,
+     "wait": 1.6
+    }
+   ]
+  },
+  {
+   "id": "p09",
+   "target_seconds": 50,
+   "feel": [
+    "he slept",
+    "what blanket",
+    "a stitch he knows",
+    "from my bed"
+   ],
+   "threads": [],
+   "beats": [
+    {
+     "sound": "breath",
+     "loop": true,
+     "gain": 0.4,
+     "fade": 1
+    },
+    {
+     "shot": "wakes",
+     "mix": 0.01,
+     "wait": 0.4
+    },
+    {
+     "bright": 1,
+     "speed": 1.0,
+     "wait": 2.8
+    },
+    {
+     "shot": "thanks",
+     "mix": 0.9,
+     "wait": 1.2
+    },
+    {
+     "say": "c09a",
+     "text": "I slept. I really slept.|Thank you for|the blanket.",
+     "at": {
+      "xy": [
+       760,
+       120
+      ],
+      "size": 24,
+      "tip": [
+       355,
+       291
+      ],
+      "tipTall": [
+       350,
+       12
+      ]
+     },
+     "hold": 2.8
+    },
+    {
+     "wait": 2.2
+    },
+    {
+     "shot": "hisown",
+     "mix": 0.9,
+     "wait": 1.6
+    },
+    {
+     "say": "c09b",
+     "text": "What blanket? I have|mine right here.",
+     "at": {
+      "xy": [
+       220,
+       130
+      ],
+      "size": 25,
+      "tip": [
+       661,
+       257
+      ],
+      "tipTall": [
+       690,
+       12
+      ]
+     },
+     "hold": 3.0
+    },
+    {
+     "wait": 2.8
+    },
+    {
+     "stop": [
+      "breath"
+     ],
+     "slow": 1.5
+    },
+    {
+     "sound": "home",
+     "once": true,
+     "gain": 1,
+     "wait": 0
+    },
+    {
+     "shot": "stitch",
+     "mix": 1.0,
+     "wait": 4.6
+    },
+    {
+     "shot": "fromhome",
+     "mix": 1.0,
+     "wait": 1.8
+    },
+    {
+     "say": "c09c",
+     "text": "This is mine. This is|from my bed. At home.",
+     "at": {
+      "xy": [
+       780,
+       140
+      ],
+      "size": 24,
+      "tip": [
+       368,
+       368
+      ],
+      "tipTall": [
+       350,
+       12
+      ]
+     },
+     "hold": 4.0
+    },
+    {
+     "wait": 4.0
+    },
+    {
+     "sound": "big",
+     "once": true,
+     "gain": 0.7,
+     "wait": 0
+    },
+    {
+     "bright": 0,
+     "speed": 3.0,
+     "wait": 1.8
+    },
+    {
+     "shot": null
+    },
+    {
+     "title": "The Heat",
+     "sub": "Season Three",
+     "wait": 5.0
+    },
+    {
+     "title": "",
+     "wait": 1.0
+    },
+    {
+     "wait": 1.4
+    }
+   ]
+  }
+ ]
+}
