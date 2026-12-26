@@ -70,13 +70,13 @@ The old teacher: **Add a small fast wheel to a big slow one.** (Leading him. Qui
 
 **You play:** Tap to add a smaller, faster wheel. Try to draw the red shape.
 
+Boy: **The hills are changing. They're making a shape.** (Goosebumps. Whisper.) `w03d`
+
 *Picture: struck*
 
 Sister: **Brother?** (Pure, simple. One clear word, like the first time.) `w03e`
 
 *Picture: cloth*
-
-Boy: **The hills are changing. They're making a shape.** (Goosebumps. Whisper.) `w03d`
 
 Boy: **That's her. That's just wheels.** (Relief, grief. Half laugh, half sob.) `w03f`
 
@@ -94,7 +94,7 @@ The old teacher: **There were two of us who built it.** (Confession. He waited y
 
 The old teacher: **I taught it to see. He taught it to want.** (Shame and fear. Low. The second part barely comes out.) `w04b`
 
-*Picture: closed*
+*Picture: cloth*
 
 Boy: **Who is he?** (Cold. Quiet.) `w04c`
 
