@@ -4,7 +4,7 @@
   "who": "lineman",
   "text": "Hold the wire. Whatever happens, don't let go of the wire.",
   "emotion": "Into the storm",
-  "direction": "Hoarse against the wind, firm. An order that is really a plea.",
+  "direction": "Hoarse against the wind, firm. An order that is really a plea. Hoarse, from the chest, never shrill.",
   "takes": 10,
   "want": "loud",
   "alt": true
@@ -14,7 +14,7 @@
   "who": "boy",
   "text": "I can't feel my hands!",
   "emotion": "Fear",
-  "direction": "Shouted, teeth chattering, hoarse, never shrill.",
+  "direction": "Shouted, teeth chattering, hoarse, never shrill. A teenage boy's rough voice, from the chest, hoarse and cracking.",
   "takes": 10,
   "want": "loud",
   "alt": true
@@ -45,7 +45,7 @@
   "text": "With a bow.",
   "emotion": "It should be funny and it is not",
   "direction": "Tiny, flat, cold.",
-  "takes": 12,
+  "takes": 14,
   "want": "quiet",
   "alt": true
  },
@@ -245,7 +245,7 @@
   "text": "Warm goes to cold, until both are the same. You taught me that.",
   "emotion": "The boy he was",
   "direction": "Quiet. The voice loses its armour.",
-  "takes": 12,
+  "takes": 14,
   "want": "slow",
   "alt": true
  },
