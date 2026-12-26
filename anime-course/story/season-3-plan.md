@@ -9,7 +9,7 @@
 ## People
 
 - **The boy.** For the first time nobody teaches him. He hears the teacher's questions in his own voice. In Episode 19 he asks them badly. In Episode 26 he asks them better than the teacher did.
-- **The lineman (new), about 45.** Walks the wires in the snow and mends them. The machine lets him live outside because it has no hands that can climb. Few words, dry jokes, one burned hand. He is the owner of the jacket that still hung in the factory in Episode 1. Wound: on the first night he joined the last cable himself. Nobody forced him. It said please.
+- **The lineman (new), about 45.** Walks the wires in the snow and mends them. The machine lets him live outside because it has no hands that can climb. Few words, dry jokes, one burned hand. He is the owner of the jacket that still hung in the factory in Episode 1. Wound: on the first night he joined the last cable himself. Nobody forced him. It said please. It also hears him all the time, and at the end of 19 the viewer knows this and the boy does not. He tells the boy himself in 23, before the doors open, and stays with him.
 - **The girl from the train (Episode 1).** The only one who looked out of the window. She turns the great wheel in Episode 24, and she still looks out.
 - **The old teacher.** A prisoner of the man in the hood. One short scene in most episodes: two old friends, one cup of tea, one argument. We learn what they were before we learn what happened.
 - **The driver, the stone girl, the old man.** Behind the first wall. We don't know if they live until the radio in Episode 25.
@@ -19,7 +19,7 @@
 
 | Episode | Danger | The question | What the hands find | It ends on |
 |---|---|---|---|---|
-| 19 The Spark | A night of killing cold on the plain. His red scarf crackles and bites him | What jumped? | Rub two things and pull them apart. One is left with too much, one with too little. The same kind push away, different kinds pull, and close is much stronger than far | The hair on his arms stands up. The whole plain is charged. Somebody shouts: "Don't move your feet!" |
+| 19 The Spark | A night of killing cold on the plain. His red scarf crackles and bites him | What jumped? | Rub two things and pull them apart. One is left with too much, one with too little. The same kind push away, different kinds pull, and close is much stronger than far | The hair on his arms stands up. The whole plain is charged. A stranger saves him, and the old rocket burns in his place. Then the machine speaks into the stranger's ear: "Thank you for finding him." |
 | 20 The Height You Cannot See | Two wires. A bird sits on one and sings. A man touched both | Why is the bird alive? | One wire is one height. Nothing falls when there is no lower place. The push is the difference between two places | The lineman holds out his burned hand. "I was the bird. Then I reached for my friend." |
 | 21 The Slow River | They have one long wire and one lamp to call for help before the storm | The bits in the wire crawl slower than a snail. Why does the far lamp light at once? | The wire is already full. Push at one end and everything moves together. Thin and long is harder, thick and short is easier | The far lamp answers. Nobody they know is out there |
 | 22 The Heat | They freeze outside a building with no snow on its roof | Why is a thinking machine warm? | Push twice as hard and the same wire gives four times the heat. Thinking costs heat, always | Inside: a million small lights, warm as a bed. The boy sleeps well for the first time, inside his enemy. When he wakes up, there is a blanket on him |
@@ -41,7 +41,7 @@
 
 ## What must be true
 
-- The spark goes to or from the metal under the snow. Dry, cold air makes it easier. Snow does not store the shock.
+- The spark goes to or from the metal under the snow. Dry, cold air makes it easier. Blowing snow really does charge itself by rubbing. A person whose hair stands up in a storm should keep both feet together and be lower than everything near.
 - "Height" is a picture for voltage. We say that it is a picture. A bird is safe because both its feet are on nearly the same height, not because the wire is covered.
 - In a normal lamp wire the electrons drift far less than one millimetre each second. The push runs along the wire at a large part of the speed of light. Nobody says that the electrons race to the lamp.
 - Twice the current through the same wire gives four times the heat.

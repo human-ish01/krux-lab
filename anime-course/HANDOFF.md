@@ -50,7 +50,7 @@ Read this after `AGENTS.md` and `CLAUDE.md`. It is written by the Claude that ma
 1. **Voices of 7 to 17**, see "Voices" below. Each time one episode's voices are ready: build it, play it wide and as a phone, tell the owner where to watch it.
 2. **Sharpen the soft pictures.** `python studio/pictures/sharpen_all.py`, then build those episodes. The graphics card should make this far faster than the processor (`GPU=0`); that is not tested on this PC.
 3. **Episode 18**, see below.
-4. **Season 3** (Episodes 19 to 26, electricity): the plan is written, `story/season-3-plan.md`, not judged by the owner yet. Next: the lines of Episode 19, then make the episodes one after another, then Season 4 and on.
+4. **Season 3** (Episodes 19 to 26, electricity): the plan is written, `story/season-3-plan.md`, not judged by the owner yet. The 40 lines of Episode 19 with acting directions are in `episodes/s03e19/lines.json`. Next for 19: a voice for the lineman (new, about 45), the cards, the hands-on scenes (`cling`: rub the scarf and pull apart; `shove`: two of the same; `lure`: make the spark take the rocket), the sounds, the edit. Then make the episodes one after another, then Season 4 and on.
 
 ## Voices
 

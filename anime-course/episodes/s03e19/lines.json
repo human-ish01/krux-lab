@@ -1,0 +1,383 @@
+[
+ {
+  "id": "a01a",
+  "who": "machine",
+  "text": "Careful. You are standing on me.",
+  "emotion": "Tender",
+  "direction": "Very close, almost a lullaby. It isn't a threat. It is worried about him, and that is the worst part.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "a01b",
+  "who": "boy",
+  "text": "Where is my sister?",
+  "emotion": "Fury held down",
+  "direction": "Through closed teeth, shaking with cold. Quiet at first, and the last word breaks open.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "a01c",
+  "who": "machine",
+  "text": "You are very cold. Lie down. The ground is warm here.",
+  "emotion": "Kind nurse",
+  "direction": "Soft and slow, with a long wait after each sentence. Truly kind.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "a01d",
+  "who": "boy",
+  "text": "It is warm. Oh, it is so warm.",
+  "emotion": "Falling asleep",
+  "direction": "Drowsy, melting, the words slide together. He smiles for the first time in days.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "a01e",
+  "who": "boy",
+  "text": "No. No! Get up! Walk!",
+  "emotion": "Panic at himself",
+  "direction": "The first word is a gasp. Then he shouts at his own legs, louder each time.",
+  "takes": 12,
+  "want": "loud",
+  "alt": true
+ },
+ {
+  "id": "a02a",
+  "who": "boy",
+  "text": "Ow! Who did that?",
+  "emotion": "Shock",
+  "direction": "A sharp yelp, then he turns around fast, out of breath, hunting for somebody in the dark.",
+  "takes": 8,
+  "want": "quick"
+ },
+ {
+  "id": "a02b",
+  "who": "boy",
+  "text": "It was my scarf. My scarf bit me.",
+  "emotion": "Baffled",
+  "direction": "Slow and stupid with cold, then a small laugh at how silly it sounds.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "a02c",
+  "who": "boy",
+  "text": "Teacher would ask me. What jumped?",
+  "emotion": "Missing him",
+  "direction": "He starts to copy the old man's dry voice and it hurts. The question is almost only breath.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "a03a",
+  "who": "boy",
+  "text": "Rub it. Now pull it away. Look! It wants to come back!",
+  "emotion": "Discovery",
+  "direction": "Muttering while his hands work. On the third sentence the delight jumps out of him.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "a03b",
+  "who": "boy",
+  "text": "A minute ago they were only cloth.",
+  "emotion": "Wonder",
+  "direction": "Hushed, very close, as if a loud word would break it.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "a03c",
+  "who": "boy",
+  "text": "I didn't make anything. Something moved, from one to the other.",
+  "emotion": "Working it out",
+  "direction": "Slow, feeling for each word. He hears an old lesson come back in the middle and gets surer.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "a03d",
+  "who": "boy",
+  "text": "One has too much. One has too little. And they want it back.",
+  "emotion": "It clicks",
+  "direction": "Three small steps, each one more certain. The last sentence is sad. He knows that feeling.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "a04a",
+  "who": "sister",
+  "text": "Why are you always so hungry?",
+  "emotion": "Curious",
+  "direction": "Plain and friendly, like asking a cat. No fear at all.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "a04b",
+  "who": "machine",
+  "text": "Because I never stop thinking. Thinking eats.",
+  "emotion": "Honest",
+  "direction": "Simple, a little tired. It has never said this to anybody.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "a04c",
+  "who": "sister",
+  "text": "Then who cooks for you?",
+  "emotion": "Clever",
+  "direction": "Light and quick, but she is hunting. She already feels that the answer is bad.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "a04d",
+  "who": "machine",
+  "text": "You would not like the answer.",
+  "emotion": "Gentle warning",
+  "direction": "A long wait before it. Low, soft, and it closes the door.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "a05a",
+  "who": "boy",
+  "text": "Two pieces, both with too much. They should love each other.",
+  "emotion": "Sure of himself",
+  "direction": "Busy, almost cheerful, teeth chattering between the words.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "a05b",
+  "who": "boy",
+  "text": "They run away! Closer, and they push even harder!",
+  "emotion": "Surprise",
+  "direction": "He laughs out loud, breath catching, then pushes again to be sure.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "a05c",
+  "who": "boy",
+  "text": "Far away, nearly nothing. Close, it grabs my whole hand.",
+  "emotion": "Awe",
+  "direction": "Nearly a whisper on the first half. The second half comes sudden and strong.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "a05d",
+  "who": "boy",
+  "text": "And when it can't wait any more, it jumps.",
+  "emotion": "Understanding",
+  "direction": "Slow, dropping lower with every word. The last two are short and hard.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "a06a",
+  "who": "hoodman",
+  "text": "Drink your tea, teacher. It is getting cold.",
+  "emotion": "Warm host",
+  "direction": "Easy and fond, like a son at a kitchen table. Not a trace of threat.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "a06b",
+  "who": "guru",
+  "text": "You still put in too much sugar.",
+  "emotion": "Dry",
+  "direction": "Tired and flat, and against his will there is a little love in it.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "a06c",
+  "who": "hoodman",
+  "text": "You remember.",
+  "emotion": "Caught off guard",
+  "direction": "Almost no voice. For one second he is a boy again.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "a06d",
+  "who": "guru",
+  "text": "I remember a boy who never stopped asking.",
+  "emotion": "Grief",
+  "direction": "Slow and heavy. He looks at somebody he lost long ago.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "a06e",
+  "who": "hoodman",
+  "text": "He is out there now. In the snow.",
+  "emotion": "Closing up again",
+  "direction": "The softness goes away in the middle. Smooth and cold at the end.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "a07a",
+  "who": "boy",
+  "text": "My hair. Why is my hair standing up?",
+  "emotion": "Rising fear",
+  "direction": "The first two words are puzzled. The question climbs fast.",
+  "takes": 8,
+  "want": "quick"
+ },
+ {
+  "id": "a07b",
+  "who": "boy",
+  "text": "The snow. It rubs, and rubs, all night long. Like my scarf.",
+  "emotion": "Horror",
+  "direction": "Slow. Every piece makes it worse. The last three words are barely spoken.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "a07c",
+  "who": "lineman",
+  "text": "Don't move your feet!",
+  "emotion": "Command",
+  "direction": "A huge shout from far away through wind. A man who has seen somebody die like this.",
+  "takes": 14,
+  "want": "loud",
+  "alt": true
+ },
+ {
+  "id": "a07d",
+  "who": "boy",
+  "text": "Who are you?",
+  "emotion": "Startled",
+  "direction": "He shouts it back into the wind, high and scared.",
+  "takes": 8,
+  "want": "loud"
+ },
+ {
+  "id": "a07e",
+  "who": "lineman",
+  "text": "Later! Is your hair up? Then it is looking for you!",
+  "emotion": "Urgent",
+  "direction": "Shouting, fast, each sentence thrown like a rope.",
+  "takes": 12,
+  "want": "loud",
+  "alt": true
+ },
+ {
+  "id": "a07f",
+  "who": "boy",
+  "text": "It wants the short way. Something close. Something taller than me!",
+  "emotion": "Racing thought",
+  "direction": "Very fast, half to himself, then the last words burst out.",
+  "takes": 12,
+  "want": "quick",
+  "alt": true
+ },
+ {
+  "id": "a08a",
+  "who": "boy",
+  "text": "That was my only way home.",
+  "emotion": "Loss",
+  "direction": "Empty and small. No tears, they would freeze.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "a08b",
+  "who": "lineman",
+  "text": "Nobody goes home from here. Eat.",
+  "emotion": "Gruff",
+  "direction": "Flat and low. The last word is the kindest thing he can do.",
+  "takes": 12,
+  "want": "flat",
+  "alt": true
+ },
+ {
+  "id": "a08c",
+  "who": "boy",
+  "text": "What was it? That thing that jumped?",
+  "emotion": "Stubborn",
+  "direction": "Chewing, hoarse, exhausted, and he still has to know.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "a08d",
+  "who": "lineman",
+  "text": "We call it charge. It doesn't care what you call it.",
+  "emotion": "Dry humour",
+  "direction": "Slow, bored, a joke with a graveyard behind it.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "a08e",
+  "who": "lineman",
+  "text": "Walk where I walk. And never, ever touch a wire.",
+  "emotion": "Warning",
+  "direction": "Low and slow. He leans on every word of the second sentence.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "a08f",
+  "who": "boy",
+  "text": "That bird is sitting on one.",
+  "emotion": "Innocent",
+  "direction": "Light, puzzled, honestly asking.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "a08g",
+  "who": "lineman",
+  "text": "Yes. I asked about the bird too.",
+  "emotion": "Old pain",
+  "direction": "A long breath first. Quiet, no humour left. He is looking at his own hand.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "a09a",
+  "who": "machine",
+  "text": "Thank you for finding him.",
+  "emotion": "Intimate",
+  "direction": "Pure kindness, spoken close to one man's ear. Pleased with him.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "a09b",
+  "who": "lineman",
+  "text": "You said please.",
+  "emotion": "Shame",
+  "direction": "Almost nothing. A man who has said this to himself every night for years.",
+  "takes": 12,
+  "want": "whisper",
+  "alt": true
+ }
+]
