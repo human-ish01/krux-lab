@@ -594,13 +594,14 @@
   "clean": 8,
   "approved": false,
   "cfg": "2.5",
-  "seconds": 1.09,
-  "take": 2,
-  "clarity": -0.35,
-  "distance_from_speaker": 5.8,
-  "pitch_hz": 105,
-  "loudness_db": -30.7,
-  "warnings": []
+  "seconds": 1.22,
+  "take": 6,
+  "clarity": -0.42,
+  "distance_from_speaker": 5.5,
+  "pitch_hz": 122,
+  "loudness_db": -30.5,
+  "warnings": [],
+  "picked_by_hand": true
  },
  "y06e": {
   "who": "boy",

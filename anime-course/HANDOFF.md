@@ -132,4 +132,4 @@ Lines: `episodes/s02e18/lines.json`. Cards: `episodes/s02e18/cards.json`, in the
 - GPT 6.3's branch `gpt/episode-1-code-animation` is not merged and waits for the owner's opinion.
 - Breeze voices are for non-commercial use only.
 
-**Quiet lines (the owner heard one as missing, Episode 18 h06f):** six lines that were almost only breath now use clearer takes: r01c (3), v01c (6), y06g (9), z02a (10), d07w (14, spare take), h06f (18). The player may lift a quiet line further (`level` in `sharp.js`, 1.5 / peak). Measure new voices for this: under about 20% voiced means a viewer hears nothing under the music.
+**Quiet lines (the owner heard one as missing, Episode 18 h06f):** six lines that were almost only breath now use clearer takes: r01c (3), v01c (6), y06g (9), z02a (10), d07w (14, spare take), h06f (18). Then eight more: r02d (3), t01d, t07a (4), u01e (5), w05c (7), y06c (9), z01c (10), e07c (15). The player may lift a quiet line further (`level` in `sharp.js`, 1.5 / peak). Measure new voices for this: under about 20% voiced means a viewer hears nothing under the music.

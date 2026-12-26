@@ -361,13 +361,14 @@
   "approved": false,
   "cfg": "2.5",
   "alt_take": 2,
-  "seconds": 1.64,
-  "take": 4,
-  "clarity": -0.34,
-  "distance_from_speaker": 6.0,
-  "pitch_hz": 151,
-  "loudness_db": -29.7,
-  "warnings": []
+  "seconds": 1.63,
+  "take": 7,
+  "clarity": -0.42,
+  "distance_from_speaker": 3.9,
+  "pitch_hz": 138,
+  "loudness_db": -28.0,
+  "warnings": [],
+  "picked_by_hand": true
  },
  "e07g": {
   "who": "boy",

@@ -338,13 +338,14 @@
   "clean": 7,
   "approved": false,
   "cfg": "2.5",
-  "seconds": 2.56,
-  "take": 2,
-  "clarity": -0.35,
-  "distance_from_speaker": 3.3,
-  "pitch_hz": 108,
-  "loudness_db": -31.5,
-  "warnings": []
+  "seconds": 2.13,
+  "take": 6,
+  "clarity": -0.36,
+  "distance_from_speaker": 3.8,
+  "pitch_hz": 101,
+  "loudness_db": -29.4,
+  "warnings": [],
+  "picked_by_hand": true
  },
  "z01e": {
   "who": "guru",
