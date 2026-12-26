@@ -13,7 +13,7 @@
   "who": "boy",
   "text": "I can't see my own hand.",
   "emotion": "Uneasy",
-  "direction": "Whisper, very near.",
+  "direction": "Pure whisper, only air, no voice at all. Whisper, very near.",
   "takes": 8,
   "want": "whisper"
  },
@@ -22,7 +22,7 @@
   "who": "guru",
   "text": "Good. Then it can't see us either.",
   "emotion": "Dry",
-  "direction": "A whisper with a small smile in it.",
+  "direction": "Pure whisper, only air, no voice at all. A whisper with a small smile in it.",
   "takes": 8,
   "want": "whisper"
  },
@@ -31,7 +31,7 @@
   "who": "boy",
   "text": "There's a cliff up here somewhere.",
   "emotion": "Tense",
-  "direction": "Whisper. He has stopped walking.",
+  "direction": "Pure whisper, only air, no voice at all. Whisper. He has stopped walking.",
   "takes": 8,
   "want": "whisper"
  },
@@ -58,7 +58,7 @@
   "who": "boy",
   "text": "So how do we climb what we can't see?",
   "emotion": "Frightened",
-  "direction": "Whisper, trying to stay steady.",
+  "direction": "Pure whisper, only air, no voice at all. Whisper, trying to stay steady.",
   "takes": 8,
   "want": "whisper"
  },
@@ -112,7 +112,7 @@
   "who": "boy",
   "text": "Now it's flatter. Now it's steep again!",
   "emotion": "Playing",
-  "direction": "A whisper that wants to be a shout.",
+  "direction": "Pure whisper, only air, no voice at all. A whisper that wants to be a shout.",
   "takes": 8,
   "want": "whisper"
  },
@@ -148,16 +148,17 @@
   "who": "boy",
   "text": "That's the ball! How fast, right now. How steep, right here.",
   "emotion": "A bolt of lightning",
-  "direction": "He forgets to whisper.",
-  "takes": 8,
-  "want": "loud"
+  "direction": "He forgets to whisper. Hoarse, from the chest, cracking, never shrill.",
+  "takes": 14,
+  "want": "loud",
+  "alt": true
  },
  {
   "id": "z03f",
   "who": "boy",
   "text": "It's the same question.",
   "emotion": "Awe",
-  "direction": "Barely any voice.",
+  "direction": "Pure whisper, only air, no voice at all. Barely any voice.",
   "takes": 8,
   "want": "whisper"
  },
@@ -175,7 +176,7 @@
   "who": "guru",
   "text": "Stop!",
   "emotion": "Panic",
-  "direction": "One hard whispered bark.",
+  "direction": "One hard whispered bark. Low, hoarse roar from the chest, never high.",
   "takes": 8,
   "want": "loud"
  },
@@ -202,7 +203,7 @@
   "who": "boy",
   "text": "There's nothing there.",
   "emotion": "Horror",
-  "direction": "The words arrive one by one.",
+  "direction": "Pure whisper, only air, no voice at all. The words arrive one by one.",
   "takes": 8,
   "want": "whisper"
  },
@@ -212,8 +213,9 @@
   "text": "Go on. I'll be right behind you.",
   "emotion": "A lie, kindly told",
   "direction": "Easy and light, hiding that he can't breathe.",
-  "takes": 8,
-  "want": "quiet"
+  "takes": 14,
+  "want": "quiet",
+  "alt": true
  },
  {
   "id": "z05b",
@@ -238,7 +240,7 @@
   "who": "boy",
   "text": "It's flat. It's flat every way I step. We're at the top!",
   "emotion": "Joy",
-  "direction": "Whisper first, then he can't hold it.",
+  "direction": "Whisper first, then he can't hold it. Hoarse, from the chest, cracking, never shrill.",
   "takes": 8,
   "want": "loud"
  },
@@ -247,9 +249,10 @@
   "who": "boy",
   "text": "I can see stars. Come and look!",
   "emotion": "Happy",
-  "direction": "Calling back over his shoulder.",
-  "takes": 8,
-  "want": "loud"
+  "direction": "Calling back over his shoulder. Hoarse, from the chest, cracking, never shrill.",
+  "takes": 14,
+  "want": "loud",
+  "alt": true
  },
  {
   "id": "z06c",
@@ -257,8 +260,9 @@
   "text": "Teacher?",
   "emotion": "The smile dies",
   "direction": "One word, not loud.",
-  "takes": 8,
-  "want": "quiet"
+  "takes": 14,
+  "want": "quiet",
+  "alt": true
  },
  {
   "id": "z06d",
@@ -266,8 +270,9 @@
   "text": "He felt every step of that hill. He never felt that he was alone.",
   "emotion": "Heartbroken",
   "direction": "Slow, close, no hurry at all.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 14,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "z07a",
@@ -302,7 +307,8 @@
   "text": "One heart is fast. One heart is slow. Come home, father.",
   "emotion": "Loving, close now",
   "direction": "Right behind them. Soft.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 14,
+  "want": "slow",
+  "alt": true
  }
 ]

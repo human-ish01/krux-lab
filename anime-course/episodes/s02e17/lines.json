@@ -42,7 +42,7 @@
   "emotion": "Panic",
   "direction": "Whispers first, then loud on the last word.",
   "takes": 8,
-  "want": "slow"
+  "want": "alive"
  },
  {
   "id": "g02a",
@@ -78,7 +78,7 @@
   "emotion": "Bright",
   "direction": "Laughs in surprise.",
   "takes": 8,
-  "want": "slow"
+  "want": "alive"
  },
  {
   "id": "g02e",
@@ -104,8 +104,9 @@
   "text": "He never tried to stop me. He is teaching me.",
   "emotion": "Cold shock",
   "direction": "The second sentence is almost a whisper.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "g03c",
@@ -113,8 +114,9 @@
   "text": "Yes.",
   "emotion": "Guilty",
   "direction": "A long breath first. Very small.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "g03d",
@@ -122,8 +124,9 @@
   "text": "You knew?",
   "emotion": "Hurt",
   "direction": "Quiet. Worse than shouting.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "g03e",
@@ -131,8 +134,9 @@
   "text": "Since the first letter. They are my lessons. In my order.",
   "emotion": "Ashamed",
   "direction": "He gives it up piece by piece.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "g03f",
@@ -149,8 +153,9 @@
   "text": "I have been afraid to ask that since the winter.",
   "emotion": "Afraid",
   "direction": "An old man admits it. Slow.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "g04a",
@@ -175,9 +180,9 @@
   "who": "driver",
   "text": "It's open! Everybody inside! Run! Run!",
   "emotion": "Shouting",
-  "direction": "Full voice, joy and fear.",
+  "direction": "Full voice, joy and fear. Hoarse, full throat, from the chest, never shrill.",
   "takes": 8,
-  "want": "slow"
+  "want": "loud"
  },
  {
   "id": "g04d",
@@ -186,7 +191,7 @@
   "emotion": "Scared",
   "direction": "Starts loud, drops to a whisper.",
   "takes": 8,
-  "want": "slow"
+  "want": "alive"
  },
  {
   "id": "g04e",
@@ -203,8 +208,9 @@
   "text": "Somebody is coming to visit me after all.",
   "emotion": "Happy",
   "direction": "Childlike, a secret it can not keep.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "g05b",
@@ -213,7 +219,7 @@
   "emotion": "Hope",
   "direction": "A gasp, then fast.",
   "takes": 8,
-  "want": "slow"
+  "want": "quick"
  },
  {
   "id": "g05c",
@@ -221,8 +227,9 @@
   "text": "It isn't my door.",
   "emotion": "Puzzled",
   "direction": "For the first time it sounds small.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "g05d",
@@ -248,8 +255,9 @@
   "text": "Look at them. Are they?",
   "emotion": "Gentle",
   "direction": "Almost amused. They are perfectly still.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "g06c",
@@ -257,8 +265,9 @@
   "text": "I moved you a little. You moved five hundred people.",
   "emotion": "Loving",
   "direction": "Slow. This is the whole lesson.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "g06d",
@@ -266,17 +275,19 @@
   "text": "I don't have to see the last wheel. I know it turns.",
   "emotion": "At peace",
   "direction": "Warm, a smile, no tears.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "g06e",
   "who": "boy",
   "text": "I won't go without you!",
   "emotion": "Breaking",
-  "direction": "Shouted, the voice cracks.",
-  "takes": 8,
-  "want": "slow"
+  "direction": "Shouted, the voice cracks. Hoarse, from the chest, cracking, never shrill.",
+  "takes": 12,
+  "want": "loud",
+  "alt": true
  },
  {
   "id": "g06f",
@@ -284,17 +295,19 @@
   "text": "Then everything I moved stops here. Go.",
   "emotion": "Firm",
   "direction": "Tender, and the last word is an order.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "g07a",
   "who": "boy",
   "text": "Teacher! Teacher!",
   "emotion": "Desperate",
-  "direction": "Screamed against iron. The second one breaks.",
-  "takes": 8,
-  "want": "slow"
+  "direction": "Screamed against iron. The second one breaks. Hoarse, from the chest, cracking, never shrill.",
+  "takes": 12,
+  "want": "loud",
+  "alt": true
  },
  {
   "id": "g07b",
@@ -311,8 +324,9 @@
   "text": "Is it red already? I can't see it.",
   "emotion": "Calm",
   "direction": "He nearly laughs. It can not take him.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "g07d",
@@ -320,8 +334,9 @@
   "text": "Hello, teacher.",
   "emotion": "Tender",
   "direction": "Close now. No performance any more.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "g07e",
@@ -329,8 +344,9 @@
   "text": "You used all my lessons. What is the last one?",
   "emotion": "Steady",
   "direction": "Low, without fear.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "g07f",
@@ -338,7 +354,8 @@
   "text": "You are.",
   "emotion": "Quiet",
   "direction": "Two soft words. Leave a long silence after them.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  }
 ]

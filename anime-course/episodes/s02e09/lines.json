@@ -5,15 +5,16 @@
   "text": "Catch.",
   "emotion": "Playful, deadly",
   "direction": "One soft word, like a parent throwing a toy. Then nothing.",
-  "takes": 8,
-  "want": "flat"
+  "takes": 14,
+  "want": "flat",
+  "alt": true
  },
  {
   "id": "y01b",
   "who": "guru",
   "text": "Down!",
   "emotion": "Terror",
-  "direction": "A shout torn out of him while he throws himself on the boy.",
+  "direction": "A shout torn out of him while he throws himself on the boy. Low, hoarse roar from the chest, never high.",
   "takes": 8,
   "want": "loud"
  },
@@ -130,7 +131,7 @@
   "who": "guru",
   "text": "Smaller.",
   "emotion": "A dare",
-  "direction": "One quiet word.",
+  "direction": "Pure whisper, only air, no voice at all. One quiet word.",
   "takes": 8,
   "want": "whisper"
  },
@@ -148,7 +149,7 @@
   "who": "boy",
   "text": "It isn't jumping any more. It's getting calm.",
   "emotion": "Wonder",
-  "direction": "Almost a whisper, afraid to scare it away.",
+  "direction": "Pure whisper, only air, no voice at all. Almost a whisper, afraid to scare it away.",
   "takes": 8,
   "want": "whisper"
  },
@@ -220,7 +221,7 @@
   "who": "guru",
   "text": "Don't look at the ball! Look at how it's changing!",
   "emotion": "Shouting",
-  "direction": "From far away, with everything he has.",
+  "direction": "From far away, with everything he has. Low, hoarse roar from the chest, never high.",
   "takes": 8,
   "want": "loud"
  },
@@ -229,7 +230,7 @@
   "who": "boy",
   "text": "Now!",
   "emotion": "All of him",
-  "direction": "One burst.",
+  "direction": "One burst. Hoarse, from the chest, cracking, never shrill.",
   "takes": 8,
   "want": "loud"
  },
@@ -238,9 +239,10 @@
   "who": "boy",
   "text": "I've got it. I've got it!",
   "emotion": "Disbelief, then joy",
-  "direction": "The first one small and stunned, the second one breaks into a laugh.",
-  "takes": 8,
-  "want": "loud"
+  "direction": "The first one small and stunned, the second one breaks into a laugh. Hoarse, from the chest, cracking, never shrill.",
+  "takes": 14,
+  "want": "loud",
+  "alt": true
  },
  {
   "id": "y05e",
@@ -275,7 +277,7 @@
   "who": "boy",
   "text": "He's watching us.",
   "emotion": "Cold fear",
-  "direction": "Whisper, not moving his head.",
+  "direction": "Pure whisper, only air, no voice at all. Whisper, not moving his head.",
   "takes": 8,
   "want": "whisper"
  },
@@ -285,8 +287,9 @@
   "text": "No. He's teaching you. That's worse.",
   "emotion": "Dread",
   "direction": "Low and slow, a long stop before the last two words.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 14,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "y06e",
@@ -311,8 +314,9 @@
   "who": "sister",
   "text": "It wasn't cold.",
   "emotion": "Heartbroken",
-  "direction": "Three quiet words, very close.",
-  "takes": 8,
-  "want": "whisper"
+  "direction": "Pure whisper, only air, no voice at all. Three quiet words, very close.",
+  "takes": 14,
+  "want": "whisper",
+  "alt": true
  }
 ]

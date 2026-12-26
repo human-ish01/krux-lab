@@ -24,7 +24,7 @@ Boy: **I'm not hungry.** (Closed. Flat, stubborn. He is hungry.) `w01c`
 
 The old teacher: **Behind that wall is your sister.** (Low, serious. Slow. The end of a long road.) `w01d`
 
-Boy: **And that light?** (Tense. Whisper.) `w01e`
+Boy: **And that light?** (Tense. Pure whisper, only air, no voice at all. Pressed flat behind a rock, lips barely moving, eyes on the moving light.) `w01e`
 
 *Picture: goats*
 
@@ -70,7 +70,7 @@ The old teacher: **Add a small fast wheel to a big slow one.** (Leading him. Qui
 
 **You play:** Tap to add a smaller, faster wheel. Try to draw the red shape.
 
-Boy: **The hills are changing. They're making a shape.** (Goosebumps. Whisper.) `w03d`
+Boy: **The hills are changing. They're making a shape.** (Goosebumps. Pure whisper, only air, no voice at all. Leaning in close, breath held, each word slower than the last as the shape appears.) `w03d`
 
 *Picture: struck*
 
@@ -112,11 +112,11 @@ Boy: **The light is a wheel too. It draws hills too.** (Seeing it. Fast whisper.
 
 *Picture: seeing*
 
-Boy: **High is light. Low is dark. We go when it's low.** (Sure. Whisper, precise.) `w05b`
+Boy: **High is light. Low is dark. We go when it's low.** (Sure. Pure whisper, only air, no voice at all. Finger tracing the air, clipped consonants, short breath between the sentences.) `w05b`
 
 *Picture: creep*
 
-The old teacher: **Now.** (Order. One breath.) `w05c`
+The old teacher: **Now.** (Order. Pure whisper, only air, no voice at all. One sharp puff of breath through the teeth.) `w05c`
 
 **You play:** Hold to creep when the wave is low. Let go before it climbs.
 
@@ -134,7 +134,7 @@ The stone girl: **Hey! Over here! You forgot one!** (Brave, laughing. Shouting a
 
 *Picture: scream*
 
-Boy: **No! What are you doing?** (Horror. Full scream.) `w06b`
+Boy: **No! What are you doing?** (Horror. A boy's hoarse, cracking shout from the chest, low and rough, not shrill. He lunges forward and someone holds him back, lungs emptying on the last word.) `w06b`
 
 *Picture: beam*
 
@@ -144,19 +144,19 @@ The stone girl: **I'm sorry about before.** (Calm, tearful. Quiet, smiling at hi
 
 *Picture: throw*
 
-The stone girl: **Catch!** (Bright. Quick, playful, brave.) `w06d`
+The stone girl: **Catch!** (Bright, brave. She laughs under her breath and throws it, voice bouncing upward, warm and clear, not squeaky.) `w06d`
 
 *Picture: catch*
 
 *Picture: smile*
 
-The stone girl: **Now you count me.** (The bravest line. Soft, clear, smiling through tears.) `w06e`
+The stone girl: **Now you count me.** (The bravest line. Chin trembling, tears running into her smile. A wet breath first, then four slow gentle words, the last one almost giving way.) `w06e`
 
 *Picture: sleep*
 
 *Picture: forgive*
 
-Boy: **I forgive you! Do you hear me? I forgive you!** (Screaming, crying. Voice tears apart.) `w06f`
+Boy: **I forgive you! Do you hear me? I forgive you!** (Sobbing, shouting. Hoarse shout from deep in his chest, low and raw, never shrill. Sobs break in between the sentences, he gulps for air, throat torn, the last sentence cracks.) `w06f`
 
 *Picture: carry*
 
@@ -168,10 +168,10 @@ Sister: **He never learned her name. He only had her stone.** (Broken, close. Ve
 
 *Picture: down*
 
-Boy: **One goes. I put one down.** (A promise through tears. Low, shaking, then steady.) `w07b`
+Boy: **One goes. I put one down.** (A promise through tears. Jaw shaking, nose blocked from crying, he swallows hard after the first two words. Then his breath slows and the rest comes out low and steady.) `w07b`
 
 *Picture: calm*
 
-Boy: **One comes home.** (A promise. Hard as iron.) `w07c`
+Boy: **One comes home.** (Iron promise. Teeth together, tears drying, fist closed round a stone. Low in his chest, each word set down slowly and heavily, no shake left.) `w07c`
 
 *Picture: enter*

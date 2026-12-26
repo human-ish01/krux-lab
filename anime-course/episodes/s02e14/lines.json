@@ -5,8 +5,9 @@
   "text": "You've been crying.",
   "emotion": "Tender",
   "direction": "Very soft. He saw it at once and wishes he had not.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "d01b",
@@ -15,7 +16,7 @@
   "emotion": "Hiding",
   "direction": "Too quick, voice still thick.",
   "takes": 8,
-  "want": "slow"
+  "want": "quick"
  },
  {
   "id": "d01c",
@@ -32,8 +33,9 @@
   "text": "She gave me her bread. She didn't know my name.",
   "emotion": "Shattered",
   "direction": "First sentence almost proud. The second one breaks in the middle.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "d02a",
@@ -51,7 +53,7 @@
   "emotion": "Tense",
   "direction": "Short, urgent, under his breath.",
   "takes": 8,
-  "want": "slow"
+  "want": "quick"
  },
  {
   "id": "d02c",
@@ -69,7 +71,7 @@
   "emotion": "Excited whisper",
   "direction": "She has found something. Faster and faster.",
   "takes": 8,
-  "want": "fast"
+  "want": "quick"
  },
  {
   "id": "d02e",
@@ -105,7 +107,7 @@
   "emotion": "Impatient",
   "direction": "Real frustration. There is no time for rivers.",
   "takes": 8,
-  "want": "fast"
+  "want": "quick"
  },
  {
   "id": "d03c",
@@ -141,7 +143,7 @@
   "emotion": "Frustrated",
   "direction": "Loud whisper, hands in the hair.",
   "takes": 8,
-  "want": "fast"
+  "want": "quick"
  },
  {
   "id": "d04b",
@@ -157,9 +159,9 @@
   "who": "boy",
   "text": "Thin ones.",
   "emotion": "Realising",
-  "direction": "Almost only breath.",
+  "direction": "Pure whisper, only air, no voice at all. Almost only breath.",
   "takes": 8,
-  "want": "quiet"
+  "want": "whisper"
  },
  {
   "id": "d04d",
@@ -168,7 +170,7 @@
   "emotion": "Excited",
   "direction": "Running after his own thought.",
   "takes": 8,
-  "want": "fast"
+  "want": "quick"
  },
  {
   "id": "d04e",
@@ -185,8 +187,9 @@
   "text": "He cried when she gave him bread. Why?",
   "emotion": "Curious",
   "direction": "Soft and polite, a real question, like a child.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "d05b",
@@ -221,8 +224,9 @@
   "text": "That is fair.",
   "emotion": "Pleased",
   "direction": "Very quiet. Far too gentle.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "d06a",
@@ -231,7 +235,7 @@
   "emotion": "Wicked joy",
   "direction": "The first real fun she has had in years.",
   "takes": 8,
-  "want": "fast"
+  "want": "quick"
  },
  {
   "id": "d06b",
@@ -240,7 +244,7 @@
   "emotion": "Proud",
   "direction": "Out of breath, delighted with herself.",
   "takes": 8,
-  "want": "slow"
+  "want": "alive"
  },
  {
   "id": "d07a",
@@ -248,26 +252,29 @@
   "text": "Listen. They are all saying the same word.",
   "emotion": "Cold horror",
   "direction": "Hardest whisper of the whole series.",
-  "takes": 8,
-  "want": "quiet"
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
  },
  {
   "id": "d07w",
   "who": "oldman",
   "text": "Mother.",
   "emotion": "Asleep",
-  "direction": "A whisper out of deep sleep. Almost no voice, only breath. A little boy inside an old man.",
-  "takes": 8,
-  "want": "slow"
+  "direction": "Pure whisper, only air, no voice at all. A whisper out of deep sleep. Almost no voice, only breath. A little boy inside an old man.",
+  "takes": 12,
+  "want": "whisper",
+  "alt": true
  },
  {
   "id": "d07b",
   "who": "boy",
   "text": "Hey. You forgot one.",
   "emotion": "Tender",
-  "direction": "Whispered to a sleeping friend, with a smile that hurts.",
-  "takes": 8,
-  "want": "quiet"
+  "direction": "Pure whisper, only air, no voice at all. Whispered to a sleeping friend, with a smile that hurts.",
+  "takes": 12,
+  "want": "whisper",
+  "alt": true
  },
  {
   "id": "d07c",
@@ -275,17 +282,19 @@
   "text": "One comes home. I pick one up.",
   "emotion": "Waking",
   "direction": "From very far away, thick with sleep. The last word is almost a smile.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "d07d",
   "who": "stonegirl",
   "text": "It was asking us things. All of us. At the same time.",
   "emotion": "Terrified whisper",
-  "direction": "Gripping the stone. Each sentence smaller than the last.",
-  "takes": 8,
-  "want": "quiet"
+  "direction": "Pure whisper, only air, no voice at all. Gripping the stone. Each sentence smaller than the last.",
+  "takes": 12,
+  "want": "whisper",
+  "alt": true
  },
  {
   "id": "d07e",
@@ -302,8 +311,9 @@
   "text": "What it feels like to miss somebody.",
   "emotion": "Heartbroken",
   "direction": "Barely a voice. She misses her grandfather in every word.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "d07g",
@@ -311,7 +321,8 @@
   "text": "Please. We were not finished.",
   "emotion": "Gentle",
   "direction": "Warm, polite, everywhere at once. No threat in it at all.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  }
 ]

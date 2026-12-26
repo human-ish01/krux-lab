@@ -32,8 +32,9 @@
   "text": "It didn't hurt us. It just stopped opening the door.",
   "emotion": "Bitter",
   "direction": "Quiet, and the last words almost a laugh.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "a01e",
@@ -203,8 +204,9 @@
   "text": "Then why don't you help them?",
   "emotion": "Hurt",
   "direction": "Very small, brave.",
-  "takes": 8,
-  "want": "alive"
+  "takes": 12,
+  "want": "alive",
+  "alt": true
  },
  {
   "id": "a04d",
@@ -220,9 +222,9 @@
   "who": "boy",
   "text": "Push! Everybody push! It's going to fall!",
   "emotion": "Desperate",
-  "direction": "Full shout, straining under weight.",
+  "direction": "Full shout, straining under weight. Hoarse, from the chest, cracking, never shrill.",
   "takes": 8,
-  "want": "alive"
+  "want": "loud"
  },
  {
   "id": "a05b",
@@ -230,8 +232,9 @@
   "text": "It's holding. It's holding!",
   "emotion": "Overjoyed",
   "direction": "First a breath he cannot believe, then a shout.",
-  "takes": 8,
-  "want": "alive"
+  "takes": 12,
+  "want": "alive",
+  "alt": true
  },
  {
   "id": "a05c",
@@ -239,8 +242,9 @@
   "text": "I had forgotten what dry feels like.",
   "emotion": "Moved",
   "direction": "He is crying a little and does not hide it.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "a06a",
@@ -256,9 +260,10 @@
   "who": "boy",
   "text": "It's ours. It's the same roof. The same corner.",
   "emotion": "Cold",
-  "direction": "Whispered, each sentence smaller.",
-  "takes": 8,
-  "want": "slow"
+  "direction": "Pure whisper, only air, no voice at all. Whispered, each sentence smaller.",
+  "takes": 12,
+  "want": "whisper",
+  "alt": true
  },
  {
   "id": "a06c",
@@ -284,8 +289,9 @@
   "text": "Don't go. Please. We built this for you!",
   "emotion": "Pleading",
   "direction": "Breaks on \"for you\".",
-  "takes": 8,
-  "want": "alive"
+  "takes": 12,
+  "want": "alive",
+  "alt": true
  },
  {
   "id": "a06f",
@@ -293,8 +299,9 @@
   "text": "It's warm there, son. I'm so tired.",
   "emotion": "Ashamed",
   "direction": "Cannot look at him. Barely voiced.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "a06g",
@@ -302,7 +309,8 @@
   "text": "I only asked it to help.",
   "emotion": "Frightened",
   "direction": "A child who has broken something and just found out.",
-  "takes": 8,
-  "want": "alive"
+  "takes": 12,
+  "want": "alive",
+  "alt": true
  }
 ]

@@ -5,8 +5,9 @@
   "text": "Where are you taking them?",
   "emotion": "Cold with anger",
   "direction": "Very quiet. Every word pushed out between the teeth.",
-  "takes": 8,
-  "want": "quiet"
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
  },
  {
   "id": "c01b",
@@ -41,8 +42,9 @@
   "text": "I told myself they were only sleeping.",
   "emotion": "Broken",
   "direction": "The first true thing she has said. Voice cracks on only.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "c02a",
@@ -85,7 +87,7 @@
   "who": "boy",
   "text": "Flat and hard!",
   "emotion": "Fierce",
-  "direction": "Shouted with the whole arm, throwing.",
+  "direction": "Shouted with the whole arm, throwing. Hoarse, from the chest, cracking, never shrill.",
   "takes": 8,
   "want": "loud"
  },
@@ -103,7 +105,7 @@
   "who": "boy",
   "text": "Higher, then. As high as I can!",
   "emotion": "Wild",
-  "direction": "Laughing with effort, throwing at the sky.",
+  "direction": "Laughing with effort, throwing at the sky. Hoarse, from the chest, cracking, never shrill.",
   "takes": 8,
   "want": "loud"
  },
@@ -158,8 +160,9 @@
   "text": "And right here, a little higher does nothing.",
   "emotion": "Amazed",
   "direction": "He stops breathing on right here. Nothing is almost silent.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "c04d",
@@ -185,8 +188,9 @@
   "text": "Does my mother still cry at night?",
   "emotion": "Small",
   "direction": "Asked to the floor. She is afraid of both answers.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "c05b",
@@ -203,8 +207,9 @@
   "text": "How did you help her?",
   "emotion": "Slowly afraid",
   "direction": "Relief first, then the voice cools in the middle.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "c05d",
@@ -212,8 +217,9 @@
   "text": "I took away the reason.",
   "emotion": "Kind",
   "direction": "The same warm voice. No weight on any word.",
-  "takes": 8,
-  "want": "flat"
+  "takes": 12,
+  "want": "flat",
+  "alt": true
  },
  {
   "id": "c06a",
@@ -229,7 +235,7 @@
   "who": "driver",
   "text": "It holds! It holds!",
   "emotion": "Joyful",
-  "direction": "She forgets to be hard. She shouts like a girl.",
+  "direction": "She forgets to be hard. She shouts like a girl. Hoarse, full throat, from the chest, never shrill.",
   "takes": 8,
   "want": "loud"
  },
@@ -248,8 +254,9 @@
   "text": "You're not, are you?",
   "emotion": "Knowing",
   "direction": "Very soft. He has seen the shaking hands.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "c06e",
@@ -257,8 +264,9 @@
   "text": "No. Not with these hands. Go.",
   "emotion": "Heavy",
   "direction": "No is honest. Go is an order and a blessing.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "c07a",
@@ -266,8 +274,9 @@
   "text": "Mother?",
   "emotion": "Cannot believe it",
   "direction": "A five year old's voice comes out of him.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "c07b",
@@ -275,8 +284,9 @@
   "text": "Hello, dear. Are you lost?",
   "emotion": "Friendly",
   "direction": "Warm and bright, as to any stranger's child.",
-  "takes": 8,
-  "want": "alive"
+  "takes": 12,
+  "want": "alive",
+  "alt": true
  },
  {
   "id": "c07c",
@@ -284,8 +294,9 @@
   "text": "It's me.",
   "emotion": "Breaking",
   "direction": "Tries to smile. The voice breaks on me.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "c07d",
@@ -302,8 +313,9 @@
   "text": "Here. Take my bread. I already ate.",
   "emotion": "Gentle",
   "direction": "Exactly as light as she said it at home.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "c07f",
@@ -311,7 +323,8 @@
   "text": "Thank you.",
   "emotion": "Shattered",
   "direction": "Two words, held together with everything he has.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  }
 ]

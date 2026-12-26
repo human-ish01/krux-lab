@@ -40,8 +40,8 @@
   "who": "boy",
   "text": "And that light?",
   "emotion": "Tense",
-  "direction": "Whisper.",
-  "takes": 8,
+  "direction": "Pure whisper, only air, no voice at all. Pressed flat behind a rock, lips barely moving, eyes on the moving light.",
+  "takes": 12,
   "want": "whisper"
  },
  {
@@ -129,8 +129,8 @@
   "who": "boy",
   "text": "The hills are changing. They're making a shape.",
   "emotion": "Goosebumps",
-  "direction": "Whisper.",
-  "takes": 8,
+  "direction": "Pure whisper, only air, no voice at all. Leaning in close, breath held, each word slower than the last as the shape appears.",
+  "takes": 12,
   "want": "whisper"
  },
  {
@@ -139,7 +139,7 @@
   "text": "Brother?",
   "emotion": "Pure, simple",
   "direction": "One clear word, like the first time.",
-  "takes": 10,
+  "takes": 14,
   "want": "quiet",
   "alt": true
  },
@@ -177,7 +177,7 @@
   "text": "I taught it to see. He taught it to want.",
   "emotion": "Shame and fear",
   "direction": "Low. The second part barely comes out.",
-  "takes": 10,
+  "takes": 14,
   "want": "quiet",
   "alt": true
  },
@@ -214,8 +214,8 @@
   "who": "boy",
   "text": "High is light. Low is dark. We go when it's low.",
   "emotion": "Sure",
-  "direction": "Whisper, precise.",
-  "takes": 8,
+  "direction": "Pure whisper, only air, no voice at all. Finger tracing the air, clipped consonants, short breath between the sentences.",
+  "takes": 12,
   "want": "whisper"
  },
  {
@@ -223,8 +223,8 @@
   "who": "guru",
   "text": "Now.",
   "emotion": "Order",
-  "direction": "One breath.",
-  "takes": 8,
+  "direction": "Pure whisper, only air, no voice at all. One sharp puff of breath through the teeth.",
+  "takes": 12,
   "want": "whisper"
  },
  {
@@ -242,7 +242,7 @@
   "text": "Hey! Over here! You forgot one!",
   "emotion": "Brave, laughing",
   "direction": "Shouting at the light, arms wide. Terrified and free.",
-  "takes": 12,
+  "takes": 14,
   "want": "loud",
   "alt": true
  },
@@ -251,8 +251,8 @@
   "who": "boy",
   "text": "No! What are you doing?",
   "emotion": "Horror",
-  "direction": "Full scream.",
-  "takes": 10,
+  "direction": "A boy's hoarse, cracking shout from the chest, low and rough, not shrill. He lunges forward and someone holds him back, lungs emptying on the last word.",
+  "takes": 12,
   "want": "loud"
  },
  {
@@ -261,7 +261,7 @@
   "text": "I'm sorry about before.",
   "emotion": "Calm, tearful",
   "direction": "Quiet, smiling at him.",
-  "takes": 10,
+  "takes": 14,
   "want": "quiet",
   "alt": true
  },
@@ -269,9 +269,9 @@
   "id": "w06d",
   "who": "stonegirl",
   "text": "Catch!",
-  "emotion": "Bright",
-  "direction": "Quick, playful, brave.",
-  "takes": 8,
+  "emotion": "Bright, brave",
+  "direction": "She laughs under her breath and throws it, voice bouncing upward, warm and clear, not squeaky.",
+  "takes": 12,
   "want": "high"
  },
  {
@@ -279,8 +279,8 @@
   "who": "stonegirl",
   "text": "Now you count me.",
   "emotion": "The bravest line",
-  "direction": "Soft, clear, smiling through tears.",
-  "takes": 12,
+  "direction": "Chin trembling, tears running into her smile. A wet breath first, then four slow gentle words, the last one almost giving way.",
+  "takes": 14,
   "want": "quiet",
   "alt": true
  },
@@ -288,9 +288,9 @@
   "id": "w06f",
   "who": "boy",
   "text": "I forgive you! Do you hear me? I forgive you!",
-  "emotion": "Screaming, crying",
-  "direction": "Voice tears apart.",
-  "takes": 12,
+  "emotion": "Sobbing, shouting",
+  "direction": "Hoarse shout from deep in his chest, low and raw, never shrill. Sobs break in between the sentences, he gulps for air, throat torn, the last sentence cracks.",
+  "takes": 14,
   "want": "loud",
   "alt": true
  },
@@ -309,8 +309,8 @@
   "who": "boy",
   "text": "One goes. I put one down.",
   "emotion": "A promise through tears",
-  "direction": "Low, shaking, then steady.",
-  "takes": 10,
+  "direction": "Jaw shaking, nose blocked from crying, he swallows hard after the first two words. Then his breath slows and the rest comes out low and steady.",
+  "takes": 14,
   "want": "quiet",
   "alt": true
  },
@@ -318,9 +318,10 @@
   "id": "w07c",
   "who": "boy",
   "text": "One comes home.",
-  "emotion": "A promise",
-  "direction": "Hard as iron.",
-  "takes": 10,
-  "want": "slow"
+  "emotion": "Iron promise",
+  "direction": "Teeth together, tears drying, fist closed round a stone. Low in his chest, each word set down slowly and heavily, no shake left.",
+  "takes": 14,
+  "want": "slow",
+  "alt": true
  }
 ]

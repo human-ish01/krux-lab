@@ -1,0 +1,13 @@
+{
+ "name": "driver",
+ "voice_clip": "voice.wav",
+ "words_in_clip": "I have driven this road four hundred times. Nobody ever fell out of the sky on me. Sit down. Eat something.",
+ "description": "A woman of thirty who drives trucks at night. Low, warm, a little hoarse voice, tired and dry and funny. Speaks bluntly, half annoyed, with real kindness she tries to hide. A real person talking to someone right beside them, close to the microphone, natural breath, small imperfections, clear neutral English. Not reading aloud, not acting, not an announcer.",
+ "seed": 1,
+ "cfg_scale": 2.5,
+ "model": "BreezeBlue/Breeze-TTS-2",
+ "model_digest": "dd53c513728ad562e40fb228334536fc91bed96dc3fb2cf64edb600908276794",
+ "breeze_code_commit": "a43d19e718b322e1cb3b2aa66f6d37d7945f4b21",
+ "server": "Cutebot's breeze_lean.py on 127.0.0.1:7860",
+ "licence": "research and non-commercial only"
+}

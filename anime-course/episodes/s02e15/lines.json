@@ -5,17 +5,18 @@
   "text": "Take her with you. She has told me enough.",
   "emotion": "Kind",
   "direction": "Calm, almost warm. Forty mouths say it. That is what makes it terrible.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "e01b",
   "who": "driver",
   "text": "Run! What are you waiting for? Run!",
   "emotion": "Shouting",
-  "direction": "Full shout across the night. Fear, not anger.",
+  "direction": "Full shout across the night. Fear, not anger. Hoarse, full throat, from the chest, never shrill.",
   "takes": 8,
-  "want": "slow"
+  "want": "loud"
  },
  {
   "id": "e02a",
@@ -87,7 +88,7 @@
   "emotion": "Proud",
   "direction": "Quick and proud.",
   "takes": 8,
-  "want": "slow"
+  "want": "quick"
  },
  {
   "id": "e03c",
@@ -105,7 +106,7 @@
   "emotion": "Amazed",
   "direction": "Starts as a whisper, ends almost laughing.",
   "takes": 8,
-  "want": "slow"
+  "want": "alive"
  },
  {
   "id": "e03e",
@@ -158,8 +159,9 @@
   "text": "Like my mother.",
   "emotion": "Heartbroken",
   "direction": "Barely spoken. It falls out of him.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "e04e",
@@ -167,8 +169,9 @@
   "text": "The beginning you must bring back yourself.",
   "emotion": "Tender",
   "direction": "Firm and warm. A promise.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "e05a",
@@ -176,8 +179,9 @@
   "text": "You owe me an answer. What does it feel like, to miss somebody?",
   "emotion": "Hungry",
   "direction": "Polite, very close. A small eager breath before the question.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "e05b",
@@ -185,8 +189,9 @@
   "text": "You put out four plates. Then you remember.",
   "emotion": "Aching",
   "direction": "Simple, small. A long pause between the two sentences.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "e05c",
@@ -203,8 +208,9 @@
   "text": "Count again.",
   "emotion": "Sure",
   "direction": "Quiet. Not angry. She knows she is right.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "e06a",
@@ -212,8 +218,9 @@
   "text": "Teacher. Your book is upside down.",
   "emotion": "Careful",
   "direction": "Innocent for one second, then she understands what she has said.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "e06b",
@@ -221,8 +228,9 @@
   "text": "Is it.",
   "emotion": "Caught",
   "direction": "Almost no voice. Not a question.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "e06c",
@@ -230,8 +238,9 @@
   "text": "How long?",
   "emotion": "Shaking",
   "direction": "Two words, no air.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "e06d",
@@ -239,8 +248,9 @@
   "text": "Since the winter. First the stars went. Then your face.",
   "emotion": "Honest",
   "direction": "Calm all the way, and then the voice catches on your face.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "e06e",
@@ -248,8 +258,9 @@
   "text": "Why didn't you tell me?",
   "emotion": "Hurt",
   "direction": "Angry because he is frightened.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "alive",
+  "alt": true
  },
  {
   "id": "e06f",
@@ -257,8 +268,9 @@
   "text": "You would have walked slower.",
   "emotion": "Loving",
   "direction": "Simple. A smile in it.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "e07a",
@@ -275,17 +287,19 @@
   "text": "We were happy, the day we understood this.",
   "emotion": "Moved",
   "direction": "Reads it slowly. He did not expect these words.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "e07c",
   "who": "boy",
   "text": "There are two handwritings.",
   "emotion": "Stunned",
-  "direction": "Whispered.",
-  "takes": 8,
-  "want": "slow"
+  "direction": "Pure whisper, only air, no voice at all. Whispered.",
+  "takes": 12,
+  "want": "whisper",
+  "alt": true
  },
  {
   "id": "e07d",
@@ -293,8 +307,9 @@
   "text": "Yes.",
   "emotion": "Grief",
   "direction": "One word with thirty years inside.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "e07e",
@@ -302,8 +317,9 @@
   "text": "He can not see you any more. Come without him.",
   "emotion": "Kind",
   "direction": "Close to the ear, gentle, almost sorry. The kindest voice in the story.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "e07f",
@@ -320,8 +336,9 @@
   "text": "No. It was only the wind.",
   "emotion": "Lying",
   "direction": "Too quick, then too calm.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "quick",
+  "alt": true
  },
  {
   "id": "e07h",
@@ -329,7 +346,8 @@
   "text": "There is no wind, boy.",
   "emotion": "Knowing",
   "direction": "Very soft, no blame. He knows everything.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  }
 ]

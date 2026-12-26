@@ -42,7 +42,7 @@
   "emotion": "Panicking",
   "direction": "Each no is smaller and faster.",
   "takes": 8,
-  "want": "alive"
+  "want": "quick"
  },
  {
   "id": "b02a",
@@ -185,8 +185,9 @@
   "text": "I'm an old man. My hands may not open.",
   "emotion": "Honest",
   "direction": "The first time he has admitted it. Very quiet.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "b04d",
@@ -194,8 +195,9 @@
   "text": "Then I'll open them for you.",
   "emotion": "Tender",
   "direction": "No thinking. Simple. Shaking.",
-  "takes": 8,
-  "want": "alive"
+  "takes": 12,
+  "want": "alive",
+  "alt": true
  },
  {
   "id": "b05a",
@@ -220,9 +222,10 @@
   "who": "boy",
   "text": "Now!",
   "emotion": "Exploding",
-  "direction": "Everything he has.",
-  "takes": 8,
-  "want": "alive"
+  "direction": "Everything he has. Hoarse, from the chest, cracking, never shrill.",
+  "takes": 12,
+  "want": "loud",
+  "alt": true
  },
  {
   "id": "b05d",
@@ -230,17 +233,18 @@
   "text": "One. Two. Three.",
   "emotion": "Breathless",
   "direction": "Tiny, eyes shut, a long space between.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "b06a",
   "who": "driver",
   "text": "Hey! Who just fell on my truck?",
   "emotion": "Furious",
-  "direction": "Shouting out of a window, half asleep, half scared.",
+  "direction": "Shouting out of a window, half asleep, half scared. Hoarse, full throat, from the chest, never shrill.",
   "takes": 8,
-  "want": "alive"
+  "want": "loud"
  },
  {
   "id": "b06b",
@@ -248,8 +252,9 @@
   "text": "We're alive. We're alive!",
   "emotion": "Laughing and crying",
   "direction": "Cannot decide which one it is.",
-  "takes": 8,
-  "want": "alive"
+  "takes": 12,
+  "want": "alive",
+  "alt": true
  },
  {
   "id": "b06c",
@@ -302,8 +307,9 @@
   "text": "Stop the truck.",
   "emotion": "Ice cold",
   "direction": "All the breath gone. Very quiet.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "b07e",
@@ -311,8 +317,9 @@
   "text": "These are beds. They're all children.",
   "emotion": "Horrified",
   "direction": "Second sentence nearly without voice.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "b07f",
@@ -320,7 +327,8 @@
   "text": "I only drive.",
   "emotion": "Breaking",
   "direction": "The same words again, and now they do not work.",
-  "takes": 8,
-  "want": "alive"
+  "takes": 12,
+  "want": "alive",
+  "alt": true
  }
 ]

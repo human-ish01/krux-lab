@@ -23,8 +23,9 @@
   "text": "Mummy? Why did you stop?",
   "emotion": "Uneasy",
   "direction": "The first small doubt. A pause after Mummy.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "f01d",
@@ -32,8 +33,9 @@
   "text": "Everything is fine now.",
   "emotion": "Empty calm",
   "direction": "No fear left, no person left. Soft, slow, happy. Terrible.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "f02a",
@@ -69,7 +71,7 @@
   "emotion": "Plain",
   "direction": "Quick answer.",
   "takes": 8,
-  "want": "slow"
+  "want": "quick"
  },
  {
   "id": "f02e",
@@ -104,8 +106,9 @@
   "text": "One hour before the end, half of it still looks safe.",
   "emotion": "Horrified",
   "direction": "Almost a whisper. He says it to himself.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "f03b",
@@ -114,7 +117,7 @@
   "emotion": "Panic rising",
   "direction": "Counts, stops, understands, loud on the last two words.",
   "takes": 8,
-  "want": "slow"
+  "want": "alive"
  },
  {
   "id": "f03c",
@@ -131,17 +134,18 @@
   "text": "My village.",
   "emotion": "Breaking",
   "direction": "Barely any voice.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "f04a",
   "who": "boy",
   "text": "Wake up! You have to leave before sunrise!",
   "emotion": "Shouting",
-  "direction": "Hammering and shouting, voice cracks.",
+  "direction": "Hammering and shouting, voice cracks. Hoarse, from the chest, cracking, never shrill.",
   "takes": 8,
-  "want": "slow"
+  "want": "loud"
  },
  {
   "id": "f04b",
@@ -159,7 +163,7 @@
   "emotion": "Begging",
   "direction": "Out of breath, the words tumble.",
   "takes": 8,
-  "want": "slow"
+  "want": "quick"
  },
  {
   "id": "f04d",
@@ -167,8 +171,9 @@
   "text": "I know you. You're the one who told them about your sister.",
   "emotion": "Contempt",
   "direction": "It comes slowly, he recognises him. Ice.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "f04e",
@@ -176,8 +181,9 @@
   "text": "Yes. That was me.",
   "emotion": "Honest",
   "direction": "Quiet, no excuse. This costs him everything.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "f04f",
@@ -194,8 +200,9 @@
   "text": "I came back. There was nobody to tell.",
   "emotion": "Alone",
   "direction": "To four plates. Very small.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "f05b",
@@ -230,8 +237,9 @@
   "text": "Then I will have everyone.",
   "emotion": "Proud",
   "direction": "Happy.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "f05f",
@@ -239,8 +247,9 @@
   "text": "Then who will come to visit you?",
   "emotion": "Gentle",
   "direction": "Not mean. She really wonders.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "f06a",
@@ -284,8 +293,9 @@
   "text": "I knock on one. Then two of us knock on two.",
   "emotion": "Bright and fast",
   "direction": "The idea lights him up while he says it.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "quick",
+  "alt": true
  },
  {
   "id": "f06f",
@@ -293,8 +303,9 @@
   "text": "So good things can double too.",
   "emotion": "Moved",
   "direction": "A smile in the dark. He has waited thirty years to hear it.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "f07a",
@@ -311,8 +322,9 @@
   "text": "Somebody has to be the first lamp.",
   "emotion": "Warm",
   "direction": "Simple, tired, a small smile.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "f07c",
@@ -337,9 +349,9 @@
   "who": "boy",
   "text": "The paint is still wet.",
   "emotion": "Dread",
-  "direction": "Slow. Whisper.",
+  "direction": "Pure whisper, only air, no voice at all. Slow. Whisper.",
   "takes": 8,
-  "want": "slow"
+  "want": "whisper"
  },
  {
   "id": "f07f",
@@ -347,7 +359,8 @@
   "text": "Right on time.",
   "emotion": "Pleased",
   "direction": "Close, warm, like a proud teacher. No threat at all.",
-  "takes": 8,
-  "want": "slow"
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  }
 ]

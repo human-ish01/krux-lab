@@ -1,5 +1,16 @@
 # Where the series stands, 26 December 2026
 
+**Now made on the owner's PC**, in `Desktop\krux-anime\anime-course` (a git worktree of the branch `anime-course`). The voices are recorded in `Desktop\krux-lab\anime-course`.
+
+## Newest facts (they win over everything below)
+
+- **Pictures: only the LOCAL Coframe**, connector `coframe-local` (`node C:/Users/user/Desktop/Projects/coframestudio-main/connector/scripts/local.mjs`). It was added to Claude Code on 26 December; its tools load in a new chat. Never change anything in `coframe-preprod` again. Same project `prj_xveso1vzph2ik8nf`: 296 items, all 13 locked people are there. First call `list_projects`; if the project is missing, stop and tell the owner. Finished pictures lie in `connector/data/library/<project>/`. Never edit, move or delete anything in `data/`.
+- **The owner now wants to see the price of pictures and say yes first.** Ask once for a whole episode.
+- **Test an episode with one command:** `python studio/tests/play_all.py s01e08 --voices --jobs 2`. It takes over the voices and lines, builds, plays all parts at once, wide and phone, and makes contact sheets in `OUT`. While voices are recorded use `--jobs 1` or `2`: the listening check of the recording needs the processor too.
+- **Cutebot is closed completely** (app and voice server), by the owner's word, until the voices are finished. Then start both again: `Start-ScheduledTask -TaskName 'Cutebot voice'`, check http://127.0.0.1:7860/health, and open `Projects\cutebot\desktop\release\win-unpacked\Cutebot.exe`.
+- **The driver's first voice was invented as a woman of thirty; she is about fifty.** Three new tries (`audition driver50`) are queued as `08c`. Choose one, put it into `cast/driver`, before Episode 12 is recorded.
+- **Sharpening** needs Python 3.12: `Desktop\krux-anime\.venv\Scripts\python.exe studio/pictures/sharpen_all.py`. On the processor beside a recording it is far too slow. Wait until the graphics card is free (`GPU=0`).
+
 If a new chat has to take over again, `NEXT-CHAT-PROMPT.md` is the text to paste. Keep this page up to date after every finished step.
 
 Read this after `AGENTS.md` and `CLAUDE.md`. It is written by the Claude that made Episodes 1 to 17 in the cloud, for the Claude that carries on, on the owner's own computer. Where this page and an older page differ, this page is right.
@@ -20,7 +31,8 @@ Read this after `AGENTS.md` and `CLAUDE.md`. It is written by the Claude that ma
 |---|---|---|---|
 | 1 Hello, World (`s01e01-sharp`) | done | done | done |
 | 2 to 6 (`s01e02` to `s01e06`) | done, sent to the owner, no verdict yet | done | done |
-| 7 The Turning Light, 8 The Machine With One Rule | done | **missing here**, being recorded on the PC | done |
+| 7 The Turning Light | done, played wide and phone with voices | done (weak: w01e and w05b are quiet, not whispered) | done |
+| 8 The Machine With One Rule | done | being recorded on the PC | done |
 | 9 to 13 (`s02e09` to `s02e13`) | done | **missing** | done |
 | 14 The River | done | **missing** | 22 still soft |
 | 15 Two Sides of One Coin | done | **missing** | 28 still soft |
