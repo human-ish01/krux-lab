@@ -44,7 +44,7 @@
   "who": "boy",
   "text": "Then I'll cut them. Today!",
   "emotion": "Fierce",
-  "direction": "Jumps up, breathless, certain he has already won.",
+  "direction": "Jumps up, breathless, certain he has already won. Hoarse, from the chest, never shrill.",
   "takes": 8,
   "want": "loud",
   "alt": true
@@ -74,7 +74,7 @@
   "who": "boy",
   "text": "It burned! The whole branch, in one second!",
   "emotion": "Terror",
-  "direction": "Jumps back, voice cracks, the last words come out small.",
+  "direction": "Jumps back, voice cracks, the last words come out small. Hoarse, from the chest, never shrill.",
   "takes": 8,
   "want": "loud",
   "alt": true
@@ -204,7 +204,7 @@
   "who": "boy",
   "text": "And the branch touched two.",
   "emotion": "Chill",
-  "direction": "The joy goes out of him in the middle. Almost a whisper.",
+  "direction": "The joy drains out of him. Slow and hushed. He finishes the word 'touched' with a hard, clear end, waits one heartbeat, then 'two', cold and clear, on its own.",
   "takes": 12,
   "want": "quiet",
   "alt": true
@@ -264,8 +264,8 @@
   "who": "lineman",
   "text": "Stop! Not one more step!",
   "emotion": "Command",
-  "direction": "A roar that tears his throat. He has shouted this before, too late.",
-  "takes": 12,
+  "direction": "A roar that tears his throat. He has shouted this before, too late. Hoarse, from the chest, never shrill.",
+  "takes": 14,
   "want": "loud",
   "alt": true
  },
@@ -355,7 +355,7 @@
   "text": "I was the bird. Then I reached for my friend.",
   "emotion": "Naked",
   "direction": "Very quiet, no pity for himself. The last word is only breath.",
-  "takes": 12,
+  "takes": 14,
   "want": "quiet",
   "alt": true
  },
@@ -385,7 +385,7 @@
   "text": "Please. Don't play it.",
   "emotion": "Begging",
   "direction": "A proud man with nothing left. The last two words break.",
-  "takes": 12,
+  "takes": 14,
   "want": "quiet",
   "alt": true
  }
