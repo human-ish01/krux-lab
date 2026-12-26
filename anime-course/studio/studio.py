@@ -164,6 +164,8 @@ def series():
             small = io.BytesIO()
             Image.open(pic).convert("RGB").resize((640, 360), Image.LANCZOS).save(small, "JPEG", quality=80)
             said = {b["say"] for p in d["parts"] for b in p["beats"] if b.get("say")}
+            if not all((ep / "voice" / f"{i}.mp3").exists() for i in said):
+                continue        # an episode is shown when its voices are in, never silent
             about = d["about"].split(": ", 1)[-1]
             eps.append({"id": e, "season": s["n"], "n": int(m[1]), "title": d["name"], "about": about[0].upper() + about[1:], "parts": [p["target_seconds"] for p in d["parts"]],
                         "secs": sum(p["target_seconds"] for p in d["parts"]), "voices": all((ep / "voice" / f"{i}.mp3").exists() for i in said), "src": f"../episodes/{e}/build/index.html",

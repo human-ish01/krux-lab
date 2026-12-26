@@ -43,7 +43,7 @@
   "who": "boy",
   "text": "No. No! Get up! Walk!",
   "emotion": "Panic at himself",
-  "direction": "The first word is a gasp. Then he shouts at his own legs, louder each time.",
+  "direction": "The first word is a gasp. Then he shouts at his own legs, louder each time. Hoarse, from the chest, never shrill.",
   "takes": 12,
   "want": "loud",
   "alt": true
@@ -259,8 +259,8 @@
   "who": "lineman",
   "text": "Don't move your feet!",
   "emotion": "Command",
-  "direction": "A huge shout from far away through wind. A man who has seen somebody die like this.",
-  "takes": 14,
+  "direction": "A deep, rough man's bellow from the belly, throat like gravel, one hard order across the wind. Each word is a blow. Low and heavy, sharp stop on 'feet'.",
+  "takes": 12,
   "want": "loud",
   "alt": true
  },
@@ -269,16 +269,17 @@
   "who": "boy",
   "text": "Who are you?",
   "emotion": "Startled",
-  "direction": "He shouts it back into the wind, high and scared.",
-  "takes": 8,
-  "want": "loud"
+  "direction": "Startled, he throws it back into the wind from the chest, hoarse and shaking with cold, a teenage boy's rough voice cracking on 'you'.",
+  "takes": 12,
+  "want": "loud",
+  "alt": true
  },
  {
   "id": "a07e",
   "who": "lineman",
   "text": "Later! Is your hair up? Then it is looking for you!",
   "emotion": "Urgent",
-  "direction": "Shouting, fast, each sentence thrown like a rope.",
+  "direction": "Shouting, fast, each sentence thrown like a rope. Hoarse, from the chest, never shrill.",
   "takes": 12,
   "want": "loud",
   "alt": true
@@ -375,7 +376,7 @@
   "who": "lineman",
   "text": "You said please.",
   "emotion": "Shame",
-  "direction": "Almost nothing. A man who has said this to himself every night for years.",
+  "direction": "Pure whisper, only air, no voice at all. Head down, chin on the chest, lips hardly moving, a slow breath out that carries three heavy words.",
   "takes": 12,
   "want": "whisper",
   "alt": true
