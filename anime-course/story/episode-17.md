@@ -106,7 +106,7 @@ Boy: **Three times. Not one tooth more.** (Sure. Calm. He takes hold of the iron
 
 *Picture: driverchild*
 
-The driver: **It's open! Everybody inside! Run! Run!** (Shouting. Full voice, joy and fear.) `g04c`
+The driver: **It's open! Everybody inside! Run! Run!** (Shouting. Full voice, joy and fear. Hoarse, full throat, from the chest, never shrill.) `g04c`
 
 *Picture: closing*
 
@@ -154,7 +154,7 @@ The old teacher: **I don't have to see the last wheel. I know it turns.** (At pe
 
 *Picture: begs*
 
-Boy: **I won't go without you!** (Breaking. Shouted, the voice cracks.) `g06e`
+Boy: **I won't go without you!** (Breaking. Shouted, the voice cracks. Hoarse, from the chest, cracking, never shrill.) `g06e`
 
 *Picture: peace*
 
@@ -172,7 +172,7 @@ The old teacher: **Then everything I moved stops here. Go.** (Firm. Tender, and 
 
 *Picture: inside*
 
-Boy: **Teacher! Teacher!** (Desperate. Screamed against iron. The second one breaks.) `g07a`
+Boy: **Teacher! Teacher!** (Desperate. Screamed against iron. The second one breaks. Hoarse, from the chest, cracking, never shrill.) `g07a`
 
 *Picture: alone*
 
