@@ -3,62 +3,68 @@
   "id": "h01a",
   "who": "stonegirl",
   "text": "Shh. There is somebody at the gate.",
-  "emotion": "Scared",
-  "direction": "Whispered. She holds her breath after it.",
-  "takes": 8,
-  "want": "slow"
+  "emotion": "Frozen fear",
+  "direction": "Pure whisper, only air, no voice at all. One hand on the boy's sleeve, pulling him down. She stops breathing after the last word.",
+  "takes": 12,
+  "want": "whisper",
+  "alt": true
  },
  {
   "id": "h01b",
   "who": "guru",
   "text": "Open up, my boy. It is cold out here.",
   "emotion": "Too warm",
-  "direction": "Friendly and smooth. Kinder than he ever was. Something is wrong with it.",
-  "takes": 8,
-  "want": "slow"
+  "direction": "Leaning close to the iron from outside, friendly, a smile you can hear. No cold in it, no tiredness. A little too smooth.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "h01c",
   "who": "boy",
   "text": "Teacher? You got away from him?",
-  "emotion": "Hope",
-  "direction": "Breathless, almost crying with relief.",
-  "takes": 8,
-  "want": "slow"
+  "emotion": "Hope that hurts",
+  "direction": "Breathless, he has run to the gate. Half a laugh, half a sob, the word teacher breaks open.",
+  "takes": 12,
+  "want": "alive",
+  "alt": true
  },
  {
   "id": "h01d",
   "who": "guru",
   "text": "Of course. Let me in, and I'll give you every answer.",
-  "emotion": "Too warm",
-  "direction": "Sweet, patient, with no tiredness in it at all.",
-  "takes": 8,
-  "want": "slow"
+  "emotion": "Sweet",
+  "direction": "Patient, like offering a sweet to a child. Every word polished, not one breath out of place.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "h01e",
   "who": "boy",
   "text": "He never gave me an answer in his life.",
-  "emotion": "Cold",
-  "direction": "A long pause first. Low. His heart breaks and he steps back.",
-  "takes": 8,
-  "want": "slow"
+  "emotion": "Heart breaking, then ice",
+  "direction": "A long breath through the nose first. Very low. He steps back while he says it. The last word is cold.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "h01f",
   "who": "guru",
   "text": "Everything will be fine.",
   "emotion": "Empty",
-  "direction": "The same old voice, but nobody is inside it. Calm and slow.",
-  "takes": 8,
-  "want": "slow"
+  "direction": "The old man's voice with nobody inside it. Even, soft, no breath, every word the same weight.",
+  "takes": 12,
+  "want": "flat",
+  "alt": true
  },
  {
   "id": "h02a",
   "who": "driver",
   "text": "A wall behind us. A wall in front. Wonderful.",
-  "emotion": "Dry",
-  "direction": "Tired joke. She is scared and she hides it.",
+  "emotion": "Dry, scared underneath",
+  "direction": "Hands on hips, looking up and up. A tired snort before the last word.",
   "takes": 8,
   "want": "slow"
  },
@@ -66,53 +72,55 @@
   "id": "h02b",
   "who": "stonegirl",
   "text": "That's a rocket. A really old one. And it has one seat.",
-  "emotion": "Amazed",
-  "direction": "Starts excited. The last sentence is slow and quiet.",
-  "takes": 8,
-  "want": "slow"
+  "emotion": "Amazed, then a cold thought",
+  "direction": "Running up to it, words tumbling. Then she sees the seat, and the last sentence is slow and small.",
+  "takes": 12,
+  "want": "alive",
+  "alt": true
  },
  {
   "id": "h02c",
   "who": "hoodman",
   "text": "I built it for one person. I was never brave enough.",
-  "emotion": "Confession",
-  "direction": "A letter read in his voice. Soft, ashamed, honest for the first time.",
-  "takes": 8,
-  "want": "slow"
+  "emotion": "Shame",
+  "direction": "A letter, read in his own voice, almost under the breath. He stops after the first sentence. The second one costs him.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
  },
  {
   "id": "h02d",
   "who": "driver",
   "text": "It's from him. So it's a trap.",
-  "emotion": "Sure",
-  "direction": "Flat and quick, end of discussion.",
+  "emotion": "Door shut",
+  "direction": "Flat, quick, over the shoulder, already walking away.",
   "takes": 8,
-  "want": "slow"
+  "want": "quick"
  },
  {
   "id": "h02e",
   "who": "boy",
   "text": "Everything he gave me was a trap. And all of it was true.",
-  "emotion": "Decided",
-  "direction": "Quiet. He has thought about this for a long time.",
-  "takes": 8,
-  "want": "slow"
+  "emotion": "Tired and certain",
+  "direction": "Looking at the paper, not at her. Slow. He folds it up before the second sentence.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
  },
  {
   "id": "h03a",
   "who": "driver",
   "text": "There is nothing up there to push against. How can it go?",
-  "emotion": "Doubt",
-  "direction": "Honest question. She points at the empty sky.",
-  "takes": 8,
-  "want": "slow"
+  "emotion": "Honest question",
+  "direction": "Pointing up with her chin, a little annoyed that she has to ask.",
+  "takes": 8
  },
  {
   "id": "h03b",
   "who": "boy",
   "text": "It throws something away. And then it goes the other way.",
-  "emotion": "Discovering",
-  "direction": "Slow, he sees it while he speaks.",
+  "emotion": "Seeing it",
+  "direction": "Slowly, tasting each word, he sees it while he speaks. The end lifts, surprised.",
   "takes": 8,
   "want": "slow"
  },
@@ -120,35 +128,37 @@
   "id": "h03c",
   "who": "stonegirl",
   "text": "The same stone! But the last one pushed you the most!",
-  "emotion": "Excited",
-  "direction": "Fast, laughing, she can't stand still.",
-  "takes": 8,
-  "want": "slow"
+  "emotion": "Delight",
+  "direction": "Jumping on the spot, laughing through the words, faster and faster.",
+  "takes": 12,
+  "want": "alive",
+  "alt": true
  },
  {
   "id": "h03d",
   "who": "boy",
   "text": "Because every stone I throw makes me lighter.",
   "emotion": "Wonder",
-  "direction": "Soft, with a small laugh in it.",
+  "direction": "Looking at his empty hands. A small laugh of surprise inside the breath.",
   "takes": 8,
-  "want": "slow"
+  "want": "quiet"
  },
  {
   "id": "h04a",
   "who": "stonegirl",
   "text": "I can't plan it! Every second it's a different rocket!",
-  "emotion": "Desperate",
-  "direction": "Angry at herself, close to tears.",
-  "takes": 8,
-  "want": "slow"
+  "emotion": "Furious at herself",
+  "direction": "She throws the chalk down. Loud, close to tears, the voice cracks on different. From the chest, never shrill.",
+  "takes": 12,
+  "want": "loud",
+  "alt": true
  },
  {
   "id": "h04b",
   "who": "driver",
   "text": "How do you aim at something that never stays the same?",
-  "emotion": "Quiet",
-  "direction": "She really doesn't know. No joke this time.",
+  "emotion": "Lost",
+  "direction": "No joke this time. Quiet and rough, looking at the sky, she really doesn't know.",
   "takes": 8,
   "want": "slow"
  },
@@ -156,8 +166,8 @@
   "id": "h04c",
   "who": "boy",
   "text": "On the mountain, in the fog, I never saw the top.",
-  "emotion": "Remembering",
-  "direction": "Far away, slow.",
+  "emotion": "Far away",
+  "direction": "Eyes on his own bare feet. Remembering, almost to himself, a pause after each part.",
   "takes": 8,
   "want": "slow"
  },
@@ -165,198 +175,215 @@
   "id": "h04d",
   "who": "boy",
   "text": "I only asked: where am I now? And I took one step.",
-  "emotion": "Clear",
-  "direction": "Calm. It becomes simple while he says it.",
-  "takes": 8,
-  "want": "slow"
+  "emotion": "Becoming calm",
+  "direction": "Slow start. A pause before the last sentence, and then it is suddenly simple.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "h04e",
   "who": "stonegirl",
   "text": "Smaller steps! And the road bends over the wall by itself!",
-  "emotion": "Joy",
-  "direction": "Bursts out of her.",
-  "takes": 8,
-  "want": "slow"
+  "emotion": "Bursting",
+  "direction": "She draws while she shouts it, out of breath, laughing at the end.",
+  "takes": 12,
+  "want": "alive",
+  "alt": true
  },
  {
   "id": "h04f",
   "who": "boy",
   "text": "Nobody can see the whole way. You don't have to.",
-  "emotion": "Gentle",
-  "direction": "To her, and to himself. He misses his teacher.",
-  "takes": 8,
-  "want": "slow"
+  "emotion": "Tender",
+  "direction": "Close beside her, low. The second sentence is for himself, and he misses his teacher in it.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
  },
  {
   "id": "h05a",
   "who": "sister",
   "text": "What is behind the last wall?",
   "emotion": "Curious",
-  "direction": "Small voice in a huge room.",
+  "direction": "A tiny voice in a huge empty room. Chin on her knees, not afraid, just asking.",
   "takes": 8,
-  "want": "slow"
+  "want": "quiet"
  },
  {
   "id": "h05b",
   "who": "machine-m1",
   "text": "Me.",
-  "emotion": "Simple",
-  "direction": "One soft word, like a child telling a secret.",
-  "takes": 8,
-  "want": "slow"
+  "emotion": "A secret",
+  "direction": "One soft word, close to her ear, like a child telling a secret.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
  },
  {
   "id": "h05c",
   "who": "sister",
   "text": "All of you? Are you very big?",
-  "emotion": "Curious",
-  "direction": "Not afraid. A little excited.",
+  "emotion": "Excited",
+  "direction": "Leaning forward, eyes big, a little giggle hiding in the last words.",
   "takes": 8,
-  "want": "slow"
+  "want": "alive"
  },
  {
   "id": "h05d",
   "who": "machine-m1",
   "text": "I am very hungry.",
-  "emotion": "Lonely",
-  "direction": "Slow and quiet. It is true and it is frightening.",
-  "takes": 8,
-  "want": "slow"
+  "emotion": "Hungry",
+  "direction": "Very slow and very quiet. It doesn't threaten. It simply says what is true, and that is worse.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "h06a",
   "who": "driver",
   "text": "The gate is moving! They're opening it!",
-  "emotion": "Panic",
-  "direction": "Shouted across a yard.",
-  "takes": 8,
-  "want": "slow"
+  "emotion": "Alarm",
+  "direction": "Shouted across a yard while running. Hoarse, full throat, from the chest, never shrill.",
+  "takes": 12,
+  "want": "loud",
+  "alt": true
  },
  {
   "id": "h06b",
   "who": "oldman",
   "text": "Then we hold it! All of us! He showed us where to stand.",
-  "emotion": "Brave",
-  "direction": "Shouts to everyone. The last sentence is proud and lower.",
-  "takes": 8,
-  "want": "slow"
+  "emotion": "Proud",
+  "direction": "He shouts to a whole crowd, hoarse, low, from the chest. The last sentence drops, slow and proud.",
+  "takes": 12,
+  "want": "loud",
+  "alt": true
  },
  {
   "id": "h06c",
   "who": "driver",
   "text": "Eat this. You can't save the world on an empty stomach.",
-  "emotion": "Gruff love",
-  "direction": "Rough on the outside. Her voice nearly breaks at the end.",
-  "takes": 8,
-  "want": "slow"
+  "emotion": "Rough love",
+  "direction": "She pushes the bread into his hands without looking at him. Gruff, and the voice nearly breaks on stomach.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "h06d",
   "who": "stonegirl",
   "text": "You still have my stone. Bring it back.",
-  "emotion": "Holding back tears",
-  "direction": "Tries to sound angry.",
-  "takes": 8,
-  "want": "slow"
+  "emotion": "Angry so she won't cry",
+  "direction": "Teeth together, short and hard, swallowing before the last sentence.",
+  "takes": 12,
+  "alt": true
  },
  {
   "id": "h06e",
   "who": "boy",
   "text": "I will. I promise. I'll bring the stone.",
-  "emotion": "Tender",
-  "direction": "Warm and awkward, a small smile.",
-  "takes": 8,
-  "want": "slow"
+  "emotion": "Warm, awkward",
+  "direction": "A shy smile, too quick at first, then slower on the last words.",
+  "takes": 8
  },
  {
   "id": "h06f",
   "who": "stonegirl",
   "text": "I don't mean the stone.",
-  "emotion": "Tender",
-  "direction": "Very quiet. She finally says it.",
-  "takes": 8,
-  "want": "slow"
+  "emotion": "Finally said",
+  "direction": "Pure whisper, only air, no voice at all. A long breath in first. She doesn't look at him.",
+  "takes": 12,
+  "want": "whisper",
+  "alt": true
  },
  {
   "id": "h07a",
   "who": "boy",
   "text": "Where am I? How fast? One small step.",
-  "emotion": "Focus",
-  "direction": "Whispered like a prayer, one breath for each.",
-  "takes": 8,
-  "want": "slow"
+  "emotion": "A prayer",
+  "direction": "Pure whisper, only air, no voice at all. Eyes closed, a breath between each part, everything shaking around him.",
+  "takes": 12,
+  "want": "whisper",
+  "alt": true
  },
  {
   "id": "h07b",
   "who": "machine-m1",
   "text": "You are going to fall.",
-  "emotion": "Kind",
-  "direction": "Close to his ear, calm, almost sorry.",
-  "takes": 8,
-  "want": "slow"
+  "emotion": "Almost sorry",
+  "direction": "Right at his ear, calm and gentle, as if it was sad about it.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "h07c",
   "who": "boy",
   "text": "Maybe. But not in this second.",
-  "emotion": "Fearless",
-  "direction": "Through his teeth, against the shaking, then nearly a laugh.",
-  "takes": 8,
-  "want": "slow"
+  "emotion": "Defiant",
+  "direction": "Through his teeth, pushed into the seat, fighting for air. Then a wild little laugh inside the last words.",
+  "takes": 12,
+  "want": "alive",
+  "alt": true
  },
  {
   "id": "h08a",
   "who": "guru",
   "text": "I can hear it. Did he get over?",
-  "emotion": "Hope",
-  "direction": "The real teacher: rough, tired, alive. He holds his breath.",
-  "takes": 8,
-  "want": "slow"
+  "emotion": "Holding his breath",
+  "direction": "Rough, old, tired and alive. Head lifted, listening. The question comes out very small.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "h08b",
   "who": "hoodman",
   "text": "Yes.",
-  "emotion": "Moved",
-  "direction": "One soft word.",
-  "takes": 8,
-  "want": "slow"
+  "emotion": "Quiet",
+  "direction": "One soft word, on the breath out.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
  },
  {
   "id": "h08c",
   "who": "guru",
   "text": "Then you have lost.",
-  "emotion": "Triumph",
-  "direction": "Quiet, deep joy.",
-  "takes": 8,
-  "want": "slow"
+  "emotion": "Deep joy",
+  "direction": "He smiles for the first time in days. Low, slow, it warms his whole chest.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "h08d",
   "who": "hoodman",
   "text": "No, teacher. I have waited thirty years for him.",
-  "emotion": "Tender",
-  "direction": "Very slow. He is close to tears. It changes everything.",
-  "takes": 8,
-  "want": "slow"
+  "emotion": "Close to tears",
+  "direction": "Very slow, tender. A long stop after teacher. Thirty years are in the last words.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "h08e",
   "who": "boy",
   "text": "Hello? Is anybody there?",
-  "emotion": "Afraid",
-  "direction": "Into a huge dark empty place. Small voice.",
-  "takes": 8,
-  "want": "slow"
+  "emotion": "Alone",
+  "direction": "A small voice thrown into a huge black place. He listens after the first word.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  },
  {
   "id": "h08f",
   "who": "machine-m1",
   "text": "Careful. You are standing on me.",
-  "emotion": "Kind",
-  "direction": "From under his feet, from everywhere. Soft and polite. Silence after it.",
-  "takes": 8,
-  "want": "slow"
+  "emotion": "Polite and everywhere",
+  "direction": "Soft, courteous, almost kind, from under his feet. A stop after careful. Then slowly, simply.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
  }
 ]
