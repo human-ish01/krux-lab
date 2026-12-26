@@ -42,11 +42,11 @@ The driver: **They all look the same. And nobody drives, so there's nobody to as
 
 *Picture: ribbon*
 
-The driver: **Wait. It writes things down. It can't help itself.** (Excited whisper. She has found something. Faster and faster.) `d02d`
+The driver: **Wait. It writes things down. It can't help itself.** (Excited whisper. Leaning close, hushed and thrilled. 'Wait' is caught on a sharp breath in, then the words tumble out faster and higher, a grin breaking into the last one.) `d02d`
 
 *Picture: hatch*
 
-Boy: **Does it say which door?** (Desperate hope. Breath held.) `d02e`
+Boy: **Does it say which door?** (Desperate hope. Holding his breath, then it rushes out, trembling. The voice climbs on 'which door', close to begging.) `d02e`
 
 *Picture: ribbon*
 
@@ -88,7 +88,7 @@ The old teacher: **No big one.** (Sly. Three small words with a smile hidden in 
 
 *Picture: understood*
 
-Boy: **Thin ones.** (Realising. Almost only breath.) `d04c`
+Boy: **Thin ones.** (Realising. Pure whisper, only air, no voice at all. Mouth almost touching the ear, long soft breath on both words, eyes wide.) `d04c`
 
 **You play:** Tap. Cut every slice in two.
 
@@ -150,17 +150,17 @@ The old teacher: **Listen. They are all saying the same word.** (Cold horror. Ha
 
 *Picture: mouths*
 
-Grandfather: **Mother.** (Asleep. A whisper out of deep sleep. Almost no voice, only breath. A little boy inside an old man.) `d07w`
+Grandfather: **Mother.** (Asleep. Pure whisper, only air, no voice at all. Asleep on his back, lips barely moving. One long breath out that carries the whole word, longing for her.) `d07w`
 
-Grandfather: **Mother.** (Asleep. A whisper out of deep sleep. Almost no voice, only breath. A little boy inside an old man.) `d07w`
+Grandfather: **Mother.** (Asleep. Pure whisper, only air, no voice at all. Asleep on his back, lips barely moving. One long breath out that carries the whole word, longing for her.) `d07w`
 
-Grandfather: **Mother.** (Asleep. A whisper out of deep sleep. Almost no voice, only breath. A little boy inside an old man.) `d07w`
+Grandfather: **Mother.** (Asleep. Pure whisper, only air, no voice at all. Asleep on his back, lips barely moving. One long breath out that carries the whole word, longing for her.) `d07w`
 
 *Picture: asleep*
 
 *Picture: gives*
 
-Boy: **Hey. You forgot one.** (Tender. Whispered to a sleeping friend, with a smile that hurts.) `d07b`
+Boy: **Hey. You forgot one.** (Tender. Pure whisper, only air, no voice at all. Whispered to a sleeping friend, with a smile that hurts.) `d07b`
 
 *Picture: closed*
 
@@ -172,7 +172,7 @@ The stone girl: **One comes home. I pick one up.** (Waking. From very far away, 
 
 *Picture: whispers*
 
-The stone girl: **It was asking us things. All of us. At the same time.** (Terrified whisper. Gripping the stone. Each sentence smaller than the last.) `d07d`
+The stone girl: **It was asking us things. All of us. At the same time.** (Terrified whisper. Pure whisper, only air, no voice at all. Gripping the stone. Each sentence smaller than the last.) `d07d`
 
 *Picture: whatask*
 
