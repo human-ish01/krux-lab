@@ -50,7 +50,7 @@ The old teacher: **Then the rope is gone. So miss with stones first.** (Dry. A t
 
 *Picture: flat*
 
-Boy: **Flat and hard!** (Fierce. Shouted with the whole arm, throwing.) `c03a`
+Boy: **Flat and hard!** (Fierce. Shouted with the whole arm, throwing. Hoarse, from the chest, cracking, never shrill.) `c03a`
 
 *Picture: breath*
 
@@ -58,7 +58,7 @@ Boy: **Too low. It just fell.** (Frustrated. Out of breath.) `c03b`
 
 *Picture: sky*
 
-Boy: **Higher, then. As high as I can!** (Wild. Laughing with effort, throwing at the sky.) `c03c`
+Boy: **Higher, then. As high as I can!** (Wild. Leaning far back, whole arm swinging. Low husky voice, a breathless laugh first, then a hoarse shout from the belly that climbs with the throw, never shrill.) `c03c`
 
 *Picture: foot*
 
@@ -124,7 +124,7 @@ Boy: **One throw.** (Steady. One long breath, then the two words.) `c06a`
 
 *Picture: cheer*
 
-The driver: **It holds! It holds!** (Joyful. She forgets to be hard. She shouts like a girl.) `c06b`
+The driver: **It holds! It holds!** (Joyful. She forgets to be hard. She shouts like a girl. Hoarse, full throat, from the chest, never shrill.) `c06b`
 
 *Picture: lies*
 
