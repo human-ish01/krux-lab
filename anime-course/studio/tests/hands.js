@@ -29,6 +29,10 @@ if(g){const t1=Date.now();let k=0;const live=()=>p.evaluate(()=>!!window.__t.PL.
   else if(g[1]==='climb'){if(k===1){await snap('climb ask');await p.mouse.move(W*.55,H*.5);await p.mouse.down()}const x=await p.evaluate(()=>{const s=window.__t.PL.on;return s?.x||0}),u=Math.min(W/680,H*.92/480);await p.mouse.move(W/2+((k<7?x+80:420)-340)*u,H*.5,{steps:3});await p.waitForTimeout(500);if(k===4||k===9||k===13)await snap('climbing')}
   else if(g[1]==='grow'){if(k===1||k===4)await snap('grow '+k);await p.mouse.click(W/2,H/2);await p.waitForTimeout(420);if(k===10||k===12)await snap('grown')}
   else if(g[1]==='thin'){if(k===1){await snap('thin ask');await p.mouse.move(W/2,H/2);await p.mouse.down()}await p.waitForTimeout(700);if(k===3||k===6||k===9)await snap('thinner')}
+  else if(g[1]==='pair'){if(k===1)await snap('pair ask');await p.mouse.click(W/2,H/2);await p.waitForTimeout(700);if(k===1||k===2)await snap('falling '+k);await p.waitForTimeout(600)}
+  else if(g[1]==='claps'){if(k===1)await snap('claps ask');await p.mouse.click(W/2,H/2);await p.waitForTimeout(800);if(k<6)await snap('clap '+k)}
+  else if(g[1]==='letgo'){if(k===1){await p.waitForTimeout(600);await snap('letgo ask');await p.mouse.click(W/2,H/2);await p.waitForFunction(()=>window.__t.PL.on?.stop,null,{timeout:9000}).catch(()=>{});await snap('too early')}
+   else{await p.waitForFunction(()=>{const s=window.__t.PL.on;return !s?.live||s.w||(!s.stop&&s.f<0&&s.t>-3.03)},null,{timeout:9000}).catch(()=>{});await p.mouse.click(W/2,H/2);await p.waitForTimeout(1300);await snap('dropping');await p.waitForFunction(()=>{const s=window.__t.PL.on;return !s?.live||s.w>.3||s.stop},null,{timeout:9000}).catch(()=>{});await snap('landing')}}
   else if(g[1]==='lift'){if(k===1)await snap('lift ask');await p.mouse.click(W/2,H/2);await p.waitForTimeout(90);if(k===9||k===24)await snap('lifting')}
   else {await snap('chain ask');await p.click('.node.next',{timeout:3000}).catch(e=>console.log('noclick',e.message.slice(0,200)));await p.waitForTimeout(700)}
   if((g[1]==="rub"||g[1]==="pieces")?k===6||k===24:k===3&&g[1]!=='snuff')await snap(g[1]+' '+k)}

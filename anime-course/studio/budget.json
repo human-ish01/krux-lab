@@ -1,7 +1,7 @@
 {
  "currency": "USD",
  "approved": 20.35,
- "spent_estimate": 46.99,
+ "spent_estimate": 50.84,
  "note": "Episode 1 (sharp look): up to $9 approved on 2026-12-25, in Coframe only. Older work: 5.35 approved.",
  "log": [
   {
@@ -73,6 +73,11 @@
    "date": "2026-12-26",
    "what": "Episode 11: 27 frames and one repaint (quoted)",
    "usd": 2.8
+  },
+  {
+   "date": "2026-12-26",
+   "what": "Episode 12: 33 frames, one place, a stalled run made again (quoted, at most)",
+   "usd": 3.85
   }
  ]
 }

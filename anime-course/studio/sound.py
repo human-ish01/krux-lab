@@ -1,6 +1,6 @@
 """Makes every sound of an episode from maths, so nothing needs a licence. Needs numpy and ffmpeg.
   python studio/sound.py s01e01"""
-import subprocess, sys
+import shutil, subprocess, sys
 from pathlib import Path
 import numpy as np
 
@@ -641,10 +641,101 @@ def s02e11():
     return o
 
 
+def s02e12():
+    """The Fall: wind on a high bridge, a chase, claps that count, an old engine coming, a drop, and straw."""
+    e11 = s02e11(); e9 = s02e09(); o = {k: e11[k] for k in ("note", "stone", "step", "hit", "dread", "three", "idea", "tick", "lullaby", "big")}; o["thump"] = e9["thump"]; N = lambda k: 220 * 2 ** (k / 12); rng = np.random.default_rng(12)
+    d = 16.0; m = int(d * SR); t = np.arange(m) / SR; L = np.zeros((m, 2)); g = lambda c: .55 + .3 * np.sin(2 * np.pi * 2 / d * t + c * 1.6) + .15 * np.sin(2 * np.pi * 5 / d * t + c)
+    for c in (0, 1):                                                                        # high open wind: low body, and a thin whistle over the stone edge
+        L[:, c] = .8 * band(m, 60, 520) * g(c) + .16 * band(m, 700, 1500) * g(c) ** 3
+        L[:, c] += .035 * np.sin(2 * np.pi * 740 * t + 9 * np.sin(2 * np.pi * 3 / d * t)) * g(c + 1) ** 4
+    o["high"] = L, .3
+    drum = lambda f=46, s=.5, q=8: (lambda z: np.sin(2 * np.pi * np.cumsum(f + 90 * np.exp(-z * 26)) / SR) * np.exp(-z * q))(T(s))
+    d = 16.0; m = int(d * SR); L = np.zeros((m + 2 * SR, 2)); b = .25                       # the chase: running drums, a string that cannot sit still
+    for i in range(64):
+        put(L, drum(), i * b, (.9, .25, .45, .3)[i % 4] * (1 if i % 16 < 14 else 1.2), .4 + .2 * (i % 2))
+        z = T(.06); put(L, band(len(z), 3000, 9000) * np.exp(-z * 70), i * b, .1 if i % 2 else .05, .7)
+        k = (0, 0, 3, 0, 1, 0, 3, 5)[i % 8] + (0, 0, -2, -4)[i // 16]; z = T(.22)
+        put(L, sum(np.sin(2 * np.pi * N(k - 12) * h * (1 + q) * z) / h for h in range(1, 7) for q in (-.004, .004)) * np.exp(-z * 9) * np.minimum(1, z / .006), i * b, .1, .3 + .4 * (i % 2))
+    for r, k in enumerate((12, 15, 13, 11)): z = T(4.2); e = np.minimum(1, z / 2.5) * np.clip((4.2 - z) / .5, 0, 1); put(L, sum(np.sin(2 * np.pi * N(k) * h * (1 + q) * z + .02 * np.sin(2 * np.pi * 6 * z)) / h ** 1.2 for h in (1, 2, 3, 4) for q in (-.004, .003)) * e, r * 4, .07)
+    o["chase"] = room(L, .2, 1.2), .55
+    L = np.zeros((int(1.3 * SR), 2))                                                        # one clap, two old palms, in open air
+    for a, w in ((0, 1), (.007, .7), (.013, .5)): z = T(.12); put(L, band(len(z), 700, 3800) * np.exp(-z * 65), a, w)
+    z = T(.1); put(L, np.sin(2 * np.pi * 210 * z) * np.exp(-z * 50), 0, .5); put(L, .16 * L[:int(.3 * SR), 0].copy(), .34, 1, .8); o["clap"] = room(L, .22, .9), .62
+    d = 6.0; m = int(d * SR); t = np.arange(m) / SR; L = np.zeros((m, 2)); f = 13            # an old diesel: thirteen knocks a second, a rattle, a loose board
+    kn = np.maximum(0, np.sin(2 * np.pi * f * t)) ** 6 * (1 + .25 * np.sin(2 * np.pi * f / 2 * t))
+    for c in (0, 1): L[:, c] = band(m, 45, 260) * (.35 + 1.1 * kn) + .22 * band(m, 500, 1900) * kn + .3 * np.sin(2 * np.pi * 52 * t) * (.6 + .4 * kn) + .1 * band(m, 2200, 4200) * (kn * (np.sin(2 * np.pi * 1 * t + c) > .3))
+    o["engine"] = L, .4
+    d = 2.6; m = int(d * SR); t = np.arange(m) / SR; L = np.zeros((m, 2)); u = np.clip(t / 1.9, 0, 1); e = u ** 2 * (t < 1.9) + 0 * t   # falling: the air gets louder by odd numbers, then nothing
+    for c in (0, 1): L[:, c] = band(m, 200, 3400) * e + .4 * band(m, 60, 300) * e + .22 * np.sin(2 * np.pi * np.cumsum(760 - 520 * u) / SR + c * .3) * np.sqrt(u) * (t < 1.9)
+    o["fall"] = L, .62
+    L = np.zeros((int(3.0 * SR), 2)); put(L, drum(40, .7, 6), 0, 1.2)                       # straw takes them
+    z = T(1.2); put(L, band(len(z), 500, 7000) * (np.exp(-z * 7) + .25 * np.exp(-((z - .35) / .16) ** 2)), 0, .55)
+    for a in rng.exponential(.45, 170): z = T(.03); put(L, band(len(z), 2200, 9000) * np.exp(-z * 160), min(a, 2.5), rng.uniform(.05, .3), rng.uniform(.1, .9))
+    o["straw"] = room(L, .12, .7), .7
+    L = np.zeros((int(1.6 * SR), 2))                                                        # a hand moving in straw
+    for a in rng.uniform(0, 1.3, 120): z = T(.035); put(L, band(len(z), 1800, 8000) * np.exp(-z * 130), a, rng.uniform(.05, .35) * np.sin(np.pi * a / 1.3), rng.uniform(.3, .7))
+    o["rustle"] = room(L, .1, .5), .32
+    d = 19.2; m = int(d * SR); L = np.zeros((m + 3 * SR, 2))                                # alive: a road song, plucked, rolling with the wheels
+    for i in range(32):
+        r = (0, 5, 7, 0)[i // 8]; a = i * .6; put(L, pluck(N(r - 12), 1.6, .6), a, .34 if i % 2 == 0 else .18, .4); put(L, drum(52, .3, 14), a, .22 if i % 2 == 0 else .1)
+        for j, k in enumerate(((12, 16, 19), (16, 19, 24))[i % 2]): put(L, pluck(N(r + k), 1.4, .5), a + j * .2, .15, .3 + .2 * j)
+    for k, a in ((19, 0), (21, .6), (24, 1.2), (28, 2.4), (26, 3.6), (24, 4.8), (21, 6), (24, 7.2), (29, 8.4), (28, 9.6), (26, 10.8), (23, 12), (26, 13.2), (24, 14.4), (28, 15.6), (24, 16.8)): put(L, felt(N(k), 3, .9), a, .3, .55)
+    o["alive"] = room(L, .3, 1.8), .45
+    d = 20.0; m = int(d * SR); t = np.arange(m) / SR; L = np.zeros((m + 3 * SR, 2))         # what is under the straw: one low note, and a cradle song that has lost its way
+    for k, w in ((-24, .2), (-17, .09), (-23, .05)): put(L, sum(np.sin(2 * np.pi * N(k) * h * (1 + q) * t) / h for h in (1, 2, 3) for q in (-.003, .004)) * np.minimum(1, t / 3) * np.clip((d - t) / 3, 0, 1), 0, w)
+    for i, k in enumerate((12, 15, 14, 12, 7, 8, 7, 3, 12, 15, 14, 11)): z = bell(N(k + 12), 3.2, .5); put(L, z, 1.5 + i * 1.5 + rng.uniform(-.06, .1), .1, .35 + .3 * (i % 2)); put(L, bell(N(k + 12) * 1.012, 3.2, .3), 1.55 + i * 1.5, .05, .7)
+    o["cargo"] = room(L, .5, 3.0), .55
+    return o
+
+
+def s02e13():
+    """The Top: a stone through the air, a rope across the dark, wind that comes in bursts, a heart, and a town that is too happy."""
+    o = {k: "s02e12" for k in ("note", "stone", "step", "hit", "dread", "three", "idea", "tick", "lullaby", "big", "thump", "high", "engine", "cargo", "rustle")}; o["roll"] = "s02e09"; N = lambda k: 220 * 2 ** (k / 12); rng = np.random.default_rng(13)
+    L = np.zeros((int(.9 * SR), 2)); z = T(.6); e = np.exp(-((z - .16) / .11) ** 2)          # an arm and a stone through cold air
+    for c in (0, 1): put(L, band(len(z), 500, 2600) * e + .4 * band(len(z), 2600, 6000) * np.roll(e, int(.03 * SR)), .02 * c, 1, c)
+    o["whoosh"] = room(L, .15, .8), .5
+    d = 2.2; m = int(d * SR); t = np.arange(m) / SR; L = np.zeros((m, 2)); e = np.minimum(1, t / .35) * np.clip((d - t) / 1.1, 0, 1)   # one burst of wind
+    for c in (0, 1): L[:, c] = (band(m, 90, 900) + .35 * band(m, 900, 2600) * e) * e + .16 * np.sin(2 * np.pi * np.cumsum(420 + 260 * e + 8 * np.sin(2 * np.pi * 5 * t + c)) / SR) * e ** 2
+    o["gust"] = L, .6
+    L = np.zeros((int(.7 * SR), 2))                                                          # a hand closes on old rope, and the rope answers
+    z = T(.09); put(L, band(len(z), 300, 1800) * np.exp(-z * 45), 0, .9, .45)
+    for i in range(9): z = T(.03); put(L, band(len(z), 700, 3200) * np.exp(-z * 120), .07 + i * .035 + rng.uniform(0, .01), .3 * np.exp(-i * .22), .5)
+    z = T(.4); put(L, np.sin(2 * np.pi * np.cumsum(190 + 60 * z) / SR) * band(len(z), 20, 60) * np.exp(-z * 8), .06, .35); o["rope"] = room(L, .1, .5), .5
+    L = np.zeros((int(1.8 * SR), 2)); lub = lambda f: (lambda z: np.sin(2 * np.pi * np.cumsum(f + 40 * np.exp(-z * 40)) / SR) * np.exp(-z * 16))(T(.3))
+    for a in (0, .9): put(L, lub(52), a, 1); put(L, lub(44), a + .24, .65)
+    o["heart"] = L, .6
+    L = np.zeros((int(1.0 * SR), 2)); z = T(.16); put(L, band(len(z), 180, 1200) * np.exp(-z * 34), 0, 1); z = T(.1); put(L, np.sin(2 * np.pi * 120 * z) * np.exp(-z * 40), 0, .8)
+    for i, a in enumerate((.16, .27, .35)): z = T(.03); put(L, band(len(z), 900, 3000) * np.exp(-z * 130), a, .3 - .07 * i, .6)
+    o["foot"] = room(L, .1, .5), .55                                                         # a small stone lands on an old man's foot
+    d = 16.0; m = int(d * SR); L = np.zeros((m + 3 * SR, 2))                                 # the throws: plucked, curious, it keeps climbing and coming back down
+    for i in range(32):
+        a = i * .5; r = (0, 0, 5, 7)[i // 8]; put(L, pluck(N(r - 12), 1.2, .6), a, .3 if i % 4 == 0 else .12, .4)
+        k = (0, 4, 7, 12, 16, 12, 7, 4)[i % 8]; put(L, pluck(N(r + k), 1.3, .45), a, .22, .3 + .05 * (i % 8))
+        if i % 4 == 2: z = T(.05); put(L, band(len(z), 2500, 7000) * np.exp(-z * 80), a, .08, .6)
+    for a, k in ((0, 19), (3, 21), (4, 23), (7, 24), (8, 28), (11, 24), (12, 23), (14, 19)): put(L, felt(N(k), 3, .7), a, .16, .6)
+    o["throws"] = room(L, .28, 1.6), .4
+    d = 20.0; m = int(d * SR); t = np.arange(m) / SR; L = np.zeros((m + 4 * SR, 2))          # the top: everything stops climbing and rings on one still chord
+    for i, (k, w) in enumerate(((-12, .3), (0, .2), (7, .16), (12, .13), (16, .1), (23, .05))): put(L, sum(np.sin(2 * np.pi * N(k) * h * (1 + q) * t) / h ** 1.6 for h in (1, 2, 3) for q in (-.0015, .002)) * np.minimum(1, np.maximum(0, t - i * .8) / 2.5) * np.clip((d - t) / 4, 0, 1), 0, w, .3 + .08 * i)
+    for a, k in ((0, 24), (2.5, 28), (5, 31), (7.5, 35), (10, 36), (13, 35), (15, 31)): put(L, bell(N(k), 4, .6), a, .12, .4 + .03 * k % .3)
+    o["top"] = room(L, .5, 3.2), .5
+    d = 24.0; m = int(d * SR); L = np.zeros((m + 4 * SR, 2))                                 # the happy town: a music box waltz, clean, perfect, and the same again and again
+    for r in range(4):
+        for i, k in enumerate((12, 16, 19, 24, 19, 16, 17, 21, 24, 19, 16, 14)): put(L, bell(N(k + 12) * (1 - .003 * (r == 3)), 2.2, .8), r * 6 + i * .5, .3 if i % 3 == 0 else .18, .35 + .3 * (i % 2))
+        for i, k in enumerate((0, 5, 5, 7)): put(L, felt(N(k), 3, .6), r * 6 + i * 1.5, .22, .5)
+    t = np.arange(m) / SR; put(L, sum(np.sin(2 * np.pi * N(k) * (1 + q) * t) for k in (-24, -23) for q in (-.002, .002)) * np.clip((t - 9) / 9, 0, 1) * np.clip((d - t) / 3, 0, 1), 0, .05)
+    o["town"] = room(L, .45, 2.8), .42
+    L = np.zeros((int(14 * SR), 2))                                                          # she does not know him: the mother's song, one hand, almost no strength
+    for a, k in ((0, 12), (1.1, 15), (2.2, 19), (3.6, 17), (5.0, 15), (6.4, 14), (7.8, 12), (9.6, 7)): put(L, felt(N(k), 5, .8), a, .5, .45); put(L, felt(N(k - 12), 5, .5), a + .02, .14, .4)
+    o["bread"] = room(L, .5, 3.0), .5
+    return o
+
+
 if __name__ == "__main__":
     eid = sys.argv[1]
     out = Path(__file__).resolve().parent.parent / "episodes" / eid / "sound"; out.mkdir(exist_ok=True)
-    for name, (L, peak) in globals()[eid.replace("-", "_")]().items():
+    for name, v in globals()[eid.replace("-", "_")]().items():
+        if isinstance(v, str): shutil.copy(out.parent.parent / v / "sound" / f"{name}.mp3", out / f"{name}.mp3"); print(name, "from", v); continue   # an episode's name: the same sound as there
+        L, peak = v
         L = np.tanh(L / np.abs(L).max() * 1.15); L = L / np.abs(L).max() * peak
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", str(SR), "-ac", "2", "-i", "-", "-b:a", "128k", str(out / f"{name}.mp3")],
                        input=(L * 32767).astype("<i2").tobytes(), check=True)
