@@ -602,6 +602,45 @@ def s02e10():
     return o
 
 
+def s02e11():
+    """The Growing Square: rain on mud, rain on tin, hammers that turn into music, forty hands, and a warm roof."""
+    e10 = s02e10(); e9 = s02e09(); o = {k: e10[k] for k in ("note", "stone", "step", "hit", "dread", "three", "idea", "tick", "lullaby")}; o["big"] = e9["big"]; o["settle"] = e9["settle"]; N = lambda k: 220 * 2 ** (k / 12); rng = np.random.default_rng(11)
+    tin = lambda s=.5, f=1.0: (lambda z: sum(a * np.sin(2 * np.pi * f * q * z + i) * np.exp(-z * r) for i, (q, a, r) in enumerate(((412, .5, 9), (987, .4, 13), (1630, .3, 17), (2741, .22, 24), (4180, .15, 34)))) + .5 * band(len(z), 1500, 7000) * np.exp(-z * 60))(T(s))
+    d = 18.0; m = int(d * SR); t = np.arange(m) / SR; L = np.zeros((m, 2))                                                                                                                                                      # rain in the open: soft, wide, on mud
+    for c in (0, 1): L[:, c] = .5 * band(m, 400, 6500) * (.8 + .2 * np.sin(2 * np.pi * 2 / d * t + c * 2)) + .35 * band(m, 90, 400)
+    for a in rng.uniform(0, d - .2, 260): z = T(.05); put(L, np.sin(2 * np.pi * rng.uniform(700, 1900) * z * (1 + 3 * z)) * np.exp(-z * 90), a, rng.uniform(.05, .2), rng.uniform(.05, .95))
+    o["rain"] = L, .34
+    L = np.zeros((m, 2))                                                                                                                                                                                                        # rain on a tin roof: under it
+    for c in (0, 1): L[:, c] = .22 * band(m, 300, 2600)
+    for a in rng.uniform(0, d - .3, 1100): z = T(.14); f = rng.uniform(.7, 1.6); put(L, (np.sin(2 * np.pi * 640 * f * z) * np.exp(-z * 60) + .5 * np.sin(2 * np.pi * 1730 * f * z) * np.exp(-z * 80)), a, rng.uniform(.04, .22), rng.uniform(.05, .95))
+    o["roof"] = room(L, .25, .9)[:m], .36
+    L = np.zeros((int(1.1 * SR), 2)); put(L, tin(.8), 0, .8); z = T(.2); put(L, np.sin(2 * np.pi * np.cumsum(90 + 160 * np.exp(-z * 40)) / SR) * np.exp(-z * 22), 0, .8); o["hammer"] = room(L, .15, .5), .5
+    L = np.zeros((int(5.5 * SR), 2)); z = T(5); put(L, band(len(z), 25, 180) * (np.exp(-z * 1.1) + .6 * np.exp(-((z - 1.1) / .4) ** 2) + .3 * np.exp(-((z - 2.4) / .6) ** 2)), 0, 1.4); z = T(.5); put(L, band(len(z), 200, 3000) * np.exp(-z * 14), 0, .4); o["thunder"] = room(L, .4, 2.6), .7
+    d = 19.2; m = int(d * SR); L = np.zeros((m + 3 * SR, 2)); b = .3                                                                                                                                                            # building: hammers find a beat, strings run after them
+    for r in range(4):
+        root = (0, -4, 3, -2)[r]; a = r * 16 * b
+        for i in range(16):
+            if i % 4 == 0 or i in (6, 10, 14): put(L, tin(.5, 1 + .05 * (i % 3)), a + i * b, .26 if i % 4 else .4, .3 + .4 * (i % 2))
+            if i % 8 in (0, 3, 6): z = T(.5); put(L, np.sin(2 * np.pi * np.cumsum(48 + 80 * np.exp(-z * 30)) / SR) * np.exp(-z * 9), a + i * b, .6)
+            put(L, pluck(N(root + (12, 15, 19, 24, 22, 19, 15, 19)[i % 8]), 1.2, .6), a + i * b, .24, .25 + .5 * (i % 4) / 3)
+        z = T(5.2); e = np.minimum(1, z / 1.2) * np.clip((5.2 - z) / .8, 0, 1)
+        for k in (-12, 0, 7, 12): put(L, sum(np.sin(2 * np.pi * N(root + k) * h * (1 + q) * z) / h ** 1.3 for h in (1, 2, 3) for q in (-.002, .003)) * e, a, .045)
+    o["build"] = room(L, .25, 1.6), .5
+    d = 14.4; m = int(d * SR); L = np.zeros((m + 2 * SR, 2))                                                                                                                                                                    # holding it up: drums under a chord that keeps climbing
+    for i in range(48): z = T(.5); put(L, np.sin(2 * np.pi * np.cumsum(46 + 90 * np.exp(-z * 26)) / SR) * np.exp(-z * 8), i * .3, .75 if i % 4 == 0 else .35, .4 + .2 * (i % 2)); put(L, tin(.3, .8), i * .3, .12) if i % 2 else None
+    for i, k in enumerate((-12, -10, -9, -7, -5, -4, -2, 0)): z = T(2.3); e = np.minimum(1, z / .2) * np.clip((2.3 - z) / .5, 0, 1); put(L, sum(np.sin(2 * np.pi * N(k + j) * h * (1 + q) * z) / h ** 1.1 for j in (0, 7, 12) for h in (1, 2, 3, 4) for q in (-.003, .003)) * e, i * 1.8, .06 + .006 * i)
+    o["strain"] = room(L, .2, 1.4), .55
+    d = 28.0; m = int(d * SR); L = np.zeros((m + 4 * SR, 2)); ch = ((0, 4, 7), (-3, 0, 4), (-7, -3, 0), (-5, -1, 2), (0, 4, 7), (4, 7, 11), (5, 9, 12), (0, 4, 7))                                                               # dry: a small warm song for people who had forgotten
+    for i, c3 in enumerate(ch):
+        a = i * 3.5; put(L, felt(N(c3[0] - 12), 5, 1), a, .42, .4)
+        for j in range(7): put(L, pluck(N(c3[j % 3] + (12 if j > 2 else 0)), 2.4, .5), a + j * .5, .17, .3 + .06 * j)
+        z = T(4.4); e = np.minimum(1, z / 1.2) * np.clip((4.4 - z) / 1.1, 0, 1)
+        for k in c3: put(L, sum(np.sin(2 * np.pi * N(k) * h * (1 + q) * z + .012 * np.sin(2 * np.pi * 5 * z)) / h ** 1.5 for h in (1, 2, 3) for q in (-.003, .002)) * e, a, .05, .5 + .04 * (k % 3))
+    for k, a in ((16, 0), (19, 1.5), (24, 2.5), (23, 3.5), (19, 5), (16, 7), (17, 8.5), (21, 9.5), (19, 10.5), (14, 12), (16, 14), (19, 15.5), (24, 16.5), (28, 17.5), (26, 19), (24, 21), (21, 22), (24, 24.5)): put(L, felt(N(k), 4, .9), a, .34, .55)
+    o["dry"] = room(L, .4, 2.6), .5
+    return o
+
+
 if __name__ == "__main__":
     eid = sys.argv[1]
     out = Path(__file__).resolve().parent.parent / "episodes" / eid / "sound"; out.mkdir(exist_ok=True)

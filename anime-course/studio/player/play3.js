@@ -76,3 +76,35 @@ Object.assign(SCENES, {
   }, end: wipe }
 });
 Object.assign(AUTO2, { feel: s => { s.n = s.goal; s.t = .5; }, zoom: s => { s.z = 1; }, climb: s => { s.x = 420; s.b = [...Array(17)].map((_, i) => i + 3); s.t = .001; } });
+
+const TIN = [150, 164, 190], RIDGE = [96, 110, 140];
+// One sheet of tin, with its ridges.
+function sheet(S, x, y, w, h, col, k = 1) { box(S, x + 1.5, y + 1.5, x + w - 1.5, y + h - 1.5, col, k); if (w > 14) for (let i = 1; i < 5; i++) box(S, x + w * i / 5 - 1, y + 3, x + w * i / 5 + 1, y + h - 3, [8, 10, 22], .55 * k); }
+Object.assign(SCENES, {
+  // A roof of three by three sheets, one step wider each way. Every tap nails one sheet: three on this side, three on that side, and one in the corner.
+  grow: { start(s) { s.n = 0; s.k = []; s.t = 0; s.slots = [[3, 2], [3, 1], [3, 0], [0, -1], [1, -1], [2, -1], [3, -1]]; }, step(s, dt) {
+    const S = stage(520, 480), { P } = S, C = 80, ox = 92, oy = 156, at = ([a, b]) => [ox + a * C, oy + b * C]; if (HAND.tapped && s.live && s.n < 7) { s.k[s.n] = 0; s.n++; play('s:hammer', { gain: 1, speed: .9 + s.n * .04 }); play('s:note', { gain: .5, speed: [1, 1, 1, 1.26, 1.26, 1.26, 2][s.n - 1] }); } HAND.tapped = false; if (s.age > 22 && s.n < 7 && Math.random() < dt * 2) { s.k[s.n] = 0; s.n++; }
+    for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) sheet(S, ...at([a, b]), C, C, RIDGE, 1);
+    s.slots.forEach((q, i) => { const [x, y] = at(q), next = i === s.n; if (i < s.n) { s.k[i] = Math.min(1, s.k[i] + dt * 7); const z = 1 + .35 * (1 - s.k[i]), c = C * z; sheet(S, x + (C - c) / 2, y + (C - c) / 2, c, c, i === 6 ? AMBER : PALE, 1.3); } else { const k = next ? .7 + .5 * Math.sin(clock * 6) : .28; for (const [a, b, c, d] of [[0, 0, C, 0], [0, C, C, C], [0, 0, 0, C], [C, 0, C, C]]) bar(S, x + a + (a ? -3 : 3) * (b === d ? 0 : 1), y + b + (b ? -3 : 3) * (a === c ? 0 : 1), x + c + (c ? -3 : 3) * (b === d ? 0 : 1), y + d + (d ? -3 : 3) * (a === c ? 0 : 1), 2.4, next ? AMBER : GREY, k); } });
+    if (s.n >= 7) { s.t += dt; const g = i => clamp((s.t - .5 - i * .6) / .3); put('a', '3', P(ox + 4.55 * C, oy + 1.5 * C), g(0), 50 * S.u); put('b', '3', P(ox + 1.5 * C, oy - 1.42 * C), g(1), 50 * S.u); put('c', '1', P(ox + 4.55 * C, oy - .5 * C), g(2), 50 * S.u, '#ffc06a'); for (let i = 0; i < 3; i++) if (g(i) > 0 && !(s.rung > i)) { s.rung = i + 1; play('s:note', { gain: .8, speed: [1, 1.26, 1.5][i] }); } }
+    ask(s.live && s.n < 7 ? s.hint : ''); return s.t > 3.4;
+  }, end: wipe },
+  // Hold, and the new part gets thinner and thinner. The bar below is always the whole of what was added: two sides and a corner. The corner's share goes to nothing.
+  thin: { start(s) { s.z = 0; s.t = 0; s.loop = play('s:settle', { loop: true, gain: .0001 }); }, step(s, dt) {
+    const S = stage(590, 500), { P } = S, press = s.live && (HAND.down || HAND.key && HAND.moved > 0); if (s.z < 1) s.z = clamp(s.z + dt * (press ? .2 * (1 + s.age / 18) : s.age > 22 ? .1 : 0)); s.loop.set?.(press ? .8 : .12);
+    const h = Math.pow(10, -2 * s.z), A = 200, w = Math.max(3, h * A / 3), x = 170, y = 96, amb = Math.min(1, h * 1.2 + .12); sheet(S, x, y, A, A, RIDGE, 1); box(S, x + A + 1, y, x + A + w, y + A, PALE, 1.4); box(S, x, y - w, x + A, y - 1, PALE, 1.4); box(S, x + A + 1, y - w, x + A + w, y - 1, AMBER, 1.5); const [gx, gy] = P(x + A + w / 2, y - w / 2); glowDots(gx, gy, (18 + 60 * h) * S.u, amb);
+    const W = 520, X = 35, Y = 372, sh = h / (6 + h), a = W * (1 - sh) / 2; box(S, X, Y, X + a - 2, Y + 34, PALE, 1.4); box(S, X + a + 2, Y, X + 2 * a - 2, Y + 34, PALE, 1.4); if (sh > .0022) { box(S, X + 2 * a + 2, Y, X + W, Y + 34, AMBER, 1.5); const [q, r] = P(X + 2 * a + W * sh / 2, Y + 17); glowDots(q, r, 46 * S.u, .3 + sh * 4); } else if (!s.gone) { s.gone = true; play('s:tick', { gain: 1, speed: .7 }); }
+    const f = v => v >= .1 ? v.toFixed(1) : v >= .01 ? v.toFixed(2) : v >= .001 ? v.toFixed(3) : v.toFixed(4); put('l', f(3 * h), P(X + a / 2, Y - 28), 1, 36 * S.u); put('r', f(3 * h), P(X + a * 1.5, Y - 28), 1, 36 * S.u); put('q', f(h * h), P(Math.min(X + W - 20, X + 2 * a + Math.max(20, W * sh / 2)), Y + 64), Math.max(.25, 1 - s.t), 32 * S.u, '#ffc06a');
+    if (s.z >= 1) { if (!s.t) play('s:note', { gain: 1, speed: .75 }); s.t += dt; } ask(s.live && s.z < 1 ? s.hint : ''); return s.t > 2.6;
+  }, end(s) { s.loop.stop(.6); wipe(); } },
+  // The roof is falling. Every tap is a pair of hands. Tap fast until it stands.
+  lift: { start(s) { s.y = .3; s.f = 0; s.hit = Array(9).fill(0); s.t = 0; s.i = 0; s.loop = play('s:strain', { loop: true, gain: .5 }); }, step(s, dt) {
+    const S = stage(680, 460); if (HAND.tapped && s.live && !s.t) { s.f += .115; s.hit[s.i = (s.i + 4) % 9] = 1; play('s:step', { gain: .8, speed: .7 + .6 * s.y }); } HAND.tapped = false; const got = Math.min(1, s.f * dt * 9); s.f -= got; if (!s.t) s.y = clamp(s.y + got - dt * (.16 + .1 * s.y) + (s.age > 20 ? dt * .4 : 0), .06, 1); s.loop.set?.(.4 + .6 * s.y);
+    if (s.y >= 1 && !s.t) { s.t = .001; play('s:big', { gain: .8 }); play('s:note', { gain: 1, speed: 1 }); } if (s.t) s.t += dt; s.hit = s.hit.map(v => Math.max(0, v - dt * 3.5));
+    const sway = s.t ? 0 : .018 * Math.sin(clock * 17) * (1 - s.y), a = -.30 * (1 - s.y) + sway, X = q => 340 + q * Math.cos(a), Y = q => 176 + 92 * (1 - s.y) + q * Math.sin(a), warm = s.t ? clamp(s.t * 1.5) : .25 * s.y; const [gx, gy] = S.P(340, 250); glowDots(gx, gy, 330 * S.u, .7 * warm);
+    INK = ink(120, 150, 215); for (let i = 0; i < 120; i++) { const u = NT[i] * 680, sp = .9 + NT[i + 200] * .5, v = (NT[i + 400] + clock * sp) % 1 * 480; if (v > Y(u - 340) && Math.abs(u - 340) < 268) continue; const [p, q] = S.P(u, v); field(p, q, p + pc, q + 16 * S.u, () => .7); }
+    for (let i = 0; i < 9; i++) { const q = -232 + i * 58, x = X(q), top = Y(q), g = 400, tall = i % 4 === 2 ? 30 : i % 3 ? 0 : 14, head = Math.max(top + 34, g - 118 - tall), col = s.hit[i] > 0 || s.t ? PALE : [120, 128, 158]; bar(S, x, g, x, head + 14, 15, i === 4 ? [214, 196, 170] : [84, 82, 104], 1.2); ring(S, x, head, 5, 11, col, 1.3); bar(S, x - 7, head + 20, x - 15, top + 6, 5, col, 1.2); bar(S, x + 7, head + 20, x + 15, top + 6, 5, col, 1.2); if (i === 4) bar(S, x - 7, head + 14, x + 7, head + 14, 7, [196, 40, 44], 1.4); }
+    bar(S, X(-268), Y(-268), X(268), Y(268), 13, TIN, 1.4); bar(S, X(-268), Y(-268) + 9, X(268), Y(268) + 9, 4, RIDGE, 1.2); box(S, 0, 402, 680, 405, [80, 90, 130], .7); ask(s.live && !s.t ? s.hint : ''); return s.t > 2.2;
+  }, end(s) { s.loop.stop(.3); wipe(); } }
+});
+Object.assign(AUTO2, { grow: s => { s.n = 7; s.k = Array(7).fill(1); s.t = 2.4; }, thin: s => { s.z = 1; }, lift: s => { s.y = 1; } });
