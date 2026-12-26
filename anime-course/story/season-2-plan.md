@@ -11,7 +11,7 @@
 - **The boy.** Angry for the first time. He wants to be fast, and he learns he has to be exact.
 - **The girl with the stones.** Asleep in a tower. He has her stone. She wakes in Episode 14, and what she dreamed is the first proof that the sleepers are being used for something.
 - **The old teacher.** He is slowing down and hides it. He teaches faster every day, and the boy thinks he is only being strict.
-- **The driver (new), 30.** Drives a food truck for the machine and tells herself she only drives. Funny, tired, never lies. Wound: she once carried sleepers in the back and didn't look.
+- **The driver (new), about 50.** Drives a food truck for the machine and tells herself she only drives. Funny, tired, never lies. Wound: she once carried sleepers in the back and didn't look.
 - **The man in the hood.** He writes the boy short letters. They are kind, they are correct, and each one is a door he wants the boy to walk through.
 - **His sister.** We see her for one minute in every episode, alone with the machine. She asks it questions. It has started asking some back.
 

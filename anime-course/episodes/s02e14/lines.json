@@ -1,0 +1,317 @@
+[
+ {
+  "id": "d01a",
+  "who": "guru",
+  "text": "You've been crying.",
+  "emotion": "Tender",
+  "direction": "Very soft. He saw it at once and wishes he had not.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "d01b",
+  "who": "boy",
+  "text": "It was the wind.",
+  "emotion": "Hiding",
+  "direction": "Too quick, voice still thick.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "d01c",
+  "who": "driver",
+  "text": "There is no wind.",
+  "emotion": "Dry",
+  "direction": "Flat, honest, almost kind. A small pause before it.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "d01d",
+  "who": "boy",
+  "text": "She gave me her bread. She didn't know my name.",
+  "emotion": "Shattered",
+  "direction": "First sentence almost proud. The second one breaks in the middle.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "d02a",
+  "who": "driver",
+  "text": "This is where they go. Every night, a white truck. Then a door.",
+  "emotion": "Haunted",
+  "direction": "Low. She has never said it aloud before.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "d02b",
+  "who": "guru",
+  "text": "Which door?",
+  "emotion": "Tense",
+  "direction": "Short, urgent, under his breath.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "d02c",
+  "who": "driver",
+  "text": "They all look the same. And nobody drives, so there's nobody to ask.",
+  "emotion": "Bitter",
+  "direction": "A tired laugh that is not a laugh, on the last words.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "d02d",
+  "who": "driver",
+  "text": "Wait. It writes things down. It can't help itself.",
+  "emotion": "Excited whisper",
+  "direction": "She has found something. Faster and faster.",
+  "takes": 8,
+  "want": "fast"
+ },
+ {
+  "id": "d02e",
+  "who": "boy",
+  "text": "Does it say which door?",
+  "emotion": "Desperate hope",
+  "direction": "Breath held.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "d02f",
+  "who": "driver",
+  "text": "No. Only how fast it went.",
+  "emotion": "Disappointed",
+  "direction": "It falls out of her.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "d03a",
+  "who": "guru",
+  "text": "A river is like that. It shows you how fast. Never how much.",
+  "emotion": "Calm",
+  "direction": "Slowly, listening to the water between the sentences.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "d03b",
+  "who": "boy",
+  "text": "Then how do you know how much went by?",
+  "emotion": "Impatient",
+  "direction": "Real frustration. There is no time for rivers.",
+  "takes": 8,
+  "want": "fast"
+ },
+ {
+  "id": "d03c",
+  "who": "guru",
+  "text": "Take one easy minute. Count what it brings.",
+  "emotion": "Warm",
+  "direction": "A door is being opened for the boy.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "d03d",
+  "who": "boy",
+  "text": "Tall is how fast. Wide is how long. The box is how far.",
+  "emotion": "Discovering",
+  "direction": "Each short sentence is a new small light.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "d03e",
+  "who": "guru",
+  "text": "Good. Now show me the box in this one.",
+  "emotion": "Teasing",
+  "direction": "He knows very well that there is none.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "d04a",
+  "who": "boy",
+  "text": "There is no box. It never stays the same!",
+  "emotion": "Frustrated",
+  "direction": "Loud whisper, hands in the hair.",
+  "takes": 8,
+  "want": "fast"
+ },
+ {
+  "id": "d04b",
+  "who": "guru",
+  "text": "No big one.",
+  "emotion": "Sly",
+  "direction": "Three small words with a smile hidden in them.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "d04c",
+  "who": "boy",
+  "text": "Thin ones.",
+  "emotion": "Realising",
+  "direction": "Almost only breath.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "d04d",
+  "who": "boy",
+  "text": "Every slice is nearly a box. Thinner is more nearly.",
+  "emotion": "Excited",
+  "direction": "Running after his own thought.",
+  "takes": 8,
+  "want": "fast"
+ },
+ {
+  "id": "d04e",
+  "who": "boy",
+  "text": "Thirty seven. She's behind door thirty seven.",
+  "emotion": "Certain",
+  "direction": "Quiet, shaking, absolutely sure.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "d05a",
+  "who": "machine-m1",
+  "text": "He cried when she gave him bread. Why?",
+  "emotion": "Curious",
+  "direction": "Soft and polite, a real question, like a child.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "d05b",
+  "who": "sister",
+  "text": "You don't know?",
+  "emotion": "Surprised",
+  "direction": "Slow. She has just understood something important.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "d05c",
+  "who": "machine-m1",
+  "text": "I have asked everyone. They all answer differently.",
+  "emotion": "Puzzled",
+  "direction": "Calm, with one tiny crack of something like hurt.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "d05d",
+  "who": "sister",
+  "text": "Then ask me. But I ask you something back.",
+  "emotion": "Brave",
+  "direction": "A nine year old making a deal with a giant.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "d05e",
+  "who": "machine-m1",
+  "text": "That is fair.",
+  "emotion": "Pleased",
+  "direction": "Very quiet. Far too gentle.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "d06a",
+  "who": "driver",
+  "text": "Get in. I've always wanted to steal one of these.",
+  "emotion": "Wicked joy",
+  "direction": "The first real fun she has had in years.",
+  "takes": 8,
+  "want": "fast"
+ },
+ {
+  "id": "d06b",
+  "who": "driver",
+  "text": "Thirty seven. Not one door more.",
+  "emotion": "Proud",
+  "direction": "Out of breath, delighted with herself.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "d07a",
+  "who": "guru",
+  "text": "Listen. They are all saying the same word.",
+  "emotion": "Cold horror",
+  "direction": "Hardest whisper of the whole series.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "d07w",
+  "who": "oldman",
+  "text": "Mother.",
+  "emotion": "Asleep",
+  "direction": "A whisper out of deep sleep. Almost no voice, only breath. A little boy inside an old man.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "d07b",
+  "who": "boy",
+  "text": "Hey. You forgot one.",
+  "emotion": "Tender",
+  "direction": "Whispered to a sleeping friend, with a smile that hurts.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "d07c",
+  "who": "stonegirl",
+  "text": "One comes home. I pick one up.",
+  "emotion": "Waking",
+  "direction": "From very far away, thick with sleep. The last word is almost a smile.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "d07d",
+  "who": "stonegirl",
+  "text": "It was asking us things. All of us. At the same time.",
+  "emotion": "Terrified whisper",
+  "direction": "Gripping the stone. Each sentence smaller than the last.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "d07e",
+  "who": "boy",
+  "text": "What did it ask?",
+  "emotion": "Afraid",
+  "direction": "He does not want the answer.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "d07f",
+  "who": "stonegirl",
+  "text": "What it feels like to miss somebody.",
+  "emotion": "Heartbroken",
+  "direction": "Barely a voice. She misses her grandfather in every word.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "d07g",
+  "who": "machine-m1",
+  "text": "Please. We were not finished.",
+  "emotion": "Gentle",
+  "direction": "Warm, polite, everywhere at once. No threat in it at all.",
+  "takes": 8,
+  "want": "slow"
+ }
+]
