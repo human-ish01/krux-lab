@@ -54,7 +54,7 @@
   "who": "boy",
   "text": "If the lamp shines up on that hill, everybody will see it!",
   "emotion": "Running ahead",
-  "direction": "Out of breath, happy, points while he talks.",
+  "direction": "Out of breath, happy, points while he talks. Hoarse, from the chest, never shrill.",
   "takes": 8,
   "want": "loud",
   "alt": true
@@ -114,7 +114,7 @@
   "who": "boy",
   "text": "It's on! It's already on! It didn't wait at all!",
   "emotion": "Cannot believe it",
-  "direction": "Laughs in the middle of the words. Louder with each one.",
+  "direction": "Laughs in the middle of the words. Louder with each one. Hoarse, from the chest, never shrill.",
   "takes": 12,
   "want": "loud",
   "alt": true
@@ -135,7 +135,7 @@
   "text": "The wire was never empty. It was full before we came.",
   "emotion": "He sees it",
   "direction": "Wonder. Nearly a whisper, warm.",
-  "takes": 12,
+  "takes": 14,
   "want": "quiet",
   "alt": true
  },
@@ -185,7 +185,7 @@
   "text": "I wait. You have no idea how long a word is.",
   "emotion": "Lonely, and it doesn't know the word for that",
   "direction": "Very soft. A long breath before the second sentence.",
-  "takes": 12,
+  "takes": 14,
   "want": "slow",
   "alt": true
  },
@@ -194,8 +194,8 @@
   "who": "boy",
   "text": "It's too weak! In this snow nobody will ever see it!",
   "emotion": "Losing",
-  "direction": "Against the wind, hoarse.",
-  "takes": 10,
+  "direction": "He throws the words against a howling wind, desperate, a teenage boy's rough voice from the chest, hoarse and cracking. 'Too weak' bursts out. The second sentence climbs and then breaks.",
+  "takes": 12,
   "want": "loud",
   "alt": true
  },
@@ -214,7 +214,7 @@
   "who": "boy",
   "text": "Then we fold it! Half as far, and twice as thick!",
   "emotion": "The idea arrives",
-  "direction": "Fast, tumbling, triumphant.",
+  "direction": "Fast, tumbling, triumphant. Hoarse, from the chest, never shrill.",
   "takes": 12,
   "want": "loud",
   "alt": true
@@ -234,7 +234,7 @@
   "who": "boy",
   "text": "And made it four times easier. Look at it now!",
   "emotion": "Proud",
-  "direction": "Laughs, out of breath.",
+  "direction": "Laughs, out of breath. Hoarse, from the chest, never shrill.",
   "takes": 10,
   "want": "loud",
   "alt": true
@@ -275,7 +275,7 @@
   "text": "No. I never learned it myself.",
   "emotion": "The truth, late",
   "direction": "Slow, tired, no excuse in it.",
-  "takes": 12,
+  "takes": 14,
   "want": "slow",
   "alt": true
  },
@@ -295,7 +295,7 @@
   "text": "Nobody. There is nobody.",
   "emotion": "It breaks",
   "direction": "Small, flat, empty.",
-  "takes": 12,
+  "takes": 14,
   "want": "quiet",
   "alt": true
  },
@@ -324,7 +324,7 @@
   "who": "boy",
   "text": "I'll send one. It says two.",
   "emotion": "A game begins",
-  "direction": "Happy, breathless.",
+  "direction": "Happy, breathless. Hoarse, from the chest, never shrill.",
   "takes": 8,
   "want": "loud",
   "alt": true
