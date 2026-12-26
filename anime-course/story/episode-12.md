@@ -128,7 +128,7 @@ Sister: **One. Two. Three.** (Breathless. Tiny, eyes shut, a long space between.
 
 *Picture: shout*
 
-driver: **Hey! Who just fell on my truck?** (Furious. Shouting out of a window, half asleep, half scared.) `b06a`
+The driver: **Hey! Who just fell on my truck?** (Furious. Shouting out of a window, half asleep, half scared.) `b06a`
 
 *Picture: alive*
 
@@ -136,9 +136,9 @@ Boy: **We're alive. We're alive!** (Laughing and crying. Cannot decide which one
 
 *Picture: wheel*
 
-driver: **I don't stop for thieves. I don't stop for anybody. I only drive.** (Tired. A sentence she has said a thousand times.) `b06c`
+The driver: **I don't stop for thieves. I don't stop for anybody. I only drive.** (Tired. A sentence she has said a thousand times.) `b06c`
 
-driver: **There's bread under the seat. Don't thank me.** (Gruff. Kindness she is embarrassed about.) `b06d`
+The driver: **There's bread under the seat. Don't thank me.** (Gruff. Kindness she is embarrassed about.) `b06d`
 
 ## Part 7: warm bread, then she doesn't look, then curious, then no breath, then what the straw hides, then ashamed
 
@@ -148,7 +148,7 @@ Boy: **What do you carry?** (Friendly. Mouth full, happy, just making talk.) `b0
 
 *Picture: wheel*
 
-driver: **Food. Straw. I don't look.** (Guarded. Three short pieces. The last one too quick.) `b07b`
+The driver: **Food. Straw. I don't look.** (Guarded. Three short pieces. The last one too quick.) `b07b`
 
 *Picture: digs*
 
@@ -164,4 +164,4 @@ Boy: **These are beds. They're all children.** (Horrified. Second sentence nearl
 
 *Picture: stare*
 
-driver: **I only drive.** (Breaking. The same words again, and now they do not work.) `b07f`
+The driver: **I only drive.** (Breaking. The same words again, and now they do not work.) `b07f`

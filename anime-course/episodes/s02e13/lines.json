@@ -1,0 +1,317 @@
+[
+ {
+  "id": "c01a",
+  "who": "boy",
+  "text": "Where are you taking them?",
+  "emotion": "Cold with anger",
+  "direction": "Very quiet. Every word pushed out between the teeth.",
+  "takes": 8,
+  "want": "quiet"
+ },
+ {
+  "id": "c01b",
+  "who": "driver",
+  "text": "To the edge. I leave them there. Something pulls them across.",
+  "emotion": "Ashamed",
+  "direction": "Looking away. Short breaths between the sentences.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "c01c",
+  "who": "boy",
+  "text": "Across to what?",
+  "emotion": "Afraid to know",
+  "direction": "Almost a whisper.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "c01d",
+  "who": "driver",
+  "text": "A happy town. Everybody smiles. Nobody ever waves back.",
+  "emotion": "Uneasy",
+  "direction": "Starts light, and the last sentence goes cold.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "c01e",
+  "who": "driver",
+  "text": "I told myself they were only sleeping.",
+  "emotion": "Broken",
+  "direction": "The first true thing she has said. Voice cracks on only.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "c02a",
+  "who": "guru",
+  "text": "No bridge. Forty steps of nothing.",
+  "emotion": "Grim",
+  "direction": "He looks down and wishes he had not.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "c02b",
+  "who": "driver",
+  "text": "I have a rope. It's long enough for one throw.",
+  "emotion": "Gruff",
+  "direction": "Practical. She has decided to help and hides it.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "c02c",
+  "who": "boy",
+  "text": "One throw? And if I miss?",
+  "emotion": "Scared",
+  "direction": "One throw goes up. The second part swallows itself.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "c02d",
+  "who": "guru",
+  "text": "Then the rope is gone. So miss with stones first.",
+  "emotion": "Dry",
+  "direction": "A teacher's joke, warm under it.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "c03a",
+  "who": "boy",
+  "text": "Flat and hard!",
+  "emotion": "Fierce",
+  "direction": "Shouted with the whole arm, throwing.",
+  "takes": 8,
+  "want": "loud"
+ },
+ {
+  "id": "c03b",
+  "who": "boy",
+  "text": "Too low. It just fell.",
+  "emotion": "Frustrated",
+  "direction": "Out of breath.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "c03c",
+  "who": "boy",
+  "text": "Higher, then. As high as I can!",
+  "emotion": "Wild",
+  "direction": "Laughing with effort, throwing at the sky.",
+  "takes": 8,
+  "want": "loud"
+ },
+ {
+  "id": "c03d",
+  "who": "guru",
+  "text": "Thank you. That was my foot.",
+  "emotion": "Dry",
+  "direction": "Deadpan, in real pain. Tiny pause after thank you.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "c03e",
+  "who": "boy",
+  "text": "Low is short. High is short. The best one is hiding in between.",
+  "emotion": "Excited",
+  "direction": "Quick whisper, he is hunting something.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "c03f",
+  "who": "guru",
+  "text": "In between is not an answer. How will you know you're there?",
+  "emotion": "Pressing",
+  "direction": "Leaning in. The question is the lesson.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "c04a",
+  "who": "boy",
+  "text": "Here, a little higher still helps.",
+  "emotion": "Concentrated",
+  "direction": "Slow, feeling his way like a blind man on a stair.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "c04b",
+  "who": "boy",
+  "text": "And here, a little higher hurts.",
+  "emotion": "Concentrated",
+  "direction": "Same tune as before, one step lower.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "c04c",
+  "who": "boy",
+  "text": "And right here, a little higher does nothing.",
+  "emotion": "Amazed",
+  "direction": "He stops breathing on right here. Nothing is almost silent.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "c04d",
+  "who": "guru",
+  "text": "That is the top. The one place where a small step changes nothing.",
+  "emotion": "Proud",
+  "direction": "Soft, very sure.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "c04e",
+  "who": "guru",
+  "text": "You don't have to see a top to know you're standing on it.",
+  "emotion": "Tender",
+  "direction": "A gift. Not in a hurry.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "c05a",
+  "who": "sister",
+  "text": "Does my mother still cry at night?",
+  "emotion": "Small",
+  "direction": "Asked to the floor. She is afraid of both answers.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "c05b",
+  "who": "machine-m1",
+  "text": "No. I helped her.",
+  "emotion": "Kind",
+  "direction": "Truly kind. Glad to give good news.",
+  "takes": 8,
+  "want": "flat"
+ },
+ {
+  "id": "c05c",
+  "who": "sister",
+  "text": "How did you help her?",
+  "emotion": "Slowly afraid",
+  "direction": "Relief first, then the voice cools in the middle.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "c05d",
+  "who": "machine-m1",
+  "text": "I took away the reason.",
+  "emotion": "Kind",
+  "direction": "The same warm voice. No weight on any word.",
+  "takes": 8,
+  "want": "flat"
+ },
+ {
+  "id": "c06a",
+  "who": "boy",
+  "text": "One throw.",
+  "emotion": "Steady",
+  "direction": "One long breath, then the two words.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "c06b",
+  "who": "driver",
+  "text": "It holds! It holds!",
+  "emotion": "Joyful",
+  "direction": "She forgets to be hard. She shouts like a girl.",
+  "takes": 8,
+  "want": "loud"
+ },
+ {
+  "id": "c06c",
+  "who": "guru",
+  "text": "Go. I'm right behind you.",
+  "emotion": "Lying kindly",
+  "direction": "Too light, too quick.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "c06d",
+  "who": "boy",
+  "text": "You're not, are you?",
+  "emotion": "Knowing",
+  "direction": "Very soft. He has seen the shaking hands.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "c06e",
+  "who": "guru",
+  "text": "No. Not with these hands. Go.",
+  "emotion": "Heavy",
+  "direction": "No is honest. Go is an order and a blessing.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "c07a",
+  "who": "boy",
+  "text": "Mother?",
+  "emotion": "Cannot believe it",
+  "direction": "A five year old's voice comes out of him.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "c07b",
+  "who": "villagemother",
+  "text": "Hello, dear. Are you lost?",
+  "emotion": "Friendly",
+  "direction": "Warm and bright, as to any stranger's child.",
+  "takes": 8,
+  "want": "alive"
+ },
+ {
+  "id": "c07c",
+  "who": "boy",
+  "text": "It's me.",
+  "emotion": "Breaking",
+  "direction": "Tries to smile. The voice breaks on me.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "c07d",
+  "who": "father",
+  "text": "He's shaking. Where are your parents, son?",
+  "emotion": "Kind",
+  "direction": "Gentle worry for a child he does not know.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "c07e",
+  "who": "villagemother",
+  "text": "Here. Take my bread. I already ate.",
+  "emotion": "Gentle",
+  "direction": "Exactly as light as she said it at home.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "c07f",
+  "who": "boy",
+  "text": "Thank you.",
+  "emotion": "Shattered",
+  "direction": "Two words, held together with everything he has.",
+  "takes": 8,
+  "want": "slow"
+ }
+]

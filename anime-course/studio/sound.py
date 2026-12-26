@@ -730,6 +730,40 @@ def s02e13():
     return o
 
 
+def s02e14():
+    """The River: slow black water, a truck with nobody in it, doors going by, paper being cut, and a hall full of people who whisper together."""
+    o = {k: "s02e13" for k in ("note", "stone", "step", "hit", "dread", "three", "idea", "tick", "lullaby", "big", "thump", "cargo", "rustle", "bread", "top", "rope", "high")}; N = lambda k: 220 * 2 ** (k / 12); rng = np.random.default_rng(14)
+    d = 8.0; m = int(d * SR); t = np.arange(m) / SR; L = np.zeros((m, 2)); w = lambda f: np.sin(2 * np.pi * round(f * d) / d * t)   # the electric truck: a hum with wheels under it, loops
+    for c in (0, 1): L[:, c] = .3 * w(58) + .2 * w(116.5) + .08 * w(233) * (1 + .4 * w(3)) + .05 * w(702) * (1 + .5 * w(5)) + .1 * band(m, 60, 420) * (1 + .3 * w(6))
+    o["truck"] = L, .4
+    L = np.zeros((int(.35 * SR), 2)); z = T(.2); put(L, band(len(z), 250, 1500) * np.sin(np.pi * np.clip(z / .2, 0, 1)) ** 2, 0, .6, .7); z = T(.12); put(L, np.sin(2 * np.pi * 330 * z) * np.exp(-z * 40), .06, .5, .5)
+    o["door"] = room(L, .12, .5), .4                                                         # one more door goes by
+    L = np.zeros((int(.7 * SR), 2)); z = T(.16); put(L, band(len(z), 2200, 9000) * np.clip(z / .12, 0, 1) ** 2 * np.exp(-np.maximum(0, z - .12) * 90), 0, .8, .4); z = T(.5); put(L, pluck(N(24), .5, .4)[:len(z)], .12, .5, .6)
+    o["cut"] = room(L, .15, .7), .5                                                          # paper, cut in two
+    d = 20.0; m = int(d * SR); L = np.zeros((m, 2)); t = np.arange(m) / SR                   # the river at night
+    for c in (0, 1): L[:, c] = band(m, 120, 700) * (.5 + .2 * np.sin(2 * np.pi * 2 / d * t + c)) + .18 * band(m, 900, 3200) * (.5 + .3 * np.sin(2 * np.pi * 5 / d * t + 2 * c))
+    for i in range(46): z = T(.09); f = rng.uniform(420, 1100); put(L, np.sin(2 * np.pi * np.cumsum(f * (1 + 2.4 * z)) / SR) * np.exp(-z * 40), rng.uniform(0, d - .3), .1, rng.uniform(.1, .9))
+    o["river"] = L, .3
+    d = 24.0; m = int(d * SR); L = np.zeros((m + 3 * SR, 2))                                  # the search: low plucks that flow without stopping, one voice over them
+    for i in range(96):
+        a = i * .25; r = (0, -4, 3, -2)[i // 24]; put(L, pluck(N(r - 12 + (0, 7, 12, 15, 19, 15, 12, 7)[i % 8]), 1.1, .4), a, .2 if i % 8 else .32, .3 + .4 * (i % 8) / 8)
+    for a, k in ((0, 24), (2, 22), (4, 19), (6, 20), (8, 19), (10, 15), (12, 19), (14, 22), (16, 27), (18, 26), (20, 22), (22, 19)): put(L, felt(N(k), 3.5, .7), a, .2, .6)
+    o["flow"] = room(L, .3, 1.8), .4
+    d = 16.0; m = int(d * SR); L = np.zeros((m + 3 * SR, 2)); hush = np.zeros((int(1.1 * SR), 2)); z = T(1.1)   # forty sleepers whisper one word, together, again and again
+    for v in range(14):
+        e = np.exp(-((z - .32 - rng.uniform(0, .03)) / .13) ** 2) + .8 * np.exp(-((z - .68 - rng.uniform(0, .03)) / .16) ** 2); f = rng.uniform(.88, 1.14)
+        put(hush, sum(band(len(z), q * f * .93, q * f * 1.07) * g for q, g in ((620, .8), (1180, .6), (2500, .35))) * e, 0, .35, .06 + .88 * v / 13); put(hush, band(len(z), 4000, 8500) * np.exp(-((z - .14) / .05) ** 2), 0, .07, .06 + .88 * v / 13)
+    for i in range(8): put(L, hush[:, 0], i * 2, .7, .3); put(L, hush[:, 1], i * 2 + .012, .7, .7)
+    o["whisper"] = room(L, .5, 3.0), .4
+    d = 14.0; L = np.zeros((int(d * SR), 2))                                                  # she wakes: the stone girl's four notes, very high, very careful
+    for a, k in ((0, 24), (1.2, 28), (2.4, 31), (3.6, 36), (5.6, 33), (6.8, 31), (8.4, 28), (10.4, 24)): put(L, bell(N(k), 4, .6), a, .3, .5 + .02 * (k - 28)); put(L, felt(N(k - 12), 4, .6), a + .02, .3, .45)
+    o["wake"] = room(L, .5, 2.8), .45
+    L = np.zeros((int(5.0 * SR), 2)); z = T(3.5)                                             # everybody sits up at once: cloth, forty beds, then a chord that should not be there
+    for i in range(24): q = T(.3); put(L, band(len(q), 300, 2400) * np.sin(np.pi * np.clip(q / .3, 0, 1)) ** 2, .02 + rng.uniform(0, .05), .25, rng.uniform(.05, .95))
+    put(L, sum(np.sin(2 * np.pi * N(k) * (1 + g) * z) for k in (-24, -12, -11, 1, 7) for g in (-.002, .002)) * np.exp(-z * .9) * np.minimum(1, z / .03), .3, .12); o["situp"] = room(L, .4, 2.4), .7
+    return o
+
+
 if __name__ == "__main__":
     eid = sys.argv[1]
     out = Path(__file__).resolve().parent.parent / "episodes" / eid / "sound"; out.mkdir(exist_ok=True)
