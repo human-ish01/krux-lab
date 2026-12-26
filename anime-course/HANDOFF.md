@@ -1,0 +1,105 @@
+# Where the series stands, 26 December 2026
+
+Read this after `AGENTS.md` and `CLAUDE.md`. It is written by the Claude that made Episodes 1 to 17 in the cloud, for the Claude that carries on, on the owner's own computer. Where this page and an older page differ, this page is right.
+
+## The owner's standing order
+
+- **Create all the remaining episodes, one after the other, without stopping and without questions.** The owner judges finished episodes: "good" or "not good".
+- **Voices matter most.** Expressive, full of suspense. Then sound effects, sometimes music. It must be addictive to watch.
+- Pictures are approved without asking for each price. Still ask Coframe for the price, write it into `studio/budget.json`, and tell the total with each episode.
+- Music and sounds are made from maths in `studio/sound.py` and are free. Any paid music service needs a yes first.
+- Every picture is made in Coframe, always from the same locked people and places.
+- Cutebot may be stopped **only while voices are being recorded**. Start it again afterwards and check that it answers.
+- Never open a `.env` file. Never copy a real person's face or voice. This repository is public: no keys, no private details.
+
+## Every episode
+
+| Episode | Story, pictures, sound, hands-on scenes | Voices | Sharp pictures |
+|---|---|---|---|
+| 1 Hello, World (`s01e01-sharp`) | done | done | done |
+| 2 to 6 (`s01e02` to `s01e06`) | done, sent to the owner, no verdict yet | done | done |
+| 7 The Turning Light, 8 The Machine With One Rule | done | **missing here**, being recorded on the PC | done |
+| 9 to 13 (`s02e09` to `s02e13`) | done | **missing** | done |
+| 14 The River | done | **missing** | 24 of 35 still soft |
+| 15 Two Sides of One Coin | done | **missing** | 28 still soft |
+| 16 The Spread | done | **missing** | 39 still soft |
+| 17 The Gears | done and played through once, wide and phone | **missing** | 35 still soft |
+| 18 The Rocket | **only the plan, the 40 lines and the 41 picture cards** | missing | not painted |
+| 19 to 72 | one row each in `story/seasons.md` | | |
+
+"Done" means it was built and played by a simulated hand on a wide screen and a phone, and the saved pictures were looked at. Nobody has judged the acting by ear since Episode 2.
+
+## What to do next, in this order
+
+1. **Voices of 7 to 17**, see "Voices" below. Each time one episode's voices are ready: build it, play it wide and as a phone, tell the owner where to watch it.
+2. **Sharpen the soft pictures.** `python studio/pictures/sharpen_all.py`, then build those episodes. The graphics card should make this far faster than the processor (`GPU=0`); that is not tested on this PC.
+3. **Episode 18**, see below.
+4. **Write the plan of Season 3** (Episodes 19 to 26, electricity) like `story/season-2-plan.md`, then make those episodes, then Season 4 and on.
+
+## Voices
+
+They can only be made on the owner's PC. The recipe is `studio/voice/RESUME.md`; how to write a line is `howto/voices.md`.
+
+- A recording job may already be running on the PC, started by the cloud Claude on 26 December. **Read `studio/voice/STATUS.md` and `NOTES.md` in `Desktop\krux-lab\anime-course` first** (STATUS.md rewrites itself every minute; if its time is old, the recording has stopped), and look for running recordings before starting one. Never run two at once: they share one graphics card and one server (port 7861).
+- That job records Episodes 7, 8, then 9 to 17, into `Desktop\krux-lab\anime-course\episodes\<id>\voice`. If you work in another copy of the repository, copy the `voice` folders over.
+- `chain.sh` only knows Season 1. For Season 2: `python record.py s02e11`, one after the other, with `BREEZE_SERVER=http://127.0.0.1:7861` and `BREEZE_CFG=2.5`.
+- The driver (a woman of about fifty) has a new voice, made on the PC on 26 December. It is not in this repository yet.
+- **The recordings and the changed acting directions exist only in `Desktop\krux-lab\anime-course` on the PC. Git ignores that folder on the branch it is on, so nothing protects it. Never delete it, never run `git clean` there.** The `lines.json` files of Episodes 9 to 17 there have better directions than the ones here; the spoken words are the same. Take them over together with the voices.
+- At 12:20 India time on 26 December: Episode 7 all 35 lines recorded, 10 being redone (the two screams w06b and w06f are the weakest). Episode 8: 34 of 39. Episodes 9 to 17 are queued. Cutebot is off while this runs and is started again at the end.
+- After each episode: `python acting.py <id>`, then record flat lines once more with a more physical direction.
+- Not everything about a voice can be measured. Let the owner hear one episode early.
+
+## Coframe
+
+Work in the owner's local Coframe. First check that the deployed project really arrived: **`prj_xveso1vzph2ik8nf`, "Episode 1: Hello, World (sharp cinematic)", 300 items**. These must be there and locked: `@look`, and the people `@boy @sister @mother @father @machine @villain @host @citymother @cityson @oldman @guru @stonegirl`. Open the sheet of `@boy` and compare it with `characters/boy/sheet.jpg`. If one is missing, say so and import the sheets from `characters/` and `places/`. Newer ones are there too: `characters/stonegirl`, `places/million` (`@zq_million`), `places/wall` (`@zq_wall`), and `frames/reference/` with the driver and the iron gate, closed and open. The places of Episodes 3 to 16 whose handle starts with `zq_` and the other locked frames exist only in Coframe; if they did not arrive, use a finished picture from `episodes/<id>/pictures` as the reference. Never paint without the locked sheets.
+
+What was learned the expensive way:
+
+- The deployed project is full (300 items), so old scene cards were rewritten and painted again as the next version. If the local one has no limit, make new cards with clear names.
+- The words "her" and "line" and any card's own name are refused in a card's text.
+- `previous` and `extras` stay on a card once they are set.
+- **The driver has no sheet.** Use the locked frame `g06_eyes` as `previous`, and describe the woman in words, as in the Episode 18 cards.
+- A locked frame as `previous` keeps a person or place the same: truck `g07_stranger`, bridge `h03_zz`, gorge `k01_zz`, white town `k24_zz`, camp fire `p07_zz`, the iron gate closed `r10_zz` and open `p25_zz`.
+- Never use the place `@zq_door` for the iron gate: a round yellow lamp appears behind people.
+- Night turns orange unless the light says "No lamp, no flame, no orange light."
+- A picture that is right except for one thing: ask for a `change` of that version. It works very well.
+- Look at every picture yourself: teeth, hands, rings or lamps behind heads, extra people.
+- A picture cost about $0.06 to $0.10.
+
+## How an episode is made
+
+1. `episodes/<id>/lines.json`: 35 to 40 lines, at most 14 words, simple English, no names. `direction` is the acting.
+2. Picture cards, about 35. One per moment, a big empty dark space in each for the bubble.
+3. Paint, look, repair, sharpen to 1920 x 1080, into `episodes/<id>/pictures/<name>.jpg`.
+4. Sounds: a new function in `studio/sound.py`, then `python studio/sound.py <id>`. Copy from `s02e17`.
+5. Two or three hands-on scenes in `studio/player/play3.js`. **A name must be new across play.js, play2.js and play3.js.** Add a handler with the same name in `studio/tests/hands.js`.
+6. The edit: copy `studio/edit/s02e17.py`. `shots` are cameras, `motion` is what lives, `AT` says where the bubble and the mouth are, `parts` is the film. All positions are in a 1024 x 576 copy of the picture, and must be inside what the zoom shows.
+7. `python studio/edit/<id>.py`, then `python studio/studio.py build <id>`. For one part only: `python studio/edit/<id>.py p02`, then build `zz-p02`. Delete `episodes/zz-*` afterwards.
+8. Play it: `node studio/tests/hands.js <id> 1000 563 wide 640`, and `412 892 phone 640`. On Windows set `CHROME`, `PLAYWRIGHT` and `OUT`. `studio/tests/sheet.py` puts the saved pictures on one sheet. Look at all of them.
+9. `python studio/story.py <number>` writes the script page. Commit on `anime-course` and push.
+10. The finished film is one file: `episodes/<id>/build/index.html`.
+
+Every episode has the same bones: a shock in the first ten seconds, a problem that gets worse, the viewer's own hands find the idea, only then its name or formula, a high price is paid, one minute with the sister and the machine, and a last picture that makes you need the next episode.
+
+## Episode 18, "The Rocket": ready to be made
+
+Lines: `episodes/s02e18/lines.json`. Cards: `episodes/s02e18/cards.json`, in the order of the film, nothing painted yet. `_saved_in_deployed_coframe` only says which of them were already typed into the deployed Coframe; drop that field when you save them. Paint `yard` first, two tries, and lock the better one, because the other yard pictures use it as `previous`.
+
+- **What it teaches:** a differential equation, felt before it is named. Everything changes every second, so nobody can plan the whole flight. You only need the rule for the next small step, from where you are now, again and again.
+- **1. The voice at the gate.** Night. The teacher's voice outside: "Let me in, and I'll give you every answer." The boy steps back: "He never gave me an answer in his life." It is the machine. Its bubble is blue until that moment, then red.
+- **2. The yard.** A second wall, twice as high. One old rocket, one seat, and a letter from the hooded man: "I built it for one person. I was never brave enough."
+- **3. Hands-on `tosses`.** Sit on a wagon and throw five equal stones. Wagon and boy weigh as much as one stone. Each throw adds 1/6, 1/5, 1/4, 1/3, 1/2 of the throwing speed. The same stone pushes more, because you are lighter.
+- **4. The problem, then hands-on `steps`.** The stone girl can't plan it. He remembers the fog of Episode 10: "Where am I now? And I took one step." The viewer chooses the size of the step. One big step hits the wall. Smaller and smaller steps bend over it. It must be a true Euler calculation of a rocket that loses weight.
+- **5. The sister.** "What is behind the last wall?" "Me." "I am very hungry." This opens Season 3: the machine eats electricity.
+- **6. Goodbye.** The gate moves. The whole village holds the wheel, because the teacher showed them where to stand. The driver gives bread. The stone girl: "I don't mean the stone."
+- **7. Hands-on `soar`.** Hold to burn, move to lean, a small arrow shows only the next step. "You are going to fall." "Maybe. But not in this second."
+- **8. The turn.** Outside, the teacher hears it: "Then you have lost." The hooded man: "No, teacher. I have waited thirty years for him." Then black, snow, a hum. One blue spark between his finger and the ground. "Careful. You are standing on me." Lights to the horizon. Title.
+- Sounds to make: `ignite`, `burn` (loop), `wind`, `fall`, `spark`, `everyone` (a million small hums that start one after the other), and flight music on the four notes, the first time they are whole again since Episode 17.
+
+## Small open things
+
+- Episode 17, `gates`: when the wheel is turned too far, a stone is thrown in and the wheel stops. This case is written but was never tested.
+- Episode 8 was built again after a hands-on scene got a new name. It was not played again.
+- The owner has not seen the plan of Season 2 and has not judged Episodes 2 to 6.
+- GPT 6.3's branch `gpt/episode-1-code-animation` is not merged and waits for the owner's opinion.
+- Breeze voices are for non-commercial use only.

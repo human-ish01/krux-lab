@@ -45,11 +45,9 @@ studio/          the tools and the player
 episodes/        s01e01-sharp (Episode 1) and s01e02 (Episode 2): script data, voices, sounds, pictures
 ```
 
-## Where things stand (25 December 2026)
+## Where things stand
 
-- **Episode 1, "Hello, World"**: finished, about 5 min 40 s. Every frame, face and voice is approved.
-- **Episode 2, "Fire"**: written, painted, voiced and playable, about 6 minutes plus the time the viewer plays. The owner has not watched it yet, so its story, the old teacher and his voice are not approved.
-- **Episode 3 onwards**: only a line each in `story/seasons.md`.
+Read [HANDOFF.md](HANDOFF.md). It says where every episode stands, what comes next, and how an episode is made from start to end.
 
 ## Check your work
 

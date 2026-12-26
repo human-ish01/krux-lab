@@ -1,0 +1,814 @@
+[
+ {
+  "handle": "h09_zz",
+  "type": "scene",
+  "name": "yard",
+  "description": "Very wide: a forgotten old launch yard behind the first wall. In the middle stands one small old rocket, ten metres tall, on a simple rusty iron stand with a ladder: dull grey steel with rivets, a pointed nose, three triangular fins, one small round dark window near the top, a few rusty patches, no writing. Behind it a second pale concrete wall, twice as high as the rocket, crosses the whole picture. Flat empty concrete ground with two thin rails and dry weeds. Huge empty dark blue sky above. Nobody.",
+  "must": [
+   "One small old steel rocket with three fins on an iron stand",
+   "A high pale wall behind the rocket, with no lamp and no tower on top",
+   "Nobody is in the picture"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "place": "ridge",
+  "camera": "front",
+  "shot_size": "extreme_wide",
+  "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light.",
+  "_saved_in_deployed_coframe": true
+ },
+ {
+  "handle": "h10_zz",
+  "type": "scene",
+  "name": "gateinside",
+  "description": "Wide, inside, almost black: the inner side of a gigantic closed iron gate with thick bars and rivets. In the middle where its two halves meet, one thin tall vertical gap glows red. A crowd of tiny village people with bundles sits on the ground in front of it, seen from behind as dark shapes with thin red edges.",
+  "must": [
+   "One thin vertical red gap in a black iron gate",
+   "People sit as dark shapes in front of it"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "place": "ridge",
+  "camera": "front",
+  "shot_size": "wide",
+  "light": "Almost black, only thin red light from the gap. No lamp, no flame, no orange light.",
+  "extras": 24,
+  "_saved_in_deployed_coframe": true
+ },
+ {
+  "handle": "h11_zz",
+  "type": "scene",
+  "name": "shush",
+  "description": "Close: @stonegirl at the right half of the picture, turned to the left, one finger on the closed lips, eyes wide, listening, afraid. A thin red edge of light on the cheek. Plain black dark at the left.",
+  "must": [
+   "One finger on closed lips"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "stonegirl"
+   }
+  ],
+  "place": "ridge",
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Dark cold blue with a thin red edge of light from the left. No lamp, no flame, no orange light.",
+  "_saved_in_deployed_coframe": true
+ },
+ {
+  "handle": "h12_zz",
+  "type": "scene",
+  "name": "listens",
+  "description": "Close: @boy at the left half of the picture, turned to the right, presses both open hands and one ear against a wall of dark iron with rivets that fills the right side. Wet eyes full of hope, lips open.",
+  "must": [
+   "Both hands and one ear against dark iron",
+   "A hopeful face with wet eyes"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "ridge",
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Dark cold blue with a thin red edge of light from the right. No lamp, no flame, no orange light.",
+  "_saved_in_deployed_coframe": true
+ },
+ {
+  "handle": "h13_zz",
+  "type": "scene",
+  "name": "knows",
+  "description": "Close: @boy at the left half of the picture, turned to the right, has stepped back from a dark iron gate, arms down, mouth closed, tears on the face, eyes hard and cold: he has understood. A thin tall red gap glows far at the right in the black.",
+  "must": [
+   "A cold hard look with tears"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "ridge",
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Dark cold blue with a thin red edge of light from the right. No lamp, no flame, no orange light.",
+  "_saved_in_deployed_coframe": true
+ },
+ {
+  "handle": "h14_zz",
+  "type": "scene",
+  "name": "crackeye",
+  "description": "Extreme close view: two thick dark iron plates with rivets nearly touch and leave one narrow vertical black gap between them. In the gap, in the middle, very near, one small perfect glowing red ring looks through at us. Everything else is nearly black. Nobody.",
+  "must": [
+   "One glowing red ring behind a narrow vertical gap in iron",
+   "Nobody is in the picture"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "place": "ridge",
+  "camera": "front",
+  "shot_size": "extreme_close_up",
+  "light": "Only the small red ring glows. Everything else is black. No lamp, no flame, no orange light.",
+  "_saved_in_deployed_coframe": true
+ },
+ {
+  "handle": "h15_zz",
+  "type": "scene",
+  "name": "driverwall",
+  "description": "Close: the strong Indian woman of about fifty at the right half of the picture, turned to the left, both hands on the hips, looks up at something very high, one eyebrow raised, tired and dry. Black hair with one wide grey streak in a loose knot, small round gold nose stud, dark green cardigan, faded checked cloth around the neck. A plain high pale wall in blue shadow at the left.",
+  "must": [
+   "Looks up, dry and tired"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "place": "ridge",
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light.",
+  "previous": "g06_eyes",
+  "extras": 1,
+  "_saved_in_deployed_coframe": true
+ },
+ {
+  "handle": "h16_zz",
+  "type": "scene",
+  "name": "rocketlow",
+  "description": "Seen from the ground straight up: the old grey steel rocket with three fins and one small round window rises huge against the dark blue sky. At its foot, small, @boy and @stonegirl stand side by side and look up.",
+  "must": [
+   "The rocket is seen from below and looks huge",
+   "Two small people at its foot"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   },
+   {
+    "handle": "stonegirl"
+   }
+  ],
+  "place": "ridge",
+  "camera": "front",
+  "shot_size": "wide",
+  "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light.",
+  "previous": "h09_zz",
+  "_saved_in_deployed_coframe": false
+ },
+ {
+  "handle": "h17_zz",
+  "type": "scene",
+  "name": "seat",
+  "description": "Inside a very small round steel cabin with rivets: exactly one old worn leather seat with loose straps in the middle, one iron lever beside it, one small round window with dark blue sky behind it. On the seat lies one small folded white paper. Nobody.",
+  "must": [
+   "Exactly one seat",
+   "One folded blank white paper on the seat",
+   "Nobody is in the picture"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "place": "ridge",
+  "camera": "front",
+  "shot_size": "medium",
+  "light": "Pale cold blue light through the one round window, the rest dark. No lamp, no flame, no orange light.",
+  "_saved_in_deployed_coframe": true
+ },
+ {
+  "handle": "h18_zz",
+  "type": "scene",
+  "name": "reads",
+  "description": "Close: @boy at the right half of the picture, turned to the left, holds one small open white paper with both hands and reads it, brows together. The paper shows no writing. Dark steel with rivets behind.",
+  "must": [
+   "A blank paper held in two hands"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "ridge",
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light.",
+  "_saved_in_deployed_coframe": true
+ },
+ {
+  "handle": "h19_zz",
+  "type": "scene",
+  "name": "trap",
+  "description": "Close: the strong Indian woman of about fifty at the left half of the picture, turned to the right, arms folded, suspicious narrow eyes, mouth talking. Black hair with one wide grey streak in a loose knot, small round gold nose stud, dark green cardigan, faded checked cloth around the neck. Plain dark blue sky at the right.",
+  "must": [
+   "Folded arms and a suspicious look"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "place": "ridge",
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light.",
+  "previous": "g06_eyes",
+  "extras": 1,
+  "_saved_in_deployed_coframe": true
+ },
+ {
+  "handle": "h20_zz",
+  "type": "scene",
+  "name": "decided",
+  "description": "Close: @boy at the right half of the picture, turned to the left, a small crushed white paper in one fist in front of the chest, calm serious eyes. Plain dark blue sky at the left.",
+  "must": [
+   "A paper crushed in one fist"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "ridge",
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light.",
+  "_saved_in_deployed_coframe": false
+ },
+ {
+  "handle": "h21_zz",
+  "type": "scene",
+  "name": "wagon",
+  "description": "Wide, from the side: @boy sits on a small flat iron wagon with four little wheels on two straight rails, a heap of five fist sized grey stones in front of him, one stone in his hand. Empty concrete yard and a pale high wall behind.",
+  "must": [
+   "The wagon stands on two rails",
+   "Five or six grey stones in all"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "ridge",
+  "camera": "front",
+  "shot_size": "wide",
+  "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light.",
+  "previous": "h09_zz",
+  "_saved_in_deployed_coframe": false
+ },
+ {
+  "handle": "h22_zz",
+  "type": "scene",
+  "name": "throws",
+  "description": "@boy sits on a small flat iron wagon and throws a grey stone hard to the left with one arm, hair and red scarf flying, teeth together. The wagon rolls to the right on two rails. Empty pale wall behind.",
+  "must": [
+   "A stone has just left the hand"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "ridge",
+  "camera": "front",
+  "shot_size": "medium_wide",
+  "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light.",
+  "previous": "h09_zz",
+  "_saved_in_deployed_coframe": false
+ },
+ {
+  "handle": "h23_zz",
+  "type": "scene",
+  "name": "girlamazed",
+  "description": "Close: @stonegirl at the left half of the picture, turned to the right, points to the right with one arm and laughs with wide eyes, amazed. Plain dark blue sky at the right.",
+  "must": [
+   "Points and laughs"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "stonegirl"
+   }
+  ],
+  "place": "ridge",
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light.",
+  "_saved_in_deployed_coframe": false
+ },
+ {
+  "handle": "h24_zz",
+  "type": "scene",
+  "name": "light",
+  "description": "@boy sits on an empty small flat iron wagon at the right half of the picture, looks down at his two empty open hands and smiles in surprise. Empty dark yard at the left.",
+  "must": [
+   "Two empty open hands",
+   "No stones on the wagon"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "ridge",
+  "camera": "front",
+  "shot_size": "medium",
+  "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light.",
+  "_saved_in_deployed_coframe": false
+ },
+ {
+  "handle": "h25_zz",
+  "type": "scene",
+  "name": "chalkfin",
+  "description": "@stonegirl kneels in front of a big grey steel rocket fin that is covered with hundreds of messy white chalk strokes and crossed out arrows, no letters and no numbers. Both hands hold the head, the hair is wild, in despair. She is at the right.",
+  "must": [
+   "White chalk strokes and arrows, no letters, no numbers",
+   "Both hands on the head"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "stonegirl"
+   }
+  ],
+  "place": "ridge",
+  "camera": "front",
+  "shot_size": "medium_wide",
+  "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light.",
+  "_saved_in_deployed_coframe": false
+ },
+ {
+  "handle": "h26_zz",
+  "type": "scene",
+  "name": "driverask",
+  "description": "Close: the strong Indian woman of about fifty at the left half of the picture, turned to the right, face lifted, looks up worried and honest, mouth a little open. Black hair with one wide grey streak in a loose knot, small round gold nose stud, dark green cardigan, faded checked cloth around the neck. The dark steel side of a rocket with rivets at the right.",
+  "must": [
+   "A worried face looks up"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "place": "ridge",
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light.",
+  "previous": "g06_eyes",
+  "extras": 1,
+  "_saved_in_deployed_coframe": false
+ },
+ {
+  "handle": "h27_zz",
+  "type": "scene",
+  "name": "foot",
+  "description": "@boy sits alone on the lowest iron step of a stand under a steel rocket, elbows on the knees, and looks down at his own bare feet on the cold concrete, remembering. Large dark empty space at the left.",
+  "must": [
+   "Looks down at two bare feet"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "ridge",
+  "camera": "front",
+  "shot_size": "medium",
+  "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light.",
+  "_saved_in_deployed_coframe": false
+ },
+ {
+  "handle": "h28_zz",
+  "type": "scene",
+  "name": "clear",
+  "description": "Very close: the face of @boy at the right half of the picture, turned to the left, eyes suddenly clear and calm, a very small smile. Plain dark blue at the left.",
+  "must": [
+   "Clear calm eyes and a very small smile"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "ridge",
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light.",
+  "_saved_in_deployed_coframe": false
+ },
+ {
+  "handle": "n14_zz",
+  "type": "scene",
+  "name": "bend",
+  "description": "Close: @stonegirl at the right half of the picture draws one long smooth white chalk curve on dark steel with rivets, made of many tiny straight strokes, and laughs with joy. The curve goes over to the left half.",
+  "must": [
+   "One smooth white curve of tiny strokes"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "stonegirl"
+   }
+  ],
+  "place": "ridge",
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light.",
+  "_saved_in_deployed_coframe": false
+ },
+ {
+  "handle": "n15_zz",
+  "type": "scene",
+  "name": "sisterasks",
+  "description": "Close: @sister at the right half of the picture, sits with the knees pulled up, looks up to the left, curious, lips a little open. Red light from the left on the face, countless tiny lights blurred far behind, black at the left.",
+  "must": [
+   "A curious small girl looks up"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "sister"
+   }
+  ],
+  "place": "zq_million",
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Red light from the left, tiny white points far behind. No flame, no orange light.",
+  "_saved_in_deployed_coframe": true
+ },
+ {
+  "handle": "n16_zz",
+  "type": "scene",
+  "name": "machinenear",
+  "description": "Close: the smooth white head of @machine at the left half of the picture, bent down to the right, its one red ring glowing softly. Plain black at the right with a few tiny white points far away.",
+  "must": [
+   "One red ring in a smooth white head"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "machine"
+   }
+  ],
+  "place": "zq_million",
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Soft red light from the ring, everything else near black. No flame, no orange light.",
+  "_saved_in_deployed_coframe": true
+ },
+ {
+  "handle": "n18_zz",
+  "type": "scene",
+  "name": "sistersmall",
+  "description": "Extremely wide: @sister sits very tiny on the small round platform at the bottom middle, and all around, up and down without end, countless tiny white lights in even rows. The child is as small as a grain of rice.",
+  "must": [
+   "One tiny girl alone among endless lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "sister"
+   }
+  ],
+  "place": "zq_million",
+  "camera": "front",
+  "shot_size": "extreme_wide",
+  "light": "Countless tiny cold white points of light. No flame, no orange light.",
+  "_saved_in_deployed_coframe": true
+ },
+ {
+  "handle": "n19_zz",
+  "type": "scene",
+  "name": "allhold",
+  "description": "Wide: a crowd of village people, men and women, push with their shoulders and hands against one gigantic dark iron gear wheel three times as tall as a man, side by side, feet against the ground, all together, seen from the side. Thin red light comes from a gap at the left. Dark empty space above.",
+  "must": [
+   "Many people push one gigantic gear wheel together"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "place": "ridge",
+  "camera": "front",
+  "shot_size": "wide",
+  "light": "Dark cold blue with red light from the left. No lamp, no flame, no orange light.",
+  "extras": 16,
+  "_saved_in_deployed_coframe": true
+ },
+ {
+  "handle": "n20_zz",
+  "type": "scene",
+  "name": "oldmanholds",
+  "description": "Close: @oldman at the right half of the picture, turned to the left, pushes one shoulder and both hands against a thick dark iron gear tooth that fills the left side, and shouts over the shoulder, strong and proud.",
+  "must": [
+   "A shoulder and both hands push against dark iron"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "oldman"
+   }
+  ],
+  "place": "ridge",
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Dark cold blue with a thin red edge of light from the left. No lamp, no flame, no orange light.",
+  "_saved_in_deployed_coframe": true
+ },
+ {
+  "handle": "n21_zz",
+  "type": "scene",
+  "name": "breadgive",
+  "description": "The strong Indian woman of about fifty at the left presses a round flat bread in a checked cloth into both hands of @boy at the right. She looks stern with wet eyes, he looks at the bread. Black hair with one wide grey streak in a loose knot, small round gold nose stud, dark green cardigan, faded checked cloth around the neck.",
+  "must": [
+   "One round flat bread between two people"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "ridge",
+  "camera": "front",
+  "shot_size": "medium",
+  "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light.",
+  "previous": "g06_eyes",
+  "extras": 1,
+  "_saved_in_deployed_coframe": false
+ },
+ {
+  "handle": "n22_zz",
+  "type": "scene",
+  "name": "girlstone",
+  "description": "Close: @stonegirl at the left half of the picture, turned to the right, lips pressed together, tears that do not fall, both hands around the strap of the stone bag. Dark blue sky at the right.",
+  "must": [
+   "Tears that do not fall"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "stonegirl"
+   }
+  ],
+  "place": "ridge",
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light.",
+  "_saved_in_deployed_coframe": false
+ },
+ {
+  "handle": "n23_zz",
+  "type": "scene",
+  "name": "ladder",
+  "description": "@boy stands high on a thin iron ladder at a steel rocket at the right half of the picture, looks back down over the shoulder to the left, one hand on the ladder, one small smooth grey stone in the other open hand, a shy smile. Huge dark blue sky at the left.",
+  "must": [
+   "One small grey stone in an open hand"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "ridge",
+  "camera": "front",
+  "shot_size": "medium",
+  "light": "Cold dark blue before sunrise, one hard shadow. No lamp, no flame, no orange light.",
+  "_saved_in_deployed_coframe": false
+ },
+ {
+  "handle": "n29_zz",
+  "type": "scene",
+  "name": "cabin",
+  "description": "Close: @boy at the left half of the picture sits in an old worn leather seat with two straps across the chest inside a tiny dark steel cabin, turned to the right, one hand around an iron lever, breathing slowly, very concentrated. One small round window with dark blue sky at the right.",
+  "must": [
+   "Two straps across the chest",
+   "One hand on an iron lever"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "ridge",
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Pale cold blue light from the round window, the rest dark. No lamp, no flame, no orange light.",
+  "_saved_in_deployed_coframe": true
+ },
+ {
+  "handle": "n30_zz",
+  "type": "scene",
+  "name": "launch",
+  "description": "Very wide: the small old rocket rises above its iron stand on a tall column of blinding white fire with big flat white clouds on both sides. Tiny people at the bottom shield their eyes. The high pale wall behind is lit white.",
+  "must": [
+   "The rocket is in the air above the stand"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "place": "ridge",
+  "camera": "front",
+  "shot_size": "extreme_wide",
+  "light": "Blinding white light from under the rocket, long hard black shadows, dark blue sky.",
+  "previous": "h09_zz",
+  "extras": 12,
+  "_saved_in_deployed_coframe": false
+ },
+ {
+  "handle": "n31_zz",
+  "type": "scene",
+  "name": "shakes",
+  "description": "Close: @boy at the right half of the picture, strapped into an old leather seat, turned to the left, head pressed back into the seat, hair blown back, teeth together, eyes wide open and fearless. Hard white light through one small round window at the left.",
+  "must": [
+   "Head pressed back, eyes open and fearless"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "ridge",
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Hard white light from the round window at the left, the rest dark blue. No lamp, no flame, no orange light.",
+  "_saved_in_deployed_coframe": true
+ },
+ {
+  "handle": "o27_zz",
+  "type": "scene",
+  "name": "below",
+  "description": "Seen from very high above: two long pale walls run side by side across the dark land. Outside the first wall a sea of countless tiny red points. Between the walls the small yard with tiny people. One tiny rocket on a white streak of fire rises toward us.",
+  "must": [
+   "A sea of tiny red points outside the first wall",
+   "Two walls side by side"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "place": "ridge",
+  "camera": "front",
+  "shot_size": "extreme_wide",
+  "light": "Dark blue night from high above, countless small red points of light, one white streak.",
+  "_saved_in_deployed_coframe": false
+ },
+ {
+  "handle": "o28_zz",
+  "type": "scene",
+  "name": "overwall",
+  "description": "From the side: the small old rocket flies very close over the flat top edge of a gigantic pale wall, tilted to the right, a short white flame behind it. On the right side of the wall there is only black, nothing else.",
+  "must": [
+   "The rocket is just above the top edge of the wall",
+   "Everything right of the wall is black"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "place": "ridge",
+  "camera": "front",
+  "shot_size": "wide",
+  "light": "Dark blue night, white fire of the rocket on the top edge of the wall.",
+  "_saved_in_deployed_coframe": false
+ },
+ {
+  "handle": "o29_zz",
+  "type": "scene",
+  "name": "guruhears",
+  "description": "Close: @guru at the right half of the picture, face lifted up to the sky at the left, eyes closed, listening with the whole face, a small proud smile. White light from high above on the forehead and beard. Plain dark blue sky at the left.",
+  "must": [
+   "Eyes closed, face lifted to the sky, a small smile"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "guru"
+   }
+  ],
+  "place": "ridge",
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold dark blue with white light from high above. No lamp, no flame, no orange light.",
+  "_saved_in_deployed_coframe": true
+ },
+ {
+  "handle": "o30_zz",
+  "type": "scene",
+  "name": "hoodup",
+  "description": "Close: @villain at the left half of the picture, face lifted up to the sky at the right, the hood shades the eyes, a calm mouth, white light from high above on the chin. Plain dark blue sky at the right.",
+  "must": [
+   "A hooded face lifted to the sky"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "villain"
+   }
+  ],
+  "place": "ridge",
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold dark blue with white light from high above. No lamp, no flame, no orange light.",
+  "_saved_in_deployed_coframe": true
+ },
+ {
+  "handle": "o31_zz",
+  "type": "scene",
+  "name": "thirty",
+  "description": "Very close: the face of @villain in the shade of the hood in the right half of the picture, one tear on the cheek, a tender small smile, looks up to the left. Black empty space at the left.",
+  "must": [
+   "One tear and a small smile under a hood"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "villain"
+   }
+  ],
+  "place": "ridge",
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Cold dark blue with white light from high above. No lamp, no flame, no orange light.",
+  "_saved_in_deployed_coframe": true
+ },
+ {
+  "handle": "o32_zz",
+  "type": "scene",
+  "name": "crash",
+  "description": "Wide: the old steel rocket lies broken on its side in deep snow, one fin bent, a long ditch behind it. @boy, small, crawls out of the round window onto the snow. All around only black night, nothing on the horizon.",
+  "must": [
+   "The rocket lies on its side in snow",
+   "Only black all around"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "ridge",
+  "camera": "front",
+  "shot_size": "wide",
+  "light": "Very dark cold blue, one thin pale light on the snow. No lamp, no flame, no orange light.",
+  "_saved_in_deployed_coframe": false
+ },
+ {
+  "handle": "o33_zz",
+  "type": "scene",
+  "name": "dark",
+  "description": "Close: @boy at the left half of the picture, turned to the right, a small cut on the forehead, hair full of snow, stands in deep darkness and looks around slowly, afraid, lips open. Plain black at the right.",
+  "must": [
+   "Snow in the hair",
+   "A small cut on the forehead"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "ridge",
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Very dark cold blue, one thin pale edge of light from the left. No lamp, no flame, no orange light.",
+  "_saved_in_deployed_coframe": true
+ },
+ {
+  "handle": "r15_zz",
+  "type": "scene",
+  "name": "spark",
+  "description": "Close view of the ground: one hand of @boy reaches down from the left with one finger stretched to a flat black metal floor where the snow has melted, and between the fingertip and the metal jumps one tiny bright blue white spark. Snow edges around. No face in the picture.",
+  "must": [
+   "One tiny blue white spark between a fingertip and black metal",
+   "Only one hand and forearm, no face"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "ridge",
+  "camera": "front",
+  "shot_size": "extreme_close_up",
+  "light": "Only the tiny blue white spark lights the hand and metal, the rest is black. No lamp, no flame, no orange light.",
+  "_saved_in_deployed_coframe": true
+ },
+ {
+  "handle": "r16_zz",
+  "type": "scene",
+  "name": "endless",
+  "description": "Extremely wide, from high: an endless flat plain of identical black metal boxes in perfect rows to the horizon, every one with one tiny white light just switched on. In the middle a small patch of snow with the broken rocket and @boy, tiny, standing on the boxes.",
+  "must": [
+   "Endless rows of black boxes to the horizon",
+   "One tiny boy stands on them"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "ridge",
+  "camera": "front",
+  "shot_size": "extreme_wide",
+  "light": "Countless tiny cold white points of light under a black sky. No flame, no orange light.",
+  "_saved_in_deployed_coframe": false
+ }
+]
