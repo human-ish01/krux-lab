@@ -1,0 +1,335 @@
+[
+ {
+  "id": "e01a",
+  "who": "machine-m1",
+  "text": "Take her with you. She has told me enough.",
+  "emotion": "Kind",
+  "direction": "Calm, almost warm. Forty mouths say it. That is what makes it terrible.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "e01b",
+  "who": "driver",
+  "text": "Run! What are you waiting for? Run!",
+  "emotion": "Shouting",
+  "direction": "Full shout across the night. Fear, not anger.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "e02a",
+  "who": "stonegirl",
+  "text": "This was under my pillow. It isn't mine.",
+  "emotion": "Uneasy",
+  "direction": "Low and careful, as if the book could hear.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "e02b",
+  "who": "boy",
+  "text": "I know this writing. It's his.",
+  "emotion": "Cold",
+  "direction": "First sentence curious, then the blood leaves his voice.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "e02c",
+  "who": "guru",
+  "text": "Read it to me. My eyes are tired.",
+  "emotion": "Hiding",
+  "direction": "Too light. He throws it away like it is nothing.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "e02d",
+  "who": "boy",
+  "text": "He says, take the road apart, and you find the speed.",
+  "emotion": "Reading",
+  "direction": "Reads slowly, finger under every word.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "e02e",
+  "who": "boy",
+  "text": "But you say, add up the speed, and you find the road.",
+  "emotion": "Confused",
+  "direction": "Faster. He looks from one book to the other.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "e02f",
+  "who": "driver",
+  "text": "So one of them is lying.",
+  "emotion": "Dry",
+  "direction": "Flat, over a tin cup. A small pause before lying.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "e03a",
+  "who": "guru",
+  "text": "Which one took you to door thirty seven?",
+  "emotion": "Testing",
+  "direction": "Quiet, warm, already knows.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "e03b",
+  "who": "boy",
+  "text": "Yours.",
+  "emotion": "Proud",
+  "direction": "Quick and proud.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "e03c",
+  "who": "guru",
+  "text": "Then walk the same road with his.",
+  "emotion": "Sly",
+  "direction": "A smile hides in it.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "e03d",
+  "who": "boy",
+  "text": "That's the paper. That's exactly the paper from the truck!",
+  "emotion": "Amazed",
+  "direction": "Starts as a whisper, ends almost laughing.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "e03e",
+  "who": "stonegirl",
+  "text": "So nobody lied. He just walked back the way you came.",
+  "emotion": "Wondering",
+  "direction": "She works it out as she speaks. Simple, a little proud.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "e03f",
+  "who": "stonegirl",
+  "text": "Pick it up. Put it down. The same stone.",
+  "emotion": "Playful",
+  "direction": "Three small steps. A tiny smile on the last one.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "e04a",
+  "who": "guru",
+  "text": "Now you. Draw any road you like.",
+  "emotion": "Inviting",
+  "direction": "Soft, like offering a sweet.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "e04b",
+  "who": "boy",
+  "text": "Same shape. But it starts in the wrong place.",
+  "emotion": "Puzzled",
+  "direction": "Happy first, then something is not right.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "e04c",
+  "who": "guru",
+  "text": "Every step is still there. Only the beginning is gone.",
+  "emotion": "Gentle",
+  "direction": "Very slow. He is not talking about the drawing any more.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "e04d",
+  "who": "boy",
+  "text": "Like my mother.",
+  "emotion": "Heartbroken",
+  "direction": "Barely spoken. It falls out of him.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "e04e",
+  "who": "guru",
+  "text": "The beginning you must bring back yourself.",
+  "emotion": "Tender",
+  "direction": "Firm and warm. A promise.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "e05a",
+  "who": "machine-m1",
+  "text": "You owe me an answer. What does it feel like, to miss somebody?",
+  "emotion": "Hungry",
+  "direction": "Polite, very close. A small eager breath before the question.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "e05b",
+  "who": "sister",
+  "text": "You put out four plates. Then you remember.",
+  "emotion": "Aching",
+  "direction": "Simple, small. A long pause between the two sentences.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "e05c",
+  "who": "machine-m1",
+  "text": "There are three people in your house. I counted.",
+  "emotion": "Factual",
+  "direction": "Clean and certain.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "e05d",
+  "who": "sister",
+  "text": "Count again.",
+  "emotion": "Sure",
+  "direction": "Quiet. Not angry. She knows she is right.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "e06a",
+  "who": "stonegirl",
+  "text": "Teacher. Your book is upside down.",
+  "emotion": "Careful",
+  "direction": "Innocent for one second, then she understands what she has said.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "e06b",
+  "who": "guru",
+  "text": "Is it.",
+  "emotion": "Caught",
+  "direction": "Almost no voice. Not a question.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "e06c",
+  "who": "boy",
+  "text": "How long?",
+  "emotion": "Shaking",
+  "direction": "Two words, no air.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "e06d",
+  "who": "guru",
+  "text": "Since the winter. First the stars went. Then your face.",
+  "emotion": "Honest",
+  "direction": "Calm all the way, and then the voice catches on your face.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "e06e",
+  "who": "boy",
+  "text": "Why didn't you tell me?",
+  "emotion": "Hurt",
+  "direction": "Angry because he is frightened.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "e06f",
+  "who": "guru",
+  "text": "You would have walked slower.",
+  "emotion": "Loving",
+  "direction": "Simple. A smile in it.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "e07a",
+  "who": "guru",
+  "text": "Now read me the last page. I know it by heart.",
+  "emotion": "Longing",
+  "direction": "Soft, looking at something thirty years away.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "e07b",
+  "who": "boy",
+  "text": "We were happy, the day we understood this.",
+  "emotion": "Moved",
+  "direction": "Reads it slowly. He did not expect these words.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "e07c",
+  "who": "boy",
+  "text": "There are two handwritings.",
+  "emotion": "Stunned",
+  "direction": "Whispered.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "e07d",
+  "who": "guru",
+  "text": "Yes.",
+  "emotion": "Grief",
+  "direction": "One word with thirty years inside.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "e07e",
+  "who": "hoodman",
+  "text": "He can not see you any more. Come without him.",
+  "emotion": "Kind",
+  "direction": "Close to the ear, gentle, almost sorry. The kindest voice in the story.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "e07f",
+  "who": "guru",
+  "text": "Is there anything else on the page?",
+  "emotion": "Waiting",
+  "direction": "Light. Too light.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "e07g",
+  "who": "boy",
+  "text": "No. It was only the wind.",
+  "emotion": "Lying",
+  "direction": "Too quick, then too calm.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "e07h",
+  "who": "guru",
+  "text": "There is no wind, boy.",
+  "emotion": "Knowing",
+  "direction": "Very soft, no blame. He knows everything.",
+  "takes": 8,
+  "want": "slow"
+ }
+]

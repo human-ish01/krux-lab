@@ -764,6 +764,32 @@ def s02e14():
     return o
 
 
+def s02e15():
+    """Two Sides of One Coin: running for the truck, a small fire, and four notes that are walked up, walked back, and then both at once."""
+    o = {k: "s02e14" for k in ("note", "stone", "step", "hit", "dread", "three", "idea", "tick", "lullaby", "big", "thump", "cargo", "rustle", "bread", "top", "high", "truck", "cut", "river", "door", "whisper", "flow")}; N = lambda k: 220 * 2 ** (k / 12); rng = np.random.default_rng(15)
+    d = 12.0; m = int(d * SR); L = np.zeros((m + 2 * SR, 2))                                  # run: a low drum in fives, breath, one string that climbs and never arrives
+    for i in range(48):
+        a = i * .25; z = T(.3); f = 62 * np.exp(-z * 9) + 40; put(L, np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-z * 11), a, .75 if i % 5 in (0, 3) else .28)
+        if i % 2: z = T(.05); put(L, band(len(z), 2500, 8000) * np.exp(-z * 70), a, .1, .3 + .4 * (i % 4 > 1))
+    for i in range(24): z = T(.5); g = N(-12 + i % 12 + (12 if i >= 12 else 0) * .5); put(L, sum(np.sin(2 * np.pi * g * q * z + .4 * np.sin(2 * np.pi * 6 * z)) / q for q in (1, 2, 3)) * np.sin(np.pi * np.clip(z / .5, 0, 1)), i * .5, .13, .35 + .3 * (i % 2))
+    o["run"] = room(L, .15, .8), .6
+    d = 16.0; m = int(d * SR); t = np.arange(m) / SR; L = np.zeros((m, 2))                   # a small fire: breath of the flame and dry cracks, loops
+    for c in (0, 1): L[:, c] = .22 * band(m, 60, 380) * (1 + .4 * np.sin(2 * np.pi * 5 / d * t + c) + .2 * np.sin(2 * np.pi * 13 / d * t)) + .05 * band(m, 900, 3500)
+    for i in range(120): z = T(.03); put(L, band(len(z), 1200, 9000) * np.exp(-z * rng.uniform(120, 400)), rng.uniform(0, d - .1), rng.choice([.12, .2, .55], p=[.6, .3, .1]), rng.uniform(.25, .75))
+    o["fire"] = L, .32
+    up, back = (0, 4, 7, 12), (12, 7, 4, 0); L = np.zeros((int(35 * SR), 2))                 # the coin: up, back, then both together. It is one tune
+    def voice(seq, a, k, pan, f=felt): [put(L, f(N(q + k), 3.6, .7), a + i * .8, .32, pan) for i, q in enumerate(seq)]
+    voice(up, 0, 0, .35); voice(back, 4, 0, .65); voice(up, 8, 3, .35); voice(back, 12, 3, .65)
+    for a, k in ((16, 0), (20, -2), (24, 3), (28, 0)): voice(up, a, k, .3); voice(back, a, k, .7); voice(up, a, k + 12, .4, bell); put(L, felt(N(k - 12), 4, .7), a, .4)
+    o["coin"] = room(L, .4, 2.4), .45
+    L = np.zeros((int(20 * SR), 2))                                                           # he can not see: the tune again, with the last note missing every time
+    for a, k in ((0, 0), (5, -4), (10, -7), (15, -5)): voice(up[:3], a, k, .5); put(L, felt(N(k - 12), 4.5, .8), a + .02, .35)
+    o["blind"] = room(L, .5, 3.2), .42
+    L = np.zeros((int(4 * SR), 2)); z = T(3.4); put(L, sum(np.sin(2 * np.pi * N(k) * z) * np.exp(-z * 1.2) for k in (-12, -11, 6)) * np.minimum(1, z / .4), 0, .25); z = T(.5); put(L, band(len(z), 1500, 6000) * np.exp(-((z - .2) / .09) ** 2), 0, .12, .7)
+    o["ink"] = room(L, .5, 2.6), .5                                                           # wet ink on a thumb
+    return o
+
+
 if __name__ == "__main__":
     eid = sys.argv[1]
     out = Path(__file__).resolve().parent.parent / "episodes" / eid / "sound"; out.mkdir(exist_ok=True)
