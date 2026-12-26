@@ -815,6 +815,32 @@ def s02e16():
     return o
 
 
+def s02e17():
+    """The Gears: iron that grinds, a gate that opens and shuts, a tooth that cracks a stone, and a farewell on the four notes that ends in silence."""
+    o = {k: "s02e16" for k in ("note", "stone", "step", "hit", "dread", "three", "tick", "lullaby", "big", "thump", "rustle", "high", "door", "ink", "feet", "hum")}; N = lambda k: 220 * 2 ** (k / 12); rng = np.random.default_rng(17)
+    iron = lambda f, d, g=1: sum(np.sin(2 * np.pi * f * r * T(d) + i) * np.exp(-T(d) * (1.4 + 1.1 * i)) / (1 + .6 * i) for i, r in enumerate((1, 1.48, 2.09, 2.83, 3.91, 5.3))) * g
+    d = 8.0; m = int(d * SR); t = np.arange(m) / SR; L = np.zeros((m, 2))                     # iron turning on iron: a low groan and a rough scrape, loops
+    for c in (0, 1): L[:, c] = sum(np.sin(2 * np.pi * f * t + 1.5 * np.sin(2 * np.pi * k / d * t + c)) * g for f, k, g in ((48, 2, .5), (72, 3, .35), (121, 5, .16), (187.5, 4, .08))) + band(m, 150, 900) * (.1 + .16 * np.maximum(0, np.sin(2 * np.pi * 12 / d * t)) ** 3)
+    o["grind"] = L, .4
+    d = 6.5; L = np.zeros((int(d * SR), 2)); z = T(5.2); w = np.minimum(1, z / .5) * np.minimum(1, (5.2 - z) / .6)     # the gate: it lets go, rolls, and stops
+    put(L, iron(62, 3.5), 0, .8); put(L, band(len(z), 40, 420) * w, .25, .5, .35); put(L, band(len(z), 60, 700) * w * (.6 + .4 * np.sin(2 * np.pi * 7 * z)), .25, .3, .65); put(L, iron(41, 1.4), 5.0, .9)
+    o["gate"] = room(L, .3, 2.0), .8
+    L = np.zeros((int(5.5 * SR), 2)); put(L, iron(38, 5), 0, 1); put(L, iron(57, 4), .01, .6, .4); z = T(.5); put(L, band(len(z), 30, 260) * np.exp(-z * 9), 0, 1.2)     # it shuts: one blow that rings for a long time
+    o["shut"] = room(L, .5, 3.2), .92
+    L = np.zeros((int(1.6 * SR), 2))                                                          # a stone breaks between two teeth
+    for i in range(16): z = T(.12); put(L, band(len(z), 500, 6500) * np.exp(-z * 50), .0 if i < 3 else .02 + rng.exponential(.16), .9 if i < 3 else rng.uniform(.1, .5), rng.uniform(.3, .7))
+    z = T(.4); put(L, band(len(z), 60, 400) * np.exp(-z * 16), 0, .9); o["crack"] = room(L, .15, .8), .7
+    d = 40.0; L = np.zeros((int((d + 3) * SR), 2)); base = (0, -4, -7, -5, -9, -4, -2, 0); tune = (0, 7, 12, 4)          # the farewell: the four notes in another order, and each time around one of them is missing longer
+    for r in range(8):
+        a = r * 5; z = T(6); put(L, sum(np.sin(2 * np.pi * N(k + base[r] - 12) * z) for k in (0, 7, 16)) * np.sin(np.pi * z / 6) ** 2, a, .05 + .008 * r)
+        for i, q in enumerate(tune):
+            if r > 5 and i == 3 or r == 7 and i == 2: continue
+            put(L, felt(N(q + base[r]), 4.2, .7), a + i * .9 + .1 * (i == 3), .28 + .02 * r, .42 + .05 * i)
+        if 2 <= r <= 6: put(L, felt(N((12, 11, 7, 9, 12)[r - 2] + 12), 4, .5), a + 2.3, .14, .6)
+    o["farewell"] = room(L, .45, 2.8), .5
+    return o
+
+
 if __name__ == "__main__":
     eid = sys.argv[1]
     out = Path(__file__).resolve().parent.parent / "episodes" / eid / "sound"; out.mkdir(exist_ok=True)
