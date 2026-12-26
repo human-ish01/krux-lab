@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[2]; HOME = Path.home()
 VOICES = Path(os.environ.get("VOICES", HOME / "Desktop/krux-lab/anime-course"))
 env = dict(os.environ, PYTHONIOENCODING="utf-8")
 env.setdefault("CHROME", "C:/Program Files/Google/Chrome/Application/chrome.exe")
+if os.name == "nt": env.setdefault("GL", "card")   # draw with the graphics card; GL=soft draws with the processor: slow, only for when the card is recording voices
 env.setdefault("PLAYWRIGHT", str(HOME / "Desktop/Projects/cutebot/hub/tools/node_modules/playwright"))
 a = argparse.ArgumentParser(); a.add_argument("ep"); a.add_argument("--voices", action="store_true"); a.add_argument("--jobs", type=int, default=3); a.add_argument("--parts", nargs="*")
 a = a.parse_args()

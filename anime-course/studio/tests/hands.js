@@ -1,7 +1,7 @@
 // Plays an episode with a simulated hand and saves a picture of every moment. Prints page errors.
 // node hands.js <episode> <width> <height> <name> <seconds>   pictures go to OUT (default: here)
 const {chromium}=require(process.env.PLAYWRIGHT||'/opt/node22/lib/node_modules/playwright'),path=require('path'),DIR=process.env.OUT||'.';(async()=>{const [ep,w,h,out,secs]=process.argv.slice(2);
-const b=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required']});
+const b=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',args:['--no-sandbox',...(process.env.GL==='card'?['--use-angle=d3d11','--enable-gpu','--ignore-gpu-blocklist']:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']),'--autoplay-policy=no-user-gesture-required']});
 const p=await b.newPage({viewport:{width:+w,height:+h}});p.on('console',m=>/Driver|GPU stall/.test(m.text())||console.log(m.text().slice(0,300)));p.on('pageerror',e=>console.log('ERR',e.stack.slice(0,500)));
 await p.goto('file://'+path.resolve(__dirname,'../../episodes',ep,'build/index.html'));await p.click('#go');let last='',n=0;const t0=Date.now(),W=+w,H=+h,snap=async t=>{await p.screenshot({path:`${DIR}/${out}-${String(n++).padStart(2,0)}.jpg`,type:'jpeg',quality:80});console.log(n-1,t)};
 while(Date.now()-t0<(+secs||100)*1000){const s=await p.evaluate(()=>window.__beat||'');if(s==='end')break;if(s!==last){last=s;const m=/"say":"(\w+)"/.exec(s),q=/"shot":"(\w+)"/.exec(s),g=/"play":"(\w+)".*"goal":(\d+)/.exec(s),o=/"play":"(\w+)"/.exec(s);

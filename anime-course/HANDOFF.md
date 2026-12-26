@@ -48,7 +48,7 @@ Read this after `AGENTS.md` and `CLAUDE.md`. It is written by the Claude that ma
 | 22 The Heat (`s03e22`) | done, played wide and phone with voices | done | done |
 | 23 The Hidden Twin (`s03e23`) | done, played wide and phone with voices | done | done |
 | 24 The Hand That Makes Light (`s03e24`) | done, not played yet | done | done |
-| 25 Through the Air (`s03e25`) | done, not played yet | done | done |
+| 25 Through the Air (`s03e25`) | done, played wide and phone with voices | done | done |
 | 26 The Switch With No Hands (`s03e26`) | done, played wide and phone with voices | done | done |
 | 27 The Dice (`s04e27`) | **PARKED by the owner on 26 December 2026** ("stop and let they voice set in all episodes"): only the lines and three untested hands-on scenes (`play5.js`) exist, no pictures, not in the queue | no | no |
 | 28 to 72 | one row each in `story/seasons.md` | | |
