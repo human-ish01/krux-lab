@@ -3271,13 +3271,21 @@
     },
     {
      "say": "e07h",
-     "text": "There is no wind, boy.",
+     "text": "There is no|wind, boy.",
      "at": {
       "xy": [
-       512,
+       735,
+       112
+      ],
+      "size": 20,
+      "tip": [
+       556,
        318
       ],
-      "size": 18
+      "tipTall": [
+       510,
+       14
+      ]
      },
      "hold": 3.0
     },

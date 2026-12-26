@@ -12,7 +12,7 @@ The machine: **Take her with you. She has told me enough.** (Kind. Calm, almost 
 
 *Picture: shout*
 
-The driver: **Run! What are you waiting for? Run!** (Shouting. Full shout across the night. Fear, not anger.) `e01b`
+The driver: **Run! What are you waiting for? Run!** (Shouting. Full shout across the night. Fear, not anger. Hoarse, full throat, from the chest, never shrill.) `e01b`
 
 *Picture: run*
 
@@ -152,7 +152,7 @@ The old teacher: **Now read me the last page. I know it by heart.** (Longing. So
 
 Boy: **We were happy, the day we understood this.** (Moved. Reads it slowly. He did not expect these words.) `e07b`
 
-Boy: **There are two handwritings.** (Stunned. Whispered.) `e07c`
+Boy: **There are two handwritings.** (Stunned. Pure whisper, only air, no voice at all. Whispered.) `e07c`
 
 *Picture: lips*
 
