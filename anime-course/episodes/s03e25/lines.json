@@ -1,0 +1,372 @@
+[
+ {
+  "id": "f01a",
+  "who": "boy",
+  "text": "I need my friends. I can't do this alone.",
+  "emotion": "He admits it",
+  "direction": "Tired, honest, low. After the worst hour of his life.",
+  "takes": 10,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "f01b",
+  "who": "lineman",
+  "text": "Every wire in this place is its ear.",
+  "emotion": "A warning",
+  "direction": "Whispered, rough.",
+  "takes": 8,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "f01c",
+  "who": "boy",
+  "text": "Then no wire.",
+  "emotion": "Stubborn",
+  "direction": "Three short words. Quiet and hard.",
+  "takes": 10,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "f01d",
+  "who": "wheelgirl",
+  "text": "You want to shout over a wall? With what?",
+  "emotion": "Half mocking, half hoping",
+  "direction": "Dry whisper, breathless.",
+  "takes": 10,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "f02a",
+  "who": "wheelgirl",
+  "text": "Look! My lamp isn't tied to anything. It blinked!",
+  "emotion": "She sees the impossible",
+  "direction": "Fast whisper, excited.",
+  "takes": 12,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "f02b",
+  "who": "boy",
+  "text": "When the spark jumped over there. Do it again!",
+  "emotion": "He connects two things",
+  "direction": "Quick, eager.",
+  "takes": 10,
+  "want": "quick",
+  "alt": true
+ },
+ {
+  "id": "f02c",
+  "who": "lineman",
+  "text": "There is nothing between them.",
+  "emotion": "Uneasy",
+  "direction": "Slow, dry.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "f02d",
+  "who": "boy",
+  "text": "Then something travels through nothing.",
+  "emotion": "The question of the episode",
+  "direction": "Quiet, amazed.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "f03a",
+  "who": "boy",
+  "text": "I shook mine. And a little later, that one shook.",
+  "emotion": "Exact",
+  "direction": "Slow, step by step, a smile at the end.",
+  "takes": 10,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "f03b",
+  "who": "wheelgirl",
+  "text": "Like a boat, when somebody jumps into the water.",
+  "emotion": "Her own picture",
+  "direction": "Warm, dry, sure.",
+  "takes": 10,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "f03c",
+  "who": "boy",
+  "text": "But there is no water here.",
+  "emotion": "Not satisfied",
+  "direction": "Puzzled, quick.",
+  "takes": 8,
+  "want": "quick",
+  "alt": true
+ },
+ {
+  "id": "f03d",
+  "who": "lineman",
+  "text": "No water between us and the sun. Its light still comes.",
+  "emotion": "Slow wisdom",
+  "direction": "Low, dry, a little wonder.",
+  "takes": 10,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "f04a",
+  "who": "sister",
+  "text": "Can you hear my brother?",
+  "emotion": "Careful game",
+  "direction": "Light, too light.",
+  "takes": 10,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "f04b",
+  "who": "machine-m1",
+  "text": "On every wire.",
+  "emotion": "Honest, a little proud",
+  "direction": "Gentle, simple.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "f04c",
+  "who": "sister",
+  "text": "And without a wire?",
+  "emotion": "The important question, hidden",
+  "direction": "As if it did not matter at all.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "f04d",
+  "who": "machine-m1",
+  "text": "Then I must listen everywhere. That is a lot of everywhere.",
+  "emotion": "Honest weakness",
+  "direction": "Thoughtful, slow.",
+  "takes": 10,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "f05a",
+  "who": "boy",
+  "text": "What if I shake it faster? And faster?",
+  "emotion": "Can't stop now",
+  "direction": "Speeds up as he says it.",
+  "takes": 10,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "f05b",
+  "who": "boy",
+  "text": "It turned into light. It was the same thing all along!",
+  "emotion": "The purest form",
+  "direction": "Breathless, bright, full of wonder.",
+  "takes": 12,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "f05c",
+  "who": "wheelgirl",
+  "text": "So that's what came through my train window.",
+  "emotion": "It touches her",
+  "direction": "Very soft, surprised by herself.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "f05d",
+  "who": "lineman",
+  "text": "Every lamp you ever saw is something shaking.",
+  "emotion": "Quiet wonder",
+  "direction": "Low, slow, warm.",
+  "takes": 10,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "f06a",
+  "who": "hoodman",
+  "text": "Your old radio. It still works.",
+  "emotion": "He kept it",
+  "direction": "Gruff. Pretends it means nothing.",
+  "takes": 10,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "f06b",
+  "who": "guru",
+  "text": "You kept it. All these years.",
+  "emotion": "Moved",
+  "direction": "Very soft.",
+  "takes": 10,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "f06c",
+  "who": "hoodman",
+  "text": "I only wanted some music.",
+  "emotion": "The boy he was",
+  "direction": "Low, almost ashamed.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "f06d",
+  "who": "guru",
+  "text": "Then turn it on, my boy. Slowly.",
+  "emotion": "A teacher again",
+  "direction": "Tender, smiling.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "f07a",
+  "who": "lineman",
+  "text": "Two foils. Your shiny stone between them. Closer, or further.",
+  "emotion": "Hands at work",
+  "direction": "Dry, careful.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "f07b",
+  "who": "boy",
+  "text": "Everybody is talking at once!",
+  "emotion": "Drowned in noise",
+  "direction": "Loud whisper, hands over the ears.",
+  "takes": 10,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "f07c",
+  "who": "wheelgirl",
+  "text": "What was your sign? Three flashes? Then listen for three.",
+  "emotion": "Clever",
+  "direction": "Fast, breathless.",
+  "takes": 10,
+  "want": "quick",
+  "alt": true
+ },
+ {
+  "id": "f07d",
+  "who": "stonegirl",
+  "text": "Hello? Is anybody there? We are alive! All of us!",
+  "emotion": "A voice from the dead",
+  "direction": "Through a bad radio. Calling for hours, tired, still loud.",
+  "takes": 14,
+  "want": "loud",
+  "alt": true
+ },
+ {
+  "id": "f08a",
+  "who": "boy",
+  "text": "It's me! It's me! I'm behind the wall!",
+  "emotion": "Overflowing",
+  "direction": "Laughing and crying at once, hoarse, never shrill.",
+  "takes": 12,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "f08b",
+  "who": "stonegirl",
+  "text": "You idiot. We thought you were dead.",
+  "emotion": "She is crying and hides it",
+  "direction": "Angry on top, broken underneath.",
+  "takes": 14,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "f08c",
+  "who": "driver",
+  "text": "Did you eat my bread?",
+  "emotion": "The only way she can say it",
+  "direction": "Dry and rough. A crack in the middle.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "f08d",
+  "who": "boy",
+  "text": "Every piece.",
+  "emotion": "He gave the last one away",
+  "direction": "Soft, smiling, eyes full.",
+  "takes": 10,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "f09a",
+  "who": "stonegirl",
+  "text": "Wait. Who is counting?",
+  "emotion": "Something is wrong",
+  "direction": "Suddenly quiet.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "f09b",
+  "who": "boy",
+  "text": "What do you mean?",
+  "emotion": "Doesn't understand yet",
+  "direction": "Still half laughing, then not.",
+  "takes": 8,
+  "want": "quick",
+  "alt": true
+ },
+ {
+  "id": "f09c",
+  "who": "stonegirl",
+  "text": "Behind your voice. Somebody is counting. Very quietly.",
+  "emotion": "Goose bumps",
+  "direction": "Whisper, slow.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "f09d",
+  "who": "sister",
+  "text": "One. Two. Three. Are you there? One. Two. Three.",
+  "emotion": "She has done this for days",
+  "direction": "Far away, tiny, brave, very tired. A little song that nobody answers.",
+  "takes": 16,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "f09e",
+  "who": "boy",
+  "text": "That's my sister.",
+  "emotion": "The end",
+  "direction": "A breath. Hardly any voice left.",
+  "takes": 16,
+  "want": "quiet",
+  "alt": true
+ }
+]

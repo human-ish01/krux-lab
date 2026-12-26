@@ -1,4 +1,4 @@
-// Hands-on moments of Season 3: basins, stick, hops (Episode 20), march, fold, call (Episode 21), glow, crowd, think (Episode 22), needle, coil, spin (Episode 23), wake, turn, load (Episode 24). Same box of 680 by 480 as play2.js.
+// Hands-on moments of Season 3: basins, stick, hops (Episode 20), march, fold, call (Episode 21), glow, crowd, think (Episode 22), needle, coil, spin (Episode 23), wake, turn, load (Episode 24), ripple, faster, dial (Episode 25). Same box of 680 by 480 as play2.js.
 const WATER = [84, 134, 226], SOIL = [70, 80, 118];
 Object.assign(SCENES, {
   // Two lakes on two mountains, equally high: nothing moves. Pull one down, and the difference wakes the water. High alone does nothing.
@@ -95,12 +95,12 @@ Object.assign(SCENES, {
   }, end: wipe }
 });
 Object.assign(AUTO2, { glow: s => { s.n = 4; s.w = 1; s.t = .4; }, crowd: s => { s.h = 1; s.t = .2; }, think: s => { s.n = 8; s.h = 15; s.w = 1; s.t = .4; } });
-const NORTH = [255, 92, 77], SOUTH = [110, 139, 255], IRON = [120, 128, 150];
+const NORTH = [255, 92, 77], SOUTH = [110, 139, 255], STEEL4 = [120, 128, 150];
 Object.assign(SCENES, {
   // A compass under a wire, seen from above. The bits run up: the needle swings right. The bits run down: it swings left. No river: it goes home to the north.
   needle: { start(s) { s.n = 0; s.d = 0; s.a = 0; s.v = 0; s.q = 0; s.w = 1; s.t = 0; s.loop = play('s:hum', { loop: true, gain: .0001 }); }, step(s, dt) {
     const S = stage(); let tap = HAND.tapped; HAND.tapped = false; s.w += dt; if (s.live && s.age > 14 && s.w > 1.8) tap = true; if (tap && s.live && s.n < 4 && s.w > .7) { s.n++; s.d = s.n % 2 ? 1 : -1; s.w = 0; play('s:tick', { gain: 1 }); play('s:note', { gain: .7, speed: s.d > 0 ? 1.12 : .84 }); } s.loop.set?.(s.d ? .3 : .0001); s.q += dt * s.d * 1.1; if (s.n >= 4 && s.w > 1) s.t += dt;
-    s.v += (26 * (s.d * 1.15 - s.a) - 3.4 * s.v) * dt; s.a += s.v * dt; const X = 340, Y = 224, R = 118; ring(S, X, Y, R, R + 12, IRON, 1); for (let i = 0; i < 24; i++) { const g = i * Math.PI / 12, r = i % 6 ? R - 8 : R - 18; bar(S, X + r * Math.sin(g), Y - r * Math.cos(g), X + (R - 2) * Math.sin(g), Y - (R - 2) * Math.cos(g), i % 6 ? 2 : 4, IRON, 1.1); } put('n', 'N', S.P(X, Y - R - 30), .9, Math.max(14, 20 * S.u), '#9fb0dc');
+    s.v += (26 * (s.d * 1.15 - s.a) - 3.4 * s.v) * dt; s.a += s.v * dt; const X = 340, Y = 224, R = 118; ring(S, X, Y, R, R + 12, STEEL4, 1); for (let i = 0; i < 24; i++) { const g = i * Math.PI / 12, r = i % 6 ? R - 8 : R - 18; bar(S, X + r * Math.sin(g), Y - r * Math.cos(g), X + (R - 2) * Math.sin(g), Y - (R - 2) * Math.cos(g), i % 6 ? 2 : 4, STEEL4, 1.1); } put('n', 'N', S.P(X, Y - R - 30), .9, Math.max(14, 20 * S.u), '#9fb0dc');
     const c = Math.cos(s.a), z = Math.sin(s.a), pt = (l, r) => [X + l * z + r * c, Y - l * c + r * z]; poly(S, [pt(92, 0), pt(0, 13), pt(0, -13)], NORTH, 1.6); poly(S, [pt(-92, 0), pt(0, 13), pt(0, -13)], [150, 160, 190], 1.1);
     bar(S, X, 36, X, 416, 9, [150, 100, 62], 1.1); if (s.d) { glowDots(...S.P(X, Y), 150 * S.u, .3); for (let i = 0; i < 11; i++) { const k = ((i / 11 + s.q * .32) % 1 + 1) % 1, y = 416 - 380 * k; box(S, X - 4, y - 5, X + 4, y + 5, AMBER, 1.8); } const y = 60, h = s.d; poly(S, [[X + 26, y + 14 * h], [X + 48, y + 14 * h], [X + 37, y - 12 * h]], AMBER, 1.6); } ring(S, X, Y, 0, 7, PALE, 1.2);
     ask(!s.live || s.n >= 4 ? '' : s.n ? 'Tap. Turn the river around.' : s.hint); return s.t > 1.4;
@@ -108,7 +108,7 @@ Object.assign(SCENES, {
   // An iron bar. Every tap winds one more turn, and one more nail jumps up. The last tap lets the river go, and they all fall.
   coil: { start(s) { s.n = 0; s.w = 1; s.t = 0; s.off = 0; s.k = Array(6).fill(0); s.v = Array(6).fill(0); s.loop = play('s:hum', { loop: true, gain: .0001 }); }, step(s, dt) {
     const S = stage(), N = 6; let tap = HAND.tapped; HAND.tapped = false; s.w += dt; if (s.live && s.age > 16 && s.w > .9) tap = true; if (tap && s.live && s.w > .4) { if (s.n < N) { s.n++; s.w = 0; play('s:tick', { gain: .8 }); play('s:note', { gain: .55, speed: .8 + .08 * s.n }); } else if (!s.off && s.w > .9) { s.off = 1; s.w = 0; play('s:hit', { gain: .5 }); } } s.loop.set?.(s.off ? .0001 : .0001 + .06 * s.n); if (s.off && s.w > 1) s.t += dt;
-    const X0 = 150, X1 = 530, Y = 150, G = 410; box(S, 40, G, 640, G + 14, GREY, .8); if (!s.off && s.n) glowDots(...S.P(340, Y), (90 + 22 * s.n) * S.u, .12 * s.n); box(S, X0, Y - 24, X1, Y + 24, IRON, 1.1);
+    const X0 = 150, X1 = 530, Y = 150, G = 410; box(S, 40, G, 640, G + 14, GREY, .8); if (!s.off && s.n) glowDots(...S.P(340, Y), (90 + 22 * s.n) * S.u, .12 * s.n); box(S, X0, Y - 24, X1, Y + 24, STEEL4, 1.1);
     for (let i = 0; i < s.n; i++) { const x = 190 + i * 60, q = i === s.n - 1 ? smooth(Math.min(1, s.w * 4)) : 1; bar(S, x, Y - 32, x + 18, Y - 32 + 64 * q, 9, s.off ? [150, 100, 62] : AMBER, s.off ? 1 : 1.7); if (i < s.n - 1) bar(S, x + 18, Y + 32, x + 60, Y - 32, 3, [120, 80, 52], .7); } if (s.n) { bar(S, 190, Y - 32, 60, 60, 4, s.off ? [120, 80, 52] : AMBER, 1.1); bar(S, 208 + (s.n - 1) * 60, Y + 32, 620, 60, 4, s.off ? [120, 80, 52] : AMBER, 1.1); }
     for (let i = 0; i < N; i++) { const up = i < s.n && !s.off; if (up) { if (s.k[i] < 1) { s.v[i] += 9 * dt; s.k[i] += s.v[i] * dt; if (s.k[i] >= 1) { s.k[i] = 1; s.v[i] = 0; play('s:tick', { gain: .5, speed: 1.6 }); } } } else if (s.k[i] > 0) { s.v[i] -= 7 * dt; s.k[i] += s.v[i] * dt; if (s.k[i] <= 0) { s.k[i] = 0; s.v[i] = 0; play('s:tick', { gain: .5, speed: .7 }); } } const x = 178 + i * 65, y = G - 62 - (G - 62 - (Y + 34)) * s.k[i]; box(S, x - 9, y, x + 9, y + 6, PALE, 1.1); box(S, x - 3, y + 6, x + 3, y + 48, [170, 178, 200], 1.1); poly(S, [[x - 3, y + 48], [x + 3, y + 48], [x, y + 60]], [170, 178, 200], 1.1); }
     put('t', s.off ? 'no river, no magnet' : s.n + (s.n === 1 ? ' turn' : ' turns'), S.P(340, 84), 1, Math.max(15, 22 * S.u), '#ffc06a'); ask(!s.live || s.off ? '' : s.n < N ? s.hint : 'Now tap to let the river go.'); return s.t > 1.2;
@@ -154,3 +154,32 @@ Object.assign(SCENES, {
   }, end(s) { wipe(); s.loop?.stop?.(.5); } }
 });
 Object.assign(AUTO2, { wake: s => { s.m = 6; s.still = 1.4; s.t = .2; }, turn: s => { s.a = 6 * Math.PI; s.v = 0; s.t = .4; }, load: s => { s.n = 6; s.m = 7; s.w = 3; s.t = .2; } });
+Object.assign(SCENES, {
+  // Two charges with nothing between them. Shake one: a ring runs out. A little later, the other one shakes.
+  ripple: { start(s) { s.n = 0; s.w = 2; s.r = []; s.y = 0; s.v = 0; s.t = 0; s.hit = 0; }, step(s, dt) {
+    const S = stage(), A = [130, 236], X = 560, C = 270; let tap = HAND.tapped; HAND.tapped = false; s.w += dt; if (s.live && s.age > 14 && s.w > 1.6) tap = true; if (tap && s.live && s.n < 5 && s.w > .5) { s.n++; s.w = 0; s.r.push({ a: 0, d: 0 }); play('s:tick', { gain: 1 }); play('s:note', { gain: .7 }); }
+    s.v += (-90 * s.y - 5 * s.v) * dt; s.y += s.v * dt; for (const r of s.r) { r.a += dt; if (!r.d && r.a * C >= X - A[0]) { r.d = 1; s.hit++; s.v += 260; play('s:note', { gain: .5, speed: 1.5 }); } } if (s.hit >= 5) s.t += dt; const wob = s.w < .7 ? Math.sin(s.w * 18) * 26 * (1 - s.w / .7) : 0;
+    for (const r of s.r) { const R = r.a * C; if (R < 640) for (const [off, k] of [[0, 1], [-20, .55], [-40, .28]]) if (R + off > 14) { const g = Math.min(1.05, 210 / Math.max(210, R + off)); ring(S, ...A, R + off, 6, [255, 178, 36], k * 1.3 * Math.max(.2, 1 - r.a / 2.6), -Math.asin(g), Math.asin(g)); } }
+    ring(S, A[0], A[1] + wob, 0, 34, AMBER, 1.6); glowDots(...S.P(A[0], A[1] + wob), 60 * S.u, .4); ring(S, X, A[1] + s.y, 0, 34, SOUTH, 1.6); if (Math.abs(s.y) > 2) glowDots(...S.P(X, A[1] + s.y), 60 * S.u, Math.min(.7, Math.abs(s.y) / 20)); put('n', 'nothing in between', S.P(345, 400), .8, Math.max(12, 16 * S.u), '#7f8db4');
+    ask(!s.live || s.n >= 5 ? '' : s.n ? 'Shake it again.' : s.hint); return s.t > 1.3;
+  }, end: wipe },
+  // Hold: shake faster and faster. The waves crowd together: radio, then warmth, then red, and all the colours of light.
+  faster: { start(s) { s.k = 0; s.q = 0; s.t = 0; s.st = 0; s.loop = play('s:hum', { loop: true, gain: .0001 }); }, step(s, dt) {
+    const S = stage(), on = s.live && (HAND.down || s.age > 16); s.k = clamp(s.k + (on ? dt * .115 : -dt * .05) * (s.t ? 0 : 1), 0, 1); const st = s.k < .42 ? 0 : s.k < .68 ? 1 : 2; if (st > s.st) { s.st = st; play('s:note', { gain: 1, speed: 1 + .3 * st }); } if (s.k >= 1) s.t += dt; s.loop.set?.(.0001 + (on ? .12 + .2 * s.k : .02)); const len = 260 * Math.pow(.028, Math.min(1, s.k * 1.15)), Y = 220; s.q += dt * (1.2 + 3 * s.k);
+    const h = clamp((s.k - .68) / .32, 0, 1), col = st === 0 ? AMBER : st === 1 ? [255, 92 - 40 * (s.k - .42), 60] : h < .33 ? [255, 60 + 420 * h, 40] : h < .66 ? [255 - 520 * (h - .33), 205, 70 + 400 * (h - .33)] : [90 + 200 * (h - .66), 170 - 230 * (h - .66), 255]; const x0 = 120, x1 = 650, step = Math.max(3, Math.min(6, len / 7));
+    if (st === 2) { glowDots(...S.P(385, Y), 260 * S.u, .25 + .5 * h); box(S, x0, Y - 34, x1, Y + 34, col, .35 + .9 * h); } if (h < .6) for (let x = x0; x < x1; x += step) { const y = Y - 58 * (1 - .4 * h) * Math.sin(2 * Math.PI * (x - x0) / len - s.q * 6); box(S, x, y - 4, x + Math.max(3, step * .8), y + 4, col, 1.6 * (1 - h)); }
+    const j = on ? Math.sin(clock * (8 + 40 * s.k)) * 34 * (1 - .75 * s.k) : 0; ring(S, 84, Y + j, 0, 30, AMBER, 1.6); glowDots(...S.P(84, Y + j), 56 * S.u, .3 + .5 * s.k);
+    const names = ['radio', 'warmth', 'light']; for (let i = 0; i < 3; i++) { const a = 130 + [0, .42, .68][i] * 480, b = 130 + [.42, .68, 1][i] * 480; box(S, a, 376, b - 5, 388, i < st ? [90, 96, 130] : [34, 40, 64], 1); put('w' + i, names[i], S.P((a + b) / 2, 412), i === st ? 1 : .45, Math.max(12, 17 * S.u), i === st ? '#ffc06a' : '#9fb0dc'); } box(S, 130, 376, 130 + 480 * s.k, 388, col, 1.6); put('sl', 'slow', S.P(92, 382), .7, Math.max(10, 13 * S.u), '#7f8db4');
+    ask(!s.live || s.t ? '' : s.hint); return s.t > 1.8;
+  }, end(s) { wipe(); s.loop?.stop?.(.5); } },
+  // Two foils and a flake of mica. Slide them: one voice after the other grows out of the noise. His friends knock three times.
+  dial: { start(s) { s.x = .12; s.h = 0; s.t = 0; s.b = 0; s.loop = play('s:static', { loop: true, gain: .25 }); }, step(s, dt) {
+    const S = stage(), ST = [.24, .42, .73, .9], OUR = 2; if (s.live && !s.t) { let to = s.x; if (HAND.key) to = HAND.down ? .73 : .3; else if (HAND.seen && (HAND.down || innerWidth > 700)) to = clamp((S.X(HAND.x) - 110) / 460, 0, 1); if (s.age > 18) to = .73; s.x += (to - s.x) * Math.min(1, dt * 7); } const pull = i => Math.exp(-(((s.x - ST[i]) / .035) ** 2)), best = ST.reduce((m, _, i) => pull(i) > pull(m) ? i : m, 0), k = pull(best);
+    const c = clock % 2.2, knock = c < .9 && c % .3 < .13 ? 1 : 0, amp = i => i === OUR ? knock : i === 0 ? .55 + .3 * Math.sin(clock * 7) : i === 1 ? .5 + .5 * Math.sin(clock * 2.1) : .7; if (best === OUR && k > .4 && knock && !s.b) play('s:tick', { gain: 1.3 * k }); s.b = knock; s.loop.set?.(.28 * (1 - .8 * k) + .02); if (best === OUR && k > .75 && s.live) s.h += dt; else s.h = Math.max(0, s.h - dt); if (s.h > 2.3) s.t += dt;
+    for (let x = 60; x < 620; x += 6) { const v = (Math.random() - .5) * 60 * (1 - .85 * k) + amp(best) * k * 66 * Math.sin(x * (.09 + .03 * best) - clock * 20); box(S, x, 150 - Math.abs(v), x + 4, 150 + Math.abs(v) + 2, k > .5 ? best === OUR ? AMBER : SOUTH : [90, 98, 130], 1.1 + .5 * k); }
+    bar(S, 110, 300, 570, 300, 3, GREY, .9); for (let i = 0; i < 4; i++) { const X = 110 + 460 * ST[i], g = amp(i); box(S, X - 4, 300 - 10 - 26 * g, X + 4, 300, i === OUR ? AMBER : SOUTH, .5 + g); } const X = 110 + 460 * s.x; box(S, X - 2, 246, X + 2, 330, PALE, 1.6); ring(S, X, 340, 0, 26, PALE, 1.3);
+    const gap = 8 + 34 * s.x; box(S, 250, 400 - gap / 2 - 7, 430, 400 - gap / 2, [170, 180, 205], 1.3); box(S, 250, 400 + gap / 2, 430, 400 + gap / 2 + 7, [170, 180, 205], 1.3); for (let i = 0; i < 9; i++) box(S, 266 + i * 18, 398, 276 + i * 18, 402, PALE, .7 + .6 * Math.abs(Math.sin(clock + i))); put('m', 'mica', S.P(478, 400), .8, Math.max(11, 14 * S.u), '#9fb0dc');
+    if (s.h > .1) glowDots(...S.P(340, 150), 220 * S.u, Math.min(.6, s.h * .25)); ask(!s.live || s.t ? '' : s.h > .3 ? 'Stay there.' : s.hint); return s.t > .8;
+  }, end(s) { wipe(); s.loop?.stop?.(.4); } }
+});
+Object.assign(AUTO2, { ripple: s => { s.n = s.hit = 5; s.t = .3; }, faster: s => { s.k = 1; s.t = .5; }, dial: s => { s.x = .73; s.h = 2.4; s.t = .2; } });

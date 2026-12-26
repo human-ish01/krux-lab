@@ -1,0 +1,865 @@
+[
+ {
+  "handle": "o01_zz",
+  "type": "scene",
+  "name": "e25hide",
+  "description": "Wide: in a narrow dark gap between a giant block of wound copper wire, high as a house, and an old stone wall of big blocks sit three small tired people on the floor, close together: @boy, @lineman and a thin girl with very short cropped black hair in a faded sky blue shirt. One small yellow bulb hangs above them.",
+  "must": [
+   "Three people sit hidden between a giant block of copper wire and a stone wall",
+   "No audience, no stage, no spotlight, no light beam, no round platform, no white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   },
+   {
+    "handle": "lineman"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "wide",
+  "light": "Dim warm brown light from one small yellow bulb, deep dark shadows. No flame.",
+  "place": "stage",
+  "previous": "k20_zz"
+ },
+ {
+  "handle": "o02_zz",
+  "type": "scene",
+  "name": "e25friends",
+  "description": "Very close: the face of @boy at the left half of the picture, turned to the right, head leaned back against the stone, tired and honest, dirt and dry tear tracks on the cheeks, a small old cut on the forehead. Behind, only a plain dark brown stone wall of big blocks.",
+  "must": [
+   "Tired and honest, dry tear tracks",
+   "No audience, no stage, no spotlight, no light beam, no round platform, no white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Dim warm brown light from one small yellow bulb, deep dark shadows. No flame.",
+  "place": "stage",
+  "previous": "k20_zz"
+ },
+ {
+  "handle": "o07_zz",
+  "type": "scene",
+  "name": "e25ear",
+  "description": "Very close: the face of @lineman at the right half of the picture, turned to the left, one finger on the lips, eyes go up to a thin black wire on the wall. Weathered brown face, grey stubble, short dark hair with grey sides. Behind, only a plain dark brown stone wall of big blocks.",
+  "must": [
+   "One finger on the lips, looks up",
+   "No audience, no stage, no spotlight, no light beam, no round platform, no white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "lineman"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Dim warm brown light from one small yellow bulb, deep dark shadows. No flame.",
+  "place": "stage",
+  "previous": "k20_zz"
+ },
+ {
+  "handle": "o06_zz",
+  "type": "scene",
+  "name": "e25nowire",
+  "description": "Very close: the face of @boy at the left half of the picture, turned to the right, chin low, eyes hard and awake, looks straight across, a small old cut on the forehead. Behind, only a plain dark brown stone wall of big blocks.",
+  "must": [
+   "Hard awake eyes, chin low",
+   "No audience, no stage, no spotlight, no light beam, no round platform, no white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Dim warm brown light from one small yellow bulb, deep dark shadows. No flame.",
+  "place": "stage",
+  "previous": "k20_zz"
+ },
+ {
+  "handle": "o09_zz",
+  "type": "scene",
+  "name": "e25shoutwall",
+  "description": "Close: the same girl, a thin brown-skinned Indian girl of fifteen with very short cropped black hair like a boy's, big dark tired eyes, a small gap between the front teeth, a faded sky blue cotton work shirt with elbow long sleeves, closed up to the neck, a little too big, strips of grey cloth wrapped around both palms, at the right half of the picture, turned to the left, sits with the arms around the knees, one eyebrow up, half mocking, half hoping. Behind, only a plain dark brown stone wall of big blocks.",
+  "must": [
+   "The girl with very short cropped black hair",
+   "Arms around the knees, one eyebrow up",
+   "No audience, no stage, no spotlight, no light beam, no round platform, no white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Dim warm brown light from one small yellow bulb, deep dark shadows. No flame.",
+  "place": "stage",
+  "previous": "h01_zz"
+ },
+ {
+  "handle": "o10_zz",
+  "type": "scene",
+  "name": "e25blinked",
+  "description": "Close: the same girl, a thin brown-skinned Indian girl of fifteen with very short cropped black hair like a boy's, big dark tired eyes, a small gap between the front teeth, a faded sky blue cotton work shirt with elbow long sleeves, closed up to the neck, a little too big, strips of grey cloth wrapped around both palms, at the right half of the picture, turned to the left, holds up a tiny yellow bulb that hangs on a loose ring of thin copper wire tied to nothing, points at it, eyes wide. Behind, only a plain dark brown stone wall of big blocks.",
+  "must": [
+   "The girl with very short cropped black hair",
+   "Holds a tiny glowing bulb on a loose ring of copper wire, eyes wide",
+   "No audience, no stage, no spotlight, no light beam, no round platform, no white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Dim warm brown light from one small yellow bulb, deep dark shadows. No flame.",
+  "place": "stage",
+  "previous": "h01_zz"
+ },
+ {
+  "handle": "o11_zz",
+  "type": "scene",
+  "name": "e25spark",
+  "description": "A long low bench of dark stone blocks in front of a plain dark brown stone wall of big blocks that fills the whole picture from edge to edge. At the far left of the bench two bare copper wire ends stick out of a small block of wood, a small bright blue-white spark jumps between them. At the far right of the bench stands a loose ring of copper wire with a tiny glowing yellow bulb. Between the two only empty bench. Nobody.",
+  "must": [
+   "A small blue-white spark at the far left",
+   "A tiny glowing bulb on a copper ring at the far right",
+   "Nobody is in the picture, nothing connects the two",
+   "No audience, no stage, no spotlight, no light beam, no round platform, no white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "camera": "front",
+  "shot_size": "medium",
+  "light": "Almost dark, a small blue-white spark at the left and a tiny yellow glow at the right.",
+  "place": "stage",
+  "previous": "k20_zz"
+ },
+ {
+  "handle": "o13_zz",
+  "type": "scene",
+  "name": "e25again",
+  "description": "Close: @boy at the left half of the picture, turned to the right, on his knees, points to the right with one arm, eager, mouth open, a blue-white shine on the cheek, a small old cut on the forehead. Behind, only a plain dark brown stone wall of big blocks.",
+  "must": [
+   "Points to the right, eager",
+   "No audience, no stage, no spotlight, no light beam, no round platform, no white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Dim warm brown light from one small yellow bulb, deep dark shadows. No flame.",
+  "place": "stage",
+  "previous": "k20_zz"
+ },
+ {
+  "handle": "o20_zz",
+  "type": "scene",
+  "name": "e25nothing",
+  "description": "Close: @lineman at the right half of the picture, turned to the left, passes one open hand slowly through the empty air in front of him, as if he searched for an invisible thread, uneasy, grey blanket on the shoulders. Weathered brown face, grey stubble, short dark hair with grey sides. Behind, only a plain dark brown stone wall of big blocks.",
+  "must": [
+   "One open hand searches the empty air",
+   "No audience, no stage, no spotlight, no light beam, no round platform, no white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "lineman"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Dim warm brown light from one small yellow bulb, deep dark shadows. No flame.",
+  "place": "stage",
+  "previous": "k20_zz"
+ },
+ {
+  "handle": "o23_zz",
+  "type": "scene",
+  "name": "e25travels",
+  "description": "Very close: the face of @boy at the left half of the picture, turned to the right, looks at the empty air in front of his eyes, quiet amazement, lips a little open, a small old cut on the forehead. Behind, only a plain dark brown stone wall of big blocks.",
+  "must": [
+   "Quiet amazement, looks at empty air",
+   "No audience, no stage, no spotlight, no light beam, no round platform, no white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Dim warm brown light from one small yellow bulb, deep dark shadows. No flame.",
+  "place": "stage",
+  "previous": "k20_zz"
+ },
+ {
+  "handle": "o14_zz",
+  "type": "scene",
+  "name": "e25shook",
+  "description": "Close: @boy at the left half of the picture, turned to the right, two copper rings in front of him on the ground, holds one finger up and explains step by step, a slow smile, a small old cut on the forehead. Behind, only a plain dark brown stone wall of big blocks.",
+  "must": [
+   "One finger up, a slow smile",
+   "No audience, no stage, no spotlight, no light beam, no round platform, no white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Dim warm brown light from one small yellow bulb, deep dark shadows. No flame.",
+  "place": "stage",
+  "previous": "k20_zz"
+ },
+ {
+  "handle": "o15_zz",
+  "type": "scene",
+  "name": "e25boat",
+  "description": "Close: the same girl, a thin brown-skinned Indian girl of fifteen with very short cropped black hair like a boy's, big dark tired eyes, a small gap between the front teeth, a faded sky blue cotton work shirt with elbow long sleeves, closed up to the neck, a little too big, strips of grey cloth wrapped around both palms, at the right half of the picture, turned to the left, moves one flat hand up and down in the air like a small boat on waves, a warm dry smile. Behind, only a plain dark brown stone wall of big blocks.",
+  "must": [
+   "The girl with very short cropped black hair",
+   "One flat hand moves like a boat on waves",
+   "No audience, no stage, no spotlight, no light beam, no round platform, no white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Dim warm brown light from one small yellow bulb, deep dark shadows. No flame.",
+  "place": "stage",
+  "previous": "h01_zz"
+ },
+ {
+  "handle": "o16_zz",
+  "type": "scene",
+  "name": "e25nowater",
+  "description": "Very close: the face of @boy at the left half of the picture, turned to the right, puzzled, eyebrows together, scratches the wild hair with one hand, a small old cut on the forehead. Behind, only a plain dark brown stone wall of big blocks.",
+  "must": [
+   "Puzzled, one hand in the hair",
+   "No audience, no stage, no spotlight, no light beam, no round platform, no white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Dim warm brown light from one small yellow bulb, deep dark shadows. No flame.",
+  "place": "stage",
+  "previous": "k20_zz"
+ },
+ {
+  "handle": "o21_zz",
+  "type": "scene",
+  "name": "e25sun",
+  "description": "Extremely wide sunrise: a bright round white-yellow sun as big as a house stands just above an endless empty plain of snow, wide soft rays of light spread through the pale blue morning sky and lie as a long golden shine over the snow. Far away at the right a very long low black building. Nobody.",
+  "must": [
+   "A bright round sun with wide soft rays over an endless plain of snow",
+   "A long low black building far away",
+   "Nobody is in the picture"
+  ],
+  "time_of_day": "DAWN",
+  "characters": [],
+  "camera": "front",
+  "shot_size": "extreme_wide",
+  "light": "Clear pale morning light, golden sun, long blue shadows on the snow.",
+  "place": "e19_snow"
+ },
+ {
+  "handle": "o17_zz",
+  "type": "scene",
+  "name": "e25sunman",
+  "description": "Very close: the face of @lineman at the right half of the picture, turned to the left, looks up as if he saw the sun through the stone, eyes half closed, a little wonder. Weathered brown face, grey stubble, short dark hair with grey sides. Behind, only a plain dark brown stone wall of big blocks.",
+  "must": [
+   "Looks up, a little wonder",
+   "No audience, no stage, no spotlight, no light beam, no round platform, no white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "lineman"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Dim warm brown light from one small yellow bulb, deep dark shadows. No flame.",
+  "place": "stage",
+  "previous": "k20_zz"
+ },
+ {
+  "handle": "o26_zz",
+  "type": "scene",
+  "name": "e25canhear",
+  "description": "Very close: the face of @sister at the left half of the picture, turned to the right, looks down at the own small fingers as if she only played, eyes a little too innocent.",
+  "must": [
+   "Looks down, too innocent"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "sister"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Soft red light, tiny white points far behind. No flame, no orange light.",
+  "place": "zq_million"
+ },
+ {
+  "handle": "y01_zz",
+  "type": "scene",
+  "name": "e25onwires",
+  "description": "Close: @machine at the right half of the picture, turned to the left, stands upright, one whole long white arm reaches from the shoulder to the left and the plain white hand holds a bundle of thin black wires in front of the chest, the one red ring glows calmly.",
+  "must": [
+   "One white hand at the end of a whole arm holds a bundle of thin black wires, one red ring"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "machine"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Dark blue, only the red ring gives light. No flame.",
+  "place": "zq_million"
+ },
+ {
+  "handle": "y02_zz",
+  "type": "scene",
+  "name": "e25without",
+  "description": "Very close: the face of @sister at the left half of the picture, turned to the right, big eyes look up from below, holds the breath, one hand hidden behind the back.",
+  "must": [
+   "Big eyes look up, holds the breath"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "sister"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Soft red light, tiny white points far behind. No flame, no orange light.",
+  "place": "zq_million"
+ },
+ {
+  "handle": "y04_zz",
+  "type": "scene",
+  "name": "e25everywhere",
+  "description": "Very close: the smooth white head of @machine at the right half of the picture, lifted, looks up into the endless dark, one red ring.",
+  "must": [
+   "The white head looks up, one red ring"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "machine"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Dark blue, only the red ring gives light. No flame.",
+  "place": "zq_million"
+ },
+ {
+  "handle": "o19_zz",
+  "type": "scene",
+  "name": "e25faster",
+  "description": "Close: @boy at the left half of the picture, turned to the right, shakes a small copper ring with both hands so fast that the hands are blurred, teeth together, laughing, a small old cut on the forehead. Behind, only a plain dark brown stone wall of big blocks.",
+  "must": [
+   "Shakes a copper ring with both hands, laughs",
+   "No audience, no stage, no spotlight, no light beam, no round platform, no white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Dim warm brown light from one small yellow bulb, deep dark shadows. No flame.",
+  "place": "stage",
+  "previous": "k20_zz"
+ },
+ {
+  "handle": "o22_zz",
+  "type": "scene",
+  "name": "e25itslight",
+  "description": "Very close: the face of @boy at the left half of the picture, turned to the right, bright clean light in soft rainbow colours falls on the whole face from the right, eyes wide with pure wonder, mouth open, a small old cut on the forehead. Behind, only a plain dark brown stone wall of big blocks.",
+  "must": [
+   "Soft rainbow coloured light on the face, pure wonder",
+   "No audience, no stage, no spotlight, no light beam, no round platform, no white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Bright soft light in rainbow colours from the right on the face, the rest dark. No flame.",
+  "place": "stage",
+  "previous": "k20_zz"
+ },
+ {
+  "handle": "o24_zz",
+  "type": "scene",
+  "name": "e25window",
+  "description": "Very close: the face of the same girl, a thin brown-skinned Indian girl of fifteen with very short cropped black hair like a boy's, big dark tired eyes, a small gap between the front teeth, a faded sky blue cotton work shirt with elbow long sleeves, closed up to the neck, a little too big, strips of grey cloth wrapped around both palms, at the right half of the picture, turned to the left, soft yellow light on the face, wet eyes, very soft and surprised by a memory. Behind, only a plain dark brown stone wall of big blocks.",
+  "must": [
+   "The girl with very short cropped black hair",
+   "Soft yellow light on the face, wet eyes",
+   "No audience, no stage, no spotlight, no light beam, no round platform, no white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Dim warm brown light from one small yellow bulb, deep dark shadows. No flame.",
+  "place": "stage",
+  "previous": "h01_zz"
+ },
+ {
+  "handle": "o25_zz",
+  "type": "scene",
+  "name": "e25lamps",
+  "description": "Very close: the face of @lineman at the right half of the picture, turned to the left, looks at the small burned scar on his own raised hand in warm light, quiet and at peace. Weathered brown face, grey stubble, short dark hair with grey sides. Behind, only a plain dark brown stone wall of big blocks.",
+  "must": [
+   "Quiet and at peace, warm light",
+   "No audience, no stage, no spotlight, no light beam, no round platform, no white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "lineman"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Dim warm brown light from one small yellow bulb, deep dark shadows. No flame.",
+  "place": "stage",
+  "previous": "k20_zz"
+ },
+ {
+  "handle": "y11_zz",
+  "type": "scene",
+  "name": "e25radio",
+  "description": "Extreme close view: two brown hands of a man in dark sleeves put an old small brown wooden radio with a round cloth speaker and one big round knob on a bare table. Dust. No letters, no numbers. No face.",
+  "must": [
+   "An old wooden radio with one big round knob",
+   "No letters, no numbers, no face"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "camera": "front",
+  "shot_size": "extreme_close_up",
+  "light": "Cold blue moonlight, the rest dark. No lamp, no flame, no orange light.",
+  "place": "zq_hall"
+ },
+ {
+  "handle": "y12_zz",
+  "type": "scene",
+  "name": "e25hoodradio",
+  "description": "Close: @villain at the left half of the picture, turned to the right, stands beside a table with an old small wooden radio, one hand still on it, looks away, the hood shades the eyes, the mouth gruff.",
+  "must": [
+   "One hand on an old wooden radio, looks away"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "villain"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold blue moonlight, the rest dark. No lamp, no flame, no orange light.",
+  "place": "zq_hall"
+ },
+ {
+  "handle": "y13_zz",
+  "type": "scene",
+  "name": "e25kept",
+  "description": "Very close: the face of @guru at the right half of the picture, turned to the left, looks down at something dear, wet eyes, lips tremble a little. Black at the left.",
+  "must": [
+   "Wet eyes, looks down at something dear"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "guru"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Cold blue moonlight, the rest dark. No lamp, no flame, no orange light.",
+  "place": "zq_hall"
+ },
+ {
+  "handle": "y15_zz",
+  "type": "scene",
+  "name": "e25music",
+  "description": "Very close: the lower half of the face of @villain at the left half of the picture, turned to the right, the hood shades the eyes, the mouth soft and ashamed like the mouth of a boy. Black at the right.",
+  "must": [
+   "A soft ashamed mouth under the hood"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "villain"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Cold blue moonlight, the rest dark. No lamp, no flame, no orange light.",
+  "place": "zq_hall"
+ },
+ {
+  "handle": "y16_zz",
+  "type": "scene",
+  "name": "e25turnon",
+  "description": "Close: @guru at the right half of the picture, turned to the left, one open hand shows the way to an old small wooden radio on the table, a tender teacher's smile.",
+  "must": [
+   "One open hand towards a wooden radio, a tender smile"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "guru"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold blue moonlight, the rest dark. No lamp, no flame, no orange light.",
+  "place": "zq_hall"
+ },
+ {
+  "handle": "y21_zz",
+  "type": "scene",
+  "name": "e25foils",
+  "description": "Extreme close view from above: on a block of stone lie two square thin sheets of shiny metal, one a little above the other, between them one thin clear glittering flake of stone. Thin copper wires go from them to a round copper ring and to an old black telephone receiver. Two brown hands slide the upper sheet. No face.",
+  "must": [
+   "Two metal sheets with one thin glittering clear flake between them",
+   "Copper wires and an old black telephone receiver",
+   "No face",
+   "No audience, no stage, no spotlight, no light beam, no round platform, no white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "camera": "front",
+  "shot_size": "extreme_close_up",
+  "light": "Dim warm brown light from one small yellow bulb, deep dark shadows. No flame.",
+  "place": "stage",
+  "previous": "k20_zz"
+ },
+ {
+  "handle": "y06_zz",
+  "type": "scene",
+  "name": "e25hands",
+  "description": "Close: @lineman at the right half of the picture, turned to the left, crouches over a small device of copper wire and shiny metal sheets on a stone, twists a wire with careful fingers, grey blanket on the shoulders. Weathered brown face, grey stubble, short dark hair with grey sides. Behind, only a plain dark brown stone wall of big blocks.",
+  "must": [
+   "Twists a thin wire with careful fingers",
+   "No audience, no stage, no spotlight, no light beam, no round platform, no white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "lineman"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Dim warm brown light from one small yellow bulb, deep dark shadows. No flame.",
+  "place": "stage",
+  "previous": "k20_zz"
+ },
+ {
+  "handle": "y10_zz",
+  "type": "scene",
+  "name": "e25noise",
+  "description": "Close: @boy at the left half of the picture, turned to the right, presses an old black telephone receiver to one ear with both hands, eyes squeezed shut, drowned in noise, a small old cut on the forehead. Behind, only a plain dark brown stone wall of big blocks.",
+  "must": [
+   "An old black telephone receiver at the ear, eyes shut",
+   "No audience, no stage, no spotlight, no light beam, no round platform, no white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Dim warm brown light from one small yellow bulb, deep dark shadows. No flame.",
+  "place": "stage",
+  "previous": "k20_zz"
+ },
+ {
+  "handle": "y17_zz",
+  "type": "scene",
+  "name": "e25three",
+  "description": "Close: the same girl, a thin brown-skinned Indian girl of fifteen with very short cropped black hair like a boy's, big dark tired eyes, a small gap between the front teeth, a faded sky blue cotton work shirt with elbow long sleeves, closed up to the neck, a little too big, strips of grey cloth wrapped around both palms, at the right half of the picture, turned to the left, holds up three fingers, quick clever eyes, whispers. Behind, only a plain dark brown stone wall of big blocks.",
+  "must": [
+   "The girl with very short cropped black hair",
+   "Holds up exactly three fingers",
+   "No audience, no stage, no spotlight, no light beam, no round platform, no white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Dim warm brown light from one small yellow bulb, deep dark shadows. No flame.",
+  "place": "stage",
+  "previous": "h01_zz"
+ },
+ {
+  "handle": "y18_zz",
+  "type": "scene",
+  "name": "e25truck",
+  "description": "Extremely wide, night: one small old truck with a wooden cargo bed stands alone on a dark mountain road, a long thin crooked metal rod with a wire is tied upright to its roof, a weak yellow glow in the cabin window. Far behind it a gigantic pale wall crosses the whole plain under many stars. Nobody.",
+  "must": [
+   "One small old truck with a long thin metal rod on the roof",
+   "A gigantic wall far behind",
+   "Nobody is in the picture"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "camera": "front",
+  "shot_size": "extreme_wide",
+  "light": "Dark blue night with stars, one weak yellow glow in the truck window. No flame.",
+  "place": "ridge",
+  "previous": "g07_stranger"
+ },
+ {
+  "handle": "y20_zz",
+  "type": "scene",
+  "name": "e25hello",
+  "description": "Close: @stonegirl at the right half of the picture, turned to the left, inside the dark cabin of an old truck at night, holds a small black hand microphone on a curled cord close to the mouth and calls into it, dark rings under the eyes, stubborn. Black night behind the side window at the left.",
+  "must": [
+   "Calls into a small black hand microphone"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "stonegirl"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Dark blue night, a weak warm yellow glow from a small radio dial below on the face. No flame.",
+  "place": "ridge"
+ },
+ {
+  "handle": "r27_zz",
+  "type": "scene",
+  "name": "e25itsme",
+  "description": "Close: @boy at the left half of the picture, turned to the right, presses an old black telephone receiver to the ear with both hands, laughs and cries at once, tears on the cheeks, a small old cut on the forehead. Behind, only a plain dark brown stone wall of big blocks.",
+  "must": [
+   "An old black telephone receiver at the ear, laughs and cries at once",
+   "No audience, no stage, no spotlight, no light beam, no round platform, no white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Dim warm brown light from one small yellow bulb, deep dark shadows. No flame.",
+  "place": "stage",
+  "previous": "k20_zz"
+ },
+ {
+  "handle": "r23_zz",
+  "type": "scene",
+  "name": "e25idiot",
+  "description": "Very close: the face of @stonegirl at the right half of the picture, turned to the left, inside the dark cabin of an old truck at night, angry eyebrows, tears run over the cheeks, a small black hand microphone at the mouth. Black night behind the side window at the left.",
+  "must": [
+   "Angry and crying at the same time"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "stonegirl"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Dark blue night, a weak warm yellow glow from a small radio dial below on the face. No flame.",
+  "place": "ridge"
+ },
+ {
+  "handle": "r28_zz",
+  "type": "scene",
+  "name": "e25mybread",
+  "description": "Very close: the face of the strong Indian woman of about fifty with black hair with one wide grey streak in a loose knot, small round gold nose stud, dark green cardigan, faded checked cloth around the neck, at the left half of the picture, turned to the right, inside the dark cabin of an old truck at night, looks down hard and dry, but the eyes are full of tears. Black night at the right.",
+  "must": [
+   "A hard dry face with eyes full of tears"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Dark blue night, a weak warm yellow glow from a small radio dial below on the face. No flame.",
+  "place": "ridge",
+  "previous": "g06_eyes"
+ },
+ {
+  "handle": "y22_zz",
+  "type": "scene",
+  "name": "e25every",
+  "description": "Very close: the face of @boy at the left half of the picture, turned to the right, an old black telephone receiver at the ear, eyes full of tears, a soft small smile, looks down, a small old cut on the forehead. Behind, only a plain dark brown stone wall of big blocks.",
+  "must": [
+   "Eyes full of tears, a soft small smile",
+   "No audience, no stage, no spotlight, no light beam, no round platform, no white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Dim warm brown light from one small yellow bulb, deep dark shadows. No flame.",
+  "place": "stage",
+  "previous": "k20_zz"
+ },
+ {
+  "handle": "r24_zz",
+  "type": "scene",
+  "name": "e25whocounts",
+  "description": "Very close: the face of @stonegirl at the right half of the picture, turned to the left, inside the dark cabin of an old truck at night, suddenly still, listens, the hand microphone sinks, eyes to the side. Black night behind the side window at the left.",
+  "must": [
+   "Suddenly still, listens"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "stonegirl"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Dark blue night, a weak warm yellow glow from a small radio dial below on the face. No flame.",
+  "place": "ridge"
+ },
+ {
+  "handle": "y23_zz",
+  "type": "scene",
+  "name": "e25mean",
+  "description": "Very close: the face of @boy at the left half of the picture, turned to the right, an old black telephone receiver at the ear, the smile stops halfway, eyebrows go up, a small old cut on the forehead. Behind, only a plain dark brown stone wall of big blocks.",
+  "must": [
+   "The smile stops halfway",
+   "No audience, no stage, no spotlight, no light beam, no round platform, no white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Dim warm brown light from one small yellow bulb, deep dark shadows. No flame.",
+  "place": "stage",
+  "previous": "k20_zz"
+ },
+ {
+  "handle": "r25_zz",
+  "type": "scene",
+  "name": "e25behind",
+  "description": "Very close: the face of @stonegirl at the right half of the picture, turned to the left, inside the dark cabin of an old truck at night, afraid, leans to a small glowing radio dial, one hand presses the ear, whispers. Black night behind the side window at the left.",
+  "must": [
+   "Afraid, one hand at the ear"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "stonegirl"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Dark blue night, a weak warm yellow glow from a small radio dial below on the face. No flame.",
+  "place": "ridge"
+ },
+ {
+  "handle": "k28_zz",
+  "type": "scene",
+  "name": "e25alone",
+  "description": "Wide, almost everything is black: very small in the middle of the endless dark hall sits @sister alone on the ground, knees up, tiny. Far around, many tiny white points of light.",
+  "must": [
+   "One very small child alone in an endless dark hall"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "sister"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "wide",
+  "light": "Soft red light, tiny white points far behind. No flame, no orange light.",
+  "place": "zq_million"
+ },
+ {
+  "handle": "n24_zz",
+  "type": "scene",
+  "name": "e25counting",
+  "description": "Very close: the face of @sister at the left half of the picture, turned to the right, cheek on the knee, eyes closed, very tired, whispers something, one small finger knocks on a thin black wire.",
+  "must": [
+   "Eyes closed, whispers, one finger on a thin black wire"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "sister"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Soft red light, tiny white points far behind. No flame, no orange light.",
+  "place": "zq_million"
+ },
+ {
+  "handle": "r21_zz",
+  "type": "scene",
+  "name": "e25mysister",
+  "description": "Very close: the face of @boy at the left half of the picture, turned to the right, an old black telephone receiver at the ear, the face completely still, eyes wide open, one single tear runs down, a small old cut on the forehead. Behind, only a plain dark brown stone wall of big blocks.",
+  "must": [
+   "The face completely still, one single tear",
+   "No audience, no stage, no spotlight, no light beam, no round platform, no white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Dim warm brown light from one small yellow bulb, deep dark shadows. No flame.",
+  "place": "stage",
+  "previous": "k20_zz"
+ }
+]

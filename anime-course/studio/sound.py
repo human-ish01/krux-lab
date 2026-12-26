@@ -1018,6 +1018,38 @@ def s03e24():
     return o
 
 
+def s03e25():
+    """Through the Air: a knock and its answer a moment later, a theme whose echo comes from far away, noise with voices in it, and a small tune that counts to three."""
+    o = {k: "s03e24" for k in ("note", "step", "hit", "dread", "three", "tick", "lullaby", "big", "thump", "hum", "alone", "feet", "wheelhum", "truth")}; N = lambda k: 220 * 2 ** (k / 12); g = np.random.default_rng(25)
+    d = 24.0; m = int(d * SR); t = np.arange(m) / SR; L = np.zeros((m, 2))                                     # waves, loops: a note at the left, and the same note a moment later, softer, far at the right
+    for a, k in ((0, 0), (3, 7), (6, 5), (9, 12), (12, 4), (15, 7), (18, 2), (21, 11)):
+        put(L, felt(N(k), 4.0, .8), a, .6, .15); put(L, felt(N(k), 4.0, .6), (a + 1.1) % d, .3, .88); put(L, felt(N(k + 12), 3.0, .5), (a + 1.6) % d, .14, .95)
+    for i, k in enumerate((-12, -15, -8, -13)): q = T(5.9); put(L, (np.sin(2 * np.pi * N(k) * q) + .4 * np.sin(2 * np.pi * N(k + 7) * q)) * np.sin(np.pi * q / 5.9) ** 1.2, i * 6, .2, .5)
+    o["waves"] = room(L, .45, 3.4), .52
+    d = 9.0; m = int(d * SR); t = np.arange(m) / SR; L = np.zeros((m, 2))                                      # static, loops: noise that breathes, a whistle that wanders through it, thin beeps of machines
+    for c in (0, 1): L[:, c] = .5 * band(m, 700, 3200) * (.75 + .25 * np.sin(2 * np.pi * 3 * t / d + c)) + .22 * band(m, 200, 900)
+    f = 900 + 420 * np.sin(2 * np.pi * 2 * t / d); L += (.10 * np.sin(2 * np.pi * np.cumsum(f) / SR) * (.5 + .5 * np.sin(2 * np.pi * 5 * t / d)))[:, None]
+    for i in range(34):
+        q = T(.06); put(L, np.sin(2 * np.pi * (1500 if i % 3 else 1880) * q) * np.sin(np.pi * q / .06), .2 + i * .25 + .02 * g.random(), .12, .7)
+    o["static"] = L, .4
+    d = 1.5; L = np.zeros((int(d * SR), 2))                                                                    # snap: a small spark, and the room answers
+    q = T(.09); put(L, g.standard_normal(len(q)) * np.exp(-q * 70), 0, .9, .3); put(L, np.sin(2 * np.pi * (3000 - 16000 * q) * q) * np.exp(-q * 60), 0, .5, .3); q = T(.5); put(L, np.sin(2 * np.pi * 1760 * q) * np.exp(-q * 12), .34, .22, .85)
+    o["snap"] = room(L, .3, 1.6), .6
+    d = 24.0; L = np.zeros((int(d * SR), 2))                                                                   # found, loops: the three knocks become a warm song; everybody is alive
+    for bar, ch in enumerate(((0, 4, 7, 12), (-3, 0, 4, 9), (5, 9, 12, 17), (7, 11, 14, 17))):
+        for rep in (0, 1):
+            a = bar * 6 + rep * 3
+            for j in range(3): put(L, felt(N(ch[j + rep] if j + rep < 4 else ch[3]), 3.2, .9), a + j * .5, .5, .3 + .2 * j)
+            put(L, felt(N(ch[3] + (2 if rep else 0)), 3.6, .8), a + 1.5, .42, .7)
+        for k in ch[:3]: q = T(6.0); put(L, (np.sin(2 * np.pi * N(k - 12) * q) + .25 * np.sin(4 * np.pi * N(k - 12) * q)) * np.sin(np.pi * q / 6) ** .8, bar * 6, .13, .5)
+    o["found"] = room(L, .4, 3.0), .54
+    d = 12.0; L = np.zeros((int(d * SR), 2))                                                                   # counts, loops: one, two, three on one small high piano, then a hole where an answer should be
+    for a in (0, 6): put(L, felt(N(12), 2.2, .6), a, .6, .6); put(L, felt(N(16), 2.2, .6), a + .9, .6, .6); put(L, felt(N(19), 3.4, .6), a + 1.8, .6, .6)
+    put(L, felt(N(23), 4.0, .4), 9.9, .3, .6); q = T(12.0); put(L, np.sin(2 * np.pi * N(-12) * q) * np.sin(np.pi * q / 12) ** 2, 0, .1, .5)
+    o["counts"] = room(L, .6, 4.0), .42
+    return o
+
+
 if __name__ == "__main__":
     eid = sys.argv[1]
     out = Path(__file__).resolve().parent.parent / "episodes" / eid / "sound"; out.mkdir(exist_ok=True)

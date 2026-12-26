@@ -5,13 +5,16 @@
   python studio/studio.py status
   python studio/studio.py verdict "thing" yes|no "their words"
 """
-import base64, datetime, json, re, sys
+import base64, datetime, json, re, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 STUDIO = ROOT / "studio"
 load = lambda p: json.loads(p.read_text(encoding="utf-8"))
 BEATS = {"sound", "stop", "wait", "say", "shot", "hush", "red", "out", "bright", "title", "play"}
+
+
+ENGINE = ["dots", "sharp", "play", "play2", "play3", "play4"]   # the files of the sharp player, in this order
 
 
 def banned():
@@ -95,6 +98,14 @@ def pictures(ep, data, beats, uri):
     return {n: uri(ep / "pictures" / f"{n}.jpg", "image/jpeg") for n in sorted(names)} | {n: uri(ep / "pictures" / f"{n}.png", "image/png") for n in sorted(pieces)}
 
 
+def scene_sounds(played):
+    """The sounds that the hands-on scenes play by themselves ('s:tick' in their code)."""
+    engine = "\n".join((STUDIO / "player" / f"{f}.js").read_text(encoding="utf-8") for f in ENGINE)
+    heads = [*re.finditer(r"^  (\w+): \{", engine, re.M)]
+    ends = [m.start() for m in heads[1:]] + [len(engine)]
+    return {s for m, end in zip(heads, ends) if m[1] in played for s in re.findall(r"['\"`]s:(\w+)", engine[m.start():end])}
+
+
 def build(eid):
     bad, _ = check(eid)
     if bad:
@@ -106,19 +117,26 @@ def build(eid):
     beats = [b for p in data["parts"] for b in p["beats"]]
     said = {b["say"] for b in beats if b.get("say")}
     voice = {i: ep / "voice" / f"{i}.mp3" for i in sorted(said)}
+    sounds = {b["sound"] for b in beats if b.get("sound")}
+    if data.get("player") == "sharp":
+        sounds |= {f.stem for s in scene_sounds({b["play"] for b in beats if b.get("play")}) for f in [ep / "sound" / f"{s}.mp3", *(ep / "sound").glob(f"{s}[0-9].mp3")] if f.exists()}
     pack = {
         "episode": data,
         "lines": {i: {"text": lines[i]["text"], "who": re.sub(r"-\w\d$", "", lines[i]["who"])} for i in sorted(said)},
         "voice": {i: uri(p, "audio/mpeg") for i, p in voice.items() if p.exists()},
-        "sound": {s: uri(ep / "sound" / f"{s}.mp3", "audio/mpeg") for s in sorted({b["sound"] for b in beats if b.get("sound")})},
+        "sound": {s: uri(ep / "sound" / f"{s}.mp3", "audio/mpeg") for s in sorted(sounds)},
         "pictures": pictures(ep, data, beats, uri),
     }
     player = data.get("player", "film")
     page = (STUDIO / "player" / f"{player}.html").read_text(encoding="utf-8")
     for mark, text in (("@TITLE", data["title"]), ("@ABOUT", data["about"]), ("@NAME", data["name"])):
         page = page.replace(mark, text)
-    code = {"sharp": ["dots", "sharp", "play", "play2", "play3", "play4"]}.get(player, [player])
-    page = page.replace("/*ENGINE*/", "\n".join((STUDIO / "player" / f"{f}.js").read_text(encoding="utf-8") for f in code))
+    code = {"sharp": ENGINE}.get(player, [player])
+    engine = "\n".join((STUDIO / "player" / f"{f}.js").read_text(encoding="utf-8") for f in code)
+    r = subprocess.run(["node", "--check", "-"], input=engine.replace('"@PACK"', "{}"), capture_output=True, text=True, encoding="utf-8")   # the files share one page: two of them with the same name would stop the whole episode
+    if r.returncode:
+        sys.exit("Not built. The player's files don't fit together:\n" + r.stderr[:500])
+    page = page.replace("/*ENGINE*/", engine)
     page = page.replace('"@PACK"', json.dumps(pack).replace("</", "<\\/"))
     out = ep / "build" / "index.html"
     out.parent.mkdir(exist_ok=True)
