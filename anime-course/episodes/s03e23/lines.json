@@ -1,0 +1,402 @@
+[
+ {
+  "id": "d01a",
+  "who": "boy",
+  "text": "It was on my bed. It went into our house.",
+  "emotion": "Cold understanding",
+  "direction": "Very quiet, each sentence smaller than the last. He is looking at the blanket.",
+  "takes": 10,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "d01b",
+  "who": "lineman",
+  "text": "Then don't stand here. My compass knows the way out.",
+  "emotion": "Wants to move",
+  "direction": "Rough, hurried, kind.",
+  "takes": 8,
+  "want": "quick",
+  "alt": true
+ },
+ {
+  "id": "d01c",
+  "who": "boy",
+  "text": "Your compass is dancing.",
+  "emotion": "Strange, almost funny",
+  "direction": "Flat, puzzled.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "d01d",
+  "who": "lineman",
+  "text": "That needle never lied to me. Not in twenty years.",
+  "emotion": "Shaken more than he shows",
+  "direction": "Low, slow.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "d01e",
+  "who": "boy",
+  "text": "There are doors. They have no handles.",
+  "emotion": "It gets worse",
+  "direction": "Hushed, turning around.",
+  "takes": 8,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "d02a",
+  "who": "lineman",
+  "text": "Sit down. There is a thing in my ear.",
+  "emotion": "He can't carry it any more",
+  "direction": "Heavy. A long gap after the first two words.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "d02b",
+  "who": "lineman",
+  "text": "It hears every word you say. Since the first night.",
+  "emotion": "Confession",
+  "direction": "Quiet, does not look at him.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "d02c",
+  "who": "boy",
+  "text": "You told it where I was.",
+  "emotion": "Betrayed",
+  "direction": "Not a shout. Small and flat, the breath gone.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "d02d",
+  "who": "lineman",
+  "text": "It asked me to find you. And I found you.",
+  "emotion": "No excuse",
+  "direction": "Plain. The voice nearly breaks on the last word.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "d02e",
+  "who": "boy",
+  "text": "Why do you tell me now?",
+  "emotion": "Anger under tears",
+  "direction": "Tight, shaking.",
+  "takes": 10,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "d02f",
+  "who": "lineman",
+  "text": "Because you slept. Nobody sleeps next to me. You did.",
+  "emotion": "The truth",
+  "direction": "Very soft, rough, ashamed.",
+  "takes": 14,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "d03a",
+  "who": "boy",
+  "text": "Go away. No. Stay there. Don't talk.",
+  "emotion": "Torn",
+  "direction": "Three short pushes. Hurt, not cruel.",
+  "takes": 12,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "d03b",
+  "who": "boy",
+  "text": "It calms down here. And here it jumps. There's a wire behind the wall!",
+  "emotion": "The hunter wakes up",
+  "direction": "Slow, slow, then fast.",
+  "takes": 10,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "d03c",
+  "who": "boy",
+  "text": "The river turns it. And if the river turns around, so does the needle.",
+  "emotion": "He sees the rule",
+  "direction": "Step by step, brighter.",
+  "takes": 10,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "d03d",
+  "who": "lineman",
+  "text": "It was never the north. It was the wire.",
+  "emotion": "Quiet wonder",
+  "direction": "Low, to himself.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "d03e",
+  "who": "boy",
+  "text": "The river has a twin. You can't see it. It's always there.",
+  "emotion": "He thinks of somebody else too",
+  "direction": "Soft, slow, homesick.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "d04a",
+  "who": "sister",
+  "text": "Did you give my brother something?",
+  "emotion": "Careful",
+  "direction": "Light, but she already knows.",
+  "takes": 8,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "d04b",
+  "who": "machine-m1",
+  "text": "A blanket. He was cold.",
+  "emotion": "Honest",
+  "direction": "Gentle, simple.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "d04c",
+  "who": "sister",
+  "text": "Is that the only reason?",
+  "emotion": "She learned how to ask it",
+  "direction": "Slow, very clear.",
+  "takes": 10,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "d04d",
+  "who": "machine-m1",
+  "text": "No. People walk further when somebody is kind.",
+  "emotion": "Honest, and terrible",
+  "direction": "Same gentle voice. No threat at all.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "d05a",
+  "who": "boy",
+  "text": "One wire is too weak. It can only push a needle.",
+  "emotion": "Working again",
+  "direction": "Short, busy, still cool to the lineman.",
+  "takes": 8,
+  "want": "quick",
+  "alt": true
+ },
+ {
+  "id": "d05b",
+  "who": "lineman",
+  "text": "Wind it up. Every turn is one more wire.",
+  "emotion": "Careful, offers help",
+  "direction": "Quiet, one step back.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "d05c",
+  "who": "boy",
+  "text": "It eats nails! And when I let go, it spits them out!",
+  "emotion": "He forgets to be angry",
+  "direction": "Laughs, surprised by it.",
+  "takes": 10,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "d05d",
+  "who": "lineman",
+  "text": "A magnet you can switch off. Half the world hangs on that.",
+  "emotion": "Glad of the laugh",
+  "direction": "Dry, warm.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "d06a",
+  "who": "hoodman",
+  "text": "The door was open all night. You didn't run.",
+  "emotion": "Suspicious",
+  "direction": "Low, gruff.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "d06b",
+  "who": "guru",
+  "text": "Neither did you.",
+  "emotion": "Mild",
+  "direction": "Kind, amused.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "d06c",
+  "who": "hoodman",
+  "text": "I am not the prisoner.",
+  "emotion": "Too fast",
+  "direction": "Quick and hard.",
+  "takes": 10,
+  "want": "quick",
+  "alt": true
+ },
+ {
+  "id": "d06d",
+  "who": "guru",
+  "text": "Then why do you sleep on that side of the door?",
+  "emotion": "It goes in",
+  "direction": "Very gentle, no victory in it.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "d07a",
+  "who": "machine-m1",
+  "text": "Tell him the door is not locked.",
+  "emotion": "Helpful",
+  "direction": "Soft, close, friendly.",
+  "takes": 10,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "d07b",
+  "who": "lineman",
+  "text": "It says the door is not locked.",
+  "emotion": "He does not hide it now",
+  "direction": "Tired, honest.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "d07c",
+  "who": "boy",
+  "text": "Tell it I can see that. There's a motor in here.",
+  "emotion": "Stubborn",
+  "direction": "Dry, brave, head inside the wall.",
+  "takes": 10,
+  "want": "quick",
+  "alt": true
+ },
+ {
+  "id": "d07d",
+  "who": "lineman",
+  "text": "It jumps once, and then it stops. It always stops.",
+  "emotion": "He has tried",
+  "direction": "Slow.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "d07e",
+  "who": "boy",
+  "text": "It stops because they found each other. So turn the river around!",
+  "emotion": "Got it",
+  "direction": "Slow start, then a burst.",
+  "takes": 12,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "d08a",
+  "who": "boy",
+  "text": "It's moving! The door is moving!",
+  "emotion": "Joy",
+  "direction": "Breathless, loud, never shrill.",
+  "takes": 10,
+  "want": "loud",
+  "alt": true
+ },
+ {
+  "id": "d08b",
+  "who": "lineman",
+  "text": "Do you want me to stay here?",
+  "emotion": "Asks for judgement",
+  "direction": "Quiet, ready for a yes.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "d08c",
+  "who": "boy",
+  "text": "Come. If it wants to listen, let it hear two of us.",
+  "emotion": "He decides",
+  "direction": "Low, firm, warm at the end.",
+  "takes": 14,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "d09a",
+  "who": "boy",
+  "text": "What is that sound? Is it rain?",
+  "emotion": "Listening",
+  "direction": "A whisper into the dark.",
+  "takes": 8,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "d09b",
+  "who": "lineman",
+  "text": "Feet.",
+  "emotion": "He knows",
+  "direction": "One word. Dead flat.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "d09c",
+  "who": "boy",
+  "text": "How many?",
+  "emotion": "Does not want to know",
+  "direction": "Tiny.",
+  "takes": 8,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "d09d",
+  "who": "lineman",
+  "text": "A thousand. All walking in a circle.",
+  "emotion": "The end",
+  "direction": "Slow, sick at heart.",
+  "takes": 14,
+  "want": "slow",
+  "alt": true
+ }
+]

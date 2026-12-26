@@ -963,6 +963,34 @@ def s03e22():
     return o
 
 
+def s03e23():
+    """The Hidden Twin: a cold corridor, a confession over almost nothing, a tune that is followed by its own twin, a motor that wakes, and a thousand feet."""
+    o = {k: "s03e22" for k in ("note", "step", "hit", "dread", "three", "tick", "lullaby", "big", "thump", "rustle", "hum", "breath", "alone", "door", "warm")}; N = lambda k: 220 * 2 ** (k / 12)
+    d = 16.0; m = int(d * SR); t = np.arange(m) / SR; L = np.zeros((m, 2))                                      # steel, loops: a mains hum behind metal, and a drop now and then
+    for c in (0, 1): L[:, c] = .16 * np.sin(2 * np.pi * 50 * t) + .12 * np.sin(2 * np.pi * 100 * t + c) + .04 * np.sin(2 * np.pi * 300 * t) * (.6 + .4 * np.sin(2 * np.pi * 2 / d * t + c)) + .22 * band(m, 90, 300)
+    for a, p_ in ((3.1, .3), (9.4, .7), (13.2, .45)): q = T(.5); put(L, np.sin(2 * np.pi * (1300 - 500 * q) * q) * np.exp(-q * 16), a, .3, p_)
+    o["steel"] = room(L, .45, 3.0), .34
+    d = 24.0; m = int(d * SR); L = np.zeros((m, 2))                                                            # truth, loops: single low notes with long air between them, and one that does not fit
+    for a, k, g in ((0, -12, .8), (4, -5, .5), (7, -4, .55), (12, -14, .8), (16, -7, .5), (19, 0, .45)): put(L, felt(N(k), 6.0, .45), a, g, .5 - .1 * (k > -6))
+    for a, k in ((0, -24), (12, -26)): q = T(11.5); put(L, np.sin(2 * np.pi * N(k) * q) * np.minimum(1, q / 3) * np.minimum(1, (11.5 - q) / 3), a, .22, .5)
+    o["truth"] = room(L, .5, 3.4), .5
+    d = 19.2; m = int(d * SR); L = np.zeros((m, 2)); b = .6                                                    # twin, loops: a tune on the left, and the same tune two beats later on the right, a third above
+    tune = ((0, 0), (1, 4), (2, 7), (3.5, 5), (4, 4), (6, 2), (8, 0), (9, 4), (10, 9), (11.5, 7), (12, 5), (14, 4), (16, 7), (17, 5), (18, 4), (19.5, 2), (20, 0), (22, -1), (24, 0), (26, 4), (28, 2), (30, 0))
+    for a, k in tune: put(L, felt(N(k), 2.6, .8), a * b % d, .6, .22); put(L, felt(N(k + 12), 2.4, .7), (a + 2) * b % d, .34, .8)
+    for i, k in enumerate((-12, -15, -17, -13)): q = T(4.6); put(L, (np.sin(2 * np.pi * N(k) * q) + .3 * np.sin(4 * np.pi * N(k) * q)) * np.minimum(1, q / .4) * np.minimum(1, (4.6 - q) / .8), i * 4.8, .2, .5)
+    o["twin"] = room(L, .35, 2.2), .55
+    d = 5.0; m = int(d * SR); t = np.arange(m) / SR; f = 18 + 60 * (1 - np.exp(-t * .9)); ph = 2 * np.pi * np.cumsum(f) / SR; L = np.zeros((m, 2))         # motor: a big door wakes and climbs
+    for c in (0, 1): L[:, c] = (.5 * np.sin(ph) + .3 * np.sin(2 * ph + c) + .18 * np.sin(5 * ph) + .35 * band(m, 200, 900) * (.5 + .5 * np.sin(ph))) * np.minimum(1, t / .3) * np.minimum(1, (d - t) / .5)
+    q = T(1.4); put(L, np.sin(2 * np.pi * 46 * q) * np.exp(-q * 4) + .5 * np.random.default_rng(3).standard_normal(len(q)) * np.exp(-q * 26), 3.55, .9, .5); o["motor"] = room(L, .3, 2.2), .6
+    d = 12.0; m = int(d * SR); L = np.zeros((m, 2)); g = np.random.default_rng(23)                              # feet, loops: many people who no longer walk, but shuffle, all in one slow beat
+    for beat in range(12):
+        for _ in range(46): q = T(.16); s_ = g.standard_normal(len(q)); s_ = np.convolve(s_, np.ones(24) / 24, "same") * np.sin(np.pi * q / .16) ** 2; put(L, s_, (beat + g.normal(0, .075) + (.5 if g.random() < .18 else 0)) % (d - .2), .22 + .5 * g.random(), g.random())
+        q = T(.5); put(L, np.sin(2 * np.pi * 41 * q) * np.exp(-q * 9), beat, .55, .5)
+    for a in (2.6, 8.7): q = T(2.6); put(L, (np.sin(2 * np.pi * (92 + 5 * np.sin(2 * np.pi * 1.1 * q)) * q) + .4 * np.sin(2 * np.pi * 187 * q)) * np.sin(np.pi * q / 2.6) ** 2, a, .22, .35)
+    o["feet"] = room(L, .5, 3.6), .6
+    return o
+
+
 if __name__ == "__main__":
     eid = sys.argv[1]
     out = Path(__file__).resolve().parent.parent / "episodes" / eid / "sound"; out.mkdir(exist_ok=True)

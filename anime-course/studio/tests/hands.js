@@ -50,6 +50,8 @@ if(g){const t1=Date.now();let k=0;const live=()=>p.evaluate(()=>!!window.__t.PL.
   else if(g[1]==='fold'){if(k===1)await snap('fold ask');await p.mouse.click(W/2,H/2);await p.waitForTimeout(600);await snap('folding '+k);await p.waitForTimeout(900)}
   else if(g[1]==='call'){const m=await p.evaluate(()=>window.__t.PL.on?.mode||0);if(k===1)await snap('call ask');for(let i=0;i<(m?k:3);i++){await p.mouse.click(W/2,H/2);await p.waitForTimeout(260)}await snap('sent '+k);await p.waitForTimeout(m?1500+700*k:2400);await snap('answer '+k);await p.waitForTimeout(m?900:200)}
   else if(g[1]==='glow'||g[1]==='think'){if(k===1)await snap(g[1]+' ask');await p.mouse.click(W/2,H/2);await p.waitForTimeout(620);if(g[1]==='glow'||k===4||k===7)await snap(g[1]+' '+k)}
+  else if(g[1]==='needle'||g[1]==='coil'){if(k===1)await snap(g[1]+' ask');await p.mouse.click(W/2,H/2);await p.waitForTimeout(950);if(g[1]==='needle'||k===3||k===6||k===7)await snap(g[1]+' '+k)}
+  else if(g[1]==='spin'){if(k===1){await p.waitForTimeout(1600);await snap('spin ask')}await p.mouse.click(W/2,H/2);await p.waitForTimeout(430);if(k%3===0)await snap('spin '+k)}
   else if(g[1]==='crowd'){if(k===1){await snap('crowd ask');await p.mouse.move(W/2,H/2);await p.mouse.down()}await p.waitForTimeout(700);if(k%4===0)await snap('pushing '+k)}
   else if(g[1]==='wake'){if(k===1)await snap('wake ask');await p.mouse.click(W/2,H/2);await p.waitForTimeout(400);if(k<14)await snap('wake '+k);await p.waitForTimeout(600)}
   else if(g[1]==='strip'){await p.mouse.click(W/2,H/2);await p.waitForTimeout(500);if(k<4)await snap('minute '+k);await p.waitForTimeout(500)}

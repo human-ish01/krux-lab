@@ -1,0 +1,900 @@
+[
+ {
+  "handle": "y25_zz",
+  "type": "scene",
+  "name": "e23doors",
+  "description": "Wide, straight into a long high dark steel corridor. Left and right and at the far end stand tall smooth steel doors, completely plain, without any handle, lock or window. One thin pale lamp strip runs high along the left wall. Shining dark floor. Nobody.",
+  "must": [
+   "A steel corridor with tall plain doors without any handle",
+   "Nobody is in the picture"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "camera": "front",
+  "shot_size": "wide",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "locked": true
+ },
+ {
+  "handle": "o01_zz",
+  "type": "scene",
+  "name": "e23blanketlook",
+  "description": "Close: @boy at the left half of the picture, turned to the right, holds an old patched blanket of faded red, yellow and blue pieces of cloth in both arms and looks down at it, cold understanding, pale, a small old cut on the forehead. Behind him tall black metal cabinets full of tiny warm amber and white lights.",
+  "must": [
+   "Holds a patched colourful blanket and looks down at it, pale"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Warm soft amber and white light from hundreds of tiny lamps, deep dark shadows between. No flame.",
+  "place": "zq_million",
+  "previous": "h09_zz"
+ },
+ {
+  "handle": "o02_zz",
+  "type": "scene",
+  "name": "e23hurry",
+  "description": "Close: @lineman at the right half of the picture, turned to the left, stands and pulls an old round brass compass on a string out of his shirt, hurried, looks over at somebody, grey blanket on the shoulders. Weathered brown face, grey stubble, short dark hair with grey sides. Behind him tall black metal cabinets full of tiny warm amber and white lights.",
+  "must": [
+   "Holds up an old round brass compass on a string"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "lineman"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Warm soft amber and white light from hundreds of tiny lamps, deep dark shadows between. No flame.",
+  "place": "zq_million",
+  "previous": "h09_zz"
+ },
+ {
+  "handle": "o07_zz",
+  "type": "scene",
+  "name": "e23compass",
+  "description": "Extreme close view from above: an old round brass compass lies on the open brown palm of a man. The thin needle, one half red and one half white, spins so fast that it is a blurred fan. No letters, no numbers. No face. Far behind it, dark and plain, the floor of a steel corridor.",
+  "must": [
+   "A brass compass on a palm, the needle blurred from spinning",
+   "No letters",
+   "No round door, no round platform, no small white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "camera": "front",
+  "shot_size": "extreme_close_up",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_million",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "o06_zz",
+  "type": "scene",
+  "name": "e23dancing",
+  "description": "Close: @boy at the left half of the picture, turned to the right, bends over an old brass compass in his hand, one eyebrow up, puzzled, a small old cut on the forehead. Behind him a dark steel corridor with tall smooth steel doors without handles.",
+  "must": [
+   "Bends over a brass compass, one eyebrow up",
+   "No round door, no bolts, no yellow lamp anywhere"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "o09_zz",
+  "type": "scene",
+  "name": "e23shaken",
+  "description": "Very close: the face of @lineman at the right half of the picture, turned to the left, looks down, lost, like a man whose oldest friend has lied to him. Weathered brown face, grey stubble, short dark hair with grey sides. Behind him a dark steel corridor with tall smooth steel doors without handles.",
+  "must": [
+   "Looks down, lost and shaken",
+   "No round door, no bolts, no yellow lamp anywhere"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "lineman"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "o10_zz",
+  "type": "scene",
+  "name": "e23nohandles",
+  "description": "Close: @boy at the left half of the picture, turned to the right, slides both open hands over a tall smooth plain steel door at the right and looks back over the shoulder, worried, a small old cut on the forehead. Behind him a dark steel corridor with tall smooth rectangular steel doors.",
+  "must": [
+   "Both hands on a smooth steel door without a handle, looks back",
+   "No round door, no round platform, no small white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_million",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "o11_zz",
+  "type": "scene",
+  "name": "e23sitdown",
+  "description": "@lineman at the right half of the picture sits on the floor of a dark steel corridor, back against a plain steel door, one hand on his ear, the other hand open on the floor beside him, heavy face, grey blanket on the shoulders. Weathered brown face, grey stubble, short dark hair with grey sides.",
+  "must": [
+   "Sits on the floor, one hand on the ear, heavy face",
+   "No round door, no bolts, no yellow lamp anywhere"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "lineman"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "o13_zz",
+  "type": "scene",
+  "name": "e23notlook",
+  "description": "Very close: the face of @lineman at the right half of the picture, turned away to the right, eyes to the floor, cannot look at anybody. Weathered brown face, grey stubble, short dark hair with grey sides. Behind him a dark steel corridor with tall smooth steel doors without handles.",
+  "must": [
+   "Turned away, eyes to the floor",
+   "No round door, no bolts, no yellow lamp anywhere"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "lineman"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "o20_zz",
+  "type": "scene",
+  "name": "e23betrayed",
+  "description": "Very close: the face of @boy at the left half of the picture, turned to the right, frozen, lips a little open, all the trust is gone from the big eyes, a small old cut on the forehead. Behind him a dark steel corridor with tall smooth steel doors without handles.",
+  "must": [
+   "Frozen, big hurt eyes",
+   "No round door, no bolts, no yellow lamp anywhere"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "o23_zz",
+  "type": "scene",
+  "name": "e23found",
+  "description": "Very close: the face of @lineman at the right half of the picture, turned to the left, looks straight at somebody at last, wet eyes, no excuse. Weathered brown face, grey stubble, short dark hair with grey sides. Behind him a dark steel corridor with tall smooth steel doors without handles.",
+  "must": [
+   "Looks up with wet eyes",
+   "No round door, no bolts, no yellow lamp anywhere"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "lineman"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "o14_zz",
+  "type": "scene",
+  "name": "e23whynow",
+  "description": "Close: @boy at the left half of the picture, turned to the right, both fists at his sides, tears of anger in the eyes, teeth together, a small old cut on the forehead. Behind him a dark steel corridor with tall smooth steel doors without handles.",
+  "must": [
+   "Two fists, tears of anger",
+   "No round door, no bolts, no yellow lamp anywhere"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "o15_zz",
+  "type": "scene",
+  "name": "e23ashamed",
+  "description": "Very close: the face of @lineman at the right half of the picture, head bowed low, eyes closed, ashamed, one big scarred hand over his mouth and chin. Weathered brown face, grey stubble, short dark hair with grey sides. Behind him a dark steel corridor with tall smooth steel doors without handles.",
+  "must": [
+   "Head bowed, eyes closed, a scarred hand over the chin",
+   "No round door, no bolts, no yellow lamp anywhere"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "lineman"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "o16_zz",
+  "type": "scene",
+  "name": "e23apart",
+  "description": "Wide: a long dark steel corridor. At the far left @boy sits on the floor against the wall, knees up, face turned away. At the far right @lineman sits against the opposite wall with bowed head, grey blanket on the shoulders. A wide empty dark floor lies between them.",
+  "must": [
+   "Two people sit far apart at opposite walls of a corridor",
+   "Empty floor between them",
+   "No round door, no round platform, no small white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   },
+   {
+    "handle": "lineman"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "wide",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_million",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "o17_zz",
+  "type": "scene",
+  "name": "e23goaway",
+  "description": "Close: @boy at the left half of the picture, his back half turned, holds one open palm out to the right to stop somebody, looks to the floor, hurt, a small old cut on the forehead. Behind him a dark steel corridor with tall smooth steel doors without handles.",
+  "must": [
+   "One palm held out to stop somebody, looks away, hurt",
+   "No round door, no bolts, no yellow lamp anywhere"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "o19_zz",
+  "type": "scene",
+  "name": "e23walks",
+  "description": "Close: @boy at the left half of the picture, turned to the right, holds a brass compass close to a smooth steel wall at the right and follows it with narrow hunter eyes, a small old cut on the forehead. Behind him a dark steel corridor with tall smooth rectangular steel doors.",
+  "must": [
+   "Holds a compass close to a steel wall, narrow eyes",
+   "No round door, no round platform, no small white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_million",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "o21_zz",
+  "type": "scene",
+  "name": "e23hatch",
+  "description": "Extreme close view: a square steel plate is folded open in a dark steel wall. In the opening run three thick copper wires from top to bottom. Two brown hands of a boy with rolled up cream coloured sleeves hold the plate. No face.",
+  "must": [
+   "An open plate in a steel wall, copper wires inside",
+   "Two hands, no face",
+   "No round door, no bolts, no yellow lamp anywhere"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "camera": "front",
+  "shot_size": "extreme_close_up",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door"
+ },
+ {
+  "handle": "o22_zz",
+  "type": "scene",
+  "name": "e23rule",
+  "description": "Very close: the face of @boy at the left half of the picture, turned to the right, eyes bright with discovery, half a smile, a brass compass held up beside the cheek, a small old cut on the forehead. Behind him a dark steel corridor with tall smooth steel doors without handles.",
+  "must": [
+   "Bright eyes, a brass compass beside the cheek",
+   "No round door, no bolts, no yellow lamp anywhere"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "o24_zz",
+  "type": "scene",
+  "name": "e23north",
+  "description": "Close: @lineman at the right half of the picture, turned to the left, stands apart with his empty open hand held before him, quiet wonder, grey blanket on the shoulders. Weathered brown face, grey stubble, short dark hair with grey sides. Behind him a dark steel corridor with tall smooth steel doors without handles.",
+  "must": [
+   "Looks with quiet wonder, one empty open hand",
+   "No round door, no bolts, no yellow lamp anywhere"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "lineman"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "o25_zz",
+  "type": "scene",
+  "name": "e23twin",
+  "description": "Very close: the face of @boy at the left half of the picture, turned to the right, eyes far away, soft and homesick, two fingers touch the red scarf, a small old cut on the forehead. Behind him a dark steel corridor with tall smooth steel doors without handles.",
+  "must": [
+   "Homesick eyes, two fingers on the red scarf",
+   "No round door, no bolts, no yellow lamp anywhere"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "o26_zz",
+  "type": "scene",
+  "name": "e23asks",
+  "description": "Close: @sister at the left half of the picture sits with crossed legs on the round platform, hands on the knees, looks up to the right, light smile, but watchful eyes.",
+  "must": [
+   "Sits with crossed legs, watchful eyes"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "sister"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Soft red light, tiny white points far behind. No flame, no orange light.",
+  "place": "zq_million"
+ },
+ {
+  "handle": "y01_zz",
+  "type": "scene",
+  "name": "e23cold",
+  "description": "@machine at the right half of the picture, turned to the left, sits upright, both plain white arms held out in front as if it laid a blanket over somebody.",
+  "must": [
+   "Both white arms held out as if laying down a blanket"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "machine"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Dark blue, only the red ring gives light. No flame.",
+  "place": "zq_million"
+ },
+ {
+  "handle": "y02_zz",
+  "type": "scene",
+  "name": "e23onlyreason",
+  "description": "Very close: the face of @sister at the left half of the picture, turned to the right, very serious and clear, does not blink, chin up.",
+  "must": [
+   "Serious clear eyes, chin up"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "sister"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Soft red light, tiny white points far behind. No flame, no orange light.",
+  "place": "zq_million"
+ },
+ {
+  "handle": "y04_zz",
+  "type": "scene",
+  "name": "e23kind",
+  "description": "Very close: the smooth white head of @machine at the right half of the picture, turned to the left, perfectly straight and still, the one red ring steady.",
+  "must": [
+   "A smooth white head, perfectly still, one red ring"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "machine"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Dark blue, only the red ring gives light. No flame.",
+  "place": "zq_million"
+ },
+ {
+  "handle": "y21_zz",
+  "type": "scene",
+  "name": "e23busy",
+  "description": "Close: @boy at the left half of the picture, turned to the right, kneels and holds one straight piece of copper wire between two hands over a brass compass, stubborn, does not look up, a small old cut on the forehead. Behind him a dark steel corridor with tall smooth steel doors without handles.",
+  "must": [
+   "Holds a piece of copper wire over a compass, stubborn",
+   "No round door, no bolts, no yellow lamp anywhere"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "y06_zz",
+  "type": "scene",
+  "name": "e23offers",
+  "description": "Close: @lineman at the right half of the picture, turned to the left, kneels at a careful distance and holds out a ring of copper wire and a thick iron bolt, gentle, unsure, grey blanket on the shoulders. Weathered brown face, grey stubble, short dark hair with grey sides. Behind him a dark steel corridor with tall smooth steel doors without handles.",
+  "must": [
+   "Holds out a ring of copper wire and an iron bolt, unsure",
+   "No round door, no bolts, no yellow lamp anywhere"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "lineman"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "y10_zz",
+  "type": "scene",
+  "name": "e23eats",
+  "description": "Close: @boy at the left half of the picture, turned to the right, holds up a thick iron bolt wound with copper wire. Six straight iron nails stick directly to the bare iron tip of the bolt, like the spikes of a hedgehog, held by magnetism, no string. He laughs, surprised, a small old cut on the forehead. Behind him a dark steel corridor with tall smooth steel doors without handles.",
+  "must": [
+   "Nails stick directly to the iron tip of a bolt wound with copper wire, no string",
+   "Laughs",
+   "No round door, no bolts, no yellow lamp anywhere"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "y11_zz",
+  "type": "scene",
+  "name": "e23doorhood",
+  "description": "Close: @villain at the left half of the picture, turned to the right, leans with one shoulder in a dark doorway, arms crossed, the hood shades the eyes, the mouth suspicious.",
+  "must": [
+   "Leans in a doorway, arms crossed"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "villain"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold blue moonlight, the rest dark. No lamp, no flame, no orange light.",
+  "place": "zq_hall"
+ },
+ {
+  "handle": "y12_zz",
+  "type": "scene",
+  "name": "e23mild",
+  "description": "Close: @guru at the right half of the picture, turned to the left, holds a small steaming clay cup of tea in both hands, amused kind eyes.",
+  "must": [
+   "Holds a small steaming clay cup, amused eyes"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "guru"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold blue moonlight, the rest dark. No lamp, no flame, no orange light.",
+  "place": "zq_hall"
+ },
+ {
+  "handle": "y13_zz",
+  "type": "scene",
+  "name": "e23hard",
+  "description": "Very close: the lower half of the face of @villain at the left half of the picture, turned to the right, the hood shades the eyes, the lips hard and pressed together. Black at the right.",
+  "must": [
+   "Hard pressed lips, the eyes in shade"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "villain"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Cold blue moonlight, the rest dark. No lamp, no flame, no orange light.",
+  "place": "zq_hall"
+ },
+ {
+  "handle": "y15_zz",
+  "type": "scene",
+  "name": "e23gentle",
+  "description": "Very close: the face of @guru at the right half of the picture, turned to the left, very gentle, a little sad, steam from a small brown clay cup below. Black at the left.",
+  "must": [
+   "Gentle sad eyes"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "guru"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Cold blue moonlight, the rest dark. No lamp, no flame, no orange light.",
+  "place": "zq_hall"
+ },
+ {
+  "handle": "y16_zz",
+  "type": "scene",
+  "name": "e23sameside",
+  "description": "Wide: a dark waiting hall in moonlight. A thick wall with an open doorway stands in the middle of the picture. @villain sits on the floor at the left with his back against the wall, @guru sits on the floor at the right with his back against the other side of the same wall. Back to back, the wall between them.",
+  "must": [
+   "Two men sit back to back with one wall between them"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "villain"
+   },
+   {
+    "handle": "guru"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "wide",
+  "light": "Cold blue moonlight, the rest dark. No lamp, no flame, no orange light.",
+  "place": "zq_hall"
+ },
+ {
+  "handle": "y17_zz",
+  "type": "scene",
+  "name": "e23ear2",
+  "description": "Close: @lineman at the right half of the picture, turned to the left, points openly with one finger at his own ear, tired and honest, grey blanket on the shoulders. Weathered brown face, grey stubble, short dark hair with grey sides. Behind him a dark steel corridor with tall smooth steel doors without handles.",
+  "must": [
+   "Points with one finger at his own ear, tired and honest",
+   "No round door, no bolts, no yellow lamp anywhere"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "lineman"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "y18_zz",
+  "type": "scene",
+  "name": "e23headin",
+  "description": "Close: @boy at the left half of the picture, turned to the right, has one arm and his cheek inside an open square plate in a steel wall at the right, brave annoyed look, a small old cut on the forehead. Behind him a dark steel corridor with tall smooth rectangular steel doors.",
+  "must": [
+   "One arm inside an opening in a steel wall, brave annoyed look",
+   "No round door, no round platform, no small white lights"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_million",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "y20_zz",
+  "type": "scene",
+  "name": "e23motor",
+  "description": "Extreme close view into a square opening in a dark steel wall: a small round electric motor with thick windings of shining copper wire around an iron core, two loose copper wires stick out. Nobody.",
+  "must": [
+   "A small motor with shining copper windings, two loose wires",
+   "Nobody is in the picture",
+   "No round door, no bolts, no yellow lamp anywhere"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "camera": "front",
+  "shot_size": "extreme_close_up",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door"
+ },
+ {
+  "handle": "r27_zz",
+  "type": "scene",
+  "name": "e23gotit",
+  "description": "Very close: the face of @boy at the left half of the picture, turned to the right, eyes wide with an idea, mouth open to call out, a finger raised, a small old cut on the forehead. Behind him a dark steel corridor with tall smooth steel doors without handles.",
+  "must": [
+   "Eyes wide with an idea, one finger raised",
+   "No round door, no bolts, no yellow lamp anywhere"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "r28_zz",
+  "type": "scene",
+  "name": "e23opening",
+  "description": "Wide: at the far end of a dark steel corridor one tall steel door slides up, half open. Behind it is black darkness, only a little dust falls. @boy and @lineman stand small before it with their backs to us.",
+  "must": [
+   "One tall steel door half open, black darkness behind it",
+   "Two small people from behind",
+   "No round door, no bolts, no yellow lamp anywhere"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   },
+   {
+    "handle": "lineman"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "wide",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "y22_zz",
+  "type": "scene",
+  "name": "e23joy",
+  "description": "Close: @boy at the left half of the picture, turned to the right, holds two copper wire ends in his hands and laughs out loud, dust in the hair, a small old cut on the forehead. Behind him a dark steel corridor with tall smooth steel doors without handles.",
+  "must": [
+   "Holds two copper wire ends, laughs out loud",
+   "No round door, no bolts, no yellow lamp anywhere"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "y23_zz",
+  "type": "scene",
+  "name": "e23asksstay",
+  "description": "Close: @lineman at the right half of the picture, turned to the left, stands back in the shadow, holds his blanket closed with one hand, humble, ready to be sent away, grey blanket on the shoulders. Weathered brown face, grey stubble, short dark hair with grey sides. Behind him a dark steel corridor with tall smooth steel doors without handles.",
+  "must": [
+   "Stands back in the shadow, humble",
+   "No round door, no bolts, no yellow lamp anywhere"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "lineman"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "r21_zz",
+  "type": "scene",
+  "name": "e23come",
+  "description": "Close: @boy at the left half of the picture, turned to the right, holds out one open hand to somebody, firm eyes, a small warm smile, a small old cut on the forehead. Behind him a dark steel corridor with tall smooth steel doors without handles.",
+  "must": [
+   "Holds out one open hand, firm eyes, small warm smile",
+   "No round door, no bolts, no yellow lamp anywhere"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "r22_zz",
+  "type": "scene",
+  "name": "e23bothgo",
+  "description": "Wide: seen from inside a black dark room, @boy and @lineman stand side by side in a tall open doorway, dark shapes against the pale blue light of the corridor behind them, long shadows fall towards us.",
+  "must": [
+   "Two dark shapes side by side in a tall open doorway",
+   "No round door, no bolts, no yellow lamp anywhere"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   },
+   {
+    "handle": "lineman"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "wide",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "r23_zz",
+  "type": "scene",
+  "name": "e23listens",
+  "description": "Very close in nearly total darkness: the face of @boy at the left half of the picture, turned to the right, head tilted, listens, a thin pale rim of light on the cheek, a small old cut on the forehead. Black at the right.",
+  "must": [
+   "Listens in the dark, a thin rim of light on the cheek",
+   "No round door, no bolts, no yellow lamp anywhere"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door"
+ },
+ {
+  "handle": "r24_zz",
+  "type": "scene",
+  "name": "e23feet",
+  "description": "Very close in nearly total darkness: the face of @lineman at the right half of the picture, turned to the left, sick at heart, a thin pale rim of light on the cheek. Weathered brown face, grey stubble, short dark hair with grey sides. Black at the left.",
+  "must": [
+   "Sick at heart in the dark, a thin rim of light",
+   "No round door, no bolts, no yellow lamp anywhere"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "lineman"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door"
+ },
+ {
+  "handle": "r25_zz",
+  "type": "scene",
+  "name": "e23puddle",
+  "description": "Extreme close view of a dark stone floor: a small round puddle of water. Fine rings tremble on the water, and dust jumps from the stones around it. Nobody.",
+  "must": [
+   "Trembling rings on a small puddle on a stone floor",
+   "Nobody is in the picture",
+   "No round door, no bolts, no yellow lamp anywhere"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "camera": "front",
+  "shot_size": "extreme_close_up",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door"
+ }
+]
