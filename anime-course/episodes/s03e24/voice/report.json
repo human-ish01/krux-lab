@@ -683,13 +683,14 @@
   "approved": false,
   "cfg": "2.5",
   "alt_take": 6,
-  "seconds": 0.95,
-  "take": 4,
-  "clarity": -0.35,
-  "distance_from_speaker": 4.8,
-  "pitch_hz": 204,
-  "loudness_db": -33.8,
-  "warnings": []
+  "seconds": 0.97,
+  "take": 6,
+  "clarity": -0.37,
+  "distance_from_speaker": 5.2,
+  "pitch_hz": 236,
+  "loudness_db": -27.4,
+  "warnings": [],
+  "picked_by_hand": true
  },
  "e04c": {
   "who": "sister",
