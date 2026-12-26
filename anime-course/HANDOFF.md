@@ -6,7 +6,7 @@
 
 - **Pictures: only the LOCAL Coframe**, connector `coframe-local` (`node C:/Users/user/Desktop/Projects/coframestudio-main/connector/scripts/local.mjs`). It was added to Claude Code on 26 December; its tools load in a new chat. Never change anything in `coframe-preprod` again. Same project `prj_xveso1vzph2ik8nf`: 296 items, all 13 locked people are there. First call `list_projects`; if the project is missing, stop and tell the owner. Finished pictures lie in `connector/data/library/<project>/`. Never edit, move or delete anything in `data/`.
 - **Test an episode with one command:** `python studio/tests/play_all.py s01e08 --voices --jobs 2`. It takes over the voices and lines, builds, plays all parts at once, wide and phone, and makes contact sheets in `OUT`. While voices are recorded use `--jobs 1` or `2`: the listening check of the recording needs the processor too.
-- **Cutebot is closed completely** (app and voice server), by the owner's word, until the voices are finished. Then start both again: `Start-ScheduledTask -TaskName 'Cutebot voice'`, check http://127.0.0.1:7860/health, and open `Projects\cutebot\desktop\release\win-unpacked\Cutebot.exe`.
+- **Cutebot stays OFF. Never start it** (owner, 26 December 23:18: "let cutebot stop always"). App and voice server are closed; its Windows task 'Cutebot voice' and its startup entry 'Mira.Window' are disabled, nothing was deleted. Only the owner's word brings it back: `Enable-ScheduledTask -TaskName 'Cutebot voice'; Start-ScheduledTask -TaskName 'Cutebot voice'`, enable Cutebot under Startup apps in Task Manager, open `Projects\cutebot\desktop\release\win-unpacked\Cutebot.exe`.
 - **The driver's voice is now a woman of about fifty** (`cast/driver`, audition driver50-3). The first one, a woman of thirty, is kept in the recording folder.
 - **Another Claude session on this PC runs the recording queue**, checks every episode and does one retake round. Don't edit `lines.json`, run `pick.py` or add retakes for Episodes 9 to 18. An episode may be copied when its line in `studio/voice/NOTES.md` (recording folder) begins with `- s02eNN: FINAL`. That session starts Cutebot's voice server again at the end.
 - **Episode 18 is painted, edited, built and played silent** (wide and phone, no errors). Only its voices are missing: job 18 is last in the queue. When they are final: `python studio/tests/play_all.py s02e18 --voices --jobs 3`, look, `python studio/story.py 18`, commit.
@@ -30,7 +30,7 @@ Read this after `AGENTS.md` and `CLAUDE.md`. It is written by the Claude that ma
 - Pictures are approved without asking for each price. Still ask Coframe for the price, write it into `studio/budget.json`, and tell the total with each episode.
 - Music and sounds are made from maths in `studio/sound.py` and are free. Any paid music service needs a yes first.
 - Every picture is made in Coframe, always from the same locked people and places.
-- Cutebot may be stopped **only while voices are being recorded**. Start it again afterwards and check that it answers.
+- Cutebot stays off, also after recording, until the owner asks for it (this replaces the older rule to start it again).
 - Never open a `.env` file. Never copy a real person's face or voice. This repository is public: no keys, no private details.
 
 ## Every episode
