@@ -1,0 +1,382 @@
+[
+ {
+  "id": "b01a",
+  "who": "lineman",
+  "text": "It's coming back. And it's bigger.",
+  "emotion": "The storm returns",
+  "direction": "Low, to himself, eyes on the sky. No drama. That is what makes it bad.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "b01b",
+  "who": "boy",
+  "text": "Will your hut hold?",
+  "emotion": "Afraid to ask",
+  "direction": "Quick, small, he already sees the roof shaking.",
+  "takes": 8,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "b01c",
+  "who": "lineman",
+  "text": "It held the last one. It had four walls then.",
+  "emotion": "A joke at the wrong time",
+  "direction": "Bone dry. A tiny pause before the second sentence.",
+  "takes": 10,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "b01d",
+  "who": "boy",
+  "text": "Then we call for help! My friends are out there somewhere!",
+  "emotion": "Sudden hope",
+  "direction": "Bursts out, breathless, hoarse at the top, never shrill.",
+  "takes": 10,
+  "want": "loud",
+  "alt": true
+ },
+ {
+  "id": "b01e",
+  "who": "lineman",
+  "text": "I have one lamp, one old battery, and one very long wire.",
+  "emotion": "Counting what is left",
+  "direction": "Lays each thing down like a card. The last one almost proud.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "b02a",
+  "who": "boy",
+  "text": "If the lamp shines up on that hill, everybody will see it!",
+  "emotion": "Running ahead",
+  "direction": "Out of breath, happy, points while he talks.",
+  "takes": 8,
+  "want": "loud",
+  "alt": true
+ },
+ {
+  "id": "b02b",
+  "who": "lineman",
+  "text": "One thing you should know. The bits in this wire crawl.",
+  "emotion": "A dry warning",
+  "direction": "Slow, serious, enjoys it a little.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "b02c",
+  "who": "boy",
+  "text": "How slow?",
+  "emotion": "Suspicious",
+  "direction": "One short question, the smile is going away.",
+  "takes": 6,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "b02d",
+  "who": "lineman",
+  "text": "A snail would win. One bit needs a year to reach that hill.",
+  "emotion": "The bad news",
+  "direction": "Matter of fact. He lets the word year fall.",
+  "takes": 10,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "b02e",
+  "who": "boy",
+  "text": "A year? We have one hour!",
+  "emotion": "Horror",
+  "direction": "Cracks on year. Hoarse, not shrill.",
+  "takes": 10,
+  "want": "loud",
+  "alt": true
+ },
+ {
+  "id": "b03a",
+  "who": "lineman",
+  "text": "Join it anyway.",
+  "emotion": "Quiet mischief",
+  "direction": "Almost a smile. Very short.",
+  "takes": 8,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "b03b",
+  "who": "boy",
+  "text": "It's on! It's already on! It didn't wait at all!",
+  "emotion": "Cannot believe it",
+  "direction": "Laughs in the middle of the words. Louder with each one.",
+  "takes": 12,
+  "want": "loud",
+  "alt": true
+ },
+ {
+  "id": "b03c",
+  "who": "boy",
+  "text": "A year. And it took no time. How can both be true?",
+  "emotion": "The question grips him",
+  "direction": "Suddenly still. Thinks aloud, slowly.",
+  "takes": 10,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "b03d",
+  "who": "boy",
+  "text": "The wire was never empty. It was full before we came.",
+  "emotion": "He sees it",
+  "direction": "Wonder. Nearly a whisper, warm.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "b03e",
+  "who": "boy",
+  "text": "Nobody runs to the lamp. They all take one small step. Together.",
+  "emotion": "Clear at last",
+  "direction": "Slow and sure, a little smile on the last word.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "b04a",
+  "who": "sister",
+  "text": "Are you fast?",
+  "emotion": "Innocent, and not innocent",
+  "direction": "Light, playful, listens hard.",
+  "takes": 8,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "b04b",
+  "who": "machine-m1",
+  "text": "I can cross the world before you finish blinking.",
+  "emotion": "Simply true",
+  "direction": "Gentle, no pride at all.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "b04c",
+  "who": "sister",
+  "text": "Then what do you do while I talk?",
+  "emotion": "She found a door",
+  "direction": "Curious, careful.",
+  "takes": 8,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "b04d",
+  "who": "machine-m1",
+  "text": "I wait. You have no idea how long a word is.",
+  "emotion": "Lonely, and it doesn't know the word for that",
+  "direction": "Very soft. A long breath before the second sentence.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "b05a",
+  "who": "boy",
+  "text": "It's too weak! In this snow nobody will ever see it!",
+  "emotion": "Losing",
+  "direction": "Against the wind, hoarse.",
+  "takes": 10,
+  "want": "loud",
+  "alt": true
+ },
+ {
+  "id": "b05b",
+  "who": "lineman",
+  "text": "Long and thin. That is a hard road for a river.",
+  "emotion": "Thinking with him",
+  "direction": "Calm in the noise.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "b05c",
+  "who": "boy",
+  "text": "Then we fold it! Half as far, and twice as thick!",
+  "emotion": "The idea arrives",
+  "direction": "Fast, tumbling, triumphant.",
+  "takes": 12,
+  "want": "loud",
+  "alt": true
+ },
+ {
+  "id": "b05d",
+  "who": "lineman",
+  "text": "You just gave away half the hill.",
+  "emotion": "Testing",
+  "direction": "Dry, one eyebrow up.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "b05e",
+  "who": "boy",
+  "text": "And made it four times easier. Look at it now!",
+  "emotion": "Proud",
+  "direction": "Laughs, out of breath.",
+  "takes": 10,
+  "want": "loud",
+  "alt": true
+ },
+ {
+  "id": "b06a",
+  "who": "hoodman",
+  "text": "What is he doing out there, teacher?",
+  "emotion": "Against his will he is curious",
+  "direction": "Low, bored on top, awake underneath.",
+  "takes": 8,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "b06b",
+  "who": "guru",
+  "text": "He is asking for help.",
+  "emotion": "Proud and sad",
+  "direction": "Warm, simple.",
+  "takes": 8,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "b06c",
+  "who": "hoodman",
+  "text": "You never taught us that.",
+  "emotion": "An old wound",
+  "direction": "Quiet. It is not a joke.",
+  "takes": 10,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "b06d",
+  "who": "guru",
+  "text": "No. I never learned it myself.",
+  "emotion": "The truth, late",
+  "direction": "Slow, tired, no excuse in it.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "b07a",
+  "who": "boy",
+  "text": "Three flashes. That was our sign. Please, somebody.",
+  "emotion": "Hope with cold fingers",
+  "direction": "Whispered to the lamp, shaking with cold.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "b07b",
+  "who": "boy",
+  "text": "Nobody. There is nobody.",
+  "emotion": "It breaks",
+  "direction": "Small, flat, empty.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "b07c",
+  "who": "lineman",
+  "text": "Once more. Then once more after that.",
+  "emotion": "He has done this for years",
+  "direction": "Rough and kind.",
+  "takes": 10,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "b07d",
+  "who": "boy",
+  "text": "There! On the other side! Three! They answered with three!",
+  "emotion": "Joy",
+  "direction": "Explodes, hoarse, half crying, never shrill.",
+  "takes": 14,
+  "want": "loud",
+  "alt": true
+ },
+ {
+  "id": "b08a",
+  "who": "boy",
+  "text": "I'll send one. It says two.",
+  "emotion": "A game begins",
+  "direction": "Happy, breathless.",
+  "takes": 8,
+  "want": "loud",
+  "alt": true
+ },
+ {
+  "id": "b08b",
+  "who": "boy",
+  "text": "I send two. It says three.",
+  "emotion": "The smile stops",
+  "direction": "Slower than before. Something is wrong.",
+  "takes": 10,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "b08c",
+  "who": "lineman",
+  "text": "That isn't your friends, is it?",
+  "emotion": "He knows already",
+  "direction": "Very low.",
+  "takes": 10,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "b08d",
+  "who": "boy",
+  "text": "No. My friends can't count that fast.",
+  "emotion": "Cold",
+  "direction": "A dry little try at a joke that dies on the way.",
+  "takes": 10,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "b09a",
+  "who": "lineman",
+  "text": "There is no house on that hill. There never was.",
+  "emotion": "Fear, held down",
+  "direction": "Low, steady, slow.",
+  "takes": 10,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "b09b",
+  "who": "boy",
+  "text": "Then who is pulling on our wire?",
+  "emotion": "The worst question",
+  "direction": "A whisper. Each word alone.",
+  "takes": 14,
+  "want": "quiet",
+  "alt": true
+ }
+]

@@ -1,4 +1,4 @@
-// Hands-on moments of Season 3: basins, stick, hops (Episode 20). Same box of 680 by 480 as play2.js.
+// Hands-on moments of Season 3: basins, stick, hops (Episode 20), march, fold, call (Episode 21). Same box of 680 by 480 as play2.js.
 const WATER = [84, 134, 226], SOIL = [70, 80, 118];
 Object.assign(SCENES, {
   // Two lakes on two mountains, equally high: nothing moves. Pull one down, and the difference wakes the water. High alone does nothing.
@@ -35,3 +35,35 @@ Object.assign(SCENES, {
   }, end(s) { wipe(); s.loop?.stop?.(.5); } }
 });
 Object.assign(AUTO2, { basins: s => { s.f = 1; s.n = 5; s.t = .8; }, stick: s => { s.b = 1; s.fire = 0; s.a = 0; s.on = 1; s.t = .8; }, hops: s => { s.x = s.to = 560; s.t = .5; } });
+function bulb(S, x, y, r, k) { if (k > .02) glowDots(...S.P(x, y), r * (2 + 2.6 * k) * S.u, k); ring(S, x, y, r * .4, r * .9, k > .02 ? [255, 206 + 40 * k, 120 + 90 * k] : [58, 64, 92], 1.2 + k); box(S, x - r * .4, y + r * .9, x + r * .4, y + r * 1.5, GREY, 1); }
+Object.assign(SCENES, {
+  // A row of marbles in a pipe. While it is not full, you push and nothing comes out. Once it is full, every push shows at the far end at once, though each marble moves one place.
+  march: { start(s) { s.n = 5; s.k = 0; s.out = 0; s.b = 0; s.t = 0; s.fly = []; s.w = 0; }, step(s, dt) {
+    const S = stage(), N = 12, x0 = 70, d = 36, y = 210, X = i => x0 + d * (i + .5); let tap = HAND.tapped; HAND.tapped = false; s.w += dt; if (s.live && s.age > 16 && s.w > .7) tap = true;
+    if (tap && s.live && s.k <= 0 && !s.t) { s.k = 1; s.w = 0; if (s.n >= N) { s.out++; s.b = 1; s.fly.push({ x: X(N - 1), y, vx: 150, vy: -40 }); play('s:note', { gain: .8, speed: 1 + .06 * s.out }); play('s:tick', { gain: .8 }); } else { s.n++; play('s:tick', { gain: .7 }); if (s.n === N) play('s:thump', { gain: .4 }); } }
+    s.k = Math.max(0, s.k - dt * 5); s.b = Math.max(0, s.b - dt * .55); if (s.out >= 5) s.t += dt; box(S, x0 - 6, y - 24, x0 + N * d + 6, y - 20, GREY, 1); box(S, x0 - 6, y + 20, x0 + N * d + 6, y + 24, GREY, 1); const full = s.n >= N, e = s.k * s.k;
+    const c0 = [96, 122, 196]; if (full) for (let i = 0; i < N; i++) { const red = s.out > 0 && i === s.out - 1; ring(S, X(i) - d * e, y, 6, 15, red ? RED : c0, red ? 1.8 : 1.2); if (red) { bar(S, X(i) - d * e, y + 34, X(i) - d * e, y + 60, 2, RED, 1.4); } }
+    else { const m = s.n - (s.k > 0 ? 1 : 0); for (let i = 0; i < m; i++) ring(S, X(N - 1 - i), y, 6, 15, c0, 1.2); if (s.k > 0) ring(S, x0 + (X(N - s.n) - x0) * (1 - e), y, 6, 15, PALE, 1.2); } if (full) put('r', s.out ? 'your first one is only here' : '', S.P(Math.max(130, X(Math.max(0, s.out - 1))), y + 78), 1, Math.max(12, 15 * S.u), '#ff9a86');
+    for (const f of s.fly) { f.x += f.vx * dt; f.vy += 620 * dt; f.y += f.vy * dt; if (f.y < 500) ring(S, f.x, f.y, 6, 15, c0, 1.2); } s.fly = s.fly.filter(f => f.y < 500); bulb(S, 590, y - 96, 26, s.b); bar(S, x0 + N * d + 6, y - 20, 584, y - 58, 3, GREY, 1); const hx = 34 + 18 * s.k; bar(S, -30, y + 10, hx, y, 14, [176, 116, 72], 1.2);
+    put('d', s.out || '', S.P(590, y + 20), 1, Math.max(24, 40 * S.u), '#ffc06a'); put('w', full ? 'full: push one, one comes out' : 'not full yet', S.P(286, y - 52), 1, Math.max(12, 16 * S.u), '#9fb0dc'); ask(!s.live || s.t ? '' : full && s.out < 2 ? 'Now push one more.' : s.hint); return s.t > 1.8;
+  }, end: wipe },
+  // One piece of wire. Fold it: half as far and twice as thick, so four times easier. Fold again: sixteen.
+  fold: { start(s) { s.n = 0; s.f = 0; s.t = 0; s.w = 0; s.b = .06; }, step(s, dt) {
+    const S = stage(), x0 = 96, y = 200; let tap = HAND.tapped; HAND.tapped = false; s.w += dt; if (s.live && s.age > 14 && s.w > 2) tap = true; if (tap && s.live && s.n < 2 && s.f >= s.n && s.w > .5) { s.n++; s.w = 0; play('s:rustle', { gain: 1 }); }
+    const was = s.f; s.f = Math.min(s.n, s.f + dt * .9); if (was < s.n && s.f >= s.n) { play('s:note', { gain: .9, speed: 1 + .25 * s.n }); } const k = Math.floor(s.f), q = smooth(s.f - k), len = 470 / 2 ** k, half = len / 2, strands = 2 ** k, want = [.06, .3, 1][Math.floor(s.f + .001)]; s.b += (want - s.b) * Math.min(1, dt * 5); if (s.f >= 2) s.t += dt;
+    const T = 7, th = strands * T, a = Math.PI * q; if (q < .001) { for (let i = 0; i < strands; i++) bar(S, x0, y + (i - (strands - 1) / 2) * T, x0 + len, y + (i - (strands - 1) / 2) * T, T - 1.5, [226, 136, 74], 1.3); } else { const mx = x0 + half; for (let i = 0; i < strands; i++) { const o = (i - (strands - 1) / 2) * T; bar(S, x0, y + o, mx, y + o, T - 1.5, [226, 136, 74], 1.3); const c = Math.cos(a), z = Math.sin(a), oy = o * c - th * q; bar(S, mx, y + oy, mx + half * c, y + oy - half * z, T - 1.5, [226, 136, 74], 1.3); } }
+    box(S, 34, y - 34, 84, y + 34, [70, 80, 118], 1.2); box(S, 44, y - 44, 54, y - 34, AMBER, 1.4); box(S, 64, y - 44, 74, y - 34, GREY, 1.2); bar(S, 84, y, x0, y, 4, GREY, 1); const lx = x0 + len * (1 - q / 2) + 40; bar(S, lx - 40, y, lx - 18, y, 4, GREY, 1); bulb(S, lx, y - 14, 22, s.b);
+    const hard = [16, 4, 1][Math.floor(s.f + .001)]; for (let i = 0; i < 16; i++) { const cx = 262 + (i % 8) * 22, cy = 356 + (i >> 3) * 22; box(S, cx - 8, cy - 8, cx + 8, cy + 8, i < hard ? RED : [36, 42, 66], i < hard ? 1.3 : .9); } put('w', 'how hard the road is', S.P(340, 326), 1, Math.max(12, 16 * S.u), '#9fb0dc'); put('d', hard, S.P(340, 426), 1, Math.max(24, 40 * S.u), hard < 16 ? '#ffc06a' : '#ff9a86');
+    ask(!s.live || s.n > 1 ? '' : s.hint); return s.t > 1.8;
+  }, end: wipe },
+  // A lamp, a storm, a far hill. mode 0: three flashes, and nothing answers. mode 1: whatever you send, it answers one more.
+  call: { start(s) { s.n = 0; s.b = 0; s.idle = 0; s.r = 0; s.ans = 0; s.at = 0; s.fb = 0; s.t = 0; s.sent = 0; s.got = 0; s.wait = 0; }, step(s, dt) {
+    const S = stage(), G = 372, LX = 120, FX = 560, need = s.mode ? 1 : 3; let tap = HAND.tapped; HAND.tapped = false; s.idle += dt; s.wait += dt; if (s.live && s.age > 24 && !s.ans && s.idle > .5 && s.n < 3) tap = true; if (tap && s.live && !s.ans && !s.t && s.n < 6) { s.n++; s.idle = 0; s.b = 1; s.got = 0; play('s:tick', { gain: 1 }); play('s:note', { gain: .5 }); }
+    s.b = Math.max(0, s.b - dt * 2.6); s.fb = Math.max(0, s.fb - dt * 2.6); if (s.n && s.idle > (s.mode ? 1.1 : 2.4) && !s.ans && s.live) { if (s.n < need) { s.n = 0; } else if (s.mode) { s.sent = s.n; s.ans = s.n + 1; s.at = 0; } else { s.r++; s.n = 0; if (s.r >= 2) s.t = .001; } } if (s.ans) { s.at += dt; if (s.at > .55 && s.got < s.ans) { s.at = 0; s.got++; s.fb = 1; play('s:tick', { gain: .6 }); play('s:note', { gain: .5, speed: .75 }); } else if (s.got >= s.ans && s.at > 1.1) { s.ans = 0; s.n = 0; s.r++; if (s.r >= 3) s.t = .001; } } if (s.t) s.t += dt;
+    for (const q of [[[-10, 432], [80, G], [160, G], [280, 432]], [[455, 432], [540, 385], [585, 385], [690, 432]]]) poly(S, q, [96, 110, 150], .75); box(S, -900, 431, 1600, 480, [96, 110, 150], .75); box(S, LX - 3, G - 70, LX + 3, G, WOOD, 1.2); bulb(S, LX, G - 84, 17, s.b); man(S, LX - 42, G - 92, COAT, true, .1); if (s.mode) { box(S, FX - 2, 340, FX + 2, 386, WOOD, .8); bulb(S, FX, 330, 9, s.fb); }
+    for (let i = 0; i < 90; i++) { const v = 130 + (i * 37 % 90), x = ((i * 97.3 + clock * v * 1.8) % 1100) - 210, y = ((i * 53.7 + clock * v) % 480); box(S, x, y, x + 5, y + 2, PALE, .5); }
+    for (let i = 0; i < Math.max(s.n, s.ans ? s.sent : 0); i++) box(S, LX - 40 + i * 20, 180, LX - 26 + i * 20, 194, AMBER, 1.5); for (let i = 0; i < s.got; i++) box(S, FX - 60 + i * 20, 180, FX - 46 + i * 20, 194, RED, 1.5); put('y', 'you', S.P(LX, 154), 1, Math.max(14, 18 * S.u), '#ffc06a'); put('f', s.mode ? 'the hill' : s.r || s.n >= 3 && s.idle > 1 ? 'nothing' : '', S.P(FX - 10, 154), 1, Math.max(14, 18 * S.u), s.mode ? '#ff9a86' : '#7f8db4');
+    ask(!s.live || s.t || s.ans ? '' : s.mode ? s.r ? 'Send another number.' : s.hint : s.r ? 'Again. Three flashes.' : s.hint); return s.t > (s.mode ? 1 : 1.2);
+  }, end: wipe }
+});
+Object.assign(AUTO2, { march: s => { s.n = 12; s.out = 5; s.t = .5; }, fold: s => { s.n = s.f = 2; s.t = .5; }, call: s => { s.r = 3; s.t = .4; } });

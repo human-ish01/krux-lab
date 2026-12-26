@@ -1,0 +1,803 @@
+[
+ {
+  "handle": "o01_zz",
+  "type": "scene",
+  "name": "e21skywall",
+  "description": "Extremely wide: a gigantic dark storm cloud like a wall fills the whole sky at the right and rolls over the endless snow plain. In front of it one tiny dark wooden hut and a row of tiny poles with wires. Nobody.",
+  "must": [
+   "A gigantic dark cloud wall over a tiny hut",
+   "Nobody is in the picture"
+  ],
+  "time_of_day": "DUSK",
+  "characters": [],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "extreme_wide",
+  "light": "Dark grey blue storm light, one weak shadow. No lamp, no flame, no orange light."
+ },
+ {
+  "handle": "o02_zz",
+  "type": "scene",
+  "name": "e21sniffs",
+  "description": "Close: @lineman at the right half of the picture, turned to the left, looks up at the sky with narrow eyes, the grey blanket on the shoulders flaps in the wind. Weathered brown face, grey stubble, short dark hair with grey sides. The whole sky is one flat dark grey blue, without stars.",
+  "must": [
+   "Looks up at the sky with narrow eyes"
+  ],
+  "time_of_day": "DUSK",
+  "characters": [
+   {
+    "handle": "lineman"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Dark grey blue storm light, one weak shadow. No lamp, no flame, no orange light."
+ },
+ {
+  "handle": "o03_zz",
+  "type": "scene",
+  "name": "e21shakes",
+  "description": "Inside a small dark wooden hut: @boy at the left half of the picture, turned to the right, presses one hand against the shaking plank wall and looks up to the roof in fear, fine snow falls through the gaps, a small old cut on the forehead.",
+  "must": [
+   "Looks up to the roof in fear, fine snow falls on him"
+  ],
+  "time_of_day": "DUSK",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold dim blue light through one small window, the rest dark. No lamp, no flame, no orange light."
+ },
+ {
+  "handle": "y25_zz",
+  "type": "scene",
+  "name": "e21joke",
+  "description": "Very close: the face of @lineman at the right half of the picture, turned to the left, completely serious, only one corner of the mouth lifted. Weathered brown face, grey stubble, short dark hair with grey sides. Inside a dark wooden hut, black at the left.",
+  "must": [
+   "Serious face, one corner of the mouth lifted"
+  ],
+  "time_of_day": "DUSK",
+  "characters": [
+   {
+    "handle": "lineman"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Cold dim blue light through one small window, the rest dark. No lamp, no flame, no orange light."
+ },
+ {
+  "handle": "o06_zz",
+  "type": "scene",
+  "name": "e21hope",
+  "description": "Inside a small dark wooden hut: @boy at the left half of the picture jumps up, both fists in front of the chest, shouting with sudden hope, bright eyes, a small old cut on the forehead. Dark planks at the right.",
+  "must": [
+   "Shouts with sudden hope, both fists up"
+  ],
+  "time_of_day": "DUSK",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold dim blue light through one small window, the rest dark. No lamp, no flame, no orange light."
+ },
+ {
+  "handle": "o07_zz",
+  "type": "scene",
+  "name": "e21things",
+  "description": "From above: on a dark wooden floor lie side by side one electric lamp with a round glass bulb in a wire cage, one old square black car battery with two metal posts, and one very big wooden spool with thin copper wire. The brown hand of a man in a blue sleeve lays down the lamp. No face.",
+  "must": [
+   "One lamp, one old battery, one big spool of copper wire on a floor",
+   "One hand, no face"
+  ],
+  "time_of_day": "DUSK",
+  "characters": [],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "medium",
+  "light": "Cold dim blue light through one small window, the rest dark. No lamp, no flame, no orange light."
+ },
+ {
+  "handle": "o08_zz",
+  "type": "scene",
+  "name": "e21uphill",
+  "description": "Wide, one single moment: exactly one person, @boy, on top of a low round snow hill at the right half of the picture, runs from left to right, laughing, holds a dark unlit electric lamp in a wire cage in both arms, a long thin copper wire trails behind him through the snow, his feet wrapped in strips of grey cloth, a small old cut on the forehead. The whole sky is one flat dark grey blue, without stars.",
+  "must": [
+   "Exactly one person in the whole picture",
+   "Runs up a snow hill with a lamp in his arms",
+   "A long copper wire trails behind him"
+  ],
+  "time_of_day": "DUSK",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "wide",
+  "light": "Dark grey blue storm light, one weak shadow. No lamp, no flame, no orange light."
+ },
+ {
+  "handle": "o09_zz",
+  "type": "scene",
+  "name": "e21holdsup",
+  "description": "Close: @lineman at the right half of the picture, turned to the left, holds up the bare end of a copper wire between two fingers before his eyes like something rare, dry amusement, grey blanket on the shoulders. Weathered brown face, grey stubble, short dark hair with grey sides. The whole sky is one flat dark grey blue, without stars.",
+  "must": [
+   "Holds up the end of a copper wire between two fingers"
+  ],
+  "time_of_day": "DUSK",
+  "characters": [
+   {
+    "handle": "lineman"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Dark grey blue storm light, one weak shadow. No lamp, no flame, no orange light."
+ },
+ {
+  "handle": "o10_zz",
+  "type": "scene",
+  "name": "e21howslow",
+  "description": "Very close: the face of @boy at the left half of the picture, turned to the right, head tilted, one eye narrow, suspicious, a small old cut on the forehead. The whole sky is one flat dark grey blue, without stars.",
+  "must": [
+   "Suspicious, one eye narrow"
+  ],
+  "time_of_day": "DUSK",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Dark grey blue storm light, one weak shadow. No lamp, no flame, no orange light."
+ },
+ {
+  "handle": "o11_zz",
+  "type": "scene",
+  "name": "e21snail",
+  "description": "Extreme close view: one small brown snail with a round spiral shell creeps slowly along a shining copper wire, a thin wet trail behind it. Only darkness around it. Nobody.",
+  "must": [
+   "One small snail creeps on a copper wire",
+   "Nobody is in the picture"
+  ],
+  "time_of_day": "DUSK",
+  "characters": [],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "extreme_close_up",
+  "light": "Dark grey blue storm light, one weak shadow. No lamp, no flame, no orange light."
+ },
+ {
+  "handle": "o12_zz",
+  "type": "scene",
+  "name": "e21horror",
+  "description": "Very close: the face of @boy at the left half of the picture, turned to the right, both hands in his hair, eyes huge, mouth open, a small old cut on the forehead. The whole sky is one flat dark grey blue, without stars.",
+  "must": [
+   "Both hands in his hair, mouth open"
+  ],
+  "time_of_day": "DUSK",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Dark grey blue storm light, one weak shadow. No lamp, no flame, no orange light."
+ },
+ {
+  "handle": "o13_zz",
+  "type": "scene",
+  "name": "e21join",
+  "description": "Extreme close view: two brown hands of a man in blue sleeves hold two bare copper wire ends a finger width apart above the metal post of an old black battery in the snow. No face.",
+  "must": [
+   "Two copper wire ends a finger width apart above a battery",
+   "No face"
+  ],
+  "time_of_day": "DUSK",
+  "characters": [],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "extreme_close_up",
+  "light": "Very dark blue, heavy blowing snow. No flame, no orange light."
+ },
+ {
+  "handle": "o14_zz",
+  "type": "scene",
+  "name": "e21lights",
+  "description": "Wide: at the left @boy and @lineman stand small in the dark snow with their backs to us. Far away at the right on a low hill one single electric lamp shines bright warm white, its light falls down the slope. The sky is black.",
+  "must": [
+   "One bright lamp on a far hill",
+   "Two people from behind look at it"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   },
+   {
+    "handle": "lineman"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "wide",
+  "light": "Very dark blue, only the one far warm white lamp. No flame."
+ },
+ {
+  "handle": "o15_zz",
+  "type": "scene",
+  "name": "e21itson",
+  "description": "Close: @boy at the left half of the picture, turned to the right, laughs with an open mouth, points at something bright outside the picture, warm white light on the face, snowflakes, a small old cut on the forehead. The sky is black.",
+  "must": [
+   "Laughs and points, warm white light on the face"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Very dark blue, blowing snow, and warm white light of one electric lamp from the side on the face. No flame."
+ },
+ {
+  "handle": "o16_zz",
+  "type": "scene",
+  "name": "e21stillness",
+  "description": "Very close: the face of @boy at the right half of the picture, turned to the left, suddenly motionless, he thinks hard, one small warm white point of light in each eye, a small old cut on the forehead. The sky is black.",
+  "must": [
+   "Motionless, a small point of light in each eye"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Very dark blue, blowing snow, and warm white light of one electric lamp from the side on the face. No flame."
+ },
+ {
+  "handle": "o17_zz",
+  "type": "scene",
+  "name": "e21looksin",
+  "description": "Close: @boy at the left half of the picture, turned to the right, holds a piece of copper wire in both hands close before his eyes and looks at it with wonder as if he could look inside, a small old cut on the forehead. The sky is black.",
+  "must": [
+   "Holds copper wire close before his eyes, wonder"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Very dark blue, blowing snow, and warm white light of one electric lamp from the side on the face. No flame."
+ },
+ {
+  "handle": "o19_zz",
+  "type": "scene",
+  "name": "e21together",
+  "description": "Very close: the face of @boy at the right half of the picture, turned to the left, a slow quiet smile, warm white light on the cheek, snow in the hair, a small old cut on the forehead. The sky is black.",
+  "must": [
+   "A slow quiet smile"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Very dark blue, blowing snow, and warm white light of one electric lamp from the side on the face. No flame."
+ },
+ {
+  "handle": "o20_zz",
+  "type": "scene",
+  "name": "e21fast",
+  "description": "Close: @sister at the left half of the picture sits on the round platform, chin on the knees, arms around the legs, looks up to the right with a playful innocent face.",
+  "must": [
+   "Chin on the knees, playful face"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "sister"
+   }
+  ],
+  "place": "zq_million",
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Soft red light, tiny white points far behind. No flame, no orange light."
+ },
+ {
+  "handle": "o21_zz",
+  "type": "scene",
+  "name": "e21blink",
+  "description": "@machine at the right half of the picture, turned to the left, leans its smooth white head with the one red ring close and holds one long white finger up beside the ring.",
+  "must": [
+   "One long white finger up beside the red ring"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "machine"
+   }
+  ],
+  "place": "zq_million",
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold pale white light from above, the rest dark blue. No flame, no pink."
+ },
+ {
+  "handle": "o22_zz",
+  "type": "scene",
+  "name": "e21careful",
+  "description": "Very close: the face of @sister at the left half of the picture, turned to the right, the smile has become careful, the eyes search.",
+  "must": [
+   "A careful half smile, searching eyes"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "sister"
+   }
+  ],
+  "place": "zq_million",
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Soft red light, tiny white points far behind. No flame, no orange light."
+ },
+ {
+  "handle": "o23_zz",
+  "type": "scene",
+  "name": "e21waits",
+  "description": "Wide: on a small round platform @sister sits at the left, very small, and speaks. Opposite the girl at the right @machine sits completely motionless like a statue, hands on the knees. Around them an enormous dark hall with countless tiny white points.",
+  "must": [
+   "A tiny girl and a motionless white figure sit face to face in an enormous dark hall"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "sister"
+   },
+   {
+    "handle": "machine"
+   }
+  ],
+  "place": "zq_million",
+  "camera": "front",
+  "shot_size": "wide",
+  "light": "Cold pale light from above on the platform, the rest dark. No flame."
+ },
+ {
+  "handle": "o24_zz",
+  "type": "scene",
+  "name": "e21weak",
+  "description": "Wide: two people bent forward in a snowstorm, @boy and @lineman, small at the left. Far away at the right one very faint dim lamp, nearly swallowed by the blowing snow. Thick snow blows sideways through the dark air. The sky is black.",
+  "must": [
+   "One very faint far lamp in blowing snow",
+   "Two people bent against the wind"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   },
+   {
+    "handle": "lineman"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "wide",
+  "light": "Very dark blue, heavy blowing snow. No flame, no orange light."
+ },
+ {
+  "handle": "o25_zz",
+  "type": "scene",
+  "name": "e21cantsee",
+  "description": "Close: @boy at the left half of the picture, turned to the right, one arm shields the eyes, shouts against the storm, red scarf stretched sideways by the wind, a small old cut on the forehead. Thick snow blows sideways through the dark air. The sky is black.",
+  "must": [
+   "Shouts against the storm, one arm shields the eyes"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Very dark blue, heavy blowing snow. No flame, no orange light."
+ },
+ {
+  "handle": "o26_zz",
+  "type": "scene",
+  "name": "e21road",
+  "description": "Close: @lineman at the right half of the picture, turned to the left, lets a copper wire slide through his hand and looks along it, thinking, calm, grey blanket on the shoulders, snow in the stubble. Weathered brown face, grey stubble, short dark hair with grey sides. Thick snow blows sideways through the dark air. The sky is black.",
+  "must": [
+   "Lets a copper wire slide through his hand, thinking"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "lineman"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Very dark blue, heavy blowing snow. No flame, no orange light."
+ },
+ {
+  "handle": "y01_zz",
+  "type": "scene",
+  "name": "e21folds",
+  "description": "@boy at the left half of the picture stands in the storm with both arms wide open and holds one long bundle of copper wire laid double between his two fists, triumphant, shouting, his feet wrapped in strips of grey cloth, a small old cut on the forehead. Thick snow blows sideways through the dark air. The sky is black.",
+  "must": [
+   "Both arms wide, a doubled copper wire between his fists"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "medium",
+  "light": "Very dark blue, heavy blowing snow. No flame, no orange light."
+ },
+ {
+  "handle": "y02_zz",
+  "type": "scene",
+  "name": "e21brow",
+  "description": "Very close: the face of @lineman at the right half of the picture, turned to the left, one eyebrow up, he tests somebody and already likes the answer, snow in the stubble. Weathered brown face, grey stubble, short dark hair with grey sides. Thick snow blows sideways through the dark air. The sky is black.",
+  "must": [
+   "One eyebrow up"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "lineman"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Very dark blue, heavy blowing snow. No flame, no orange light."
+ },
+ {
+  "handle": "y04_zz",
+  "type": "scene",
+  "name": "e21blazes",
+  "description": "Wide: on a low snow hill quite near a tall wooden post carries one electric lamp in a wire cage that shines dazzling warm white, a big round light in the snowstorm. @boy stands beside it with both arms up in triumph, his feet wrapped in strips of grey cloth. Thick snow blows sideways through the dark air. The sky is black.",
+  "must": [
+   "One dazzling lamp on a post in the storm",
+   "A boy with both arms up beside it"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "wide",
+  "light": "Dark night storm and one dazzling warm white electric lamp. No flame."
+ },
+ {
+  "handle": "y21_zz",
+  "type": "scene",
+  "name": "e21watches",
+  "description": "@villain at the left half of the picture stands at the tall window, turned to the right, one hand on the glass, and looks down into the night, very still. Only the mouth is visible under the hood.",
+  "must": [
+   "One hand on the glass, looks out into the night"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "villain"
+   }
+  ],
+  "place": "zq_hall",
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold blue moonlight, the rest dark. No lamp, no flame, no orange light."
+ },
+ {
+  "handle": "y06_zz",
+  "type": "scene",
+  "name": "e21helps",
+  "description": "Very close: the face of @guru at the right half of the picture, turned to the left, a small sad proud smile, wet eyes. Black at the left.",
+  "must": [
+   "A small sad proud smile"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "guru"
+   }
+  ],
+  "place": "zq_hall",
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Cold blue moonlight, the rest dark. No lamp, no flame, no orange light."
+ },
+ {
+  "handle": "y10_zz",
+  "type": "scene",
+  "name": "e21taught",
+  "description": "Very close: the lower half of the face of @villain at the left half of the picture, turned to the right, the hood shades the eyes, the lips pressed together as if something hurts. Black at the right.",
+  "must": [
+   "Pressed lips, the eyes in shade"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "villain"
+   }
+  ],
+  "place": "zq_hall",
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Cold blue moonlight, the rest dark. No lamp, no flame, no orange light."
+ },
+ {
+  "handle": "y11_zz",
+  "type": "scene",
+  "name": "e21ownhands",
+  "description": "Close: @guru at the right half of the picture sits at a small wooden table and looks down at his own two empty open hands, ashamed. Dark hall at the left.",
+  "must": [
+   "Looks at his own two empty hands"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "guru"
+   }
+  ],
+  "place": "zq_hall",
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold blue moonlight, the rest dark. No lamp, no flame, no orange light."
+ },
+ {
+  "handle": "y12_zz",
+  "type": "scene",
+  "name": "e21signals",
+  "description": "@boy at the left half of the picture kneels in the storm before an old black battery and holds two copper wire ends in his trembling fingers, bent low, warm white light falls on him from the side, his feet wrapped in strips of grey cloth, a small old cut on the forehead. Thick snow blows sideways through the dark air. The sky is black.",
+  "must": [
+   "Kneels at a battery with two wire ends in his fingers"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "medium",
+  "light": "Very dark blue, blowing snow, and warm white light of one electric lamp from the side on the face. No flame."
+ },
+ {
+  "handle": "y13_zz",
+  "type": "scene",
+  "name": "e21nobody",
+  "description": "Very close: the face of @boy at the right half of the picture, turned to the left, empty eyes, ice on the lashes, mouth just closed, a small old cut on the forehead. Thick snow blows sideways through the dark air. The sky is black.",
+  "must": [
+   "Empty eyes, ice on the lashes"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Very dark blue, heavy blowing snow. No flame, no orange light."
+ },
+ {
+  "handle": "y15_zz",
+  "type": "scene",
+  "name": "e21once",
+  "description": "@lineman at the right kneels in the storm beside @boy at the left and lays one hand on his back, looks at him, rough and kind, grey blanket on the shoulders. Weathered brown face, grey stubble, short dark hair with grey sides. Thick snow blows sideways through the dark air. The sky is black.",
+  "must": [
+   "A man lays one hand on the back of a boy in the storm"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "lineman"
+   },
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "medium",
+  "light": "Very dark blue, heavy blowing snow. No flame, no orange light."
+ },
+ {
+  "handle": "y16_zz",
+  "type": "scene",
+  "name": "e21answer",
+  "description": "Extremely wide: total darkness and blowing snow. Very far away on the black horizon one single tiny bright white light shines on a second hill. Nobody.",
+  "must": [
+   "One tiny bright white light on a far dark hill",
+   "Nobody is in the picture"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "extreme_wide",
+  "light": "Very dark blue, heavy blowing snow. No flame, no orange light."
+ },
+ {
+  "handle": "y17_zz",
+  "type": "scene",
+  "name": "e21joy",
+  "description": "Close: @boy at the left half of the picture, turned to the right, shouts with joy, tears on the cheeks, three fingers of one hand held up, a small old cut on the forehead. Thick snow blows sideways through the dark air. The sky is black.",
+  "must": [
+   "Shouts with joy, three fingers up, tears"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Very dark blue, blowing snow, and warm white light of one electric lamp from the side on the face. No flame."
+ },
+ {
+  "handle": "y18_zz",
+  "type": "scene",
+  "name": "e21says",
+  "description": "Close: @boy at the left half of the picture, turned to the right, holds up two fingers and smiles out of breath, snow in the hair, a small old cut on the forehead. Thick snow blows sideways through the dark air. The sky is black.",
+  "must": [
+   "Two fingers up, a breathless smile"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Very dark blue, blowing snow, and warm white light of one electric lamp from the side on the face. No flame."
+ },
+ {
+  "handle": "y20_zz",
+  "type": "scene",
+  "name": "e21frozen",
+  "description": "Very close: the face of @boy at the left half of the picture, turned to the right, the smile has frozen, the eyes have understood something bad, a small old cut on the forehead. Thick snow blows sideways through the dark air. The sky is black.",
+  "must": [
+   "The smile has frozen, frightened eyes"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Very dark blue, blowing snow, and warm white light of one electric lamp from the side on the face. No flame."
+ },
+ {
+  "handle": "r27_zz",
+  "type": "scene",
+  "name": "e21knows",
+  "description": "Very close: the face of @lineman at the right half of the picture, turned to the left, pale, stares into the distance, quiet fear. Weathered brown face, grey stubble, short dark hair with grey sides. Thick snow blows sideways through the dark air. The sky is black.",
+  "must": [
+   "Stares into the distance, quiet fear"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "lineman"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Very dark blue, heavy blowing snow. No flame, no orange light."
+ },
+ {
+  "handle": "r28_zz",
+  "type": "scene",
+  "name": "e21spool",
+  "description": "Extreme close view: a big wooden spool with copper wire lies on its side in the snow and turns, the wire runs off it stretched tight like a string into the dark at the right. Loose snow flies from the spool. Nobody.",
+  "must": [
+   "A wooden spool with copper wire, the wire stretched tight into the dark",
+   "Nobody is in the picture"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "extreme_close_up",
+  "light": "Very dark blue, heavy blowing snow. No flame, no orange light."
+ },
+ {
+  "handle": "y22_zz",
+  "type": "scene",
+  "name": "e21tight",
+  "description": "Wide: @boy and @lineman stand small at the left with their backs to us beside a wooden spool. From the spool one copper wire runs stretched tight above the snow to the right and disappears in the black storm. Thick snow blows sideways through the dark air. The sky is black.",
+  "must": [
+   "A tight copper wire runs into a black storm",
+   "Two people from behind look after it"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   },
+   {
+    "handle": "lineman"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "wide",
+  "light": "Very dark blue, heavy blowing snow. No flame, no orange light."
+ },
+ {
+  "handle": "y23_zz",
+  "type": "scene",
+  "name": "e21whisper",
+  "description": "Very close: the face of @boy at the left half of the picture, turned to the right, whispers with nearly closed lips, wide frightened eyes, a small old cut on the forehead. Black storm at the right.",
+  "must": [
+   "Whispers, wide frightened eyes"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "place": "e19_snow",
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Very dark blue, heavy blowing snow. No flame, no orange light."
+ }
+]

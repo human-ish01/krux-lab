@@ -2,7 +2,7 @@
   python studio/tests/play_all.py s01e07 [--voices] [--jobs 4] [--parts p02 p05]
 --voices first copies voice/*.mp3, report.json and lines.json from the recording folder (VOICES, default Desktop/krux-lab/anime-course).
 Pictures go to OUT/<episode> (default: the temp folder). Set CHROME and PLAYWRIGHT if they are not where this file looks."""
-import argparse, json, os, shutil, subprocess, sys, tempfile, time
+import argparse, json, os, shutil, socket, subprocess, sys, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]; HOME = Path.home()
@@ -11,8 +11,13 @@ env = dict(os.environ, PYTHONIOENCODING="utf-8")
 env.setdefault("CHROME", "C:/Program Files/Google/Chrome/Application/chrome.exe")
 env.setdefault("PLAYWRIGHT", str(HOME / "Desktop/Projects/cutebot/hub/tools/node_modules/playwright"))
 a = argparse.ArgumentParser(); a.add_argument("ep"); a.add_argument("--voices", action="store_true"); a.add_argument("--jobs", type=int, default=3); a.add_argument("--parts", nargs="*")
-a = a.parse_args(); ep = a.ep; out = Path(os.environ.get("OUT", tempfile.gettempdir())) / ep; shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True); env["OUT"] = str(out)
-run = lambda *c, **k: subprocess.run([str(x) for x in c], cwd=ROOT, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace", **k)
+a = a.parse_args()
+lock = socket.socket()                 # the test folders zz-* are shared: a second test waits until the first one has ended
+while True:
+    try: lock.bind(("127.0.0.1", 47311)); break
+    except OSError: time.sleep(3)
+ep = a.ep; out = Path(os.environ.get("OUT", tempfile.gettempdir())) / ep; shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True); env["OUT"] = str(out)
+run = lambda *c, **k: subprocess.run([str(x) for x in c], cwd=ROOT, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace", creationflags=getattr(subprocess, "BELOW_NORMAL_PRIORITY_CLASS", 0), **k)   # low priority: a recording or a voice check goes first
 if a.voices:
     src, dst = VOICES / "episodes" / ep, ROOT / "episodes" / ep
     (dst / "voice").mkdir(exist_ok=True); lines = json.loads((src / "lines.json").read_text(encoding="utf-8"))

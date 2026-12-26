@@ -927,6 +927,24 @@ def s03e20():
     return o
 
 
+def s03e21():
+    """The Slow River: a storm with a body, a theme that calls three times and waits, and a wooden spool that turns by itself."""
+    o = {k: "s03e20" for k in ("note", "step", "hit", "dread", "three", "tick", "lullaby", "big", "thump", "rustle", "hum", "wind", "alone", "height")}; N = lambda k: 220 * 2 ** (k / 12); rng = np.random.default_rng(21)
+    d = 16.0; m = int(d * SR); t = np.arange(m) / SR; L = np.zeros((m, 2))                                      # the storm, loops: a deep body, a howl that rises and falls, snow against wood
+    for c in (0, 1): g = .55 + .3 * np.sin(2 * np.pi * 2 / d * t + c) + .15 * np.sin(2 * np.pi * 5 / d * t + 2 * c); L[:, c] = 1.1 * band(m, 30, 160) * g + .5 * band(m, 300, 900) * g ** 2 + .16 * band(m, 2500, 9000) * g + .05 * np.sin(2 * np.pi * 330 * t + 22 * np.sin(2 * np.pi * 2 / d * t + c)) * g ** 3
+    o["storm"] = L, .5
+    d = 24.0; m = int(d * SR); t = np.arange(m) / SR; L = np.zeros((m, 2))                                      # calling, loops: three notes, a hole where an answer should be, three notes again
+    for c in (0, 1): L[:, c] = .07 * np.sin(2 * np.pi * 110 * t + c) * (.7 + .3 * np.sin(2 * np.pi * 3 / d * t)) + .04 * np.sin(2 * np.pi * 164.8 * t)
+    for a, ks in ((1.0, (7, 7, 12)), (9.0, (7, 7, 11)), (17.0, (7, 7, 14))):
+        for i, k in enumerate(ks): put(L, felt(N(k), 4.5, .7), a + .7 * i, .42, .5 + .05 * i); put(L, felt(N(k - 12), 4.5, .5), a + .7 * i, .16, .45)
+    o["calling"] = room(L, .5, 3.2), .5
+    d = 7.0; L = np.zeros((int(d * SR), 2)); a = .1; gap = .5                                                    # the spool: dry wooden knocks that come closer together, and a thin wire that sings
+    while a < d - .2: q = T(.12); put(L, (np.sin(2 * np.pi * rng.uniform(170, 210) * q) + .6 * band(len(q), 600, 2600)) * np.exp(-q * 55), a, .9, rng.uniform(.4, .6)); a += gap * rng.uniform(.9, 1.1); gap = max(.085, gap * .91)
+    q = T(d - .5); put(L, (np.sin(2 * np.pi * (620 + 60 * q) * q) + .5 * band(len(q), 900, 1500)) * np.minimum(1, q / 3) * np.minimum(1, (d - .5 - q) / .4), .4, .16)
+    o["reel"] = room(L, .25, 1.4), .6
+    return o
+
+
 if __name__ == "__main__":
     eid = sys.argv[1]
     out = Path(__file__).resolve().parent.parent / "episodes" / eid / "sound"; out.mkdir(exist_ok=True)

@@ -2392,8 +2392,8 @@
      "text": "I know. That is why|I leave the light on.",
      "at": {
       "xy": [
-       230,
-       100
+       215,
+       160
       ],
       "size": 23,
       "tip": [
@@ -2629,8 +2629,8 @@
      "text": "I still am. So I built one|where nobody|can push me.",
      "at": {
       "xy": [
-       760,
-       420
+       740,
+       300
       ],
       "size": 22,
       "tip": [
