@@ -40,6 +40,9 @@ if(g){const t1=Date.now();let k=0;const live=()=>p.evaluate(()=>!!window.__t.PL.
   else if(g[1]==='tosses'){if(k===1)await snap('tosses ask');await p.mouse.click(W/2,H/2);await p.waitForTimeout(260);await snap('toss '+k);await p.waitForTimeout(900)}
   else if(g[1]==='steps'){await p.waitForFunction(()=>{const s=window.__t.PL.on;return !s?.live||s.w>.6},null,{timeout:9000}).catch(()=>{});await snap('step size '+k);await p.mouse.click(W/2,H/2);await p.waitForTimeout(200)}
   else if(g[1]==='soar'){if(k===1){await snap('soar ask');await p.mouse.move(W*.8,H*.6);await p.mouse.down()}const q=await p.evaluate(()=>{const s=window.__t.PL.on;return s?{x:s.x,y:s.y,b:s.bump}:null});if(q){if(q.b>1)p.hitWall=1;const u=Math.min(W/680,H*.92/480),l=!p.hitWall?.7:q.y>950?.8:q.x>590?-.45:0;await p.mouse.move(W/2+l*260*u,H*.6)}await p.waitForTimeout(150);if(k%14===3)await snap('soaring '+k)}
+  else if(g[1]==='cling'){const f=await p.evaluate(()=>window.__t.PL.on?.n>=6);if(!f){if(k===1){await snap('cling ask');await p.mouse.move(W*.3,H*.5);await p.mouse.down()}await p.mouse.move(W*(k%2?.75:.3),H*.5,{steps:8});if(k===4)await snap('rubbing')}else{if(!p.pulled){p.pulled=1;await p.mouse.move(W*.3,H*.5);await p.waitForTimeout(200);await snap('two sides')}await p.mouse.move(W*.97,H*.5,{steps:12});await p.waitForTimeout(250);await snap('pulled '+k);await p.waitForTimeout(500)}}
+  else if(g[1]==='shove'){if(k===1){await snap('shove ask');await p.mouse.move(W*.2,H*.5);await p.mouse.down()}const u=Math.min(W/680,H*.92/480);await p.mouse.move(W/2+(Math.min(110+k*45,520)-340)*u,H*.5,{steps:3});await p.waitForTimeout(450);if(k%3===0)await snap('shove '+k)}
+  else if(g[1]==='lure'){if(k===1){await snap('lure ask');await p.mouse.down()}await p.waitForTimeout(300);if(k%3===0)await snap('lifting nose '+k)}
   else if(g[1]==='wake'){if(k===1)await snap('wake ask');await p.mouse.click(W/2,H/2);await p.waitForTimeout(400);if(k<14)await snap('wake '+k);await p.waitForTimeout(600)}
   else if(g[1]==='strip'){await p.mouse.click(W/2,H/2);await p.waitForTimeout(500);if(k<4)await snap('minute '+k);await p.waitForTimeout(500)}
   else if(g[1]==='slice'){if(k===1)await snap('one box');await p.mouse.click(W/2,H/2);await p.waitForTimeout(450);if(k<7)await snap('cut '+k)}
@@ -51,7 +54,7 @@ if(g){const t1=Date.now();let k=0;const live=()=>p.evaluate(()=>!!window.__t.PL.
   else if(g[1]==='lift'){if(k===1)await snap('lift ask');await p.mouse.click(W/2,H/2);await p.waitForTimeout(90);if(k===9||k===24)await snap('lifting')}
   else {await snap('chain ask');await p.click('.node.next',{timeout:3000}).catch(e=>console.log('noclick',e.message.slice(0,200)));await p.waitForTimeout(700)}
   if((g[1]==="rub"||g[1]==="pieces")?k===6||k===24:k===3&&g[1]!=='snuff')await snap(g[1]+' '+k)}
- if(['snuff','shadow','sneak','unroll','wave','forge','zoom','climb','thin','soar'].includes(g[1]))await p.mouse.up();await snap(g[1]+' done');
+ if(['snuff','shadow','sneak','unroll','wave','forge','zoom','climb','thin','soar','cling','shove','lure'].includes(g[1]))await p.mouse.up();await snap(g[1]+' done');
  console.log(g[1],'took',((Date.now()-t1)/1000).toFixed(1));}
 else if(o){await p.waitForTimeout(1300);await snap('show '+o[1])}
 else if(m||q){await p.waitForTimeout(m?1000:900);await snap(m?m[1]:q[1])}}await p.waitForTimeout(60)}
