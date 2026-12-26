@@ -42,7 +42,7 @@ Read this after `AGENTS.md` and `CLAUDE.md`. It is written by the Claude that ma
 | 7 The Turning Light | done, played wide and phone with voices | done (weak: w01e and w05b are quiet, not whispered) | done |
 | 8 The Machine With One Rule | done, played wide and phone with voices | done | done |
 | 9 to 18 (`s02e09` to `s02e18`), all of Season 2 | done, played wide and phone with voices (check the last lines of `git log`) | done | done |
-| 19 The Spark (`s03e19`) | done, played silent and looked at | in the queue, after 18 | done |
+| 19 The Spark (`s03e19`) | done, played wide and phone with voices | done | done |
 | 20 The Height You Cannot See (`s03e20`) | done, played silent and looked at | in the queue, after 19 | done |
 | 21 The Slow River (`s03e21`) | done, being played silent | in the queue, after 20 | done |
 | 22 The Heat (`s03e22`) | done, not played yet | in the queue, after 21 | done |
