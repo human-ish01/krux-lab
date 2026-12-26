@@ -52,7 +52,7 @@ if(g){const t1=Date.now();let k=0;const live=()=>p.evaluate(()=>!!window.__t.PL.
   else if(g[1]==='glow'||g[1]==='think'){if(k===1)await snap(g[1]+' ask');await p.mouse.click(W/2,H/2);await p.waitForTimeout(620);if(g[1]==='glow'||k===4||k===7)await snap(g[1]+' '+k)}
   else if(g[1]==='needle'||g[1]==='coil'){if(k===1)await snap(g[1]+' ask');await p.mouse.click(W/2,H/2);await p.waitForTimeout(950);if(g[1]==='needle'||k===3||k===6||k===7)await snap(g[1]+' '+k)}
   else if(g[1]==='spin'){if(k===1){await p.waitForTimeout(1600);await snap('spin ask')}await p.mouse.click(W/2,H/2);await p.waitForTimeout(430);if(k%3===0)await snap('spin '+k)}
-  else if(g[1]==='wake'){const m=await p.evaluate(()=>window.__t.PL.on?.m||0);if(k===1){await snap('wake ask');await p.mouse.move(W*.2,H/2);await p.mouse.down()}if(m<6){await p.mouse.move(W*(k%2?.9:.1),H/2,{steps:6});await p.waitForTimeout(170);if(k%3===0)await snap('waking '+k);await p.waitForTimeout(260)}else{await p.mouse.move(W/2,H/2);await p.waitForTimeout(700);await snap('resting '+k)}}
+  else if(g[1]==='rouse'){const m=await p.evaluate(()=>window.__t.PL.on?.m||0);if(k===1){await snap('rouse ask');await p.mouse.move(W*.2,H/2);await p.mouse.down()}if(m<6){await p.mouse.move(W*(k%2?.9:.1),H/2,{steps:6});if(k===2)await snap('rouse moving');await p.waitForTimeout(170);if(k%3===0)await snap('waking '+k);await p.waitForTimeout(260)}else{await p.mouse.move(W/2,H/2);await p.waitForTimeout(700);await snap('resting '+k)}}
   else if(g[1]==='turn'){if(k===1){await snap('turn ask');await p.mouse.move(W/2,H/2);await p.mouse.down()}await p.waitForTimeout(700);if(k%4===0)await snap('turning '+k)}
   else if(g[1]==='load'){if(k===1)await snap('load ask');await p.mouse.click(W/2,H/2);await p.waitForTimeout(700);if(k===2||k===5)await snap('heavy '+k);await p.waitForTimeout(1000);if(k===3||k===6)await snap('load '+k)}
   else if(g[1]==='ripple'){if(k===1)await snap('ripple ask');await p.mouse.click(W/2,H/2);await p.waitForTimeout(700);if(k<4)await snap('ripple '+k);await p.waitForTimeout(500)}
@@ -73,7 +73,7 @@ if(g){const t1=Date.now();let k=0;const live=()=>p.evaluate(()=>!!window.__t.PL.
   else if(g[1]==='lift'){if(k===1)await snap('lift ask');await p.mouse.click(W/2,H/2);await p.waitForTimeout(90);if(k===9||k===24)await snap('lifting')}
   else {await snap('chain ask');await p.click('.node.next',{timeout:3000}).catch(e=>console.log('noclick',e.message.slice(0,200)));await p.waitForTimeout(700)}
   if((g[1]==="rub"||g[1]==="pieces")?k===6||k===24:k===3&&g[1]!=='snuff')await snap(g[1]+' '+k)}
- if(['snuff','shadow','sneak','unroll','wave','forge','zoom','climb','thin','soar','cling','shove','lure','basins','stick','crowd','wake','turn','faster','dial','valve','shut'].includes(g[1]))await p.mouse.up();await snap(g[1]+' done');
+ if(['snuff','shadow','sneak','unroll','wave','forge','zoom','climb','thin','soar','cling','shove','lure','basins','stick','crowd','rouse','turn','faster','dial','valve','shut'].includes(g[1]))await p.mouse.up();await snap(g[1]+' done');
  console.log(g[1],'took',((Date.now()-t1)/1000).toFixed(1));}
 else if(o){await p.waitForTimeout(1300);await snap('show '+o[1])}
 else if(m||q){await p.waitForTimeout(m?1000:900);await snap(m?m[1]:q[1])}}await p.waitForTimeout(60)}

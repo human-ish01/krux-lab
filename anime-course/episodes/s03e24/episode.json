@@ -2177,7 +2177,7 @@
      "slow": 0.8
     },
     {
-     "play": "wake",
+     "play": "rouse",
      "goal": 1,
      "hint": "Move the magnet through the ring.",
      "about": 19

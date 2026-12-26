@@ -134,6 +134,10 @@ def build(eid):
     code = {"sharp": ENGINE}.get(player, [player])
     engine = "\n".join((STUDIO / "player" / f"{f}.js").read_text(encoding="utf-8") for f in code)
     r = subprocess.run(["node", "--check", "-"], input=engine.replace('"@PACK"', "{}"), capture_output=True, text=True, encoding="utf-8")   # the files share one page: two of them with the same name would stop the whole episode
+    twice = {n for f in code for n in re.findall(r"^  (\w+): \{", (STUDIO / "player" / f"{f}.js").read_text(encoding="utf-8"), re.M)} if player == "sharp" else set()
+    twice = {n for n in twice if len(re.findall(rf"^  {n}: \{{", engine, re.M)) > 1}
+    if twice:
+        sys.exit(f"Not built. Two hands-on scenes have the same name, the later one would replace the earlier one: {sorted(twice)}")
     if r.returncode:
         sys.exit("Not built. The player's files don't fit together:\n" + r.stderr[:500])
     page = page.replace("/*ENGINE*/", engine)
