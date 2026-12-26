@@ -790,6 +790,31 @@ def s02e15():
     return o
 
 
+def s02e16():
+    """The Spread: a red lamp that hums, one note that doubles until it is a storm, and the same doubling again as something warm."""
+    o = {k: "s02e15" for k in ("note", "stone", "step", "hit", "dread", "three", "tick", "lullaby", "big", "thump", "rustle", "high", "truck", "door", "ink", "river")}; N = lambda k: 220 * 2 ** (k / 12); rng = np.random.default_rng(16)
+    o.update(knock="s01e01-sharp", street="s01e01-sharp")
+    d = 12.0; m = int(d * SR); t = np.arange(m) / SR; L = np.zeros((m, 2))                   # the red lamp: a low electric hum with two notes that rub, loops
+    for c in (0, 1): L[:, c] = sum(np.sin(2 * np.pi * f * t + c) * g for f, g in ((55, .5), (110, .35), (110.5, .3), (165, .12), (220.25, .08))) * (1 + .25 * np.sin(2 * np.pi * 3 / d * t + c)) + .03 * band(m, 3000, 7000) * (np.sin(2 * np.pi * 100 * t) > .6)
+    o["hum"] = L, .34
+    d = 32.0; L = np.zeros((int((d + 3) * SR), 2)); n = 0                                      # the doubling: every four seconds twice as many notes, over the same four
+    for q in range(8):
+        for i in range(2 ** q):
+            a = q * 4 + i * 4 / 2 ** q; k = (0, 3, 7, 12)[i % 4] + (0, 0, 5, 3)[q % 4] - 12 * (q < 2); g = .34 / 2 ** (q * .36); z = T(min(2.4, 6 / 2 ** q + .12))
+            put(L, felt(N(k), min(3, 5 / 2 ** q + .3), .7) if q < 4 else sum(np.sin(2 * np.pi * N(k) * h * z) / h for h in (1, 2, 3)) * np.exp(-z * (6 + 2 * q)), a, g, .5 + .4 * np.sin(n * 2.1)); n += 1
+    o["double"] = room(L, .3, 1.8), .5
+    d = 24.0; L = np.zeros((int((d + 3) * SR), 2)); tune = (0, 4, 7, 12)                        # the lamps: the four notes, first one voice, then two, then four
+    for r, a in enumerate((0, 6, 12, 18)):
+        for w in range(min(4, 2 ** r)):
+            for i, q in enumerate(tune): put(L, (felt if w % 2 == 0 else bell)(N(q + (0, 5, 7, 0)[r] + (0, 7, 12, -12)[w]), 3.4, .7), a + i * .75 + w * .375, .3 / (1 + .35 * w), .5 + .12 * (w - 1.5))
+        z = T(6); put(L, sum(np.sin(2 * np.pi * N(k + (0, 5, 7, 0)[r] - 12) * z) for k in (0, 7, 12)) * np.sin(np.pi * z / 6) ** 2, a, .06)
+    o["lamps"] = room(L, .45, 2.6), .46
+    d = 10.0; m = int(d * SR); L = np.zeros((m, 2))                                            # many bare feet on stony ground, loops
+    for i in range(150): z = T(.09); put(L, band(len(z), 200, 2200) * np.exp(-z * 45), rng.uniform(0, d - .12), rng.uniform(.1, .4), rng.uniform(.1, .9))
+    o["feet"] = L, .26
+    return o
+
+
 if __name__ == "__main__":
     eid = sys.argv[1]
     out = Path(__file__).resolve().parent.parent / "episodes" / eid / "sound"; out.mkdir(exist_ok=True)

@@ -152,10 +152,22 @@
     0.48,
     1.06
    ],
-   "tall": [
-    0.36,
-    0.6
+   "tall": 0.36,
+   "hand": 0.0002,
+   "mute": true
+  },
+  "girlbook2": {
+   "picture": "girlbook",
+   "seconds": 14,
+   "cam": [
+    0.54,
+    0.47,
+    1.08,
+    0.57,
+    0.45,
+    1.2
    ],
+   "tall": 0.66,
    "hand": 0.0002,
    "mute": true
   },
@@ -500,7 +512,7 @@
   },
   "upside2": {
    "picture": "upside",
-   "seconds": 12,
+   "seconds": 4.5,
    "cam": [
     0.7,
     0.6,
@@ -2026,15 +2038,20 @@
     {
      "shot": "girlbook",
      "mix": 0.9,
-     "wait": 1.6
+     "wait": 2.0
+    },
+    {
+     "shot": "girlbook2",
+     "mix": 0.9,
+     "wait": 0.8
     },
     {
      "say": "e02a",
      "text": "This was under my|pillow. It isn't mine.",
      "at": {
       "xy": [
-       250,
-       150
+       270,
+       160
       ],
       "size": 24,
       "tip": [
@@ -2838,10 +2855,10 @@
        60
       ]
      },
-     "hold": 1.6
+     "hold": 1.0
     },
     {
-     "wait": 1.2
+     "wait": 1.9
     },
     {
      "shot": "upside",
@@ -2868,7 +2885,7 @@
       ],
       "tipTall": [
        690,
-       30
+       118
       ]
      },
      "hold": 2.0

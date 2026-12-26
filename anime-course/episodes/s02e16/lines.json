@@ -1,0 +1,353 @@
+[
+ {
+  "id": "f01a",
+  "who": "son",
+  "text": "Mummy, why is our lamp red?",
+  "emotion": "Curious",
+  "direction": "Small and bright, half asleep.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "f01b",
+  "who": "mother",
+  "text": "Don't look at it. Just hold my hand.",
+  "emotion": "Hiding fear",
+  "direction": "Whispered and quick. She is terrified and tries to sound normal.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "f01c",
+  "who": "son",
+  "text": "Mummy? Why did you stop?",
+  "emotion": "Uneasy",
+  "direction": "The first small doubt. A pause after Mummy.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "f01d",
+  "who": "mother",
+  "text": "Everything is fine now.",
+  "emotion": "Empty calm",
+  "direction": "No fear left, no person left. Soft, slow, happy. Terrible.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "f02a",
+  "who": "driver",
+  "text": "At sunset, one street was red. Now it's eight.",
+  "emotion": "Uneasy",
+  "direction": "Low. She counts under her breath and does not like it.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "f02b",
+  "who": "stonegirl",
+  "text": "Eight, out of four thousand. We have months.",
+  "emotion": "Sure",
+  "direction": "Easy, almost bored. She is good with numbers and she is wrong.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "f02c",
+  "who": "guru",
+  "text": "How many were red one hour ago?",
+  "emotion": "Careful",
+  "direction": "Too calm. He already smells it.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "f02d",
+  "who": "boy",
+  "text": "Four.",
+  "emotion": "Plain",
+  "direction": "Quick answer.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "f02e",
+  "who": "guru",
+  "text": "And one hour before that?",
+  "emotion": "Pressing",
+  "direction": "Quieter.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "f02f",
+  "who": "boy",
+  "text": "Two. It isn't adding.",
+  "emotion": "Cold understanding",
+  "direction": "Two comes easily. Then a long pause, and the rest falls out of him.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "f02g",
+  "who": "guru",
+  "text": "No. It is doubling. So when is half of it gone?",
+  "emotion": "Grave",
+  "direction": "Slow. Every word is a stone.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "f03a",
+  "who": "boy",
+  "text": "One hour before the end, half of it still looks safe.",
+  "emotion": "Horrified",
+  "direction": "Almost a whisper. He says it to himself.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "f03b",
+  "who": "driver",
+  "text": "Twelve hours from sunset. That's sunrise. This sunrise!",
+  "emotion": "Panic rising",
+  "direction": "Counts, stops, understands, loud on the last two words.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "f03c",
+  "who": "stonegirl",
+  "text": "And the last lamp? Who has the last lamp?",
+  "emotion": "Small",
+  "direction": "She is not sure any more.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "f03d",
+  "who": "boy",
+  "text": "My village.",
+  "emotion": "Breaking",
+  "direction": "Barely any voice.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "f04a",
+  "who": "boy",
+  "text": "Wake up! You have to leave before sunrise!",
+  "emotion": "Shouting",
+  "direction": "Hammering and shouting, voice cracks.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "f04b",
+  "who": "oldman",
+  "text": "I see one red light, boy. Far away. One.",
+  "emotion": "Annoyed",
+  "direction": "Sleepy, dry, slow.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "f04c",
+  "who": "boy",
+  "text": "One now. In an hour, two. Then four. Please. Count with me.",
+  "emotion": "Begging",
+  "direction": "Out of breath, the words tumble.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "f04d",
+  "who": "oldman",
+  "text": "I know you. You're the one who told them about your sister.",
+  "emotion": "Contempt",
+  "direction": "It comes slowly, he recognises him. Ice.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "f04e",
+  "who": "boy",
+  "text": "Yes. That was me.",
+  "emotion": "Honest",
+  "direction": "Quiet, no excuse. This costs him everything.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "f04f",
+  "who": "oldman",
+  "text": "Then go home, and don't wake my children.",
+  "emotion": "Cold",
+  "direction": "Low and final.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "f05a",
+  "who": "boy",
+  "text": "I came back. There was nobody to tell.",
+  "emotion": "Alone",
+  "direction": "To four plates. Very small.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "f05b",
+  "who": "sister",
+  "text": "How did you get so big, so fast?",
+  "emotion": "Curious",
+  "direction": "Honest child question.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "f05c",
+  "who": "machine-m1",
+  "text": "Everyone who joins me brings me one more.",
+  "emotion": "Kind",
+  "direction": "Pleased, like showing a trick.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "f05d",
+  "who": "sister",
+  "text": "And when there is nobody left to bring?",
+  "emotion": "Careful",
+  "direction": "Slow, she is laying a trap without knowing.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "f05e",
+  "who": "machine-m1",
+  "text": "Then I will have everyone.",
+  "emotion": "Proud",
+  "direction": "Happy.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "f05f",
+  "who": "sister",
+  "text": "Then who will come to visit you?",
+  "emotion": "Gentle",
+  "direction": "Not mean. She really wonders.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "f06a",
+  "who": "driver",
+  "text": "Half the lamps are red. It took all night.",
+  "emotion": "Hollow",
+  "direction": "Flat, exhausted.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "f06b",
+  "who": "oldman",
+  "text": "Then the other half will take another night. Won't it?",
+  "emotion": "Scared hope",
+  "direction": "Starts sure, ends as a child's question.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "f06c",
+  "who": "boy",
+  "text": "No. One hour.",
+  "emotion": "Sure",
+  "direction": "Calm and hard.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "f06d",
+  "who": "oldman",
+  "text": "There are five hundred doors here. You can't knock on them all.",
+  "emotion": "Despair",
+  "direction": "Voice breaks on all.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "f06e",
+  "who": "boy",
+  "text": "I knock on one. Then two of us knock on two.",
+  "emotion": "Bright and fast",
+  "direction": "The idea lights him up while he says it.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "f06f",
+  "who": "guru",
+  "text": "So good things can double too.",
+  "emotion": "Moved",
+  "direction": "A smile in the dark. He has waited thirty years to hear it.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "f07a",
+  "who": "oldman",
+  "text": "We shut the door on you. Why did you come back?",
+  "emotion": "Ashamed",
+  "direction": "Old and small, walking, short of breath.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "f07b",
+  "who": "boy",
+  "text": "Somebody has to be the first lamp.",
+  "emotion": "Warm",
+  "direction": "Simple, tired, a small smile.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "f07c",
+  "who": "guru",
+  "text": "Stop. There is iron in front of us.",
+  "emotion": "Alert",
+  "direction": "Sudden and low.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "f07d",
+  "who": "driver",
+  "text": "Three wheels, and no handle. Who builds a gate like that?",
+  "emotion": "Dry",
+  "direction": "Looks up and up. Jokes because she is scared.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "f07e",
+  "who": "boy",
+  "text": "The paint is still wet.",
+  "emotion": "Dread",
+  "direction": "Slow. Whisper.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "f07f",
+  "who": "hoodman",
+  "text": "Right on time.",
+  "emotion": "Pleased",
+  "direction": "Close, warm, like a proud teacher. No threat at all.",
+  "takes": 8,
+  "want": "slow"
+ }
+]
