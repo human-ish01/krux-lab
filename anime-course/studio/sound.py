@@ -1050,6 +1050,33 @@ def s03e25():
     return o
 
 
+def s03e26():
+    """The Switch With No Hands: small clicks that open big things, a memory of a factory, and the first tune of the story, played by somebody who has learned it by heart and does not understand it."""
+    o = {k: "s03e25" for k in ("note", "step", "hit", "dread", "three", "tick", "lullaby", "big", "thump", "hum", "alone", "truth", "counts")}; N = lambda k: 220 * 2 ** (k / 12); g = np.random.default_rng(26)
+    d = 12.0; m = int(d * SR); t = np.arange(m) / SR; L = np.zeros((m, 2))                                     # mouth, loops: a river of current as thick as a house goes into a wall
+    for c in (0, 1): L[:, c] = (.4 * np.sin(2 * np.pi * 50 * t) + .3 * np.sin(2 * np.pi * 100 * t + c) + .12 * np.sin(2 * np.pi * 150 * t + 2 * c)) * (.75 + .25 * np.sin(2 * np.pi * 3 * t / d + c)) + .3 * band(m, 40, 160)
+    o["mouth"] = room(L, .4, 3.0), .42
+    d = 16.0; L = np.zeros((int(d * SR), 2)); b = .25                                                          # clicks, loops: a wave of tiny switches, and a tune that climbs out of them
+    for i in range(64):
+        q = T(.05); put(L, (np.sin(2 * np.pi * (1400 + 500 * (i % 4 == 0)) * q) + .6 * g.standard_normal(len(q))) * np.exp(-q * 110), i * b, .30 if i % 4 == 0 else .16, .15 + .7 * ((i * 5) % 16) / 15)
+    for i, k in enumerate((0, 4, 7, 12, 11, 7, 4, 2, 0, 5, 9, 12, 14, 12, 9, 7)): put(L, felt(N(k), 2.4, .8), i * 4 * b, .5, .3 + .4 * (i % 2)); put(L, felt(N(k + 12), 1.6, .5), i * 4 * b + 2 * b, .2, .7)
+    for i, k in enumerate((-12, -15, -7, -5)): q = T(3.9); put(L, (np.sin(2 * np.pi * N(k) * q) + .3 * np.sin(4 * np.pi * N(k) * q)) * np.minimum(1, q / .2) * np.minimum(1, (3.9 - q) / .6), i * 4, .2, .5)
+    o["clicks"] = room(L, .3, 2.0), .5
+    d = 24.0; L = np.zeros((int(d * SR), 2))                                                                   # hooks, loops: a slow tune in a big empty hall
+    for a, k in ((0, 0), (2.5, -4), (5, -5), (8, -9), (12, 0), (14.5, 3), (17, -5), (20, -12)): put(L, felt(N(k), 6.0, .6), a, .6, .4); put(L, felt(N(k - 12), 6.0, .4), a + .04, .3, .6)
+    for i, k in enumerate((-12, -16, -17, -12)): q = T(6.0); put(L, np.sin(2 * np.pi * N(k) * q) * np.sin(np.pi * q / 6), i * 6, .16, .5)
+    o["hooks"] = room(L, .65, 4.6), .46
+    d = 4.0; m = int(d * SR); t = np.arange(m) / SR; L = np.zeros((m, 2))                                      # opens: far away a heavy lock, then a door that nobody pushes
+    for a, f in ((.1, 90), (.42, 70)): q = T(.4); put(L, np.sin(2 * np.pi * (f - 40 * q) * q) * np.exp(-q * 14) + .4 * g.standard_normal(len(q)) * np.exp(-q * 60), a, .8, .7)
+    q = T(2.6); put(L, np.sign(np.sin(2 * np.pi * (150 + 46 * np.sin(2 * np.pi * .4 * q)) * q)) * np.sin(np.pi * q / 2.6) ** 2 * (.4 + .6 * np.sin(2 * np.pi * 19 * q) ** 2), 1.0, .10, .7); o["opens"] = room(L, .5, 3.4), .5
+    d = 20.0; m = int(d * SR); L = np.zeros((m, 2))                                                            # home, loops: the family's tune, note for note, exactly on the beat, like a music box. No breath in it
+    for i, k in enumerate((12, 16, 19, 16, 17, 14, 12, None, 12, 16, 19, 24, 21, 17, 19, None, 19, 17, 16, None)):
+        if k is not None: q = T(1.8); put(L, (np.sin(2 * np.pi * N(k) * q) + .5 * np.sin(2 * np.pi * N(k) * 3.01 * q) * np.exp(-q * 5) + .25 * np.sin(2 * np.pi * N(k) * 5.4 * q) * np.exp(-q * 12)) * np.exp(-q * 2.6), i * 1.0, .4, .5)
+    t = np.arange(m) / SR; L += (.10 * np.sin(2 * np.pi * 55 * t) * (.7 + .3 * np.sin(2 * np.pi * t / 10)))[:, None]
+    o["home"] = room(L, .3, 1.6), .42
+    return o
+
+
 if __name__ == "__main__":
     eid = sys.argv[1]
     out = Path(__file__).resolve().parent.parent / "episodes" / eid / "sound"; out.mkdir(exist_ok=True)

@@ -125,10 +125,11 @@
   "handle": "r17_zz",
   "type": "scene",
   "name": "e26chip",
-  "description": "Extreme close view: a thin brown palm, wrapped in strips of grey cloth, holds one small flat square black computer chip with a shiny silver centre and many tiny gold legs at its edges. Dust. No letters, no numbers. No face.",
+  "description": "Extreme close view: a thin brown palm, wrapped in strips of grey cloth, holds one small flat square black computer chip with a shiny silver centre and many tiny gold legs at its edges. Dust. No letters, no numbers. No face. Everything behind is out of focus: a plain flat dark blue steel wall.",
   "must": [
    "One small square chip with tiny gold legs on a palm",
-   "No letters, no numbers, no face"
+   "No letters, no numbers, no face",
+   "No round door, no lamp, only a plain blurred dark wall behind"
   ],
   "time_of_day": "NIGHT",
   "characters": [],
