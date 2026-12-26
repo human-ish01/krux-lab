@@ -1,0 +1,3763 @@
+{
+ "player": "sharp",
+ "title": "Episode 17: The Gears",
+ "about": "An anime episode you play: an iron gate with three wheels, one question, one try, and an old teacher who will not let go.",
+ "name": "The Gears",
+ "target_seconds": 518,
+ "end": {
+  "title": "The Gears",
+  "text": "Episode 17 of the story."
+ },
+ "shots": {
+  "ontop2": {
+   "picture": "ontop2",
+   "seconds": 16,
+   "cam": [
+    0.5,
+    0.5,
+    1.3,
+    0.5,
+    0.36,
+    1.02
+   ],
+   "tall": 0.5,
+   "hand": 0.0002,
+   "mute": true
+  },
+  "ontop3": {
+   "picture": "ontop2",
+   "seconds": 16,
+   "cam": [
+    0.5,
+    0.3,
+    1.3,
+    0.5,
+    0.26,
+    1.7
+   ],
+   "tall": 0.5,
+   "hand": 0.0001,
+   "mute": true
+  },
+  "guruangry": {
+   "picture": "guruangry",
+   "seconds": 14,
+   "cam": [
+    0.5,
+    0.5,
+    1.01,
+    0.44,
+    0.46,
+    1.12
+   ],
+   "tall": 0.3,
+   "hand": 0.0002,
+   "mute": true
+  },
+  "threelook": {
+   "picture": "threelook",
+   "seconds": 22,
+   "cam": [
+    0.5,
+    0.8,
+    1.9,
+    0.5,
+    0.5,
+    1.02
+   ],
+   "tall": 0.52,
+   "hand": 0.0001,
+   "mute": true
+  },
+  "three2": {
+   "picture": "threelook",
+   "seconds": 20,
+   "cam": [
+    0.3,
+    0.6,
+    2.0,
+    0.72,
+    0.56,
+    1.7
+   ],
+   "tall": [
+    0.3,
+    0.72
+   ],
+   "hand": 0.0001,
+   "mute": true
+  },
+  "crowd": {
+   "picture": "crowd",
+   "seconds": 18,
+   "cam": [
+    0.5,
+    0.4,
+    1.5,
+    0.5,
+    0.5,
+    1.02
+   ],
+   "tall": [
+    0.3,
+    0.6
+   ],
+   "hand": 0.0004,
+   "mute": true
+  },
+  "driverback": {
+   "picture": "driverback",
+   "seconds": 14,
+   "cam": [
+    0.5,
+    0.5,
+    1.01,
+    0.56,
+    0.47,
+    1.12
+   ],
+   "tall": 0.64,
+   "hand": 0.0008,
+   "mute": true
+  },
+  "toomany": {
+   "picture": "toomany",
+   "seconds": 14,
+   "cam": [
+    0.5,
+    0.5,
+    1.01,
+    0.44,
+    0.46,
+    1.14
+   ],
+   "tall": 0.24,
+   "hand": 0.0006,
+   "mute": true
+  },
+  "twofingers": {
+   "picture": "twofingers",
+   "seconds": 16,
+   "cam": [
+    0.5,
+    0.5,
+    1.01,
+    0.55,
+    0.47,
+    1.12
+   ],
+   "tall": 0.62,
+   "hand": 0.0002,
+   "mute": true
+  },
+  "tooth": {
+   "picture": "tooth",
+   "seconds": 16,
+   "cam": [
+    0.5,
+    0.5,
+    1.01,
+    0.46,
+    0.48,
+    1.12
+   ],
+   "tall": 0.3,
+   "hand": 0.0002,
+   "mute": true
+  },
+  "laughs": {
+   "picture": "laughs",
+   "seconds": 14,
+   "cam": [
+    0.5,
+    0.5,
+    1.01,
+    0.56,
+    0.47,
+    1.12
+   ],
+   "tall": 0.68,
+   "hand": 0.0004,
+   "mute": true
+  },
+  "proud": {
+   "picture": "twofingers",
+   "seconds": 14,
+   "cam": [
+    0.56,
+    0.46,
+    1.2,
+    0.58,
+    0.43,
+    1.32
+   ],
+   "tall": 0.66,
+   "hand": 0.0002,
+   "mute": true
+  },
+  "suspicious": {
+   "picture": "suspicious",
+   "seconds": 16,
+   "cam": [
+    0.5,
+    0.5,
+    1.01,
+    0.42,
+    0.46,
+    1.14
+   ],
+   "tall": 0.26,
+   "hand": 0.0002,
+   "mute": true
+  },
+  "shock": {
+   "picture": "shock",
+   "seconds": 16,
+   "cam": [
+    0.5,
+    0.5,
+    1.02,
+    0.42,
+    0.47,
+    1.2
+   ],
+   "tall": 0.3,
+   "hand": 0.0001,
+   "mute": true
+  },
+  "ashamed": {
+   "picture": "ashamed",
+   "seconds": 18,
+   "cam": [
+    0.5,
+    0.5,
+    1.01,
+    0.55,
+    0.47,
+    1.12
+   ],
+   "tall": 0.64,
+   "hand": 0.0002,
+   "mute": true
+  },
+  "ashamed2": {
+   "picture": "ashamed",
+   "seconds": 14,
+   "cam": [
+    0.57,
+    0.42,
+    1.24,
+    0.58,
+    0.4,
+    1.36
+   ],
+   "tall": 0.62,
+   "hand": 0.0002,
+   "mute": true
+  },
+  "ashamed3": {
+   "picture": "ashamed",
+   "seconds": 16,
+   "cam": [
+    0.55,
+    0.4,
+    1.4,
+    0.57,
+    0.39,
+    1.7
+   ],
+   "tall": 0.62,
+   "hand": 0.0001,
+   "mute": true
+  },
+  "apart": {
+   "picture": "apart",
+   "seconds": 20,
+   "cam": [
+    0.52,
+    0.74,
+    1.9,
+    0.52,
+    0.6,
+    1.3
+   ],
+   "tall": [
+    0.42,
+    0.62
+   ],
+   "hand": 0.0001,
+   "mute": true
+  },
+  "shock2": {
+   "picture": "shock",
+   "seconds": 14,
+   "cam": [
+    0.4,
+    0.42,
+    1.34,
+    0.38,
+    0.42,
+    1.6
+   ],
+   "tall": 0.3,
+   "hand": 0.0001,
+   "mute": true
+  },
+  "press": {
+   "picture": "guruangry",
+   "seconds": 12,
+   "cam": [
+    0.46,
+    0.46,
+    1.12,
+    0.42,
+    0.42,
+    1.26
+   ],
+   "tall": 0.3,
+   "hand": 0.0002,
+   "mute": true
+  },
+  "tooth2": {
+   "picture": "tooth",
+   "seconds": 14,
+   "cam": [
+    0.42,
+    0.46,
+    1.2,
+    0.4,
+    0.44,
+    1.32
+   ],
+   "tall": 0.3,
+   "hand": 0.0002,
+   "mute": true
+  },
+  "pushes": {
+   "picture": "pushes",
+   "seconds": 14,
+   "cam": [
+    0.6,
+    0.6,
+    1.5,
+    0.5,
+    0.5,
+    1.03
+   ],
+   "tall": [
+    0.7,
+    0.56
+   ],
+   "hand": 0.0008,
+   "mute": true
+  },
+  "opens": {
+   "picture": "opens",
+   "seconds": 22,
+   "cam": [
+    0.54,
+    0.76,
+    1.9,
+    0.5,
+    0.5,
+    1.02
+   ],
+   "tall": 0.54,
+   "hand": 0.0004,
+   "mute": true
+  },
+  "driverchild": {
+   "picture": "driverchild",
+   "seconds": 14,
+   "cam": [
+    0.5,
+    0.5,
+    1.01,
+    0.44,
+    0.47,
+    1.1
+   ],
+   "tall": 0.3,
+   "hand": 0.0012,
+   "mute": true
+  },
+  "closing": {
+   "picture": "closing",
+   "seconds": 14,
+   "cam": [
+    0.5,
+    0.5,
+    1.01,
+    0.42,
+    0.47,
+    1.12
+   ],
+   "tall": 0.3,
+   "hand": 0.0004,
+   "mute": true
+  },
+  "holds": {
+   "picture": "holds",
+   "seconds": 20,
+   "cam": [
+    0.26,
+    0.68,
+    1.9,
+    0.36,
+    0.56,
+    1.24
+   ],
+   "tall": [
+    0.24,
+    0.34
+   ],
+   "hand": 0.0002,
+   "mute": true
+  },
+  "breaks": {
+   "picture": "breaks",
+   "seconds": 10,
+   "cam": [
+    0.5,
+    0.6,
+    1.3,
+    0.5,
+    0.72,
+    1.8
+   ],
+   "tall": 0.5,
+   "hand": 0.0014,
+   "mute": true
+  },
+  "secret": {
+   "picture": "secret",
+   "seconds": 16,
+   "cam": [
+    0.5,
+    0.5,
+    1.01,
+    0.55,
+    0.46,
+    1.1
+   ],
+   "tall": 0.6,
+   "hand": 0.0002,
+   "mute": true
+  },
+  "secret2": {
+   "picture": "secret",
+   "seconds": 14,
+   "cam": [
+    0.54,
+    0.42,
+    1.2,
+    0.56,
+    0.4,
+    1.34
+   ],
+   "tall": 0.58,
+   "hand": 0.0002,
+   "mute": true
+  },
+  "hope": {
+   "picture": "hope",
+   "seconds": 14,
+   "cam": [
+    0.5,
+    0.5,
+    1.01,
+    0.42,
+    0.47,
+    1.12
+   ],
+   "tall": 0.28,
+   "hand": 0.0002,
+   "mute": true
+  },
+  "thinks": {
+   "picture": "thinks",
+   "seconds": 18,
+   "cam": [
+    0.5,
+    0.5,
+    1.01,
+    0.42,
+    0.46,
+    1.18
+   ],
+   "tall": 0.28,
+   "hand": 0.0001,
+   "mute": true
+  },
+  "begs": {
+   "picture": "begs",
+   "seconds": 14,
+   "cam": [
+    0.5,
+    0.5,
+    1.01,
+    0.44,
+    0.47,
+    1.1
+   ],
+   "tall": [
+    0.3,
+    0.5
+   ],
+   "hand": 0.0006,
+   "mute": true
+  },
+  "hands": {
+   "picture": "hands",
+   "seconds": 18,
+   "cam": [
+    0.5,
+    0.5,
+    1.02,
+    0.62,
+    0.5,
+    1.24
+   ],
+   "tall": 0.62,
+   "hand": 0.0001,
+   "mute": true
+  },
+  "peace": {
+   "picture": "peace",
+   "seconds": 20,
+   "cam": [
+    0.5,
+    0.5,
+    1.01,
+    0.57,
+    0.44,
+    1.14
+   ],
+   "tall": 0.66,
+   "hand": 0.0002,
+   "mute": true
+  },
+  "peace2": {
+   "picture": "peace",
+   "seconds": 20,
+   "cam": [
+    0.57,
+    0.4,
+    1.24,
+    0.6,
+    0.36,
+    1.44
+   ],
+   "tall": 0.66,
+   "hand": 0.0001,
+   "mute": true
+  },
+  "begs2": {
+   "picture": "begs",
+   "seconds": 12,
+   "cam": [
+    0.38,
+    0.4,
+    1.3,
+    0.34,
+    0.38,
+    1.5
+   ],
+   "tall": 0.3,
+   "hand": 0.0012,
+   "mute": true
+  },
+  "peace3": {
+   "picture": "peace",
+   "seconds": 16,
+   "cam": [
+    0.6,
+    0.36,
+    1.4,
+    0.62,
+    0.34,
+    1.7
+   ],
+   "tall": 0.66,
+   "hand": 0.0001,
+   "mute": true
+  },
+  "pulled": {
+   "picture": "pulled",
+   "seconds": 12,
+   "cam": [
+    0.5,
+    0.5,
+    1.01,
+    0.42,
+    0.46,
+    1.12
+   ],
+   "tall": [
+    0.24,
+    0.6
+   ],
+   "hand": 0.0016,
+   "mute": true
+  },
+  "gap": {
+   "picture": "gap",
+   "seconds": 16,
+   "cam": [
+    0.5,
+    0.5,
+    1.3,
+    0.5,
+    0.5,
+    1.02
+   ],
+   "tall": 0.5,
+   "hand": 0.0004,
+   "mute": true
+  },
+  "gap2": {
+   "picture": "gap2",
+   "seconds": 12,
+   "cam": [
+    0.5,
+    0.5,
+    1.12,
+    0.5,
+    0.5,
+    1.06
+   ],
+   "tall": 0.5,
+   "hand": 0.0006,
+   "mute": true
+  },
+  "gap3": {
+   "picture": "gap3",
+   "seconds": 10,
+   "cam": [
+    0.5,
+    0.5,
+    1.08,
+    0.5,
+    0.5,
+    1.03
+   ],
+   "tall": 0.5,
+   "hand": 0.0008,
+   "mute": true
+  },
+  "inside": {
+   "picture": "inside",
+   "seconds": 40,
+   "cam": [
+    0.5,
+    0.6,
+    1.7,
+    0.5,
+    0.5,
+    1.02
+   ],
+   "tall": 0.5,
+   "hand": 0.0001,
+   "mute": true
+  },
+  "alone": {
+   "picture": "alone",
+   "seconds": 26,
+   "cam": [
+    0.54,
+    0.8,
+    2.2,
+    0.5,
+    0.5,
+    1.02
+   ],
+   "tall": 0.54,
+   "hand": 0.0001,
+   "mute": true
+  },
+  "redlamp": {
+   "picture": "redlamp",
+   "seconds": 14,
+   "cam": [
+    0.5,
+    0.5,
+    1.02,
+    0.5,
+    0.48,
+    1.16
+   ],
+   "tall": 0.5,
+   "hand": 0.0002,
+   "mute": true
+  },
+  "redface": {
+   "picture": "redface",
+   "seconds": 20,
+   "cam": [
+    0.5,
+    0.5,
+    1.01,
+    0.64,
+    0.36,
+    1.24
+   ],
+   "tall": 0.72,
+   "hand": 0.0001,
+   "mute": true
+  },
+  "walks": {
+   "picture": "walks",
+   "seconds": 20,
+   "cam": [
+    0.5,
+    0.6,
+    1.4,
+    0.5,
+    0.52,
+    1.06
+   ],
+   "tall": [
+    0.35,
+    0.6
+   ],
+   "hand": 0.0002,
+   "mute": true
+  },
+  "sad": {
+   "picture": "sad",
+   "seconds": 16,
+   "cam": [
+    0.5,
+    0.5,
+    1.01,
+    0.42,
+    0.46,
+    1.12
+   ],
+   "tall": 0.3,
+   "hand": 0.0001,
+   "mute": true
+  },
+  "sad2": {
+   "picture": "sad",
+   "seconds": 20,
+   "cam": [
+    0.42,
+    0.42,
+    1.24,
+    0.38,
+    0.4,
+    1.6
+   ],
+   "tall": 0.3,
+   "hand": 0.0001,
+   "mute": true
+  },
+  "guruproud": {
+   "picture": "guruproud",
+   "seconds": 16,
+   "cam": [
+    0.5,
+    0.5,
+    1.01,
+    0.56,
+    0.46,
+    1.12
+   ],
+   "tall": 0.66,
+   "hand": 0.0001,
+   "mute": true
+  },
+  "chalk": {
+   "picture": "chalk",
+   "seconds": 14,
+   "cam": [
+    0.5,
+    0.5,
+    1.02,
+    0.5,
+    0.5,
+    1.2
+   ],
+   "tall": 0.5,
+   "hand": 0.0002,
+   "mute": true
+  }
+ },
+ "motion": {
+  "ontop2": {
+   "sway": [
+    [
+     380,
+     280,
+     50,
+     90
+    ],
+    [
+     650,
+     260,
+     44,
+     90
+    ],
+    [
+     430,
+     110,
+     24,
+     40
+    ]
+   ],
+   "move": [
+    [
+     510,
+     420,
+     120,
+     60,
+     0,
+     -1.4,
+     0,
+     1.6
+    ]
+   ]
+  },
+  "guruangry": {
+   "sway": [
+    [
+     150,
+     220,
+     60,
+     80
+    ],
+    [
+     60,
+     200,
+     50,
+     40
+    ],
+    [
+     520,
+     340,
+     70,
+     40
+    ],
+    [
+     920,
+     470,
+     60,
+     40
+    ]
+   ],
+   "move": [
+    [
+     270,
+     470,
+     200,
+     90,
+     0,
+     -2.0,
+     0,
+     1.0
+    ]
+   ],
+   "eyes": [
+    [
+     322,
+     113,
+     18,
+     9
+    ],
+    [
+     379,
+     117,
+     11,
+     8
+    ]
+   ]
+  },
+  "threelook": {
+   "sway": [
+    [
+     70,
+     330,
+     60,
+     60
+    ],
+    [
+     258,
+     420,
+     34,
+     26
+    ],
+    [
+     898,
+     520,
+     60,
+     40
+    ],
+    [
+     568,
+     480,
+     14,
+     20
+    ]
+   ]
+  },
+  "crowd": {
+   "glow": [
+    [
+     512,
+     270,
+     380,
+     60
+    ],
+    [
+     300,
+     220,
+     160,
+     40
+    ]
+   ],
+   "sway": [
+    [
+     50,
+     200,
+     50,
+     40
+    ],
+    [
+     955,
+     240,
+     50,
+     40
+    ]
+   ],
+   "move": [
+    [
+     400,
+     480,
+     90,
+     90,
+     0.6,
+     2.0,
+     0.4,
+     0.5
+    ],
+    [
+     505,
+     500,
+     80,
+     80,
+     0.6,
+     -2.0,
+     0.4,
+     0.42
+    ],
+    [
+     680,
+     490,
+     90,
+     90,
+     0.6,
+     2.0,
+     -0.4,
+     0.55,
+     0.1
+    ],
+    [
+     860,
+     500,
+     100,
+     80,
+     0.6,
+     -2.0,
+     0.4,
+     0.48
+    ],
+    [
+     170,
+     520,
+     80,
+     60,
+     0.6,
+     2.0,
+     0.4,
+     0.44,
+     0.2
+    ]
+   ]
+  },
+  "driverback": {
+   "glow": [
+    [
+     640,
+     330,
+     90,
+     40
+    ],
+    [
+     760,
+     500,
+     60,
+     30
+    ],
+    [
+     120,
+     210,
+     160,
+     20
+    ]
+   ],
+   "sway": [
+    [
+     520,
+     150,
+     26,
+     50
+    ],
+    [
+     830,
+     190,
+     24,
+     50
+    ],
+    [
+     360,
+     500,
+     40,
+     34
+    ]
+   ],
+   "move": [
+    [
+     600,
+     420,
+     130,
+     110,
+     0,
+     -2.4,
+     0,
+     0.45
+    ]
+   ],
+   "eyes": [
+    [
+     557,
+     184,
+     11,
+     9
+    ],
+    [
+     610,
+     168,
+     17,
+     10
+    ]
+   ]
+  },
+  "toomany": {
+   "glow": [
+    [
+     268,
+     143,
+     16,
+     14
+    ],
+    [
+     346,
+     143,
+     14,
+     12
+    ]
+   ],
+   "sway": [
+    [
+     90,
+     170,
+     34,
+     70
+    ],
+    [
+     330,
+     30,
+     50,
+     24
+    ]
+   ],
+   "move": [
+    [
+     360,
+     440,
+     40,
+     80,
+     1.6,
+     1.0,
+     1.2,
+     0.8
+    ],
+    [
+     190,
+     180,
+     60,
+     90,
+     1.2,
+     1.4,
+     0.8,
+     0.25
+    ],
+    [
+     390,
+     200,
+     40,
+     70,
+     1.2,
+     1.4,
+     -0.8,
+     0.25,
+     0.1
+    ]
+   ]
+  },
+  "twofingers": {
+   "sway": [
+    [
+     830,
+     180,
+     40,
+     110
+    ],
+    [
+     630,
+     290,
+     30,
+     24
+    ]
+   ],
+   "move": [
+    [
+     405,
+     400,
+     60,
+     150,
+     0.6,
+     -2.4,
+     0.8,
+     1.1
+    ],
+    [
+     800,
+     500,
+     200,
+     70,
+     0,
+     -1.6,
+     0,
+     1.6
+    ]
+   ]
+  },
+  "tooth": {
+   "sway": [
+    [
+     170,
+     170,
+     36,
+     80
+    ],
+    [
+     400,
+     110,
+     30,
+     50
+    ]
+   ],
+   "move": [
+    [
+     720,
+     350,
+     70,
+     70,
+     1.8,
+     1.8,
+     1.2,
+     0.8
+    ],
+    [
+     200,
+     490,
+     110,
+     80,
+     0,
+     -1.6,
+     0,
+     1.3
+    ]
+   ],
+   "eyes": [
+    [
+     345,
+     198,
+     17,
+     9
+    ]
+   ]
+  },
+  "laughs": {
+   "sway": [
+    [
+     610,
+     130,
+     34,
+     60
+    ],
+    [
+     880,
+     170,
+     40,
+     70
+    ]
+   ],
+   "move": [
+    [
+     560,
+     330,
+     50,
+     110,
+     1.4,
+     -4.0,
+     2.0,
+     0.28
+    ],
+    [
+     740,
+     200,
+     120,
+     140,
+     0.6,
+     2.2,
+     0.5,
+     0.28
+    ],
+    [
+     830,
+     460,
+     30,
+     90,
+     2.0,
+     1.0,
+     1.4,
+     0.5
+    ]
+   ],
+   "eyes": [
+    [
+     664,
+     192,
+     13,
+     13
+    ],
+    [
+     746,
+     186,
+     21,
+     13
+    ]
+   ]
+  },
+  "suspicious": {
+   "sway": [
+    [
+     130,
+     170,
+     40,
+     80
+    ],
+    [
+     390,
+     110,
+     30,
+     50
+    ],
+    [
+     45,
+     210,
+     50,
+     80
+    ],
+    [
+     690,
+     410,
+     50,
+     34
+    ]
+   ],
+   "move": [
+    [
+     250,
+     480,
+     170,
+     80,
+     0,
+     -1.6,
+     0,
+     1.5
+    ]
+   ],
+   "eyes": [
+    [
+     281,
+     179,
+     22,
+     9
+    ],
+    [
+     348,
+     179,
+     14,
+     8
+    ]
+   ]
+  },
+  "shock": {
+   "glow": [
+    [
+     310,
+     209,
+     9,
+     9
+    ],
+    [
+     424,
+     217,
+     8,
+     9
+    ]
+   ],
+   "sway": [
+    [
+     60,
+     170,
+     50,
+     80
+    ],
+    [
+     520,
+     130,
+     36,
+     80
+    ],
+    [
+     470,
+     310,
+     24,
+     40
+    ]
+   ]
+  },
+  "ashamed": {
+   "sway": [
+    [
+     810,
+     160,
+     44,
+     100
+    ],
+    [
+     330,
+     370,
+     70,
+     46
+    ],
+    [
+     110,
+     460,
+     34,
+     24
+    ]
+   ],
+   "move": [
+    [
+     650,
+     500,
+     70,
+     70,
+     0.6,
+     1.6,
+     0.5,
+     0.8
+    ],
+    [
+     820,
+     440,
+     150,
+     110,
+     0,
+     -1.6,
+     0,
+     1.6
+    ]
+   ]
+  },
+  "apart": {
+   "sway": [
+    [
+     70,
+     330,
+     60,
+     60
+    ],
+    [
+     258,
+     420,
+     34,
+     26
+    ],
+    [
+     898,
+     520,
+     60,
+     40
+    ],
+    [
+     450,
+     420,
+     10,
+     30
+    ],
+    [
+     642,
+     420,
+     18,
+     50
+    ]
+   ]
+  },
+  "pushes": {
+   "sway": [
+    [
+     430,
+     330,
+     70,
+     20
+    ],
+    [
+     70,
+     330,
+     60,
+     60
+    ]
+   ],
+   "move": [
+    [
+     610,
+     360,
+     90,
+     80,
+     3.0,
+     0.8,
+     0.6,
+     0.22
+    ],
+    [
+     480,
+     480,
+     90,
+     60,
+     1.6,
+     0.8,
+     0.5,
+     0.22
+    ],
+    [
+     860,
+     300,
+     60,
+     250,
+     0.6,
+     1.6,
+     0.2,
+     0.16
+    ]
+   ]
+  },
+  "opens": {
+   "glow": [
+    [
+     540,
+     89,
+     16,
+     18
+    ],
+    [
+     80,
+     470,
+     130,
+     40
+    ]
+   ],
+   "sway": [
+    [
+     70,
+     330,
+     60,
+     60
+    ],
+    [
+     235,
+     430,
+     34,
+     26
+    ]
+   ],
+   "move": [
+    [
+     400,
+     460,
+     90,
+     24,
+     3.0,
+     1.6,
+     0,
+     0.2
+    ],
+    [
+     560,
+     450,
+     90,
+     26,
+     1.6,
+     2.0,
+     0,
+     0.17
+    ],
+    [
+     740,
+     455,
+     90,
+     24,
+     -3.0,
+     1.6,
+     0,
+     0.19
+    ]
+   ]
+  },
+  "driverchild": {
+   "sway": [
+    [
+     100,
+     200,
+     30,
+     40
+    ],
+    [
+     370,
+     100,
+     26,
+     40
+    ],
+    [
+     460,
+     450,
+     30,
+     90
+    ]
+   ],
+   "move": [
+    [
+     760,
+     300,
+     130,
+     60,
+     7.0,
+     4.0,
+     3.0,
+     0.22
+    ],
+    [
+     330,
+     170,
+     80,
+     110,
+     0.8,
+     2.2,
+     0.6,
+     0.22
+    ],
+    [
+     140,
+     370,
+     90,
+     90,
+     0.4,
+     -2.0,
+     0.4,
+     0.5
+    ]
+   ],
+   "eyes": [
+    [
+     322,
+     145,
+     17,
+     10
+    ],
+    [
+     372,
+     158,
+     9,
+     9
+    ]
+   ]
+  },
+  "closing": {
+   "sway": [
+    [
+     130,
+     150,
+     30,
+     50
+    ],
+    [
+     400,
+     100,
+     22,
+     60
+    ],
+    [
+     355,
+     400,
+     26,
+     80
+    ]
+   ],
+   "move": [
+    [
+     240,
+     400,
+     50,
+     60,
+     0.8,
+     1.8,
+     0.6,
+     0.3
+    ],
+    [
+     220,
+     500,
+     130,
+     70,
+     0,
+     -2.0,
+     0,
+     0.55
+    ]
+   ],
+   "eyes": [
+    [
+     302,
+     156,
+     22,
+     13
+    ],
+    [
+     366,
+     152,
+     11,
+     12
+    ]
+   ]
+  },
+  "holds": {
+   "sway": [
+    [
+     70,
+     330,
+     60,
+     60
+    ],
+    [
+     235,
+     430,
+     34,
+     26
+    ],
+    [
+     898,
+     520,
+     60,
+     40
+    ]
+   ],
+   "glow": [
+    [
+     540,
+     89,
+     16,
+     18
+    ]
+   ]
+  },
+  "breaks": {
+   "move": [
+    [
+     510,
+     430,
+     100,
+     80,
+     3.0,
+     1.6,
+     0.8,
+     0.12
+    ]
+   ]
+  },
+  "secret": {
+   "glow": [
+    [
+     596,
+     231,
+     66,
+     62
+    ]
+   ],
+   "twinkle": [
+    [
+     230,
+     280,
+     230,
+     240
+    ],
+    [
+     950,
+     200,
+     80,
+     200
+    ]
+   ],
+   "move": [
+    [
+     615,
+     430,
+     40,
+     120,
+     2.0,
+     -3.0,
+     2.0,
+     0.45
+    ],
+    [
+     600,
+     130,
+     130,
+     150,
+     1.0,
+     1.4,
+     1.0,
+     1.4
+    ]
+   ]
+  },
+  "hope": {
+   "glow": [
+    [
+     274,
+     170,
+     14,
+     14
+    ],
+    [
+     352,
+     173,
+     10,
+     12
+    ]
+   ],
+   "twinkle": [
+    [
+     720,
+     160,
+     300,
+     160
+    ]
+   ],
+   "sway": [
+    [
+     70,
+     330,
+     50,
+     180
+    ],
+    [
+     390,
+     330,
+     20,
+     140
+    ]
+   ],
+   "move": [
+    [
+     306,
+     430,
+     60,
+     60,
+     0.8,
+     2.4,
+     0.6,
+     0.3
+    ]
+   ]
+  },
+  "thinks": {
+   "twinkle": [
+    [
+     750,
+     280,
+     260,
+     240
+    ]
+   ],
+   "sway": [
+    [
+     60,
+     280,
+     50,
+     200
+    ],
+    [
+     480,
+     380,
+     30,
+     150
+    ]
+   ],
+   "move": [
+    [
+     250,
+     520,
+     180,
+     50,
+     0,
+     -1.6,
+     0,
+     1.6
+    ]
+   ],
+   "eyes": [
+    [
+     272,
+     243,
+     36,
+     15
+    ],
+    [
+     391,
+     237,
+     21,
+     14
+    ]
+   ]
+  },
+  "begs": {
+   "glow": [
+    [
+     290,
+     188,
+     14,
+     8
+    ],
+    [
+     375,
+     190,
+     12,
+     8
+    ],
+    [
+     800,
+     560,
+     200,
+     30
+    ]
+   ],
+   "sway": [
+    [
+     130,
+     180,
+     40,
+     90
+    ],
+    [
+     410,
+     120,
+     30,
+     60
+    ]
+   ],
+   "move": [
+    [
+     740,
+     390,
+     120,
+     90,
+     3.0,
+     2.0,
+     1.2,
+     0.3
+    ],
+    [
+     340,
+     460,
+     60,
+     100,
+     0.8,
+     2.0,
+     0.5,
+     0.5
+    ],
+    [
+     130,
+     480,
+     110,
+     90,
+     0,
+     -2.4,
+     0,
+     0.45
+    ]
+   ]
+  },
+  "peace": {
+   "glow": [
+    [
+     683,
+     137,
+     10,
+     8
+    ],
+    [
+     130,
+     540,
+     200,
+     40
+    ]
+   ],
+   "sway": [
+    [
+     850,
+     190,
+     50,
+     110
+    ],
+    [
+     640,
+     320,
+     24,
+     24
+    ]
+   ],
+   "move": [
+    [
+     780,
+     480,
+     200,
+     90,
+     0,
+     -1.6,
+     0,
+     1.8
+    ]
+   ]
+  },
+  "hands": {
+   "move": [
+    [
+     690,
+     240,
+     130,
+     110,
+     0.5,
+     0.9,
+     0.3,
+     1.6
+    ],
+    [
+     640,
+     470,
+     130,
+     100,
+     0.5,
+     0.9,
+     -0.3,
+     1.6,
+     0.4
+    ],
+    [
+     120,
+     380,
+     110,
+     170,
+     0,
+     -1.8,
+     0,
+     1.6
+    ]
+   ]
+  },
+  "pulled": {
+   "glow": [
+    [
+     80,
+     60,
+     30,
+     60
+    ]
+   ],
+   "sway": [
+    [
+     240,
+     400,
+     50,
+     140
+    ],
+    [
+     280,
+     120,
+     30,
+     60
+    ],
+    [
+     780,
+     130,
+     30,
+     60
+    ]
+   ],
+   "move": [
+    [
+     160,
+     170,
+     100,
+     110,
+     2.2,
+     1.6,
+     1.2,
+     0.2
+    ],
+    [
+     570,
+     420,
+     100,
+     80,
+     2.2,
+     1.6,
+     0.8,
+     0.2
+    ],
+    [
+     850,
+     200,
+     90,
+     110,
+     1.6,
+     1.4,
+     0.8,
+     0.25
+    ]
+   ]
+  },
+  "gap": {
+   "glow": [
+    [
+     512,
+     120,
+     130,
+     100
+    ]
+   ],
+   "sway": [
+    [
+     585,
+     335,
+     40,
+     40
+    ],
+    [
+     395,
+     360,
+     26,
+     34
+    ]
+   ]
+  },
+  "inside": {
+   "glow": [
+    [
+     512,
+     150,
+     10,
+     150
+    ],
+    [
+     512,
+     520,
+     60,
+     40
+    ]
+   ],
+   "move": [
+    [
+     512,
+     380,
+     60,
+     70,
+     0.3,
+     1.8,
+     0,
+     0.5
+    ]
+   ]
+  },
+  "alone": {
+   "glow": [
+    [
+     540,
+     88,
+     20,
+     20
+    ],
+    [
+     240,
+     84,
+     250,
+     40
+    ]
+   ],
+   "sway": [
+    [
+     70,
+     330,
+     60,
+     60
+    ],
+    [
+     258,
+     420,
+     34,
+     26
+    ],
+    [
+     898,
+     520,
+     60,
+     40
+    ],
+    [
+     552,
+     484,
+     12,
+     20
+    ]
+   ]
+  },
+  "redface": {
+   "glow": [
+    [
+     730,
+     80,
+     130,
+     60
+    ]
+   ],
+   "sway": [
+    [
+     540,
+     280,
+     50,
+     120
+    ],
+    [
+     910,
+     280,
+     40,
+     110
+    ]
+   ],
+   "move": [
+    [
+     640,
+     520,
+     280,
+     50,
+     0,
+     -1.6,
+     0,
+     1.8
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "p01",
+   "target_seconds": 52,
+   "feel": [
+    "he was expecting them",
+    "children are here",
+    "one try",
+    "the last wheel",
+    "it climbs"
+   ],
+   "threads": [],
+   "beats": [
+    {
+     "sound": "dread",
+     "loop": true,
+     "gain": 0.4,
+     "fade": 2
+    },
+    {
+     "shot": "ontop2",
+     "mix": 0.01,
+     "wait": 1.6
+    },
+    {
+     "bright": 1,
+     "speed": 0.9,
+     "wait": 2.4
+    },
+    {
+     "say": "g01a",
+     "text": "Good morning, teacher.|You brought everyone.",
+     "at": {
+      "xy": [
+       820,
+       130
+      ],
+      "size": 25,
+      "tip": [
+       522,
+       138
+      ],
+      "tipTall": [
+       510,
+       6
+      ]
+     },
+     "hold": 2.0
+    },
+    {
+     "wait": 1.8
+    },
+    {
+     "shot": "guruangry",
+     "mix": 0.7,
+     "wait": 0.8
+    },
+    {
+     "say": "g01b",
+     "text": "Open the gate.|There are|children here.",
+     "at": {
+      "xy": [
+       720,
+       130
+      ],
+      "size": 26,
+      "tip": [
+       398,
+       192
+      ],
+      "tipTall": [
+       290,
+       20
+      ]
+     },
+     "hold": 1.8
+    },
+    {
+     "wait": 1.6
+    },
+    {
+     "shot": "threelook",
+     "mix": 0.9,
+     "wait": 4.0
+    },
+    {
+     "shot": "ontop3",
+     "mix": 0.8,
+     "wait": 0.8
+    },
+    {
+     "say": "g01c",
+     "text": "It opens for one|right answer. And|you get one try.",
+     "at": {
+      "xy": [
+       690,
+       210
+      ],
+      "size": 20,
+      "tip": [
+       522,
+       138
+      ],
+      "tipTall": [
+       510,
+       20
+      ]
+     },
+     "hold": 2.0
+    },
+    {
+     "wait": 1.6
+    },
+    {
+     "sound": "stone",
+     "once": true,
+     "gain": 0.9,
+     "wait": 0
+    },
+    {
+     "shot": "three2",
+     "mix": 0.9,
+     "wait": 1.0
+    },
+    {
+     "say": "g01d",
+     "text": "Move this wheel a little.|How much does|the last one move?",
+     "at": {
+      "xy": [
+       700,
+       130
+      ],
+      "size": 20
+     },
+     "hold": 2.6
+    },
+    {
+     "wait": 2.4
+    },
+    {
+     "sound": "hum",
+     "loop": true,
+     "gain": 0.5,
+     "fade": 2
+    },
+    {
+     "shot": "crowd",
+     "mix": 0.6,
+     "wait": 3.4
+    },
+    {
+     "shot": "driverback",
+     "mix": 0.5,
+     "wait": 0.5
+    },
+    {
+     "say": "g01e",
+     "text": "The red is on|our hill. We have|minutes. Minutes!",
+     "at": {
+      "xy": [
+       250,
+       130
+      ],
+      "size": 25,
+      "tip": [
+       568,
+       244
+      ],
+      "tipTall": [
+       650,
+       60
+      ]
+     },
+     "hold": 1.6
+    },
+    {
+     "wait": 1.4
+    },
+    {
+     "sound": "thump",
+     "once": true,
+     "gain": 0.9,
+     "wait": 0
+    },
+    {
+     "wait": 1.0
+    }
+   ]
+  },
+  {
+   "id": "p02",
+   "target_seconds": 96,
+   "feel": [
+    "too much to hold",
+    "look at two",
+    "turn it",
+    "half, and two thirds of that",
+    "one third!",
+    "all the way down"
+   ],
+   "threads": [],
+   "beats": [
+    {
+     "stop": [
+      "dread"
+     ],
+     "slow": 2
+    },
+    {
+     "shot": "toomany",
+     "mix": 0.7,
+     "wait": 1.0
+    },
+    {
+     "say": "g02a",
+     "text": "Too many teeth.|I can't hold it|all in my head.",
+     "at": {
+      "xy": [
+       760,
+       150
+      ],
+      "size": 25,
+      "tip": [
+       346,
+       210
+      ],
+      "tipTall": [
+       250,
+       6
+      ]
+     },
+     "hold": 2.0
+    },
+    {
+     "wait": 1.8
+    },
+    {
+     "shot": "twofingers",
+     "mix": 0.9,
+     "wait": 1.4
+    },
+    {
+     "say": "g02b",
+     "text": "Then don't. Never|look at three.|Look at two.",
+     "at": {
+      "xy": [
+       200,
+       130
+      ],
+      "size": 25,
+      "tip": [
+       604,
+       218
+      ],
+      "tipTall": [
+       700,
+       20
+      ]
+     },
+     "hold": 2.6
+    },
+    {
+     "sound": "stone",
+     "once": true,
+     "gain": 1,
+     "wait": 0
+    },
+    {
+     "wait": 2.2
+    },
+    {
+     "stop": [
+      "hum"
+     ],
+     "slow": 3
+    },
+    {
+     "play": "mesh",
+     "goal": 1,
+     "hint": "Turn the first wheel once. Look only at the second.",
+     "about": 42
+    },
+    {
+     "wait": 0.3
+    },
+    {
+     "play": null
+    },
+    {
+     "sound": "three",
+     "loop": true,
+     "gain": 0.5,
+     "fade": 2
+    },
+    {
+     "shot": "tooth",
+     "mix": 0.8,
+     "wait": 1.0
+    },
+    {
+     "say": "g02c",
+     "text": "Half of a turn. And|then two thirds|of that half.",
+     "at": {
+      "xy": [
+       620,
+       80
+      ],
+      "size": 23,
+      "tip": [
+       374,
+       258
+      ],
+      "tipTall": [
+       290,
+       14
+      ]
+     },
+     "hold": 2.2
+    },
+    {
+     "wait": 1.8
+    },
+    {
+     "shot": "laughs",
+     "mix": 0.6,
+     "wait": 0.6
+    },
+    {
+     "say": "g02d",
+     "text": "One third! The big one|moves one third!",
+     "at": {
+      "xy": [
+       250,
+       130
+      ],
+      "size": 26,
+      "tip": [
+       682,
+       262
+      ],
+      "tipTall": [
+       750,
+       16
+      ]
+     },
+     "hold": 1.8
+    },
+    {
+     "sound": "note",
+     "once": true,
+     "gain": 0.8,
+     "wait": 0
+    },
+    {
+     "wait": 1.8
+    },
+    {
+     "shot": "proud",
+     "mix": 0.9,
+     "wait": 1.2
+    },
+    {
+     "say": "g02e",
+     "text": "Small answers, one|after another, all the|way down the chain.",
+     "at": {
+      "xy": [
+       330,
+       130
+      ],
+      "size": 22,
+      "tip": [
+       604,
+       218
+      ],
+      "tipTall": [
+       700,
+       20
+      ]
+     },
+     "hold": 2.8
+    },
+    {
+     "wait": 2.8
+    }
+   ]
+  },
+  {
+   "id": "p03",
+   "target_seconds": 66,
+   "feel": [
+    "wait",
+    "he is teaching me",
+    "yes",
+    "you knew",
+    "since the first letter",
+    "for what"
+   ],
+   "threads": [],
+   "beats": [
+    {
+     "stop": [
+      "three"
+     ],
+     "slow": 2
+    },
+    {
+     "shot": "suspicious",
+     "mix": 0.9,
+     "wait": 1.6
+    },
+    {
+     "say": "g03a",
+     "text": "The hill. The river.|The lamps.|And now this.",
+     "at": {
+      "xy": [
+       740,
+       130
+      ],
+      "size": 25,
+      "tip": [
+       350,
+       242
+      ],
+      "tipTall": [
+       270,
+       10
+      ]
+     },
+     "hold": 2.2
+    },
+    {
+     "wait": 2.0
+    },
+    {
+     "shot": "ontop3",
+     "mix": 1.0,
+     "wait": 2.6
+    },
+    {
+     "shot": "shock",
+     "mix": 0.9,
+     "wait": 1.4
+    },
+    {
+     "say": "g03b",
+     "text": "He never tried|to stop me. He|is teaching me.",
+     "at": {
+      "xy": [
+       760,
+       160
+      ],
+      "size": 25,
+      "tip": [
+       386,
+       334
+      ],
+      "tipTall": [
+       280,
+       4
+      ]
+     },
+     "hold": 2.8
+    },
+    {
+     "sound": "hit",
+     "once": true,
+     "gain": 0.7,
+     "wait": 0
+    },
+    {
+     "wait": 2.4
+    },
+    {
+     "shot": "ashamed",
+     "mix": 1.0,
+     "wait": 2.4
+    },
+    {
+     "say": "g03c",
+     "text": "Yes.",
+     "at": {
+      "xy": [
+       240,
+       130
+      ],
+      "size": 26,
+      "tip": [
+       590,
+       262
+      ],
+      "tipTall": [
+       660,
+       10
+      ]
+     },
+     "hold": 2.6
+    },
+    {
+     "wait": 2.4
+    },
+    {
+     "shot": "apart",
+     "mix": 1.0,
+     "wait": 1.4
+    },
+    {
+     "say": "g03d",
+     "text": "You knew?",
+     "at": {
+      "xy": [
+       330,
+       330
+      ],
+      "size": 20,
+      "tip": [
+       442,
+       388
+      ],
+      "tipTall": [
+       440,
+       366
+      ]
+     },
+     "hold": 2.2
+    },
+    {
+     "wait": 2.2
+    },
+    {
+     "shot": "ashamed2",
+     "mix": 0.9,
+     "wait": 1.2
+    },
+    {
+     "say": "g03e",
+     "text": "Since the first letter.|They are my lessons.|In my order.",
+     "at": {
+      "xy": [
+       330,
+       140
+      ],
+      "size": 22,
+      "tip": [
+       590,
+       262
+      ],
+      "tipTall": [
+       660,
+       10
+      ]
+     },
+     "hold": 2.6
+    },
+    {
+     "wait": 2.4
+    },
+    {
+     "sound": "dread",
+     "loop": true,
+     "gain": 0.4,
+     "fade": 2
+    },
+    {
+     "shot": "shock2",
+     "mix": 0.8,
+     "wait": 1.2
+    },
+    {
+     "say": "g03f",
+     "text": "Then what is he|training me for?",
+     "at": {
+      "xy": [
+       560,
+       160
+      ],
+      "size": 20,
+      "tip": [
+       386,
+       334
+      ],
+      "tipTall": [
+       280,
+       4
+      ]
+     },
+     "hold": 2.4
+    },
+    {
+     "wait": 2.2
+    },
+    {
+     "shot": "ashamed3",
+     "mix": 0.9,
+     "wait": 1.4
+    },
+    {
+     "say": "g03g",
+     "text": "I have been afraid|to ask that since|the winter.",
+     "at": {
+      "xy": [
+       410,
+       110
+      ],
+      "size": 19,
+      "tip": [
+       590,
+       262
+      ],
+      "tipTall": [
+       660,
+       10
+      ]
+     },
+     "hold": 3.0
+    },
+    {
+     "wait": 3.0
+    }
+   ]
+  },
+  {
+   "id": "p04",
+   "target_seconds": 100,
+   "feel": [
+    "once around",
+    "three times",
+    "turn, turn, turn",
+    "run",
+    "it closes again",
+    "nobody is holding it"
+   ],
+   "threads": [],
+   "beats": [
+    {
+     "sound": "hum",
+     "loop": true,
+     "gain": 0.6,
+     "fade": 1
+    },
+    {
+     "shot": "crowd",
+     "mix": 0.5,
+     "wait": 2.4
+    },
+    {
+     "shot": "press",
+     "mix": 0.5,
+     "wait": 0.6
+    },
+    {
+     "say": "g04a",
+     "text": "The last wheel must|go around once.|How far do you turn?",
+     "at": {
+      "xy": [
+       680,
+       130
+      ],
+      "size": 23,
+      "tip": [
+       398,
+       192
+      ],
+      "tipTall": [
+       290,
+       20
+      ]
+     },
+     "hold": 1.8
+    },
+    {
+     "wait": 1.6
+    },
+    {
+     "shot": "tooth2",
+     "mix": 0.6,
+     "wait": 1.0
+    },
+    {
+     "say": "g04b",
+     "text": "Three times. Not|one tooth more.",
+     "at": {
+      "xy": [
+       600,
+       90
+      ],
+      "size": 21,
+      "tip": [
+       374,
+       258
+      ],
+      "tipTall": [
+       290,
+       14
+      ]
+     },
+     "hold": 1.8
+    },
+    {
+     "wait": 1.2
+    },
+    {
+     "stop": [
+      "dread"
+     ],
+     "slow": 0.6
+    },
+    {
+     "shot": "pushes",
+     "mix": 0.4,
+     "wait": 2.8
+    },
+    {
+     "sound": "stone",
+     "once": true,
+     "gain": 0.8,
+     "wait": 0
+    },
+    {
+     "play": "gates",
+     "goal": 1,
+     "hint": "One try. Turn the first wheel until the last has gone around exactly once.",
+     "about": 40
+    },
+    {
+     "wait": 0.3
+    },
+    {
+     "play": null
+    },
+    {
+     "sound": "gate",
+     "once": true,
+     "gain": 1,
+     "wait": 0
+    },
+    {
+     "shot": "opens",
+     "mix": 0.01,
+     "wait": 3.2
+    },
+    {
+     "sound": "feet",
+     "loop": true,
+     "gain": 1,
+     "fade": 0.5
+    },
+    {
+     "shot": "driverchild",
+     "mix": 0.5,
+     "wait": 0.3
+    },
+    {
+     "say": "g04c",
+     "text": "It's open! Everybody|inside! Run! Run!",
+     "at": {
+      "xy": [
+       720,
+       90
+      ],
+      "size": 25,
+      "tip": [
+       366,
+       226
+      ],
+      "tipTall": [
+       250,
+       30
+      ]
+     },
+     "hold": 1.6
+    },
+    {
+     "wait": 3.0
+    },
+    {
+     "sound": "grind",
+     "loop": true,
+     "gain": 0.4,
+     "fade": 2
+    },
+    {
+     "shot": "closing",
+     "mix": 0.6,
+     "wait": 0.9
+    },
+    {
+     "say": "g04d",
+     "text": "Wait. Why is it|closing again?",
+     "at": {
+      "xy": [
+       740,
+       140
+      ],
+      "size": 25,
+      "tip": [
+       364,
+       216
+      ],
+      "tipTall": [
+       270,
+       10
+      ]
+     },
+     "hold": 1.8
+    },
+    {
+     "wait": 1.2
+    },
+    {
+     "shot": "breaks",
+     "mix": 0.3,
+     "wait": 0.4
+    },
+    {
+     "sound": "crack",
+     "once": true,
+     "gain": 1,
+     "wait": 0
+    },
+    {
+     "wait": 2.0
+    },
+    {
+     "shot": "holds",
+     "mix": 0.9,
+     "wait": 1.2
+    },
+    {
+     "stop": [
+      "grind"
+     ],
+     "slow": 0.3
+    },
+    {
+     "sound": "stone",
+     "once": true,
+     "gain": 1,
+     "wait": 0
+    },
+    {
+     "wait": 1.2
+    },
+    {
+     "say": "g04e",
+     "text": "Because nobody|is holding the|first wheel.",
+     "at": {
+      "xy": [
+       130,
+       250
+      ],
+      "size": 19,
+      "tip": [
+       244,
+       350
+      ],
+      "tipTall": [
+       240,
+       326
+      ]
+     },
+     "hold": 3.0
+    },
+    {
+     "wait": 3.0
+    },
+    {
+     "stop": [
+      "feet"
+     ],
+     "slow": 4
+    }
+   ]
+  },
+  {
+   "id": "p05",
+   "target_seconds": 38,
+   "feel": [
+    "a visitor",
+    "leave it open",
+    "it isn't my door",
+    "then whose"
+   ],
+   "threads": [],
+   "beats": [
+    {
+     "stop": [
+      "hum"
+     ],
+     "slow": 2
+    },
+    {
+     "sound": "lullaby",
+     "loop": true,
+     "gain": 0.5,
+     "fade": 2
+    },
+    {
+     "shot": "secret",
+     "mix": 1.2,
+     "wait": 1.6
+    },
+    {
+     "say": "g05a",
+     "text": "Somebody is coming|to visit me|after all.",
+     "at": {
+      "xy": [
+       220,
+       130
+      ],
+      "size": 26,
+      "tip": [
+       520,
+       262
+      ],
+      "tipTall": [
+       600,
+       6
+      ]
+     },
+     "as": "machine",
+     "hold": 2.2
+    },
+    {
+     "wait": 1.8
+    },
+    {
+     "shot": "hope",
+     "mix": 0.7,
+     "wait": 0.9
+    },
+    {
+     "say": "g05b",
+     "text": "My brother? Then leave|the door open for him.",
+     "at": {
+      "xy": [
+       720,
+       130
+      ],
+      "size": 26,
+      "tip": [
+       344,
+       246
+      ],
+      "tipTall": [
+       240,
+       10
+      ]
+     },
+     "hold": 2.0
+    },
+    {
+     "wait": 2.0
+    },
+    {
+     "shot": "secret2",
+     "mix": 0.9,
+     "wait": 1.8
+    },
+    {
+     "say": "g05c",
+     "text": "It isn't|my door.",
+     "at": {
+      "xy": [
+       330,
+       130
+      ],
+      "size": 23,
+      "tip": [
+       530,
+       250
+      ],
+      "tipTall": [
+       600,
+       6
+      ]
+     },
+     "as": "machine",
+     "hold": 2.6
+    },
+    {
+     "wait": 1.6
+    },
+    {
+     "stop": [
+      "lullaby"
+     ],
+     "slow": 2
+    },
+    {
+     "shot": "thinks",
+     "mix": 1.0,
+     "wait": 2.0
+    },
+    {
+     "say": "g05d",
+     "text": "Then|whose is it?",
+     "at": {
+      "xy": [
+       740,
+       130
+      ],
+      "size": 26,
+      "tip": [
+       366,
+       336
+      ],
+      "tipTall": [
+       250,
+       4
+      ]
+     },
+     "hold": 3.0
+    },
+    {
+     "sound": "tick",
+     "once": true,
+     "gain": 0.8,
+     "wait": 0
+    },
+    {
+     "wait": 2.8
+    }
+   ]
+  },
+  {
+   "id": "p06",
+   "target_seconds": 68,
+   "feel": [
+    "let me hold it",
+    "they don't shake",
+    "five hundred people",
+    "I know it turns",
+    "not without you",
+    "go"
+   ],
+   "threads": [],
+   "beats": [
+    {
+     "sound": "farewell",
+     "loop": true,
+     "gain": 0.95,
+     "fade": 1
+    },
+    {
+     "shot": "begs",
+     "mix": 1.0,
+     "wait": 1.0
+    },
+    {
+     "say": "g06a",
+     "text": "Let me hold it. Your|hands are shaking.",
+     "at": {
+      "xy": [
+       740,
+       130
+      ],
+      "size": 26,
+      "tip": [
+       362,
+       264
+      ],
+      "tipTall": [
+       270,
+       6
+      ]
+     },
+     "hold": 2.2
+    },
+    {
+     "wait": 1.8
+    },
+    {
+     "shot": "hands",
+     "mix": 1.0,
+     "wait": 2.6
+    },
+    {
+     "say": "g06b",
+     "text": "Look at them. Are they?",
+     "at": {
+      "xy": [
+       380,
+       60
+      ],
+      "size": 24
+     },
+     "hold": 2.8
+    },
+    {
+     "wait": 2.8
+    },
+    {
+     "shot": "peace",
+     "mix": 1.2,
+     "wait": 1.6
+    },
+    {
+     "say": "g06c",
+     "text": "I moved you a little.|You moved five|hundred people.",
+     "at": {
+      "xy": [
+       230,
+       130
+      ],
+      "size": 25,
+      "tip": [
+       612,
+       226
+      ],
+      "tipTall": [
+       730,
+       16
+      ]
+     },
+     "hold": 3.2
+    },
+    {
+     "wait": 3.0
+    },
+    {
+     "shot": "peace2",
+     "mix": 1.4,
+     "wait": 1.2
+    },
+    {
+     "say": "g06d",
+     "text": "I don't have to see|the last wheel.|I know it turns.",
+     "at": {
+      "xy": [
+       370,
+       100
+      ],
+      "size": 21,
+      "tip": [
+       612,
+       226
+      ],
+      "tipTall": [
+       730,
+       16
+      ]
+     },
+     "hold": 3.4
+    },
+    {
+     "wait": 3.4
+    },
+    {
+     "shot": "begs2",
+     "mix": 0.5,
+     "wait": 0.4
+    },
+    {
+     "say": "g06e",
+     "text": "I won't go|without you!",
+     "at": {
+      "xy": [
+       560,
+       90
+      ],
+      "size": 20,
+      "tip": [
+       362,
+       264
+      ],
+      "tipTall": [
+       270,
+       6
+      ]
+     },
+     "hold": 1.8
+    },
+    {
+     "wait": 1.6
+    },
+    {
+     "shot": "peace3",
+     "mix": 0.9,
+     "wait": 1.4
+    },
+    {
+     "say": "g06f",
+     "text": "Then everything I moved|stops here. Go.",
+     "at": {
+      "xy": [
+       470,
+       60
+      ],
+      "size": 18,
+      "tip": [
+       612,
+       226
+      ],
+      "tipTall": [
+       730,
+       16
+      ]
+     },
+     "hold": 2.4
+    },
+    {
+     "wait": 2.0
+    },
+    {
+     "shot": "pulled",
+     "mix": 0.3,
+     "wait": 3.4
+    },
+    {
+     "shot": "gap",
+     "mix": 0.8,
+     "wait": 2.6
+    },
+    {
+     "sound": "grind",
+     "loop": true,
+     "gain": 0.7,
+     "fade": 0.5
+    },
+    {
+     "wait": 1.2
+    },
+    {
+     "sound": "stone",
+     "once": true,
+     "gain": 0.8,
+     "wait": 0
+    },
+    {
+     "shot": "gap2",
+     "mix": 0.5,
+     "wait": 1.5
+    },
+    {
+     "stop": [
+      "farewell"
+     ],
+     "slow": 1.5
+    },
+    {
+     "sound": "stone",
+     "once": true,
+     "gain": 0.9,
+     "wait": 0
+    },
+    {
+     "shot": "gap3",
+     "mix": 0.4,
+     "wait": 1.5
+    }
+   ]
+  },
+  {
+   "id": "p07",
+   "target_seconds": 98,
+   "feel": [
+    "silence",
+    "teacher",
+    "everything is red",
+    "it has nothing to hold",
+    "hello",
+    "the last lesson"
+   ],
+   "threads": [],
+   "beats": [
+    {
+     "stop": [
+      "grind"
+     ],
+     "slow": 0.15
+    },
+    {
+     "sound": "shut",
+     "once": true,
+     "gain": 1,
+     "wait": 0
+    },
+    {
+     "shot": null
+    },
+    {
+     "wait": 0.6
+    },
+    {
+     "shot": "inside",
+     "mix": 0.01,
+     "wait": 0.1
+    },
+    {
+     "wait": 10.4
+    },
+    {
+     "say": "g07a",
+     "text": "Teacher! Teacher!",
+     "at": {
+      "xy": [
+       250,
+       200
+      ],
+      "size": 26,
+      "tip": [
+       470,
+       330
+      ],
+      "tipTall": [
+       470,
+       300
+      ]
+     },
+     "hold": 2.6
+    },
+    {
+     "wait": 4.2
+    },
+    {
+     "sound": "hum",
+     "loop": true,
+     "gain": 0.5,
+     "fade": 4
+    },
+    {
+     "shot": "alone",
+     "mix": 1.6,
+     "wait": 6.0
+    },
+    {
+     "shot": "redlamp",
+     "mix": 1.0,
+     "wait": 1.4
+    },
+    {
+     "say": "g07b",
+     "text": "Look at me. Everything|will be fine.",
+     "at": {
+      "xy": [
+       230,
+       250
+      ],
+      "size": 24,
+      "tip": [
+       452,
+       100
+      ],
+      "tipTall": [
+       452,
+       60
+      ]
+     },
+     "as": "machine",
+     "hold": 2.4
+    },
+    {
+     "wait": 2.2
+    },
+    {
+     "shot": "redface",
+     "mix": 0.9,
+     "wait": 2.6
+    },
+    {
+     "say": "g07c",
+     "text": "Is it red|already? I can't|see it.",
+     "at": {
+      "xy": [
+       250,
+       150
+      ],
+      "size": 26,
+      "tip": [
+       690,
+       232
+      ],
+      "tipTall": [
+       740,
+       4
+      ]
+     },
+     "hold": 3.4
+    },
+    {
+     "sound": "thump",
+     "once": true,
+     "gain": 0.8,
+     "wait": 0
+    },
+    {
+     "wait": 3.0
+    },
+    {
+     "stop": [
+      "hum"
+     ],
+     "slow": 1.2
+    },
+    {
+     "wait": 1.2
+    },
+    {
+     "shot": "walks",
+     "mix": 1.2,
+     "wait": 5.4
+    },
+    {
+     "sound": "step",
+     "once": true,
+     "gain": 0.7,
+     "wait": 0
+    },
+    {
+     "wait": 0.9
+    },
+    {
+     "sound": "step",
+     "once": true,
+     "gain": 0.7,
+     "wait": 0
+    },
+    {
+     "wait": 0.9
+    },
+    {
+     "shot": "sad",
+     "mix": 1.0,
+     "wait": 1.4
+    },
+    {
+     "say": "g07d",
+     "text": "Hello, teacher.",
+     "at": {
+      "xy": [
+       700,
+       160
+      ],
+      "size": 26,
+      "tip": [
+       322,
+       318
+      ],
+      "tipTall": [
+       240,
+       8
+      ]
+     },
+     "hold": 3.0
+    },
+    {
+     "wait": 3.0
+    },
+    {
+     "shot": "guruproud",
+     "mix": 0.9,
+     "wait": 1.4
+    },
+    {
+     "say": "g07e",
+     "text": "You used all my|lessons. What is|the last one?",
+     "at": {
+      "xy": [
+       240,
+       140
+      ],
+      "size": 25,
+      "tip": [
+       640,
+       214
+      ],
+      "tipTall": [
+       720,
+       18
+      ]
+     },
+     "hold": 2.8
+    },
+    {
+     "wait": 2.8
+    },
+    {
+     "shot": "sad2",
+     "mix": 1.2,
+     "wait": 3.4
+    },
+    {
+     "say": "g07f",
+     "text": "You are.",
+     "at": {
+      "xy": [
+       560,
+       200
+      ],
+      "size": 20,
+      "tip": [
+       322,
+       318
+      ],
+      "tipTall": [
+       240,
+       8
+      ]
+     },
+     "hold": 3.4
+    },
+    {
+     "sound": "big",
+     "once": true,
+     "gain": 0.9,
+     "wait": 0
+    },
+    {
+     "wait": 2.6
+    },
+    {
+     "bright": 0,
+     "speed": 9,
+     "wait": 2.6
+    },
+    {
+     "shot": "chalk",
+     "mix": 0.01,
+     "wait": 0.2
+    },
+    {
+     "bright": 1,
+     "speed": 1.0,
+     "wait": 5.0
+    },
+    {
+     "sound": "tick",
+     "once": true,
+     "gain": 0.8,
+     "wait": 0
+    },
+    {
+     "bright": 0,
+     "speed": 9,
+     "wait": 1.6
+    },
+    {
+     "sound": "three",
+     "loop": true,
+     "gain": 0.45,
+     "fade": 2
+    },
+    {
+     "shot": null
+    },
+    {
+     "title": "The Gears",
+     "sub": "Season Two",
+     "wait": 6.0
+    },
+    {
+     "title": "",
+     "wait": 1.0
+    },
+    {
+     "stop": [
+      "three"
+     ],
+     "slow": 3
+    },
+    {
+     "wait": 1.4
+    }
+   ]
+  }
+ ]
+}

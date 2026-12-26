@@ -1,0 +1,344 @@
+[
+ {
+  "id": "g01a",
+  "who": "hoodman",
+  "text": "Good morning, teacher. You brought everyone.",
+  "emotion": "Warm",
+  "direction": "From high above, friendly, like meeting an old friend at breakfast.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "g01b",
+  "who": "guru",
+  "text": "Open the gate. There are children here.",
+  "emotion": "Hard",
+  "direction": "Low, controlled anger.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "g01c",
+  "who": "hoodman",
+  "text": "It opens for one right answer. And you get one try.",
+  "emotion": "Pleased",
+  "direction": "He enjoys the rule. Gentle, not cruel.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "g01d",
+  "who": "hoodman",
+  "text": "Move this wheel a little. How much does the last one move?",
+  "emotion": "Teaching",
+  "direction": "Slow and clear, a teacher asking his favourite question.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "g01e",
+  "who": "driver",
+  "text": "The red is on our hill. We have minutes. Minutes!",
+  "emotion": "Panic",
+  "direction": "Whispers first, then loud on the last word.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "g02a",
+  "who": "stonegirl",
+  "text": "Too many teeth. I can't hold it all in my head.",
+  "emotion": "Overwhelmed",
+  "direction": "Fast, close to tears. She hates not knowing.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "g02b",
+  "who": "guru",
+  "text": "Then don't. Never look at three. Look at two.",
+  "emotion": "Calm",
+  "direction": "Very quiet in the middle of the noise. Everything slows down.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "g02c",
+  "who": "boy",
+  "text": "Half of a turn. And then two thirds of that half.",
+  "emotion": "Working it out",
+  "direction": "Slow, he sees it while he says it.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "g02d",
+  "who": "stonegirl",
+  "text": "One third! The big one moves one third!",
+  "emotion": "Bright",
+  "direction": "Laughs in surprise.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "g02e",
+  "who": "guru",
+  "text": "Small answers, one after another, all the way down the chain.",
+  "emotion": "Proud",
+  "direction": "A smile inside the words.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "g03a",
+  "who": "boy",
+  "text": "The hill. The river. The lamps. And now this.",
+  "emotion": "Suspicious",
+  "direction": "He counts slowly. Something is wrong.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "g03b",
+  "who": "boy",
+  "text": "He never tried to stop me. He is teaching me.",
+  "emotion": "Cold shock",
+  "direction": "The second sentence is almost a whisper.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "g03c",
+  "who": "guru",
+  "text": "Yes.",
+  "emotion": "Guilty",
+  "direction": "A long breath first. Very small.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "g03d",
+  "who": "boy",
+  "text": "You knew?",
+  "emotion": "Hurt",
+  "direction": "Quiet. Worse than shouting.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "g03e",
+  "who": "guru",
+  "text": "Since the first letter. They are my lessons. In my order.",
+  "emotion": "Ashamed",
+  "direction": "He gives it up piece by piece.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "g03f",
+  "who": "boy",
+  "text": "Then what is he training me for?",
+  "emotion": "Afraid",
+  "direction": "Low, steady, he really wants to know.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "g03g",
+  "who": "guru",
+  "text": "I have been afraid to ask that since the winter.",
+  "emotion": "Afraid",
+  "direction": "An old man admits it. Slow.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "g04a",
+  "who": "guru",
+  "text": "The last wheel must go around once. How far do you turn?",
+  "emotion": "Pressing",
+  "direction": "Urgent and exact.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "g04b",
+  "who": "boy",
+  "text": "Three times. Not one tooth more.",
+  "emotion": "Sure",
+  "direction": "Calm. He takes hold of the iron.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "g04c",
+  "who": "driver",
+  "text": "It's open! Everybody inside! Run! Run!",
+  "emotion": "Shouting",
+  "direction": "Full voice, joy and fear.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "g04d",
+  "who": "stonegirl",
+  "text": "Wait. Why is it closing again?",
+  "emotion": "Scared",
+  "direction": "Starts loud, drops to a whisper.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "g04e",
+  "who": "guru",
+  "text": "Because nobody is holding the first wheel.",
+  "emotion": "Quiet",
+  "direction": "He already knows what it means.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "g05a",
+  "who": "machine-m1",
+  "text": "Somebody is coming to visit me after all.",
+  "emotion": "Happy",
+  "direction": "Childlike, a secret it can not keep.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "g05b",
+  "who": "sister",
+  "text": "My brother? Then leave the door open for him.",
+  "emotion": "Hope",
+  "direction": "A gasp, then fast.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "g05c",
+  "who": "machine-m1",
+  "text": "It isn't my door.",
+  "emotion": "Puzzled",
+  "direction": "For the first time it sounds small.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "g05d",
+  "who": "sister",
+  "text": "Then whose is it?",
+  "emotion": "Suspicious",
+  "direction": "Very soft.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "g06a",
+  "who": "boy",
+  "text": "Let me hold it. Your hands are shaking.",
+  "emotion": "Pleading",
+  "direction": "Soft and quick.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "g06b",
+  "who": "guru",
+  "text": "Look at them. Are they?",
+  "emotion": "Gentle",
+  "direction": "Almost amused. They are perfectly still.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "g06c",
+  "who": "guru",
+  "text": "I moved you a little. You moved five hundred people.",
+  "emotion": "Loving",
+  "direction": "Slow. This is the whole lesson.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "g06d",
+  "who": "guru",
+  "text": "I don't have to see the last wheel. I know it turns.",
+  "emotion": "At peace",
+  "direction": "Warm, a smile, no tears.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "g06e",
+  "who": "boy",
+  "text": "I won't go without you!",
+  "emotion": "Breaking",
+  "direction": "Shouted, the voice cracks.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "g06f",
+  "who": "guru",
+  "text": "Then everything I moved stops here. Go.",
+  "emotion": "Firm",
+  "direction": "Tender, and the last word is an order.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "g07a",
+  "who": "boy",
+  "text": "Teacher! Teacher!",
+  "emotion": "Desperate",
+  "direction": "Screamed against iron. The second one breaks.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "g07b",
+  "who": "machine-m1",
+  "text": "Look at me. Everything will be fine.",
+  "emotion": "Kind",
+  "direction": "Soft, close, from a lamp above him.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "g07c",
+  "who": "guru",
+  "text": "Is it red already? I can't see it.",
+  "emotion": "Calm",
+  "direction": "He nearly laughs. It can not take him.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "g07d",
+  "who": "hoodman",
+  "text": "Hello, teacher.",
+  "emotion": "Tender",
+  "direction": "Close now. No performance any more.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "g07e",
+  "who": "guru",
+  "text": "You used all my lessons. What is the last one?",
+  "emotion": "Steady",
+  "direction": "Low, without fear.",
+  "takes": 8,
+  "want": "slow"
+ },
+ {
+  "id": "g07f",
+  "who": "hoodman",
+  "text": "You are.",
+  "emotion": "Quiet",
+  "direction": "Two soft words. Leave a long silence after them.",
+  "takes": 8,
+  "want": "slow"
+ }
+]
