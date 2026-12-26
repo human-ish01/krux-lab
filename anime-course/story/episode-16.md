@@ -52,7 +52,7 @@ The old teacher: **And one hour before that?** (Pressing. Quieter.) `f02e`
 
 *Picture: realise*
 
-Boy: **Two. It isn't adding.** (Cold understanding. Two comes easily. Then a long pause, and the rest falls out of him.) `f02f`
+Boy: **Two. It isn't adding.** (Cold understanding. 'Two' is quick and easy. A long silent breath. Then, low and cold, he leans hard on 'isn't', and the last word falls away.) `f02f`
 
 *Picture: guruask*
 
@@ -84,7 +84,7 @@ Boy: **My village.** (Breaking. Barely any voice.) `f03d`
 
 *Picture: bang*
 
-Boy: **Wake up! You have to leave before sunrise!** (Shouting. Hammering and shouting, voice cracks.) `f04a`
+Boy: **Wake up! You have to leave before sunrise!** (Shouting. Banging on a door, fast and urgent. A hoarse young man's shout from a full chest, throat raw, pushing every word out. It cracks on 'sunrise'. Loud, not high.) `f04a`
 
 *Picture: olddoor*
 
@@ -200,7 +200,7 @@ The driver: **Three wheels, and no handle. Who builds a gate like that?** (Dry. 
 
 *Picture: paint*
 
-Boy: **The paint is still wet.** (Dread. Slow. Whisper.) `f07e`
+Boy: **The paint is still wet.** (Dread. Pure whisper, only air, no voice at all. Slow. Whisper.) `f07e`
 
 *Picture: ontop*
 
