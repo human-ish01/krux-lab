@@ -90,7 +90,7 @@ Boy: **Because every stone I throw makes me lighter.** (Wonder. Looking at his e
 
 *Picture: chalkfin*
 
-The stone girl: **I can't plan it! Every second it's a different rocket!** (Furious at herself. She throws the chalk down. Loud, close to tears, the voice cracks on different. From the chest, never shrill.) `h04a`
+The stone girl: **I can't plan it! Every second it's a different rocket!** (Furious at herself. She slams the chalk down and shouts from the belly, rough and throaty, teeth bared. Low scratchy anger first, then the voice breaks on 'different' because tears are coming.) `h04a`
 
 *Picture: driverask*
 
@@ -144,7 +144,7 @@ The driver: **The gate is moving! They're opening it!** (Alarm. Shouted across a
 
 *Picture: oldmanholds*
 
-Grandfather: **Then we hold it! All of us! He showed us where to stand.** (Proud. He shouts to a whole crowd, hoarse, low, from the chest. The last sentence drops, slow and proud.) `h06b`
+Grandfather: **Then we hold it! All of us! He showed us where to stand.** (Proud. A hoarse old man's shout to a crowd, from a deep chest, gravel in the throat, fist in the air. Strong and low. The last sentence comes down, slow and proud.) `h06b`
 
 *Picture: breadgive*
 
@@ -160,13 +160,13 @@ Boy: **I will. I promise. I'll bring the stone.** (Warm, awkward. A shy smile, t
 
 *Picture: girlstone*
 
-The stone girl: **I don't mean the stone.** (Finally said. Pure whisper, only air, no voice at all. A long breath in first. She doesn't look at him.) `h06f`
+The stone girl: **I don't mean the stone.** (Finally said. Pure whisper, only air, no voice at all. Lips close to his ear, one soft steady breath, the words almost lost, a tremble at the end.) `h06f`
 
 ## Part 7: where am I, then one small step, then fire, then you are going to fall, then not in this second, then over
 
 *Picture: cabin*
 
-Boy: **Where am I? How fast? One small step.** (A prayer. Pure whisper, only air, no voice at all. Eyes closed, a breath between each part, everything shaking around him.) `h07a`
+Boy: **Where am I? How fast? One small step.** (A prayer. Pure whisper, only air, no voice at all. Breathing fast through an open mouth, lips barely moving, a gasp between the questions, then slow and calm on the last words.) `h07a`
 
 *Picture: launch*
 
