@@ -1,6 +1,14 @@
-# Where the series stands, 26 December 2026
+# Where the series stands, 27 December 2026
 
 **Now made on the owner's PC**, in `Desktop\krux-anime\anime-course` (a git worktree of the branch `anime-course`). The voices are recorded in `Desktop\krux-lab\anime-course`.
+
+## State now: 26 episodes finished, waiting for the owner
+
+- **Episodes 1 to 26 (Seasons 1 to 3) have all their voices**, are built into the series player `watch/index.html`, and were played by the simulated hand on a wide screen and a phone. The player passes 20 of 20 checks on both sizes. 988 lines, pictures cost $119.59 in total.
+- **STOP here until the owner says go on.** Their order of 26 December: no new episodes and no new pictures, only voices into the 26 that exist. That is done. It wins over the older "create all the remaining episodes without stopping" below. Episode 27 (Season 4) stays parked.
+- **Nobody has judged the acting by ear.** Worth a listen first: y03d, y03f, y01b, y05a, y05b (9); z01b, z01d, z04a, z06a to z06c (10); a02e, a05a, a06e, a06f (11); b01c, b06b (12); c03c (13); d07d, d07w (14); e01b (15); g06c to g07f (17); h05b, h08b, h06f (18); a07c, a09b (19); a08c to a08f, a09b (20); b04d, b07a to b07d, b08b to b09b (21); c06c, c08c, c08d, c09c (22); d09b (23); e08a (24); f08a, f09e (25); g09d (26); w01e, w05b (7); x07b (8).
+- Seven lines of Episodes 1 and 2 (p05a p06c p06d p07a, q01d q07a q08a) have later retakes in the recording folder. The film keeps the versions the owner may already have heard; both are clear. Beware: `play_all.py --voices` on those two episodes copies the retakes in.
+- **Tests draw with the graphics card now** (`GL=card`, the default on Windows). `--jobs 4` takes about five minutes an episode; if parts "DID NOT FINISH", run those with `--jobs 2`. `GL=soft` uses the processor: very slow, only while the card records voices.
 
 ## Newest facts (they win over everything below)
 
@@ -8,12 +16,10 @@
 - **Test an episode with one command:** `python studio/tests/play_all.py s01e08 --voices --jobs 2`. It takes over the voices and lines, builds, plays all parts at once, wide and phone, and makes contact sheets in `OUT`. While voices are recorded use `--jobs 1` or `2`: the listening check of the recording needs the processor too.
 - **Cutebot stays OFF. Never start it** (owner, 26 December 23:18: "let cutebot stop always"). App and voice server are closed; its Windows task 'Cutebot voice' and its startup entry 'Mira.Window' are disabled, nothing was deleted. Only the owner's word brings it back: `Enable-ScheduledTask -TaskName 'Cutebot voice'; Start-ScheduledTask -TaskName 'Cutebot voice'`, enable Cutebot under Startup apps in Task Manager, open `Projects\cutebot\desktop\release\win-unpacked\Cutebot.exe`.
 - **The driver's voice is now a woman of about fifty** (`cast/driver`, audition driver50-3). The first one, a woman of thirty, is kept in the recording folder.
-- **Another Claude session on this PC runs the recording queue**, checks every episode and does one retake round. Don't edit `lines.json`, run `pick.py` or add retakes for Episodes 9 to 18. An episode may be copied when its line in `studio/voice/NOTES.md` (recording folder) begins with `- s02eNN: FINAL`. That session starts Cutebot's voice server again at the end.
-- **Episode 18 is painted, edited, built and played silent** (wide and phone, no errors). Only its voices are missing: job 18 is last in the queue. When they are final: `python studio/tests/play_all.py s02e18 --voices --jobs 3`, look, `python studio/story.py 18`, commit.
 - **The series player is `watch/index.html`** (not in git, make it with `python studio/studio.py series`; add `all` to build every episode first). Home page with seasons and episodes, and over the film: back, pause, next scene, next episode, episode list, sound, full screen. It remembers where the viewer was. Look: Krux style guide (dark stage, amber, Geist, Geist Mono, Instrument Serif). Page `studio/player/series.html`, seasons and covers `studio/series.json`, test `studio/tests/series.js`. The film runs in a frame and talks by messages (`tell` in `sharp.js`). Every pause in the engine must go through `wait`, never `setTimeout`, or the pause button will not hold it. **Give the owner this one file from now on, and run `series` again after every build.**
 - **`python studio/tests/season.py s02e10 ... --also s01e02 ...`** plays each episode as soon as its voices are FINAL.  Leave `--also` out while voices are being recorded: the play tests take the whole processor and made the recording about half as fast.
 - **Pictures need no yes any more** (owner, 26 December: "never ask for this"). Only the local Coframe, and the cost still goes into `studio/budget.json`. Any other paid service still needs a yes.
-- **Nothing needs sharpening any more.** The local Coframe keeps every picture at 2048 x 1152 in `connector/data/library/Episode_1_.../all/scenes/<handle>_frame_vN.png`. Shrink it to 1920 x 1080 into `episodes/<id>/pictures/<name>.jpg`. The soft pictures of Episodes 14 to 17 were replaced this way, keeping the 11 hand repairs of Episode 17, and those episodes were built again. They were not played again yet: that happens with their voices.
+- **Nothing needs sharpening any more.** The local Coframe keeps every picture at 2048 x 1152 in `connector/data/library/Episode_1_.../all/scenes/<handle>_frame_vN.png`. Shrink it to 1920 x 1080 into `episodes/<id>/pictures/<name>.jpg`. The soft pictures of Episodes 14 to 17 were replaced this way, keeping the 11 hand repairs of Episode 17, and those episodes were built again. They were played again with voices.
 - **A place card pulls its picture into every scene.** `@ridge` puts a road and hills behind everybody. For the yard use `@e18_yp`, for the snow plain of Episode 19 use `@e19_snow` (both locked). A `change` that replaces only the background works very well.
 - **The Coframe project is full (300 cards).** New scenes reuse old, unlocked scene cards. Copy the old text to `studio/pictures/reused_cards.txt` first. Which card holds which picture is in each episode's `cards.json`. Traps: a name of any old card ("Line", "Her") may not appear in a description; `extras` of an old card stays and paints a crowd, so choose a card without it; always read the answer of `save_items`, a refused save paints the old card again.
 - **Painting without the connector's tools in the chat:** talk JSON-RPC to `node connector/scripts/local.mjs` (initialize, then tools/call). price_pictures gives a confirm_token, make_pictures takes it.
@@ -24,6 +30,8 @@ If a new chat has to take over again, `NEXT-CHAT-PROMPT.md` is the text to paste
 Read this after `AGENTS.md` and `CLAUDE.md`. It is written by the Claude that made Episodes 1 to 17 in the cloud, for the Claude that carries on, on the owner's own computer. Where this page and an older page differ, this page is right.
 
 ## The owner's standing order
+
+**Paused since 26 December, see "State now" at the top.**
 
 - **Create all the remaining episodes, one after the other, without stopping and without questions.** The owner judges finished episodes: "good" or "not good".
 - **Voices matter most.** Expressive, full of suspense. Then sound effects, sometimes music. It must be addictive to watch.
@@ -55,7 +63,7 @@ Read this after `AGENTS.md` and `CLAUDE.md`. It is written by the Claude that ma
 
 "Done" means it was built and played by a simulated hand on a wide screen and a phone, and the saved pictures were looked at. Nobody has judged the acting by ear since Episode 2.
 
-## What to do next, in this order
+## Older to-do list (all voices are done; kept only for the details)
 
 1. **Voices of 7 to 17**, see "Voices" below. Each time one episode's voices are ready: build it, play it wide and as a phone, tell the owner where to watch it.
 2. **Sharpen the soft pictures.** `python studio/pictures/sharpen_all.py`, then build those episodes. The graphics card should make this far faster than the processor (`GPU=0`); that is not tested on this PC.
