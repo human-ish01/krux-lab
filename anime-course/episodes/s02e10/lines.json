@@ -13,8 +13,8 @@
   "who": "boy",
   "text": "I can't see my own hand.",
   "emotion": "Uneasy",
-  "direction": "Pure whisper, only air, no voice at all. Whisper, very near.",
-  "takes": 8,
+  "direction": "Pure whisper, only air, no voice at all. Hand held out in front of his face in thick fog, mouth almost closed, a small frightened breath first.",
+  "takes": 12,
   "want": "whisper"
  },
  {
@@ -58,8 +58,8 @@
   "who": "boy",
   "text": "So how do we climb what we can't see?",
   "emotion": "Frightened",
-  "direction": "Pure whisper, only air, no voice at all. Whisper, trying to stay steady.",
-  "takes": 8,
+  "direction": "Pure whisper, only air, no voice at all. Clinging to the old man's sleeve, teeth chattering, the breath shakes between the words.",
+  "takes": 12,
   "want": "whisper"
  },
  {
@@ -239,9 +239,9 @@
   "id": "z06a",
   "who": "boy",
   "text": "It's flat. It's flat every way I step. We're at the top!",
-  "emotion": "Joy",
-  "direction": "Whisper first, then he can't hold it. Hoarse, from the chest, cracking, never shrill.",
-  "takes": 8,
+  "emotion": "Joy breaking out",
+  "direction": "First words small and careful, feet testing the ground. Then he jumps, lungs full, and shouts the last sentence laughing, hoarse, from the chest, voice leaping up, never shrill.",
+  "takes": 12,
   "want": "loud"
  },
  {

@@ -12,15 +12,15 @@ Sister: **That night the fog came down, and it took the whole world away.** (Hus
 
 *Picture: fogarm*
 
-Boy: **I can't see my own hand.** (Uneasy. Whisper, very near.) `z01b`
+Boy: **I can't see my own hand.** (Uneasy. Pure whisper, only air, no voice at all. Hand held out in front of his face in thick fog, mouth almost closed, a small frightened breath first.) `z01b`
 
 *Picture: hush*
 
-The old teacher: **Good. Then it can't see us either.** (Dry. A whisper with a small smile in it.) `z01c`
+The old teacher: **Good. Then it can't see us either.** (Dry. Pure whisper, only air, no voice at all. A whisper with a small smile in it.) `z01c`
 
 *Picture: frozen*
 
-Boy: **There's a cliff up here somewhere.** (Tense. Whisper. He has stopped walking.) `z01d`
+Boy: **There's a cliff up here somewhere.** (Tense. Pure whisper, only air, no voice at all. Whisper. He has stopped walking.) `z01d`
 
 *Picture: calm*
 
@@ -36,7 +36,7 @@ The machine: **I can hear two hearts. One of them is tired.** (Worried, loving. 
 
 *Picture: frozen*
 
-Boy: **So how do we climb what we can't see?** (Frightened. Whisper, trying to stay steady.) `z02a`
+Boy: **So how do we climb what we can't see?** (Frightened. Pure whisper, only air, no voice at all. Clinging to the old man's sleeve, teeth chattering, the breath shakes between the words.) `z02a`
 
 *Picture: hush*
 
@@ -62,7 +62,7 @@ The old teacher: **You don't need the whole hill. Only the bit under your foot.*
 
 *Picture: dance*
 
-Boy: **Now it's flatter. Now it's steep again!** (Playing. A whisper that wants to be a shout.) `z03a`
+Boy: **Now it's flatter. Now it's steep again!** (Playing. Pure whisper, only air, no voice at all. A whisper that wants to be a shout.) `z03a`
 
 *Picture: calm*
 
@@ -84,11 +84,11 @@ The old teacher: **And the way it leans is all the hill can tell you there.** (P
 
 *Picture: struck*
 
-Boy: **That's the ball! How fast, right now. How steep, right here.** (A bolt of lightning. He forgets to whisper.) `z03e`
+Boy: **That's the ball! How fast, right now. How steep, right here.** (A bolt of lightning. He forgets to whisper. Hoarse, from the chest, cracking, never shrill.) `z03e`
 
 *Picture: touch*
 
-Boy: **It's the same question.** (Awe. Barely any voice.) `z03f`
+Boy: **It's the same question.** (Awe. Pure whisper, only air, no voice at all. Barely any voice.) `z03f`
 
 *Picture: proud*
 
@@ -100,7 +100,7 @@ The old teacher: **It took me a year to see that.** (Quiet joy. Said to himself.
 
 *Picture: grab*
 
-The old teacher: **Stop!** (Panic. One hard whispered bark.) `z04a`
+The old teacher: **Stop!** (Panic. One hard whispered bark. Low, hoarse roar from the chest, never high.) `z04a`
 
 *Picture: edge*
 
@@ -116,7 +116,7 @@ The old teacher: **A moment ago it was going up. Feel in front of you.** (Holdin
 
 *Picture: horror*
 
-Boy: **There's nothing there.** (Horror. The words arrive one by one.) `z04d`
+Boy: **There's nothing there.** (Horror. Pure whisper, only air, no voice at all. The words arrive one by one.) `z04d`
 
 ## Part 5: sweating, then an old joke, then a promise
 
@@ -140,11 +140,11 @@ The old teacher: **And I always am.** (Tender. Warm. A little breath before it.)
 
 *Picture: stars*
 
-Boy: **It's flat. It's flat every way I step. We're at the top!** (Joy. Whisper first, then he can't hold it.) `z06a`
+Boy: **It's flat. It's flat every way I step. We're at the top!** (Joy breaking out. First words small and careful, feet testing the ground. Then he jumps, lungs full, and shouts the last sentence laughing, hoarse, from the chest, voice leaping up, never shrill.) `z06a`
 
 *Picture: call*
 
-Boy: **I can see stars. Come and look!** (Happy. Calling back over his shoulder.) `z06b`
+Boy: **I can see stars. Come and look!** (Happy. Calling back over his shoulder. Hoarse, from the chest, cracking, never shrill.) `z06b`
 
 *Picture: gone*
 

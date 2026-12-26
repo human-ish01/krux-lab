@@ -883,6 +883,31 @@ def s02e18():
     return o
 
 
+def s03e19():
+    """The Spark: a plain that hums, wool that crackles, one small theme for being alone, a storm that charges itself, the bolt, and a bird."""
+    o = {k: "s02e18" for k in ("note", "step", "hit", "dread", "three", "tick", "lullaby", "big", "thump", "rustle", "door", "hum", "wind", "spark", "everyone", "stone")} | {"fire": "s02e15"}; N = lambda k: 220 * 2 ** (k / 12); rng = np.random.default_rng(19)
+    d = 8.0; m = int(d * SR); L = np.zeros((m, 2))                                                             # wool and static, loops: many dry little ticks in bursts
+    for a in rng.uniform(0, d - .1, 150): q = T(.02); put(L, band(len(q), 2500, 12000) * np.exp(-q * 400), a if rng.random() < .3 else (a // 1.6) * 1.6 + .5 * rng.random(), .5 * rng.random() ** 2 + .05, rng.uniform(.25, .75))
+    o["crackle"] = L, .3
+    d = 32.0; m = int(d * SR); t = np.arange(m) / SR; L = np.zeros((m, 2))                                     # alone in the snow, loops: a low open fifth and the four notes with long holes, the last one missing
+    for c in (0, 1): L[:, c] = .10 * np.sin(2 * np.pi * 55 * t + c) + .06 * np.sin(2 * np.pi * 82.5 * t) * (.6 + .4 * np.sin(2 * np.pi * 2 / d * t + c)) + .03 * np.sin(2 * np.pi * 220 * t) * np.sin(np.pi * 4 / d * t) ** 2 + .012 * band(m, 300, 900) * (.6 + .4 * np.sin(2 * np.pi * 3 / d * t + c))
+    for a, k, g in ((1, 0, .5), (3.5, 7, .45), (7, 12, .5), (15, 0, .4), (17.5, 7, .4), (21, 12, .42), (24.2, 10, .3)): put(L, felt(N(k), 6.0, .7), a, g * .5, .5 + .06 * (k / 12 - .5)); put(L, felt(N(k - 12), 6.0, .5), a, g * .2, .4)
+    o["alone"] = room(L, .45, 2.8), .55
+    d = 14.0; m = int(d * SR); t = np.arange(m) / SR; L = np.zeros((m, 2)); up = (t / d) ** 1.5                # the air loads itself: a buzz that climbs, ticks that come closer together
+    ph = 2 * np.pi * np.cumsum(98 + 140 * up) / SR; buzz = sum(np.sin(ph * k) / k for k in (1, 2, 3, 5, 8)) * up
+    for c in (0, 1): L[:, c] = .5 * buzz * (1 + .3 * np.sin(2 * np.pi * (5 + c) * t)) + .22 * band(m, 400, 1600) * (.3 + .7 * up)
+    a = .5
+    while a < d - .05: q = T(.02); put(L, band(len(q), 2500, 12000) * np.exp(-q * 350), a, .3 + 1.2 * a / d, rng.uniform(.1, .9)); a += rng.uniform(.4, 1.0) * (1 - .93 * a / d)
+    o["charge"] = L * np.minimum(1, (d - t) / .03)[:, None], .7
+    d = 9.0; L = np.zeros((int(d * SR), 2)); q = T(.6); put(L, band(len(q), 600, 14000) * np.exp(-q * 14), .0, 2.2); put(L, band(len(q), 60, 900) * np.exp(-q * 9), .01, 2.4)     # the bolt: a tear, a blow, and a sky that rolls away
+    for a, g in ((.05, 1.5), (.7, .9), (1.3, 1.1), (2.4, .7), (3.6, .5), (4.9, .35)): q = T(3.2); put(L, band(len(q), 24, 190) * np.minimum(1, q / .12) * np.exp(-q * 1.5), a, g * 1.3, rng.uniform(.3, .7))
+    o["bolt"] = room(L, .4, 3.0), .97
+    L = np.zeros((int(7 * SR), 2))                                                                             # one small bird on a cold wire
+    for a, k in ((.2, 1), (.42, 1), (.8, 0), (2.6, 1), (2.8, 1), (3.0, 1), (3.4, 0), (5.2, 1), (5.45, 0)): put(L, bird(k), a, .5, .62)
+    o["bird"] = room(L, .3, 1.6), .28
+    return o
+
+
 if __name__ == "__main__":
     eid = sys.argv[1]
     out = Path(__file__).resolve().parent.parent / "episodes" / eid / "sound"; out.mkdir(exist_ok=True)

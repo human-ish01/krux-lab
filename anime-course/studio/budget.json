@@ -1,7 +1,7 @@
 {
  "currency": "USD",
  "approved": 20.35,
- "spent_estimate": 76.82,
+ "spent_estimate": 82.76,
  "note": "Episode 1 (sharp look): up to $9 approved on 2026-12-25, in Coframe only. Older work: 5.35 approved.",
  "log": [
   {
@@ -113,6 +113,11 @@
    "date": "2026-12-26",
    "what": "Episode 19: sheet of the lineman, two tries (quoted)",
    "usd": 0.18
+  },
+  {
+   "date": "2026-12-26",
+   "what": "Episode 19: 46 frames, 56 painted with repaints, local Coframe (quoted)",
+   "usd": 5.94
   }
  ]
 }
