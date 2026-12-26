@@ -134,7 +134,7 @@ Object.assign(SCENES, {
   }, end: wipe },
   // The truck comes. The fall takes three claps, so let go three claps before it is under you. A good tap hands over to the film in mid-air.
   letgo: { start(s) { s.t = -4.6; s.f = -1; s.miss = 0; s.w = 0; s.t2 = 0; s.b = -9; s.loop = play('s:engine', { loop: true, gain: .0001 }); }, step(s, dt) {
-    const S = stage(680, 480), { P } = S, X = 520, D = 138, BEAT = .82, G = 414, top = 66, wide = .5 + .16 * s.miss; if (s.live && !s.w && !s.stop) s.t += dt / BEAT * (s.miss > 1 ? .8 : 1); const x = X + s.t * D; s.loop.set?.(s.w ? .5 : clamp(1 + (s.t + 1) / 5, .05, 1));
+    const S = stage(680, 480), { P } = S, X = 520, D = 138, BEAT = .82, G = 372, top = 66, wide = .5 + .16 * s.miss; if (s.live && !s.w && !s.stop) s.t += dt / BEAT * (s.miss > 1 ? .8 : 1); const x = X + s.t * D; s.loop.set?.(s.w ? .5 : clamp(1 + (s.t + 1) / 5, .05, 1));
     const q = Math.floor(s.t); if (q > s.b && !s.stop && !s.w) { s.b = q; if (q >= -3 && q <= 0) play('s:clap', { gain: .9, speed: 1 + (q + 3) * .06 }); }
     if (HAND.tapped && s.live && s.f < 0 && !s.stop) { s.f = 0; s.from = s.t; play('s:fall', { gain: .9 }); } HAND.tapped = false; if (s.live && s.miss > 2 && s.f < 0 && s.t >= -3) { s.f = 0; s.from = s.t; play('s:fall', { gain: .9 }); }
     if (s.f >= 0 && !s.w && !s.stop) { s.f = s.t - s.from; if (s.f >= 2.62) { const off = s.from + 3; if (Math.abs(off) >= wide) { s.stop = .001; s.why = off < 0 ? 'Too early. The truck is not here yet.' : 'Too late. The truck has gone by.'; } } }

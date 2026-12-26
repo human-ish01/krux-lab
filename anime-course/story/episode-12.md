@@ -16,7 +16,7 @@ The machine: **You are tired. You can stop now.** (Soothing. From both sides at 
 
 *Picture: panic*
 
-Boy: **There's no way off!** (Terrified. Spinning around, voice jumping up.) `b01c`
+Boy: **There's no way off!** (Terrified. Spinning round on the bridge, back against the rail. Hoarse, gasping, from the chest, never shrill, the voice jumps up and cracks on way, then drops.) `b01c`
 
 *Picture: crooked*
 
@@ -36,7 +36,7 @@ The old teacher: **A truck comes under us every few minutes. Full of straw.** (Q
 
 Boy: **If we let go too late, we hit the road.** (Sick with fear. He sees it as he says it. Swallows.) `b02b`
 
-The old teacher: **So how long does a fall take?** (Urgent. The teacher is back, even here.) `b02c`
+The old teacher: **So how long does a fall take?** (Urgent. Low, dry, close to the boy's ear, breath short from running, but every word calm. An old man's voice, never high.) `b02c`
 
 *Picture: sure*
 
@@ -118,7 +118,7 @@ Boy: **Wait. Wait.** (Tight. Through teeth, two different waits.) `b05b`
 
 *Picture: falling*
 
-Boy: **Now!** (Exploding. Everything he has.) `b05c`
+Boy: **Now!** (Exploding. One deep, hoarse, voiced shout from the bottom of his chest as he lets go, open and long, never shrill.) `b05c`
 
 *Picture: counts*
 
@@ -128,11 +128,11 @@ Sister: **One. Two. Three.** (Breathless. Tiny, eyes shut, a long space between.
 
 *Picture: shout*
 
-The driver: **Hey! Who just fell on my truck?** (Furious. Shouting out of a window, half asleep, half scared.) `b06a`
+The driver: **Hey! Who just fell on my truck?** (Furious. Head out of the window, hair in her face. A deep, hoarse, broad roar from the chest, never high. A sharp Hey first, then slower and angrier with every word.) `b06a`
 
 *Picture: alive*
 
-Boy: **We're alive. We're alive!** (Laughing and crying. Cannot decide which one it is.) `b06b`
+Boy: **We're alive. We're alive!** (Laughing and crying. Lying in straw, chest heaving. Low husky voice. The first time a breathless sob, the second time it bursts into a hoarse laugh from the belly, never shrill.) `b06b`
 
 *Picture: wheel*
 

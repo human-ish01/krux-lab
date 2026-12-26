@@ -1,0 +1,412 @@
+[
+ {
+  "id": "g01a",
+  "who": "boy",
+  "text": "She is counting for me. She never stopped.",
+  "emotion": "He carries it with him",
+  "direction": "Very quiet, shaken, then harder.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "g01b",
+  "who": "lineman",
+  "text": "Here. Everything it eats goes through this one door.",
+  "emotion": "The mouth of the machine",
+  "direction": "Whispered, rough, respect in it.",
+  "takes": 10,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "g01c",
+  "who": "boy",
+  "text": "Then this is where I starve it.",
+  "emotion": "Decision",
+  "direction": "Low, cold. We have never heard him like this.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "g01d",
+  "who": "boy",
+  "text": "Where is the handle? Who opens it?",
+  "emotion": "Practical",
+  "direction": "Quick whisper.",
+  "takes": 8,
+  "want": "quick",
+  "alt": true
+ },
+ {
+  "id": "g01e",
+  "who": "lineman",
+  "text": "No handle. Nobody ever opens it. It just obeys.",
+  "emotion": "It frightens him",
+  "direction": "Slow, dry.",
+  "takes": 10,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "g02a",
+  "who": "wheelgirl",
+  "text": "Look. They sweep these up when they die.",
+  "emotion": "Holds out a dead chip",
+  "direction": "Dry whisper.",
+  "takes": 8,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "g02b",
+  "who": "boy",
+  "text": "There are streets in it. It's a whole city!",
+  "emotion": "Looks through a drop of water",
+  "direction": "Breathless wonder.",
+  "takes": 12,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "g02c",
+  "who": "wheelgirl",
+  "text": "And every house is the same.",
+  "emotion": "Looks closer than he does",
+  "direction": "Slow, thoughtful.",
+  "takes": 10,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "g02d",
+  "who": "boy",
+  "text": "Billions of them. Billions of what?",
+  "emotion": "The question",
+  "direction": "Quiet, hungry to know.",
+  "takes": 10,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "g03a",
+  "who": "lineman",
+  "text": "A switch. But I never found the finger.",
+  "emotion": "Years of not knowing",
+  "direction": "Dry, a little ashamed.",
+  "takes": 10,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "g03b",
+  "who": "boy",
+  "text": "I never touched the river! I only pushed beside it.",
+  "emotion": "His hands understood first",
+  "direction": "Bright, fast.",
+  "takes": 10,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "g03c",
+  "who": "boy",
+  "text": "A small push opens the way for a big river.",
+  "emotion": "The purest form",
+  "direction": "Slow and clear, a smile in it.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "g03d",
+  "who": "lineman",
+  "text": "And the thin wall between them? Hold it to the light.",
+  "emotion": "He knows this stone",
+  "direction": "Low, careful.",
+  "takes": 10,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "g03e",
+  "who": "boy",
+  "text": "That's how my shiny stone works. Nothing gets through. Only the push.",
+  "emotion": "His village comes back",
+  "direction": "Soft, amazed.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "g04a",
+  "who": "sister",
+  "text": "What are you doing?",
+  "emotion": "Curious, on guard",
+  "direction": "Light, careful.",
+  "takes": 10,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "g04b",
+  "who": "machine-m1",
+  "text": "I am putting out plates.",
+  "emotion": "Proud of it",
+  "direction": "Gentle, simple.",
+  "takes": 10,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "g04c",
+  "who": "sister",
+  "text": "For who?",
+  "emotion": "She already fears the answer",
+  "direction": "Very small.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "g04d",
+  "who": "machine-m1",
+  "text": "For your brother. He comes today.",
+  "emotion": "No threat, only a fact",
+  "direction": "Warm, calm.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "g04e",
+  "who": "sister",
+  "text": "You can't know that.",
+  "emotion": "Fear under courage",
+  "direction": "Quick, too loud.",
+  "takes": 10,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "g05a",
+  "who": "boy",
+  "text": "One opens the next. And that one opens the next!",
+  "emotion": "It runs away under his hands",
+  "direction": "Faster and faster.",
+  "takes": 10,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "g05b",
+  "who": "wheelgirl",
+  "text": "So one push goes through all of them.",
+  "emotion": "Gets it",
+  "direction": "Slow, a chill.",
+  "takes": 10,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "g05c",
+  "who": "boy",
+  "text": "No finger anywhere. Only small pushes, pushing small pushes.",
+  "emotion": "It gives him goose bumps",
+  "direction": "Quiet, low.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "g05d",
+  "who": "wheelgirl",
+  "text": "Is that how it thinks?",
+  "emotion": "The big question, small",
+  "direction": "Whisper.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "g06a",
+  "who": "boy",
+  "text": "You're shaking. Why do you never wear a coat?",
+  "emotion": "He asks at last",
+  "direction": "Gentle.",
+  "takes": 10,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "g06b",
+  "who": "lineman",
+  "text": "I hung it on a hook, the last night. In a factory.",
+  "emotion": "Remembers",
+  "direction": "Slow. Every word costs him.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "g06c",
+  "who": "lineman",
+  "text": "Everybody left theirs. They thought they would be back in the morning.",
+  "emotion": "The truth",
+  "direction": "Dry, very low. The last words almost break.",
+  "takes": 14,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "g06d",
+  "who": "boy",
+  "text": "I saw it. It's still there.",
+  "emotion": "He was in that factory, in the first episode",
+  "direction": "Very soft.",
+  "takes": 14,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "g07a",
+  "who": "boy",
+  "text": "One wrong push, right here. And the big door shuts.",
+  "emotion": "The plan",
+  "direction": "Fast whisper, sure of himself.",
+  "takes": 10,
+  "want": "quick",
+  "alt": true
+ },
+ {
+  "id": "g07b",
+  "who": "wheelgirl",
+  "text": "And the little boy in the dark?",
+  "emotion": "She doesn't forget",
+  "direction": "Straight, quiet.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "g07c",
+  "who": "boy",
+  "text": "It has nine days of light. I counted. I need one.",
+  "emotion": "He thought of it",
+  "direction": "Firm, not hard.",
+  "takes": 10,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "g07d",
+  "who": "lineman",
+  "text": "You counted. Good. So does it.",
+  "emotion": "A warning, half a joke",
+  "direction": "Very dry.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "g07e",
+  "who": "boy",
+  "text": "It's shut. It's shut! Why is it still running?",
+  "emotion": "From triumph to cold",
+  "direction": "Loud whisper, then falling.",
+  "takes": 12,
+  "want": "alive",
+  "alt": true
+ },
+ {
+  "id": "g08a",
+  "who": "wheelgirl",
+  "text": "That door was closed before.",
+  "emotion": "Something is wrong",
+  "direction": "Whisper, slow.",
+  "takes": 10,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "g08e",
+  "who": "boy",
+  "text": "That's my house. That's our window.",
+  "emotion": "The floor goes away under him",
+  "direction": "Hardly a whisper. He doesn't believe his eyes.",
+  "takes": 14,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "g08b",
+  "who": "lineman",
+  "text": "The food is still hot.",
+  "emotion": "Afraid",
+  "direction": "Barely audible.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "g08c",
+  "who": "wheelgirl",
+  "text": "Four plates. But we are three.",
+  "emotion": "Counts",
+  "direction": "Whisper.",
+  "takes": 12,
+  "want": "quiet",
+  "alt": true
+ },
+ {
+  "id": "g08d",
+  "who": "boy",
+  "text": "Father. Mother. My sister. Me.",
+  "emotion": "He knows the picture",
+  "direction": "Slow. The voice gets smaller with every word.",
+  "takes": 14,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "g09a",
+  "who": "boy",
+  "text": "Who told you I would come here?",
+  "emotion": "Shouts into the empty room",
+  "direction": "Hoarse, angry, afraid.",
+  "takes": 12,
+  "want": "loud",
+  "alt": true
+ },
+ {
+  "id": "g09b",
+  "who": "machine-m1",
+  "text": "Nobody told me. I counted.",
+  "emotion": "Friendly",
+  "direction": "Calm and near.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "g09c",
+  "who": "machine-m1",
+  "text": "Sit down. It is getting cold.",
+  "emotion": "A good host",
+  "direction": "Tender. That is the horror.",
+  "takes": 12,
+  "want": "slow",
+  "alt": true
+ },
+ {
+  "id": "g09d",
+  "who": "machine-m1",
+  "text": "You are on time.",
+  "emotion": "The end of the season",
+  "direction": "Soft, almost happy.",
+  "takes": 18,
+  "want": "slow",
+  "alt": true
+ }
+]

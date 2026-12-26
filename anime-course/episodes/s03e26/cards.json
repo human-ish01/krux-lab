@@ -1,0 +1,918 @@
+[
+ {
+  "handle": "k28_zz",
+  "type": "scene",
+  "name": "e26gate",
+  "description": "Extremely wide: a high dark steel hall. One gigantic black cable, thick as a house, comes from the left over the floor and goes into a big round hole in the middle of a smooth dark steel wall. A thin perfect red ring of light glows around the hole. No handle, no lever, no wheel. Very small on the floor in front stand three tiny people.",
+  "must": [
+   "One gigantic black cable goes into a round hole in a steel wall",
+   "A thin red ring of light around the hole",
+   "Three tiny people"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "camera": "front",
+  "shot_size": "extreme_wide",
+  "light": "Dark blue, the red ring gives the only strong light. No flame.",
+  "place": "zq_door"
+ },
+ {
+  "handle": "h02_zz",
+  "type": "scene",
+  "name": "e26carries",
+  "description": "Very close: the face of @boy at the left half of the picture, turned to the right, eyes closed, one hand pressed on the red scarf at the chest, tear tracks, he listens to something inside, a small old cut on the forehead. Behind, only a plain dark blue steel wall with a few rivets.",
+  "must": [
+   "Eyes closed, one hand on the scarf",
+   "No round vault door, no window, no lamp in the picture"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "k21_zz",
+  "type": "scene",
+  "name": "e26here",
+  "description": "Close: @lineman at the right half of the picture, turned to the left, looks up at something enormous, one open hand points at it, red light on the cheek, grey blanket on the shoulders. Weathered brown face, grey stubble, short dark hair with grey sides. Behind, only a plain dark blue steel wall with a few rivets.",
+  "must": [
+   "Looks up, points with an open hand",
+   "No round vault door, no window, no lamp in the picture"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "lineman"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "p21_zz",
+  "type": "scene",
+  "name": "e26starve",
+  "description": "Very close: the face of @boy at the left half of the picture, turned to the right, chin low, cold hard eyes, half of the face in shadow, red light on the cheek, a small old cut on the forehead. Behind, only a plain dark blue steel wall with a few rivets.",
+  "must": [
+   "Cold hard eyes, half of the face in shadow",
+   "No round vault door, no window, no lamp in the picture"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "r02_zz",
+  "type": "scene",
+  "name": "e26where",
+  "description": "Close: @boy at the left half of the picture, turned to the right, slides both flat hands over a completely smooth steel wall and searches, a small old cut on the forehead. Behind, only a plain dark blue steel wall with a few rivets.",
+  "must": [
+   "Both flat hands on a smooth steel wall",
+   "No round vault door, no window, no lamp in the picture"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "r07_zz",
+  "type": "scene",
+  "name": "e26obeys",
+  "description": "Very close: the face of @lineman at the right half of the picture, turned to the left, looks to the side, uneasy, swallows. Weathered brown face, grey stubble, short dark hair with grey sides. Behind, only a plain dark blue steel wall with a few rivets.",
+  "must": [
+   "Uneasy, looks to the side",
+   "No round vault door, no window, no lamp in the picture"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "lineman"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "r17_zz",
+  "type": "scene",
+  "name": "e26chip",
+  "description": "Extreme close view: a thin brown palm, wrapped in strips of grey cloth, holds one small flat square black computer chip with a shiny silver centre and many tiny gold legs at its edges. Dust. No letters, no numbers. No face.",
+  "must": [
+   "One small square chip with tiny gold legs on a palm",
+   "No letters, no numbers, no face"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "camera": "front",
+  "shot_size": "extreme_close_up",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "h21_zz",
+  "type": "scene",
+  "name": "e26sweep",
+  "description": "Close: the same girl, a thin brown-skinned Indian girl of fifteen with very short cropped black hair like a boy's, big dark tired eyes, a small gap between the front teeth, a faded sky blue cotton work shirt with elbow long sleeves, closed up to the neck, a little too big, strips of grey cloth wrapped around both palms, at the right half of the picture, turned to the left, kneels and holds out one small square black chip on the open palm, looks from below, clever tired eyes. Behind, only a plain dark blue steel wall with a few rivets.",
+  "must": [
+   "The girl with very short cropped black hair",
+   "Holds out one small square chip on the palm",
+   "No round vault door, no window, no lamp in the picture"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "previous": "h01_zz"
+ },
+ {
+  "handle": "h22_zz",
+  "type": "scene",
+  "name": "e26drop",
+  "description": "Very close: the face of @boy at the left half of the picture, turned to the right, holds a small square chip very close to one eye, a round drop of clear water hangs on a straw between the eye and the chip like a tiny lens, mouth open in wonder, a small old cut on the forehead. Behind, only a plain dark blue steel wall with a few rivets.",
+  "must": [
+   "A small chip and one round drop of water before the eye",
+   "Mouth open in wonder",
+   "No round vault door, no window, no lamp in the picture"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "n24_zz",
+  "type": "scene",
+  "name": "e26streets",
+  "description": "Seen straight from above, extremely wide: an endless dark city made only of perfectly straight thin gold and copper streets and thousands of small square blocks in dull blue, green and violet, layer over layer, all the same, no people, no cars. No letters, no numbers.",
+  "must": [
+   "An endless pattern of straight gold streets and small square blocks from above",
+   "No letters, no numbers, no people"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "camera": "front",
+  "shot_size": "extreme_wide",
+  "light": "Even soft light from above, gold lines shine a little.",
+  "place": "zq_door"
+ },
+ {
+  "handle": "n23_zz",
+  "type": "scene",
+  "name": "e26houses",
+  "description": "Very close: the face of the same girl, a thin brown-skinned Indian girl of fifteen with very short cropped black hair like a boy's, big dark tired eyes, a small gap between the front teeth, a faded sky blue cotton work shirt with elbow long sleeves, closed up to the neck, a little too big, strips of grey cloth wrapped around both palms, at the right half of the picture, turned to the left, looks through a round drop of water with one eye, the other eye closed, thoughtful. Behind, only a plain dark blue steel wall with a few rivets.",
+  "must": [
+   "The girl with very short cropped black hair",
+   "Looks with one eye through a drop of water",
+   "No round vault door, no window, no lamp in the picture"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "previous": "h01_zz"
+ },
+ {
+  "handle": "n29_zz",
+  "type": "scene",
+  "name": "e26billions",
+  "description": "Very close: the face of @boy at the left half of the picture, turned to the right, lowers the hand, looks into the distance, hungry to know, lips a little open, a small old cut on the forehead. Behind, only a plain dark blue steel wall with a few rivets.",
+  "must": [
+   "Hungry to know, looks into the distance",
+   "No round vault door, no window, no lamp in the picture"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "p08_zz",
+  "type": "scene",
+  "name": "e26finger",
+  "description": "Very close: the face of @lineman at the right half of the picture, turned to the left, holds up the one stretched pointing finger of his hand and looks at it, dry and a little ashamed. Weathered brown face, grey stubble, short dark hair with grey sides. Behind, only a plain dark blue steel wall with a few rivets.",
+  "must": [
+   "Looks at the one stretched finger",
+   "No round vault door, no window, no lamp in the picture"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "lineman"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "p11_zz",
+  "type": "scene",
+  "name": "e26beside",
+  "description": "Close: @boy at the left half of the picture, turned to the right, bends over two thin wires that he holds in both hands, looks up suddenly, laughs with surprise, a small old cut on the forehead. Behind, only a plain dark blue steel wall with a few rivets.",
+  "must": [
+   "A thin wire in each hand, laughs with surprise",
+   "No round vault door, no window, no lamp in the picture"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "p12_zz",
+  "type": "scene",
+  "name": "e26small",
+  "description": "Very close: the face of @boy at the left half of the picture, turned to the right, presses the tip of one finger gently against the air, a slow deep smile, a small old cut on the forehead. Behind, only a plain dark blue steel wall with a few rivets.",
+  "must": [
+   "One fingertip in the air, a slow smile",
+   "No round vault door, no window, no lamp in the picture"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "p16_zz",
+  "type": "scene",
+  "name": "e26tolight",
+  "description": "Close: @lineman at the right half of the picture, turned to the left, holds up a thin clear glittering flake of stone between two fingers against a small yellow light, one eye closed, grey blanket on the shoulders. Weathered brown face, grey stubble, short dark hair with grey sides. Behind, only a plain dark blue steel wall with a few rivets.",
+  "must": [
+   "Holds a thin clear glittering flake between two fingers",
+   "No round vault door, no window, no lamp in the picture"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "lineman"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "p17_zz",
+  "type": "scene",
+  "name": "e26village",
+  "description": "Very close: the face of @boy at the left half of the picture, turned to the right, a thin clear glittering flake of stone on his palm near the face, tiny golden points of light on the cheeks, soft and amazed, homesick, a small old cut on the forehead. Behind, only a plain dark blue steel wall with a few rivets.",
+  "must": [
+   "Tiny golden points of light on the cheeks, a glittering flake",
+   "No round vault door, no window, no lamp in the picture"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "n25_zz",
+  "type": "scene",
+  "name": "e26doing",
+  "description": "Close: @sister at the left half of the picture, turned to the right, sits with the arms around the knees, watches something in front of the feet, on guard.",
+  "must": [
+   "Arms around the knees, watches, on guard"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "sister"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Soft red light, tiny white points far behind. No flame, no orange light.",
+  "place": "zq_million"
+ },
+ {
+  "handle": "n26_zz",
+  "type": "scene",
+  "name": "e26plates",
+  "description": "Close: @machine at the right half of the picture bends down to the left, one long whole arm puts down a round steel plate very carefully beside three other round steel plates that stand in a row on the floor.",
+  "must": [
+   "Exactly four round steel plates in one row",
+   "One white hand puts down a plate"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "machine"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Dark blue, only the red ring gives light. No flame.",
+  "place": "zq_million"
+ },
+ {
+  "handle": "n27_zz",
+  "type": "scene",
+  "name": "e26forwho",
+  "description": "Very close: the face of @sister at the left half of the picture, turned to the right, stares down, afraid of the answer, one hand holds the collar of the yellow sweater.",
+  "must": [
+   "Afraid of the answer, one hand at the collar"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "sister"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Soft red light, tiny white points far behind. No flame, no orange light.",
+  "place": "zq_million"
+ },
+ {
+  "handle": "p20_zz",
+  "type": "scene",
+  "name": "e26today",
+  "description": "Very close: the smooth white head of @machine at the right half of the picture, turned to the left, tilted, friendly, one red ring.",
+  "must": [
+   "The white head tilted, one red ring"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "machine"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Dark blue, only the red ring gives light. No flame.",
+  "place": "zq_million"
+ },
+ {
+  "handle": "r13_zz",
+  "type": "scene",
+  "name": "e26cantknow",
+  "description": "Very close: the face of @sister at the left half of the picture, turned to the right, shouts with angry eyebrows, eyes full of tears.",
+  "must": [
+   "Angry eyebrows, eyes full of tears"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "sister"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Soft red light, tiny white points far behind. No flame, no orange light.",
+  "place": "zq_million"
+ },
+ {
+  "handle": "p18_zz",
+  "type": "scene",
+  "name": "e26opens",
+  "description": "Close: @boy at the left half of the picture, turned to the right, on his knees, points with the finger from one place to the next in the air, faster and faster, hair flies, wild joy, a small old cut on the forehead. Behind, only a plain dark blue steel wall with a few rivets.",
+  "must": [
+   "Points quickly through the air, wild joy",
+   "No round vault door, no window, no lamp in the picture"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "p19_zz",
+  "type": "scene",
+  "name": "e26through",
+  "description": "Very close: the face of the same girl, a thin brown-skinned Indian girl of fifteen with very short cropped black hair like a boy's, big dark tired eyes, a small gap between the front teeth, a faded sky blue cotton work shirt with elbow long sleeves, closed up to the neck, a little too big, strips of grey cloth wrapped around both palms, at the right half of the picture, turned to the left, eyes follow something from the left to the right, a cold shiver, lips closed. Behind, only a plain dark blue steel wall with a few rivets.",
+  "must": [
+   "The girl with very short cropped black hair",
+   "Eyes follow something, a cold shiver",
+   "No round vault door, no window, no lamp in the picture"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "previous": "h01_zz"
+ },
+ {
+  "handle": "p22_zz",
+  "type": "scene",
+  "name": "e26nofinger",
+  "description": "Very close: the face of @boy at the left half of the picture, turned to the right, looks at the tips of his own fingers, the joy goes away, a small old cut on the forehead. Behind, only a plain dark blue steel wall with a few rivets.",
+  "must": [
+   "Looks at the tips of his fingers",
+   "No round vault door, no window, no lamp in the picture"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "p27_zz",
+  "type": "scene",
+  "name": "e26think",
+  "description": "Very close: the face of the same girl, a thin brown-skinned Indian girl of fifteen with very short cropped black hair like a boy's, big dark tired eyes, a small gap between the front teeth, a faded sky blue cotton work shirt with elbow long sleeves, closed up to the neck, a little too big, strips of grey cloth wrapped around both palms, at the right half of the picture, turned to the left, looks up slowly at the enormous wall, very small voice, big eyes, red light on the cheek. Behind, only a plain dark blue steel wall with a few rivets.",
+  "must": [
+   "The girl with very short cropped black hair",
+   "Looks up, big eyes, red light on the cheek",
+   "No round vault door, no window, no lamp in the picture"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "previous": "h01_zz"
+ },
+ {
+  "handle": "p28_zz",
+  "type": "scene",
+  "name": "e26coat",
+  "description": "Very close: the face of @boy at the left half of the picture, turned to the right, looks at somebody with sudden worry, breath like a small cloud in the cold air, a small old cut on the forehead. Behind, only a plain dark blue steel wall with a few rivets.",
+  "must": [
+   "Sudden worry, breath like a small cloud",
+   "No round vault door, no window, no lamp in the picture"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "p30_zz",
+  "type": "scene",
+  "name": "e26hook",
+  "description": "Very close: the face of @lineman at the right half of the picture, turned to the left, looks far away, breath like a small cloud, the lips hardly move. Weathered brown face, grey stubble, short dark hair with grey sides. Behind, only a plain dark blue steel wall with a few rivets.",
+  "must": [
+   "Looks far away, breath like a small cloud",
+   "No round vault door, no window, no lamp in the picture"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "lineman"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "r18_zz",
+  "type": "scene",
+  "name": "e26jackets",
+  "description": "Wide: a dark empty old factory hall. On a long wall hangs one endless row of old blue work jackets on iron hooks, one beside the other, all covered with thick grey dust, sleeves hang down. Pale light falls through one broken high window. Nobody.",
+  "must": [
+   "One long row of old dusty blue work jackets on hooks",
+   "Nobody is in the picture"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "camera": "front",
+  "shot_size": "wide",
+  "light": "Pale cold blue morning light through one high window, dust in the air. No flame.",
+  "place": "zq_door"
+ },
+ {
+  "handle": "p31_zz",
+  "type": "scene",
+  "name": "e26left",
+  "description": "Very close: the face of @lineman at the right half of the picture, turned to the left, eyes closed, the face tight with an old pain, one hand holds the grey blanket shut at the throat. Weathered brown face, grey stubble, short dark hair with grey sides. Behind, only a plain dark blue steel wall with a few rivets.",
+  "must": [
+   "Eyes closed, holds the blanket at the throat",
+   "No round vault door, no window, no lamp in the picture"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "lineman"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "p32_zz",
+  "type": "scene",
+  "name": "e26stillthere",
+  "description": "Very close: the face of @boy at the left half of the picture, turned to the right, very soft, wet eyes, looks at somebody, wants to touch his arm, a small old cut on the forehead. Behind, only a plain dark blue steel wall with a few rivets.",
+  "must": [
+   "Very soft, wet eyes",
+   "No round vault door, no window, no lamp in the picture"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "r01_zz",
+  "type": "scene",
+  "name": "e26plan",
+  "description": "Close: @boy at the left half of the picture, turned to the right, holds the bare end of one thin copper wire close to a tiny gold point in the steel wall, whispers over the shoulder, eyes shine, a small old cut on the forehead. Behind, only a plain dark blue steel wall with a few rivets.",
+  "must": [
+   "Holds one thin copper wire to a tiny gold point",
+   "No round vault door, no window, no lamp in the picture"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "r05_zz",
+  "type": "scene",
+  "name": "e26indark",
+  "description": "Very close: the face of the same girl, a thin brown-skinned Indian girl of fifteen with very short cropped black hair like a boy's, big dark tired eyes, a small gap between the front teeth, a faded sky blue cotton work shirt with elbow long sleeves, closed up to the neck, a little too big, strips of grey cloth wrapped around both palms, at the right half of the picture, turned to the left, looks straight and quietly, does not blink, serious. Behind, only a plain dark blue steel wall with a few rivets.",
+  "must": [
+   "The girl with very short cropped black hair",
+   "Quiet serious look",
+   "No round vault door, no window, no lamp in the picture"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "previous": "h01_zz"
+ },
+ {
+  "handle": "r06_zz",
+  "type": "scene",
+  "name": "e26nine",
+  "description": "Very close: the face of @boy at the left half of the picture, turned to the right, looks straight back, firm, nods a little, not hard, a small old cut on the forehead. Behind, only a plain dark blue steel wall with a few rivets.",
+  "must": [
+   "Firm honest look",
+   "No round vault door, no window, no lamp in the picture"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "r08_zz",
+  "type": "scene",
+  "name": "e26sodoes",
+  "description": "Very close: the face of @lineman at the right half of the picture, turned to the left, one corner of the mouth lifted, but the eyes don't smile. Weathered brown face, grey stubble, short dark hair with grey sides. Behind, only a plain dark blue steel wall with a few rivets.",
+  "must": [
+   "One corner of the mouth lifted, serious eyes",
+   "No round vault door, no window, no lamp in the picture"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "lineman"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Cold pale blue-white light from one thin lamp strip high on the wall, deep dark shadows. No flame, no orange light.",
+  "place": "zq_door",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "r09_zz",
+  "type": "scene",
+  "name": "e26running",
+  "description": "Very close: the face of @boy at the left half of the picture, turned to the right, stares up, the joy freezes to horror, strong red light on the whole face, a small old cut on the forehead. Behind, only a plain dark blue steel wall with a few rivets.",
+  "must": [
+   "Joy freezes to horror, red light on the face",
+   "No round vault door, no window, no lamp in the picture"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Dark, strong red light from the front on the face. No flame.",
+  "place": "zq_door",
+  "previous": "y25_zz"
+ },
+ {
+  "handle": "o21_zz",
+  "type": "scene",
+  "name": "e26opendoor",
+  "description": "Wide, straight into a long high dark blue steel corridor with tall closed smooth steel doors. Only one door at the right stands open, and warm yellow light falls out of it over the shining dark floor. Nobody.",
+  "must": [
+   "One open door with warm yellow light on the floor",
+   "Nobody is in the picture"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "camera": "front",
+  "shot_size": "wide",
+  "light": "Cold dark blue, only the open door throws warm yellow light on the floor.",
+  "place": "zq_door"
+ },
+ {
+  "handle": "r12_zz",
+  "type": "scene",
+  "name": "e26closed",
+  "description": "Very close: the face of the same girl, a thin brown-skinned Indian girl of fifteen with very short cropped black hair like a boy's, big dark tired eyes, a small gap between the front teeth, a faded sky blue cotton work shirt with elbow long sleeves, closed up to the neck, a little too big, strips of grey cloth wrapped around both palms, at the right half of the picture, turned to the left, half of the face in warm yellow light from the left, half in the dark, afraid, whispers. Behind, only a plain dark blue steel wall with a few rivets.",
+  "must": [
+   "The girl with very short cropped black hair",
+   "Warm yellow light on half of the face, afraid",
+   "No round vault door, no window, no lamp in the picture"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Dark blue, warm yellow light from the left on half of the face.",
+  "place": "zq_door",
+  "previous": "h01_zz"
+ },
+ {
+  "handle": "o26_zz",
+  "type": "scene",
+  "name": "e26house",
+  "description": "Wide: exactly the small bare mud room with the small clay oil lamp and the small window, completely as always. In the middle of the mud floor stand four round steel plates in one row, full of hot steaming rice and yellow lentils. Nobody.",
+  "must": [
+   "Exactly four round steel plates with steaming rice in one row on the mud floor",
+   "A small window and a clay oil lamp",
+   "Nobody is in the picture"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "camera": "front",
+  "shot_size": "wide",
+  "light": "Warm yellow light of one small clay oil lamp at the left, deep dark shadows.",
+  "place": "home"
+ },
+ {
+  "handle": "y01_zz",
+  "type": "scene",
+  "name": "e26myhouse",
+  "description": "Close: @boy at the left half of the picture, turned to the right, stands in the small mud room, arms hang down, mouth open, eyes wide, he does not believe what he sees, a small old cut on the forehead. Behind him the bare mud wall.",
+  "must": [
+   "Eyes wide, mouth open, arms hang down"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Warm yellow light of one small clay oil lamp at the left, deep dark shadows.",
+  "place": "home"
+ },
+ {
+  "handle": "y02_zz",
+  "type": "scene",
+  "name": "e26hot",
+  "description": "Close: @lineman at the right half of the picture, turned to the left, kneels in the small mud room and holds one open hand over a steel plate with steaming rice, afraid, looks up, grey blanket on the shoulders. Weathered brown face, grey stubble, short dark hair with grey sides. Behind him the bare mud wall.",
+  "must": [
+   "One open hand over a steaming steel plate"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "lineman"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Warm yellow light of one small clay oil lamp at the left, deep dark shadows.",
+  "place": "home"
+ },
+ {
+  "handle": "r19_zz",
+  "type": "scene",
+  "name": "e26four",
+  "description": "Very close: the face of the same girl, a thin brown-skinned Indian girl of fifteen with very short cropped black hair like a boy's, big dark tired eyes, a small gap between the front teeth, a faded sky blue cotton work shirt with elbow long sleeves, closed up to the neck, a little too big, strips of grey cloth wrapped around both palms, at the right half of the picture, turned to the left, looks down, counts with the eyes, cold fear, warm light of an oil lamp on the cheek. Behind, the bare brown mud wall.",
+  "must": [
+   "The girl with very short cropped black hair",
+   "Cold fear, looks down"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Warm yellow light of one small clay oil lamp at the left, deep dark shadows.",
+  "place": "home",
+  "previous": "h01_zz"
+ },
+ {
+  "handle": "y04_zz",
+  "type": "scene",
+  "name": "e26names",
+  "description": "Very close: the face of @boy at the left half of the picture, turned to the right, looks down at something in a row, every feeling at once, tears stand in the eyes, warm light from the left, a small old cut on the forehead. Behind him the bare mud wall.",
+  "must": [
+   "Looks down, tears stand in the eyes"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Warm yellow light of one small clay oil lamp at the left, deep dark shadows.",
+  "place": "home"
+ },
+ {
+  "handle": "y11_zz",
+  "type": "scene",
+  "name": "e26whotold",
+  "description": "Close: @boy at the left half of the picture, turned to the right, screams into the empty room, both fists at the sides, head forward, tears, a small old cut on the forehead. Behind him the bare mud wall.",
+  "must": [
+   "Screams, both fists closed"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "boy"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Warm yellow light of one small clay oil lamp at the left, deep dark shadows.",
+  "place": "home"
+ },
+ {
+  "handle": "y12_zz",
+  "type": "scene",
+  "name": "e26sits",
+  "description": "Wide: in the small bare mud room with the small window and the clay oil lamp sits @machine upright on the mud floor behind a row of four round steel plates with steaming rice, both plain white hands on the knees, like a mother who waits, one red ring glows.",
+  "must": [
+   "A white figure with one red ring sits on the mud floor behind exactly four steel plates"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "machine"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "wide",
+  "light": "Warm yellow light of one small clay oil lamp at the left, deep dark shadows.",
+  "place": "home"
+ },
+ {
+  "handle": "y13_zz",
+  "type": "scene",
+  "name": "e26cold",
+  "description": "Close: @machine at the right half of the picture, turned to the left, sits on the mud floor, one whole long white arm shows with an open friendly hand to an empty place beside a steaming steel plate, one red ring.",
+  "must": [
+   "One open white hand shows an empty place beside a steaming plate, one red ring"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "machine"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "medium_close",
+  "light": "Warm yellow light of one small clay oil lamp at the left, deep dark shadows.",
+  "place": "home"
+ },
+ {
+  "handle": "y15_zz",
+  "type": "scene",
+  "name": "e26ontime",
+  "description": "Very close: the smooth white head of @machine fills the right half of the picture, turned to the left, warm yellow lamp light on the white, one perfect red ring in the black oval. The bare mud wall behind.",
+  "must": [
+   "One red ring, warm yellow light on the white head"
+  ],
+  "time_of_day": "NIGHT",
+  "characters": [
+   {
+    "handle": "machine"
+   }
+  ],
+  "camera": "front",
+  "shot_size": "close_up",
+  "light": "Warm yellow light of one small clay oil lamp at the left, deep dark shadows.",
+  "place": "home"
+ }
+]

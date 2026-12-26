@@ -1,4 +1,4 @@
-// Hands-on moments of Season 3: basins, stick, hops (Episode 20), march, fold, call (Episode 21), glow, crowd, think (Episode 22), needle, coil, spin (Episode 23), wake, turn, load (Episode 24), ripple, faster, dial (Episode 25). Same box of 680 by 480 as play2.js.
+// Hands-on moments of Season 3: basins, stick, hops (Episode 20), march, fold, call (Episode 21), glow, crowd, think (Episode 22), needle, coil, spin (Episode 23), wake, turn, load (Episode 24), ripple, faster, dial (Episode 25), valve, relay, shut (Episode 26). Same box of 680 by 480 as play2.js.
 const WATER = [84, 134, 226], SOIL = [70, 80, 118];
 Object.assign(SCENES, {
   // Two lakes on two mountains, equally high: nothing moves. Pull one down, and the difference wakes the water. High alone does nothing.
@@ -183,3 +183,31 @@ Object.assign(SCENES, {
   }, end(s) { wipe(); s.loop?.stop?.(.4); } }
 });
 Object.assign(AUTO2, { ripple: s => { s.n = s.hit = 5; s.t = .3; }, faster: s => { s.k = 1; s.t = .5; }, dial: s => { s.x = .73; s.h = 2.4; s.t = .2; } });
+Object.assign(SCENES, {
+  // The switch without a finger. A river waits at the left. Fill the small plate above: its push goes through the thin wall and opens the way.
+  valve: { start(s) { s.p = 0; s.n = 0; s.o = 0; s.t = 0; s.q = Array.from({ length: 46 }, (_, i) => ({ x: 60 + (i * 37) % 178, y: 262 + (i * 53) % 74, v: 0 })); s.loop = play('s:hum', { loop: true, gain: .0001 }); }, step(s, dt) {
+    const S = stage(), auto = s.live && s.age > 13 && (s.age % 3) < 1.8, on = s.live && (HAND.down || auto || s.t); s.p = clamp(s.p + dt * (on ? 1.6 : -2.4), 0, 1); const open = clamp((s.p - .45) / .4, 0, 1); if (open > .95 && !s.o) { s.o = 1; s.n++; play('s:note', { gain: 1, speed: .8 + .2 * s.n }); } if (open < .05 && s.o) { s.o = 0; play('s:tick', { gain: .8 }); } s.loop.set?.(.0001 + .3 * open); if (s.n >= 3 && open > .95) s.t += dt;
+    box(S, 40, 250, 250, 350, [22, 28, 52], 1); box(S, 430, 250, 640, 350, [22, 28, 52], 1); box(S, 250, 250, 430, 350, [58, 60, 74], .9); if (open > 0) box(S, 250, 250, 430, 250 + 34 * open, [30, 44, 90], 1.4);
+    for (const d of s.q) { if (d.x < 250) { d.x += (26 + 60 * open) * dt; if (d.x > 238 && open < .5) d.x = 238 - 170 * Math.random(); if (d.x > 226 && open >= .5) d.y += (262 + Math.random() * 14 - d.y) * Math.min(1, dt * 14); } else { d.x += (open > .3 || d.x > 432 ? 190 : -260) * dt; if (d.x > 434) d.y += Math.sin(d.x * .3 + d.y) * 40 * dt; if (d.x > 636) { d.x = 50; d.y = 262 + Math.random() * 74; } } ring(S, d.x, clamp(d.y, 258, 344), 0, 6, SOUTH, 1.4); }
+    box(S, 256, 236, 424, 246, PALE, .7 + .6 * s.p); box(S, 256, 196, 424, 230, [70, 62, 50], 1); for (let i = 0; i < 12; i++) if (i < s.p * 12) ring(S, 270 + i * 12.8, 213, 0, 5, AMBER, 1.7); bar(S, 340, 196, 340, 120, 5, AMBER, .3 + s.p); ring(S, 340, 106, 0, 16 + 6 * s.p, AMBER, .5 + s.p); if (s.p > 0) { glowDots(...S.P(340, 213), 130 * S.u * s.p, .5 * s.p); for (let i = 0; i < 5; i++) box(S, 276 + i * 32, 247, 279 + i * 32, 256 + 12 * s.p, AMBER, s.p); }
+    ring(S, 600, 176, 0, 26, open > .5 ? AMBER : GREY, open > .5 ? 1.8 : .6); bar(S, 600, 202, 600, 250, 4, GREY, .8); if (open > .2) glowDots(...S.P(600, 176), 120 * S.u, open); put('w', 'thin wall', S.P(494, 240), .8, Math.max(11, 14 * S.u), '#9fb0dc'); put('r', 'the river waits', S.P(145, 376), .8, Math.max(12, 16 * S.u), '#9fb0dc');
+    ask(!s.live || s.t ? '' : s.n && s.p < .3 ? 'Again.' : s.p > .9 ? 'Let go.' : s.hint); return s.t > 1.6;
+  }, end(s) { wipe(); s.loop?.stop?.(.4); } },
+  // One switch works the next. Tap once and a push runs through three of them, then through twelve, then through a whole city of them.
+  relay: { start(s) { s.k = 0; s.a = -1; s.w = 0; s.t = 0; s.d = 0; }, step(s, dt) {
+    const S = stage(), G = [[3, 1], [6, 2], [16, 9]]; if (s.a < 0) { s.w += dt; if (s.live && s.k < 3 && s.w > .5 && (HAND.tapped || s.age > 16)) { s.a = 0; s.d = 0; play('s:tick', { gain: 1.2 }); } } HAND.tapped = false; const [C, R] = G[Math.min(2, s.k)], N = C * R, sp = [2.6, 7, 70][Math.min(2, s.k)]; if (s.a >= 0) { s.a += dt; const h = Math.floor(s.a * sp); if (h > s.d && h <= N) { s.d = h; if (s.k < 2 || h % 5 === 0) play('s:tick', { gain: .7, speed: 1 + .5 * h / N }); } if (s.a * sp > N + sp * .7) { if (s.k === 2) { s.t += dt; if (s.t < 2 * dt) play('s:note', { gain: 1 }); } else { s.k++; s.a = -1; s.w = 0; play('s:note', { gain: .7, speed: 1 + .2 * s.k }); } } }
+    const cw = 560 / C, ch = Math.min(200, 330 / R), r = Math.min(cw, ch) * .3, X = i => 60 + cw * ((Math.floor(i / C) % 2 ? C - 1 - i % C : i % C) + .5), Y = i => 206 + ch * (Math.floor(i / C) - (R - 1) / 2);
+    for (let i = 0; i < N; i++) { const f = s.a < 0 ? 0 : clamp(s.a * sp - i, 0, 1), x = X(i), y = Y(i), c = f > 0 ? AMBER : [70, 82, 120]; if (i < N - 1) bar(S, x, y, X(i + 1), Y(i + 1), Math.max(2, r * .16), f >= 1 ? AMBER : [52, 60, 92], f >= 1 ? 1.2 : .8);
+      box(S, x - r, y - r * .5, x - r * .3, y + r * .5, c, 1 + f * .6); box(S, x + r * .3, y - r * .5, x + r, y + r * .5, c, 1 + f * .6); box(S, x - r * .3, y - r * .5 * f, x + r * .3, y + r * .5 * f, AMBER, 1.7 * f); box(S, x - r * .4, y - r, x + r * .4, y - r * .72, f > 0 ? PALE : [96, 106, 140], 1.2); if (s.a >= 0 && f > 0 && f < 1) glowDots(...S.P(x, y), r * 2.6 * S.u, 1); }
+    if (s.t) glowDots(...S.P(340, 206), 420 * S.u, Math.min(.5, s.t * .5)); ask(!s.live || s.a >= 0 ? '' : s.k ? 'Again. One tap.' : s.hint); return s.t > 1.5;
+  }, end: wipe },
+  // The trap. Hold, and the big river to the machine dries up. The red ring goes out. Then, all by themselves, small doors open.
+  shut: { start(s) { s.f = 1; s.w = 0; s.b = -1; s.t = 0; s.loop = play('s:hum', { loop: true, gain: .5 }); }, step(s, dt) {
+    const S = stage(), on = s.live && (HAND.down || s.age > 9); if (!s.w) { s.f = clamp(s.f + dt * (on ? -.42 : .3), 0, 1); if (s.f <= 0) { s.w = .001; play('s:big', { gain: .8 }); } } else s.w += dt; const n = s.w > 2.2 ? Math.min(9, Math.floor((s.w - 2.2) / .26)) : 0; if (n > Math.max(0, s.b)) { s.b = n; play('s:tick', { gain: 1, speed: .7 + .05 * n }); } if (n >= 9) s.t += dt; const back = n / 9, h = 62 * s.f, P1 = s.w ? back : s.f; s.loop.set?.(.0001 + .5 * P1);
+    box(S, 40, 128, 470, 134, GREY, .7); box(S, 40, 262, 470, 268, GREY, .7); if (h > 1) for (let i = 0; i < 26; i++) { const x = 40 + ((i * 71 + clock * 210) % 430), y = 198 + (((i * 47) % 100) / 50 - 1) * h * .9; box(S, x, y - 3, Math.min(470, x + 22), y + 3, SOUTH, 1.4); } box(S, 236, 134, 262, 198 - h, [150, 160, 190], 1.1); box(S, 236, 198 + h, 262, 262, [150, 160, 190], 1.1);
+    for (let i = 0; i < 9; i++) { const y = 300 + i * 13, o = i < n; box(S, 40, y - 1, 470, y + 5, o ? [40, 58, 130] : [16, 18, 30], 1); if (o) for (let j = 0; j < 7; j++) { const x = 40 + ((j * 63 + i * 29 + clock * 260) % 420); box(S, x, y, x + 14, y + 4, SOUTH, 1.5); } box(S, 246, y - 2, 252, y + (o ? -2 : 6), [150, 160, 190], 1); }
+    const [a, b] = S.P(566, 230); ring(S, 566, 230, 48, 56, [255, 60, 48], .12 + 1.6 * P1); glowDots(a, b, 130 * S.u, .7 * P1); if (s.w && !n) put('d', 'dark', S.P(566, 230), clamp(s.w - .4), Math.max(14, 20 * S.u), '#9fb0dc');
+    ask(!s.live || s.w ? '' : s.hint); return s.t > 1.5;
+  }, end(s) { wipe(); s.loop?.stop?.(.5); } }
+});
+Object.assign(AUTO2, { valve: s => { s.n = 3; s.p = 1; s.o = 1; s.t = .3; }, relay: s => { s.k = 2; s.a = 3; s.t = .3; }, shut: s => { s.f = 0; s.w = 5; s.t = .3; } });

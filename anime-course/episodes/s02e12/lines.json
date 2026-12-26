@@ -22,8 +22,8 @@
   "who": "boy",
   "text": "There's no way off!",
   "emotion": "Terrified",
-  "direction": "Spinning around, voice jumping up.",
-  "takes": 8,
+  "direction": "Spinning round on the bridge, back against the rail. Hoarse, gasping, from the chest, never shrill, the voice jumps up and cracks on way, then drops.",
+  "takes": 12,
   "want": "alive"
  },
  {
@@ -67,8 +67,8 @@
   "who": "guru",
   "text": "So how long does a fall take?",
   "emotion": "Urgent",
-  "direction": "The teacher is back, even here.",
-  "takes": 8,
+  "direction": "Low, dry, close to the boy's ear, breath short from running, but every word calm. An old man's voice, never high.",
+  "takes": 12,
   "want": "slow"
  },
  {
@@ -222,7 +222,7 @@
   "who": "boy",
   "text": "Now!",
   "emotion": "Exploding",
-  "direction": "Everything he has. Hoarse, from the chest, cracking, never shrill.",
+  "direction": "One deep, hoarse, voiced shout from the bottom of his chest as he lets go, open and long, never shrill.",
   "takes": 12,
   "want": "loud",
   "alt": true
@@ -242,8 +242,8 @@
   "who": "driver",
   "text": "Hey! Who just fell on my truck?",
   "emotion": "Furious",
-  "direction": "Shouting out of a window, half asleep, half scared. Hoarse, full throat, from the chest, never shrill.",
-  "takes": 8,
+  "direction": "Head out of the window, hair in her face. A deep, hoarse, broad roar from the chest, never high. A sharp Hey first, then slower and angrier with every word.",
+  "takes": 12,
   "want": "loud"
  },
  {
@@ -251,10 +251,11 @@
   "who": "boy",
   "text": "We're alive. We're alive!",
   "emotion": "Laughing and crying",
-  "direction": "Cannot decide which one it is.",
+  "direction": "Lying in straw, chest heaving. Low husky voice. The first time a breathless sob, the second time it bursts into a hoarse laugh from the belly, never shrill.",
   "takes": 12,
   "want": "alive",
-  "alt": true
+  "alt": true,
+  "spoken": "(laughing) We're alive. We're alive!"
  },
  {
   "id": "b06c",

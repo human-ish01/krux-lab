@@ -41,8 +41,8 @@ Read this after `AGENTS.md` and `CLAUDE.md`. It is written by the Claude that ma
 | 2 to 6 (`s01e02` to `s01e06`) | done, sent to the owner, no verdict yet | done | done |
 | 7 The Turning Light | done, played wide and phone with voices | done (weak: w01e and w05b are quiet, not whispered) | done |
 | 8 The Machine With One Rule | done, played wide and phone with voices | done | done |
-| 9 to 11 (`s02e09` to `s02e11`) | done, played wide and phone with voices (check the last lines of `git log`) | done | done |
-| 12 to 18 (`s02e12` to `s02e18`) | done, played silent | being recorded, one after the other | done, all sharp |
+| 9 to 12 (`s02e09` to `s02e12`) | done, played wide and phone with voices (check the last lines of `git log`) | done | done |
+| 13 to 18 (`s02e13` to `s02e18`) | done, played silent | being recorded, one after the other | done, all sharp |
 | 19 The Spark (`s03e19`) | done, played silent and looked at | in the queue, after 18 | done |
 | 20 The Height You Cannot See (`s03e20`) | done, played silent and looked at | in the queue, after 19 | done |
 | 21 The Slow River (`s03e21`) | done, being played silent | in the queue, after 20 | done |
