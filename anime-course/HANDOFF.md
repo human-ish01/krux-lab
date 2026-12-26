@@ -5,7 +5,6 @@
 ## Newest facts (they win over everything below)
 
 - **Pictures: only the LOCAL Coframe**, connector `coframe-local` (`node C:/Users/user/Desktop/Projects/coframestudio-main/connector/scripts/local.mjs`). It was added to Claude Code on 26 December; its tools load in a new chat. Never change anything in `coframe-preprod` again. Same project `prj_xveso1vzph2ik8nf`: 296 items, all 13 locked people are there. First call `list_projects`; if the project is missing, stop and tell the owner. Finished pictures lie in `connector/data/library/<project>/`. Never edit, move or delete anything in `data/`.
-- **The owner now wants to see the price of pictures and say yes first.** Ask once for a whole episode.
 - **Test an episode with one command:** `python studio/tests/play_all.py s01e08 --voices --jobs 2`. It takes over the voices and lines, builds, plays all parts at once, wide and phone, and makes contact sheets in `OUT`. While voices are recorded use `--jobs 1` or `2`: the listening check of the recording needs the processor too.
 - **Cutebot is closed completely** (app and voice server), by the owner's word, until the voices are finished. Then start both again: `Start-ScheduledTask -TaskName 'Cutebot voice'`, check http://127.0.0.1:7860/health, and open `Projects\cutebot\desktop\release\win-unpacked\Cutebot.exe`.
 - **The driver's voice is now a woman of about fifty** (`cast/driver`, audition driver50-3). The first one, a woman of thirty, is kept in the recording folder.
@@ -54,7 +53,7 @@ Read this after `AGENTS.md` and `CLAUDE.md`. It is written by the Claude that ma
 1. **Voices of 7 to 17**, see "Voices" below. Each time one episode's voices are ready: build it, play it wide and as a phone, tell the owner where to watch it.
 2. **Sharpen the soft pictures.** `python studio/pictures/sharpen_all.py`, then build those episodes. The graphics card should make this far faster than the processor (`GPU=0`); that is not tested on this PC.
 3. **Episode 18**, see below.
-4. **Season 3** (Episodes 19 to 26, electricity): the plan is written, `story/season-3-plan.md`, not judged by the owner yet. The 40 lines of Episode 19 with acting directions are in `episodes/s03e19/lines.json`. Next for 19: a voice for the lineman (new, about 45), the cards, the sounds, the edit. Its hands-on scenes are made and played wide and as a phone: `cling` (rub the scarf, pull apart), `shove` (two of the same), `lure` (the spark takes the rocket). Then make the episodes one after another, then Season 4 and on.
+4. **Season 3** (Episodes 19 to 26, electricity): the plan is written, `story/season-3-plan.md`, not judged by the owner yet. The 40 lines of Episode 19 with acting directions are in `episodes/s03e19/lines.json`. The lineman (`@lineman`) and the snow plain (`@e19_snow`) are locked. Next for 19: a voice for the lineman, the cards, the sounds, the edit. Its hands-on scenes are made and played wide and as a phone: `cling` (rub the scarf, pull apart), `shove` (two of the same), `lure` (the spark takes the rocket). Then make the episodes one after another, then Season 4 and on.
 
 ## Voices
 

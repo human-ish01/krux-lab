@@ -112,5 +112,13 @@
   "picture_state": "not drawn yet",
   "voice": "studio/voice/cast/driver",
   "voice_state": "waiting"
+ },
+ "lineman": {
+  "what": "The lineman, 45: walks the wires behind the wall. Owner of the jacket in Episode 1. Right hand burned, little finger missing (not on the sheet: write it into every close-up of the hand)",
+  "coframe": "@lineman sheet v2",
+  "picture_state": "chosen by Claude, not judged yet",
+  "voice": "studio/voice/cast/lineman",
+  "voice_state": "waiting",
+  "sheet": "characters/lineman/sheet.jpg"
  }
 }
