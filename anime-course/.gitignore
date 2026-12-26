@@ -6,3 +6,4 @@ episodes/*/voice/takes/
 !studio/voice/cast/*/*.wav
 .env
 .dev.vars
+watch/

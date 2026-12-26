@@ -12,7 +12,7 @@ The machine: **Catch.** (Playful, deadly. One soft word, like a parent throwing 
 
 *Picture: down*
 
-The old teacher: **Down!** (Terror. A shout torn out of him while he throws himself on the boy.) `y01b`
+The old teacher: **Down!** (Terror. One huge, hoarse bark from the bottom of an old man's lungs as he throws his whole body on the boy. Low, rough, voiced, very loud, never high.) `y01b`
 
 *Picture: crater*
 
@@ -50,7 +50,7 @@ Boy: **Of course it was.** (Caught. Quick, then he hears himself.) `y02d`
 
 *Picture: smile*
 
-The old teacher: **Good. That kept wise men awake for two thousand years.** (Delighted. A warm low laugh inside the words.) `y02e`
+The old teacher: **Good. That kept wise men awake for two thousand years.** (Delighted. A warm, low belly laugh shakes his shoulders first, then the words roll out between chuckles, voice rising and falling, eyes shining.) `y02e`
 
 ## Part 3: an idea, then play, then a dare, then smaller, then getting calm, then struck, then tender
 
@@ -66,7 +66,7 @@ The old teacher: **One beat is too long. It's faster at the end than at the star
 
 Boy: **Then half a beat.** (Fighting back. Short, stubborn.) `y03c`
 
-The old teacher: **Smaller.** (A dare. One quiet word.) `y03d`
+The old teacher: **Smaller.** (A dare. Pure whisper, only air, no voice at all. Leaning right to the boy's ear, one long soft breath shaped into the word.) `y03d`
 
 Boy: **Five. Four and a half. Four point one.** (Counting down. Each number slower and more surprised than the last.) `y03e`
 
@@ -74,7 +74,7 @@ Boy: **Five. Four and a half. Four point one.** (Counting down. Each number slow
 
 *Picture: wonder*
 
-Boy: **It isn't jumping any more. It's getting calm.** (Wonder. Almost a whisper, afraid to scare it away.) `y03f`
+Boy: **It isn't jumping any more. It's getting calm.** (Wonder. Pure whisper, only air, no voice at all. Bent over the marks, hand held still in the air, each sentence only a breath so nothing moves.) `y03f`
 
 Boy: **It never says four. But it's four.** (Struck. The first sentence puzzled, the second one certain.) `y03g`
 
@@ -104,11 +104,11 @@ The machine: **Here.** (Loving. Warm, final, no threat at all in it.) `y04d`
 
 *Picture: duel*
 
-The machine: **Catch.** (Exactly like before. The same soft word.) `y05a`
+The machine: **Catch.** (Exactly like before. Clear, warm, gentle voice, not a whisper. One soft word in exactly the same tone as a parent throwing a toy, no weight on it.) `y05a`
 
 *Picture: shouts*
 
-The old teacher: **Don't look at the ball! Look at how it's changing!** (Shouting. From far away, with everything he has.) `y05b`
+The old teacher: **Don't look at the ball! Look at how it's changing!** (Roaring. An old man's deep, hoarse roar across a wide valley, hands round his mouth, low and rough from the chest, never high. The second sentence even harder.) `y05b`
 
 *Picture: calm*
 
@@ -116,11 +116,11 @@ The old teacher: **Don't look at the ball! Look at how it's changing!** (Shoutin
 
 *Picture: caught*
 
-Boy: **Now!** (All of him. One burst.) `y05c`
+Boy: **Now!** (All of him. One burst. Hoarse, from the chest, cracking, never shrill.) `y05c`
 
 *Picture: laugh*
 
-Boy: **I've got it. I've got it!** (Disbelief, then joy. The first one small and stunned, the second one breaks into a laugh.) `y05d`
+Boy: **I've got it. I've got it!** (Disbelief, then joy. The first one small and stunned, the second one breaks into a laugh. Hoarse, from the chest, cracking, never shrill.) `y05d`
 
 *Picture: moved*
 
@@ -140,7 +140,7 @@ The man in the hood: **Good. Now do it with something you love.** (Pleased, like
 
 *Picture: night*
 
-Boy: **He's watching us.** (Cold fear. Whisper, not moving his head.) `y06c`
+Boy: **He's watching us.** (Cold fear. Pure whisper, only air, no voice at all. Whisper, not moving his head.) `y06c`
 
 The old teacher: **No. He's teaching you. That's worse.** (Dread. Low and slow, a long stop before the last two words.) `y06d`
 
@@ -150,8 +150,8 @@ Boy: **Your hand is shaking.** (Worried. Soft. He wasn't meant to see it.) `y06e
 
 *Picture: hides*
 
-The old teacher: **It's cold.** (A lie. Too quick, too light.) `y06f`
+The old teacher: **It's cold.** (A lie. Hides his hand in his sleeve. Too quick, too light, a clear voice with a small false smile in it.) `y06f`
 
 *Picture: shake*
 
-Sister: **It wasn't cold.** (Heartbroken. Three quiet words, very close.) `y06g`
+Sister: **It wasn't cold.** (Heartbroken. Pure whisper, only air, no voice at all. Three quiet words, very close.) `y06g`

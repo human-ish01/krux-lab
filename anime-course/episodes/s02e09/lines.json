@@ -14,8 +14,8 @@
   "who": "guru",
   "text": "Down!",
   "emotion": "Terror",
-  "direction": "A shout torn out of him while he throws himself on the boy. Low, hoarse roar from the chest, never high.",
-  "takes": 8,
+  "direction": "One huge, hoarse bark from the bottom of an old man's lungs as he throws his whole body on the boy. Low, rough, voiced, very loud, never high.",
+  "takes": 12,
   "want": "loud"
  },
  {
@@ -95,9 +95,10 @@
   "who": "guru",
   "text": "Good. That kept wise men awake for two thousand years.",
   "emotion": "Delighted",
-  "direction": "A warm low laugh inside the words.",
-  "takes": 8,
-  "want": "alive"
+  "direction": "A warm, low belly laugh shakes his shoulders first, then the words roll out between chuckles, voice rising and falling, eyes shining.",
+  "takes": 12,
+  "want": "alive",
+  "spoken": "(laughing) Good. That kept wise men awake for two thousand years."
  },
  {
   "id": "y03a",
@@ -131,8 +132,8 @@
   "who": "guru",
   "text": "Smaller.",
   "emotion": "A dare",
-  "direction": "Pure whisper, only air, no voice at all. One quiet word.",
-  "takes": 8,
+  "direction": "Pure whisper, only air, no voice at all. Leaning right to the boy's ear, one long soft breath shaped into the word.",
+  "takes": 12,
   "want": "whisper"
  },
  {
@@ -149,8 +150,8 @@
   "who": "boy",
   "text": "It isn't jumping any more. It's getting calm.",
   "emotion": "Wonder",
-  "direction": "Pure whisper, only air, no voice at all. Almost a whisper, afraid to scare it away.",
-  "takes": 8,
+  "direction": "Pure whisper, only air, no voice at all. Bent over the marks, hand held still in the air, each sentence only a breath so nothing moves.",
+  "takes": 12,
   "want": "whisper"
  },
  {
@@ -212,17 +213,17 @@
   "who": "machine-m1",
   "text": "Catch.",
   "emotion": "Exactly like before",
-  "direction": "The same soft word.",
-  "takes": 8,
+  "direction": "Clear, warm, gentle voice, not a whisper. One soft word in exactly the same tone as a parent throwing a toy, no weight on it.",
+  "takes": 12,
   "want": "flat"
  },
  {
   "id": "y05b",
   "who": "guru",
   "text": "Don't look at the ball! Look at how it's changing!",
-  "emotion": "Shouting",
-  "direction": "From far away, with everything he has. Low, hoarse roar from the chest, never high.",
-  "takes": 8,
+  "emotion": "Roaring",
+  "direction": "An old man's deep, hoarse roar across a wide valley, hands round his mouth, low and rough from the chest, never high. The second sentence even harder.",
+  "takes": 12,
   "want": "loud"
  },
  {
@@ -305,8 +306,8 @@
   "who": "guru",
   "text": "It's cold.",
   "emotion": "A lie",
-  "direction": "Too quick, too light.",
-  "takes": 8,
+  "direction": "Hides his hand in his sleeve. Too quick, too light, a clear voice with a small false smile in it.",
+  "takes": 12,
   "want": "quick"
  },
  {

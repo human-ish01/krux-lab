@@ -1,0 +1,127 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Krux: the series</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap">
+<style>
+/* Krux style guide: dark stage, amber signal, the four loop colours only in the line that shows how far you are. */
+:root{color-scheme:dark;--bg:#0E1013;--up:#16191E;--line:#2A2F37;--ink:#ECEAE4;--mut:#A9ADB5;--sig:#FFB224;--think:#6E8BFF;--loop:linear-gradient(90deg,#22D3C5,#6E8BFF 38%,#FF5C4D 70%,#FFB224);--side:max(20px,5vw)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body.film{overflow:hidden}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--think);outline-offset:3px}
+[hidden]{display:none!important}
+.mono{font-family:"Geist Mono",ui-monospace,monospace;letter-spacing:-.02em}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.02em}
+svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+svg .f{fill:currentColor}
+
+/* home */
+header{position:absolute;z-index:2;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:22px var(--side)}
+.logo{display:flex;align-items:center;gap:9px;font:400 20px "Geist Mono",monospace;letter-spacing:-.04em}.logo i{width:10px;height:10px;border-radius:50%;background:var(--sig)}
+#count{color:var(--mut);font-size:14px}
+.hero{position:relative;min-height:min(74vh,720px);display:grid;align-items:end;padding:110px var(--side) 44px;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}@media(min-width:900px){.hero img{left:auto;right:0;width:72%}.hero::before{content:"";position:absolute;z-index:1;top:0;bottom:0;right:0;width:72%;background:linear-gradient(90deg,#0E1013,rgba(14,16,19,0) 46%)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0E1013 0,rgba(14,16,19,.72) 34%,rgba(14,16,19,0) 72%),linear-gradient(90deg,rgba(14,16,19,.78),rgba(14,16,19,0) 62%)}
+.hero>div{position:relative;z-index:1;display:grid;gap:14px;justify-items:start;max-width:620px}
+.hero h1{font-size:clamp(48px,7.4vw,96px);line-height:.95}
+.hero p{max-width:44ch;color:#D6D4CD}
+.go{display:inline-flex;align-items:center;gap:10px;min-height:52px;margin-top:8px;padding:0 24px 0 18px;border-radius:12px;background:var(--sig);color:#1B1D21;font-weight:600;letter-spacing:-.01em;transition:background .15s,transform .08s}.go:hover{background:#FFC04D}.go:active{transform:translateY(1px)}.go svg{width:22px;height:22px}
+.go.quiet{background:var(--up);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);padding:0 20px;font-weight:500}.go.quiet:hover{background:#20242B}
+main{padding:12px var(--side) 72px}
+.tabs{display:flex;gap:8px 28px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.tab{position:relative;min-height:52px;color:var(--mut);font-weight:500;letter-spacing:-.01em;transition:color .15s}.tab:hover,.tab[aria-selected=true]{color:var(--ink)}
+.tab[aria-selected=true]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--sig)}
+.about{color:var(--mut);margin:20px 0 22px}.about b{display:none;font-weight:500;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:34px 22px}
+.ep{display:block;width:100%;text-align:left}
+.shot{position:relative;display:block;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--up)}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.22,1,.36,1)}.ep:hover .shot img{transform:scale(1.035)}
+.shot u{position:absolute;left:0;bottom:0;height:4px;background:var(--loop);background-size:var(--w) 100%}
+.shot b{position:absolute;right:10px;bottom:12px;padding:3px 8px;border-radius:6px;background:rgba(14,16,19,.82);font:400 13px "Geist Mono",monospace}
+.ep h3{display:flex;gap:10px;align-items:baseline;margin-top:13px;font:500 18px/1.25 Geist,sans-serif;letter-spacing:-.02em}.ep h3 span{color:var(--sig);font:400 15px "Geist Mono",monospace}
+.ep p{margin-top:5px;color:var(--mut);font-size:15px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.soon{margin-top:44px;color:var(--mut)}
+@media(max-width:640px){.tab span{display:none}.about b{display:inline}.hero{min-height:72vh;padding-bottom:30px}.hero img{object-position:var(--f) 30%}.grid{gap:20px}.grid .ep{display:grid;grid-template-columns:42% 1fr;gap:0 14px;align-items:center}.grid .ep h3{margin-top:0;font-size:17px}.grid .ep p{font-size:14px;-webkit-line-clamp:2}.grid .ep .shot{grid-row:span 2}.grid .ep h3{align-self:end}.grid .ep p{align-self:start}.shot b{right:6px;bottom:8px;font-size:12px;padding:1px 6px}}
+
+/* film */
+#film{position:fixed;inset:0;background:#000;z-index:10}
+#film iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+#cover{position:absolute;inset:0;display:grid;place-items:center;background:#000;transition:opacity .6s}#cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28;object-position:var(--f) 50%}#cover p{position:relative;color:var(--mut)}
+#shade{position:absolute;inset:0;width:100%;background:rgba(6,8,11,.38);opacity:0;pointer-events:none;transition:opacity .25s;cursor:pointer}.paused #shade{opacity:1;pointer-events:auto}
+.bar{position:absolute;left:0;right:0;display:flex;align-items:center;gap:6px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.show .bar{opacity:1;pointer-events:auto;transform:none!important}
+#top{top:0;transform:translateY(-10px);padding:max(12px,env(safe-area-inset-top)) max(16px,2.4vw) 46px;background:linear-gradient(180deg,rgba(6,8,11,.86),rgba(6,8,11,0))}
+#low{bottom:0;transform:translateY(10px);display:grid;grid-template-columns:1fr auto 1fr;padding:64px max(16px,2.4vw) max(14px,env(safe-area-inset-bottom));background:linear-gradient(0deg,rgba(6,8,11,.92),rgba(6,8,11,0))}
+.i{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;flex:none;transition:background .15s}.i:hover{background:rgba(236,234,228,.13)}.i:disabled{opacity:.3;cursor:default;background:none}
+#top div{display:grid;line-height:1.25;margin-left:6px}#top strong{font-size:23px}#top span{color:var(--mut);font-size:13.5px}
+#line{grid-column:1/-1;display:flex;gap:4px;margin-bottom:8px}
+#line button{flex:var(--s) 1 0;height:24px;display:grid;align-items:center}#line i{display:block;height:4px;border-radius:2px;background:rgba(236,234,228,.26);overflow:hidden;transition:height .12s}#line button:hover i{height:8px}
+#line u{display:block;height:100%;width:0;background:var(--loop);background-size:var(--bw) 100%;background-position:var(--bx) 0}
+#scene{color:var(--mut);font-size:14px;white-space:nowrap}
+.mid{display:flex;align-items:center;gap:10px}#play{width:62px;height:62px;border-radius:50%;background:var(--sig);color:#1B1D21}#play:hover{background:#FFC04D}#play svg{width:30px;height:30px}
+.end{display:flex;justify-content:flex-end;gap:4px}
+#mini{position:absolute;right:max(12px,2vw);top:max(12px,env(safe-area-inset-top));background:rgba(14,16,19,.62);opacity:0;pointer-events:none;transition:opacity .25s}.hands:not(.show) #mini{opacity:.85;pointer-events:auto}
+#done{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;padding:24px;text-align:center;background:rgba(6,8,11,.9)}#done h2{font-size:clamp(40px,6vw,74px);line-height:1}#done p{color:var(--mut);max-width:40ch}#done .shot{width:min(380px,74vw)}#done .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#list{position:absolute;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg);border-left:1px solid var(--line);display:grid;grid-template-rows:auto auto 1fr;visibility:hidden;transform:translateX(100%);transition:transform .3s cubic-bezier(.22,1,.36,1),visibility 0s .3s}#list.on{visibility:visible;transform:none;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+#list>div:first-child{display:flex;justify-content:space-between;align-items:center;padding:12px 12px 4px 20px}#list h2{font:500 19px Geist,sans-serif;letter-spacing:-.02em}#list .tabs{padding:0 20px}
+#rows{overflow:auto;padding:10px;overscroll-behavior:contain}#rows .ep{display:grid;grid-template-columns:128px 1fr;gap:0 14px;align-items:center;padding:8px;border-radius:14px}#rows .ep:hover,#rows .ep[aria-current=true]{background:var(--up)}#rows .ep h3{margin:0;font-size:16px;align-self:end}#rows .ep p{font-size:14px;margin-top:2px;align-self:start}#rows .shot{grid-row:span 2;border-radius:9px}#rows .shot b{display:none}
+@media(max-width:640px){#low{grid-template-columns:auto 1fr;row-gap:4px}#low .mid{grid-column:1/-1;grid-row:2;justify-content:center;gap:16px}#scene{grid-row:3}.end{grid-row:3}#full{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="home">
+<header><div class="logo"><i></i>krux</div><span id="count" class="mono"></span></header>
+<section class="hero"><img id="hpic" alt=""><div><span id="hn" class="mono"></span><h1 id="ht" class="serif"></h1><p id="ha"></p><button id="hgo" class="go"></button></div></section>
+<main><div class="tabs" role="tablist" aria-label="Seasons"></div><p class="about"></p><div class="grid"></div><p class="soon">@NEXT</p></main>
+</div>
+<div id="film" hidden>
+<div id="holder"></div><div id="cover"><img alt=""><p role="status">Loading</p></div><button id="shade" aria-label="Play" tabindex="-1"></button>
+<div id="top" class="bar"><button class="i" id="home_" aria-label="All episodes" title="All episodes"></button><div><strong id="tt" class="serif"></strong><span id="tn" class="mono"></span></div></div>
+<div id="low" class="bar"><div id="line"></div><span id="scene" class="mono"></span>
+<div class="mid"><button class="i" id="back" aria-label="Back one scene" title="Back one scene"></button><button class="i" id="play" aria-label="Pause" title="Pause"></button><button class="i" id="next" aria-label="Next scene" title="Next scene"></button></div>
+<div class="end"><button class="i" id="mute" aria-label="Sound" title="Sound"></button><button class="i" id="full" aria-label="Full screen" title="Full screen"></button><button class="i" id="open" aria-label="Episodes" title="Episodes"></button><button class="i" id="nextep" aria-label="Next episode" title="Next episode"></button></div></div>
+<button class="i" id="mini" aria-label="Pause" title="Pause"></button>
+<div id="done" hidden></div>
+<aside id="list" aria-label="Episodes"><div><h2>Episodes</h2><button class="i" id="shut" aria-label="Close" title="Close"></button></div><div class="tabs" role="tablist" aria-label="Seasons"></div><div id="rows"></div></aside>
+</div>
+<script>
+const S="@SEASONS";
+const $=i=>document.getElementById(i),svg=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`,I={play:svg('<path class="f" d="M8 5.5v13l10.5-6.5z"/>'),pause:svg('<path class="f" stroke="none" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/>'),back:svg('<path class="f" d="M18 6v12l-9-6z"/><path d="M6 6v12"/>'),next:svg('<path class="f" d="M6 6v12l9-6z"/><path d="M18 6v12"/>'),left:svg('<path d="M15 5l-7 7 7 7"/>'),list:svg('<path d="M4 7h16M4 12h16M4 17h10"/>'),x:svg('<path d="M6 6l12 12M18 6L6 18"/>'),on:svg('<path class="f" d="M4 10v4h3l4 3.5v-11L7 10z"/><path d="M15 9.5a4 4 0 0 1 0 5M17.8 7a8 8 0 0 1 0 10"/>'),off:svg('<path class="f" d="M4 10v4h3l4 3.5v-11L7 10z"/><path d="M15.5 10l4.5 4.5M20 10l-4.5 4.5"/>'),full:svg('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'),nextep:svg('<rect x="3.5" y="5" width="12" height="14" rx="2"/><path d="M20 7v10M8 9.5v5l4-2.5z"/>')};
+const ALL=S.flatMap(s=>s.eps),KEEP='krux-series';let keep={at:{},done:{},sound:true,last:null};try{Object.assign(keep,JSON.parse(localStorage.getItem(KEEP)||'{}'))}catch{}
+const save=()=>{try{localStorage.setItem(KEEP,JSON.stringify(keep))}catch{}},min=e=>Math.max(1,Math.round(e.secs/60))+' min',far=e=>keep.done[e.id]?1:(keep.at[e.id]||0)/e.parts.length,name=e=>`Season ${e.season}, episode ${e.n}`;
+const card=(e,here)=>`<button class="ep" data-id="${e.id}"${here?' aria-current="true"':''}><span class="shot"><img src="${e.thumb}" alt="" loading="lazy"><b>${e.voices?min(e):'No voices yet'}</b>${far(e)?`<u style="width:${far(e)*100}%;--w:${100/far(e)}%"></u>`:''}</span><h3><span>${e.n}</span>${e.title}</h3><p>${e.about}</p></button>`;
+let season=1,ep=null,frame=null,part=0,q=0,started=false,paused=false,hands=false,was=false,hide=0,since=0,sure=0;
+
+function tabs(){for(const t of document.querySelectorAll('.tabs'))t.innerHTML=S.map(s=>`<button class="tab" role="tab" data-s="${s.n}" aria-selected="${s.n===season}">Season ${s.n}<span>: ${s.name}</span></button>`).join('');const s=S.find(s=>s.n===season);document.querySelector('.about').innerHTML=`<b>${s.name}. </b>${s.about}`;document.querySelector('.grid').innerHTML=s.eps.map(e=>card(e)).join('');$('rows').innerHTML=s.eps.map(e=>card(e,e===ep)).join('')}
+function home(){const n=ALL.filter(e=>keep.done[e.id]).length;$('count').textContent=`${n} of ${ALL.length} watched`;let e=ALL.find(e=>e.id===keep.last)||ALL[0];if(keep.done[e.id])e=ALL[ALL.indexOf(e)+1]||e;const at=keep.at[e.id]||0;season=e.season;$('hpic').src=e.big;$('hpic').style.setProperty('--f',e.focus+'%');$('hn').textContent=name(e);$('ht').textContent=e.title;$('ha').textContent=e.about;$('hgo').innerHTML=I.play+(at&&!keep.done[e.id]?`Continue from scene ${at+1}`:'Play');$('hgo').dataset.id=e.id;tabs()}
+const say=m=>frame?.contentWindow?.postMessage({player:1,...m},'*');
+function show(stay){$('film').classList.add('show');clearTimeout(hide);if(!stay&&!paused)hide=setTimeout(()=>{if(!paused&&!$('film').querySelector('.bar :focus-visible'))$('film').classList.remove('show')},2600)}
+function look(){$('film').classList.toggle('paused',paused&&!$('cover').dataset.on);$('film').classList.toggle('hands',hands&&!paused);const w=paused?'Play':'Pause';$('play').innerHTML=paused?I.play:I.pause;$('play').title=w;$('play').setAttribute('aria-label',w);$('mute').innerHTML=keep.sound?I.on:I.off;$('mute').setAttribute('aria-label',keep.sound?'Turn sound off':'Turn sound on');$('mute').title=keep.sound?'Sound off':'Sound on';$('scene').textContent=`Scene ${part+1} of ${ep.parts.length}`;$('nextep').disabled=!ALL[ALL.indexOf(ep)+1]}
+function line(){const w=$('line').clientWidth,b=$('line').children;for(let i=0;i<b.length;i++){const u=b[i].querySelector('u');u.style.width=(i<part?1:i===part?q:0)*100+'%';u.style.setProperty('--bw',w+'px');u.style.setProperty('--bx',-b[i].offsetLeft+$('line').offsetLeft+'px')}}
+function stop(on){if(!frame||!$('done').hidden)return;if(!started&&!on)return scene(part);paused=on;say({k:'pause',on});look();on?show(true):show()}
+function scene(n){started=true;$('done').hidden=true;paused=false;part=n;q=0;since=performance.now();say({k:'sound',on:keep.sound});say({k:'scene',part:n});frame.focus();look();line();show()}
+function open(id,from){ep=ALL.find(e=>e.id===id);if(!ep)return shut();document.body.classList.add('film');$('home').hidden=true;$('film').hidden=false;$('done').hidden=true;$('list').classList.remove('on');frame?.remove();started=false;paused=false;hands=false;q=0;part=from??(keep.done[id]?0:keep.at[id]||0);if(part>=ep.parts.length)part=0;season=ep.season;keep.last=id;save();$('cover').dataset.on=1;$('cover').style.opacity=1;$('cover').hidden=false;$('cover').querySelector('img').src=ep.thumb;$('cover').style.setProperty('--f',ep.focus+'%');$('cover').querySelector('p').textContent='Loading';
+ $('tt').textContent=ep.title;$('tn').textContent=name(ep);document.title=ep.title+' · Krux';$('line').innerHTML=ep.parts.map((s,i)=>`<button style="--s:${s}" data-p="${i}" aria-label="Scene ${i+1}" title="Scene ${i+1}"><i><u></u></i></button>`).join('');tabs();look();line();show(true);
+ frame=document.createElement('iframe');frame.allow='autoplay *; fullscreen *';frame.title=ep.title;frame.src=ep.src;$('holder').append(frame)}
+function shut(){frame?.remove();frame=ep=null;document.body.classList.remove('film');$('film').hidden=true;$('home').hidden=false;document.title='Krux: the series';if(document.fullscreenElement)document.exitFullscreen();home()}
+const to=id=>{location.hash===('#'+id)?open(id,0):location.hash=id},route=()=>{const id=location.hash.slice(1);id?open(id):shut()};
+function list(on){if(on===$('list').classList.contains('on'))return;if(on){was=!paused&&started;if(was)stop(true);tabs()}$('list').classList.toggle('on',on);if(on)$('shut').focus();else{$('open').focus({preventScroll:true});if(was)stop(false)}}
+function end(){keep.done[ep.id]=1;delete keep.at[ep.id];const n=ALL[ALL.indexOf(ep)+1];if(n)keep.last=n.id;save();part=ep.parts.length-1;q=1;line();hands=false;const d=$('done');d.hidden=false;d.innerHTML=n?`<span class="shot"><img src="${n.thumb}" alt=""></span><p class="mono">${name(n)}</p><h2 class="serif">${n.title}</h2><p>${n.about}</p><div class="row"><button class="go" data-id="${n.id}">${I.play}Play next</button><button class="go quiet" data-again>Watch again</button><button class="go quiet" data-home>All episodes</button></div>`:`<h2 class="serif">That is all, for now.</h2><p>@NEXT</p><div class="row"><button class="go quiet" data-again>Watch again</button><button class="go quiet" data-home>All episodes</button></div>`;d.querySelector('button').focus();$('film').classList.remove('show')}
+const step={back:()=>{const late=performance.now()-since>4000;if(!late&&!part){const p=ALL[ALL.indexOf(ep)-1];if(p)return to(p.id)}scene(late?part:Math.max(0,part-1))},next:()=>{part+1<ep.parts.length?scene(part+1):step.ep()},ep:()=>{const n=ALL[ALL.indexOf(ep)+1];if(n)to(n.id);else end()}};
+function mute(){keep.sound=!keep.sound;save();say({k:'sound',on:keep.sound});look()}
+function full(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{})}
+function key(k){if(!ep)return;if($('list').classList.contains('on')){if(k==='Escape')list(false);return}if(k===' '||k==='k')stop(!paused);else if(!$('done').hidden){if(k==='Escape')location.hash='';return}else if(k==='ArrowLeft')step.back();else if(k==='ArrowRight')step.next();else if(k==='n')step.ep();else if(k==='l')list(true);else if(k==='m')mute();else if(k==='f')full();else if(k==='Escape'){if(!paused)stop(true);else location.hash=''}else return;return true}
+addEventListener('message',e=>{const m=e.data;if(!frame||e.source!==frame.contentWindow||!m?.film)return;
+ if(m.k==='ready'){if(navigator.userActivation&&!navigator.userActivation.hasBeenActive){$('cover').querySelector('p').textContent='';delete $('cover').dataset.on;paused=true;look();show(true)}else scene(part)}
+ if(m.k==='at'&&started){if(!$('cover').hidden){delete $('cover').dataset.on;$('cover').style.opacity=0;setTimeout(()=>{if(!$('cover').dataset.on)$('cover').hidden=true},650);since=performance.now()}if(m.part!==part)since=performance.now();part=m.part;q=m.q;keep.at[ep.id]=part;if(performance.now()-sure>800||q===0){sure=performance.now();save()}look();line()}
+ if(m.k==='hands'){hands=m.on;if(hands){clearTimeout(hide);$('film').classList.remove('show')}look()}
+ if(m.k==='move'&&!hands)show();if(m.k==='tap'&&!hands)m.touch&&$('film').classList.contains('show')?$('film').classList.remove('show'):show();
+ if(m.k==='key')key(m.key);if(m.k==='end')end()});
+for(const [i,n] of Object.entries({home_:'left',back:'back',next:'next',open:'list',shut:'x',full:'full',nextep:'nextep',mini:'pause'}))$(i).innerHTML=I[n];
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.id)to(d.id);else if(d.s){season=+d.s;tabs();b.closest('body')&&document.querySelector((ep?'#list':'#home')+` [data-s="${season}"]`).focus()}else if(d.p)scene(+d.p);else if('again' in d)scene(0);else if('home' in d||b.id==='home_')location.hash='';else if(b.id==='shade'||b.id==='play')stop(!paused);else if(b.id==='mini')stop(true);else if(b.id==='back')step.back();else if(b.id==='next')step.next();else if(b.id==='nextep')step.ep();else if(b.id==='open')list(true);else if(b.id==='shut')list(false);else if(b.id==='mute')mute();else if(b.id==='full')full()});
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key===' '&&e.target.closest?.('button'))return;if(key(e.key))e.preventDefault()});
+$('low').addEventListener('pointermove',()=>show());$('top').addEventListener('pointermove',()=>show());
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&ep&&started&&!paused)stop(true)});
+addEventListener('resize',()=>ep&&line());addEventListener('hashchange',route);if(!keep.last)season=1;route();
+</script></body></html>

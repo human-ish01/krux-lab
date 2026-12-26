@@ -20,12 +20,18 @@ if a.voices:
     if missing: sys.exit(f"voices still missing: {missing}")
     for f in [*(src / "voice").glob("*.mp3"), src / "voice/report.json"]: shutil.copy2(f, dst / "voice")
     shutil.copy2(src / "lines.json", dst)
-for c in ([f"studio/edit/{ep}.py"], ["studio/studio.py", "build", ep]):
+edit = ROOT / f"studio/edit/{ep}.py"   # Episode 1 is older: its episode.json was written by hand
+for c in ([edit] if edit.exists() else None, ["studio/studio.py", "build", ep]):
+    if not c: continue
     r = run(sys.executable, *c); print((r.stdout + r.stderr).strip())
     if r.returncode: sys.exit(1)
 parts = a.parts or [p["id"] for p in json.loads((ROOT / "episodes" / ep / "episode.json").read_text(encoding="utf-8"))["parts"]]
 for p in parts:
-    for c in ([f"studio/edit/{ep}.py", p], ["studio/studio.py", "build", f"zz-{p}"]):
+    if not edit.exists():
+        zz = ROOT / "episodes" / f"zz-{p}"; shutil.rmtree(zz, ignore_errors=True); shutil.copytree(ROOT / "episodes" / ep, zz, ignore=shutil.ignore_patterns("build"))
+        d = json.loads((zz / "episode.json").read_text(encoding="utf-8")); d["parts"] = [x for x in d["parts"] if x["id"] == p]; (zz / "episode.json").write_text(json.dumps(d), encoding="utf-8")
+    for c in ([edit, p] if edit.exists() else None, ["studio/studio.py", "build", f"zz-{p}"]):
+        if not c: continue
         r = run(sys.executable, *c)
         if r.returncode: sys.exit(f"{p}: {r.stdout}{r.stderr}")
 def play(job):

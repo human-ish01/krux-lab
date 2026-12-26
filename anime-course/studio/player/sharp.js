@@ -1,16 +1,20 @@
 // The sharp cinematic player: flat drawings that move a little, with speech bubbles made of dots.
 // Plays an episode.json as a film. A shot is one painting that is moved in code; a beat is one step of the edit.
 const $ = i => document.getElementById(i), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const wait = s => new Promise(r => setTimeout(r, s * 1000 * (window.__fast || 1)));
+// Time that can stand still: every pause in the edit runs on these clocks, so the film can be stopped anywhere or jump to another scene.
+const timers = new Set(), sources = new Set(); let paused = false;
+const arm = t => { t.at = performance.now(); t.id = setTimeout(() => { timers.delete(t); t.go(); }, t.left); };
+const wait = s => new Promise(go => { const t = { go, left: s * 1000 * (window.__fast || 1) }; timers.add(t); if (!paused) arm(t); });
+function pause(on) { if (on === paused) return; paused = on; document.body.classList.toggle('still', on); for (const t of timers) if (on) { clearTimeout(t.id); t.left -= performance.now() - t.at; } else arm(t); if (ac) on ? ac.suspend() : ac.resume(); }
 const rand = (a, b) => a + Math.random() * (b - a);
 
 // ---------- sound ----------
-let tap, ac, master, voiceBus, musicBus, meter, meterData;
+let tap, ac, vol, loud = 1, master, voiceBus, musicBus, meter, meterData;
 const buf = {}, live = {};
 async function openSound() {
-  if (ac) return ac.resume();
+  if (ac) return;
   ac = new (window.AudioContext || window.webkitAudioContext)();
-  master = ac.createDynamicsCompressor(); master.threshold.value = -8; master.ratio.value = 8; master.connect(ac.destination); tap = ac.createAnalyser(); tap.fftSize = 2048; master.connect(tap);
+  master = ac.createDynamicsCompressor(); master.threshold.value = -8; master.ratio.value = 8; vol = ac.createGain(); vol.gain.value = loud; master.connect(vol); vol.connect(ac.destination); if (paused) ac.suspend(); tap = ac.createAnalyser(); tap.fftSize = 2048; master.connect(tap);
   voiceBus = ac.createGain(); voiceBus.connect(master); musicBus = ac.createGain(); musicBus.connect(master);
   meter = ac.createAnalyser(); meter.fftSize = 512; meterData = new Float32Array(512);
   const hall = (name, secs, fall) => { const b = ac.createBuffer(2, ac.sampleRate * secs, ac.sampleRate); for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / ac.sampleRate * fall); } buf[name] = b; };
@@ -31,8 +35,8 @@ function play(k, { gain = 1, loop, fade = 0, to = musicBus, speed = 1, late = 0,
   s.buffer = buf[k]; s.loop = !!loop; s.playbackRate.value = speed; s.connect(g);
   if (pan != null) { const p = ac.createStereoPanner(); p.pan.value = pan; g.connect(p); p.connect(to); } else g.connect(to);
   g.gain.setValueAtTime(fade ? 0 : gain, now); if (fade) g.gain.linearRampToValueAtTime(gain, now + fade);
-  s.start(now);
-  return { done: new Promise(r => s.onended = r), set(v) { g.gain.setTargetAtTime(v, ac.currentTime, .05); }, stop(f = .05) { const t = ac.currentTime; g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(0, t, f / 3); s.stop(t + f * 2); } };
+  s.start(now); sources.add(s);
+  return { done: new Promise(r => s.onended = () => { sources.delete(s); r(); }), set(v) { g.gain.setTargetAtTime(v, ac.currentTime, .05); }, stop(f = .05) { const t = ac.currentTime; g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(0, t, f / 3); s.stop(t + f * 2); } };
 }
 const hush = (f = .02) => { for (const k in live) { live[k].stop(f); delete live[k]; } };
 // Where a voice is: close to us, in a room, over an arena, or thin inside an earpiece.
@@ -50,7 +54,7 @@ async function say(id, b = {}) {
   const line = PACK.lines[id], k = 'v:' + id, { via, many } = b, el = document.createElement('div'); const red = b.as ? b.as === 'machine' : line.who === 'machine'; el.className = 'say' + (red ? ' m' : '');
   const rows = (b.text || line.text).split('|'), all = rows.join(' ').length; let at = 0;
   el.innerHTML = rows.map(r => r.trim().split(' ').map(w => { const i = `<i data-a="${at / all}">${w}</i>`; at += w.length + 1; return i; }).join(' ')).join('<br>'); $('words').append(el);
-  for (const g of gone) if (innerHeight > innerWidth || b.at?.xy && g.b?.xy && Math.hypot(b.at.xy[0] - g.b.xy[0], (b.at.xy[1] - g.b.xy[1]) * 2) < 330) g.hold = Math.min(g.hold, clock - .1); // the old bubble makes room; on an upright phone all bubbles share one place
+  for (const g of gone) if (innerHeight > innerWidth || g.shot !== shot || b.at?.xy && g.b?.xy && Math.hypot(b.at.xy[0] - g.b.xy[0], (b.at.xy[1] - g.b.xy[1]) * 2) < 330) g.hold = Math.min(g.hold, clock - .1); // the old bubble makes room; on an upright phone all bubbles share one place
   const me = talk = { b: b.at, el, k, words: [...el.querySelectorAll('i')], machine: red, born: clock, level: 0, live: true, shot };
   await wait(.32);
   if (buf[k]) {
@@ -199,15 +203,46 @@ async function beat(b) {
   if (b.say) { const p = say(b.say, b); if (!b.over) await p; }
   if (b.wait && !b.first) await wait(b.wait);
 }
-async function start() {
-  $('go').disabled = true; $('go').textContent = 'One moment'; await openSound(); await Promise.all(Object.keys(PACK.pictures).map(openPicture)); $('go').blur();
-  Object.assign(X, { red: 0, redT: 0, out: 0, outT: 0, bright: 1, brightT: 1 }); shot = before = null; $('start').style.opacity = 0; setTimeout(() => $('start').hidden = true, 800);
-  for (const part of PACK.episode.parts) for (const b of part.beats) { window.__beat = part.id + ' ' + JSON.stringify(b); await beat(b); }
-  hush(.5); window.__beat = 'end'; const e = PACK.episode.end; $('h').textContent = e.title; $('sub').textContent = e.text; $('turn').remove(); $('go').textContent = 'Watch again'; $('go').disabled = false; $('start').hidden = false; requestAnimationFrame(() => $('start').style.opacity = 1); $('title').style.opacity = 0;
+const EP = PACK.episode, inside = parent !== window, tell = m => inside && parent.postMessage({ film: 1, ...m }, '*');
+let run = 0, began = false;
+// Stop everything at once. Whatever the old run was waiting for never comes, so it can't speak into the new one.
+function wipe() {
+  for (const t of timers) clearTimeout(t.id); timers.clear(); for (const s of sources) { s.onended = null; try { s.stop(); } catch { } } sources.clear(); for (const k in live) delete live[k];
+  if (PL.on) { const s = PL.on; s.live = false; s.finish = () => { }; try { SCENES[s.play].end(s); } catch { } } Object.assign(PL, { on: null, open: false, alpha: 0 }); document.body.classList.remove('hands');
+  hintEl.style.opacity = numEl.style.opacity = nodesEl.style.opacity = 0; hintEl.textContent = ''; nodesEl.hidden = true; if ($('num2')) $('num2').style.opacity = 0;
+  talk = null; gone.length = 0; $('words').textContent = ''; D.clearRect(0, 0, dv.width, dv.height); if (ac) musicBus.gain.cancelScheduledValues(0), musicBus.gain.value = 1;
 }
-$('go').onclick = start;
-document.addEventListener('visibilitychange', () => { if (ac) document.hidden ? ac.suspend() : ac.resume(); });
+// The state the film would be in at the start of scene n: the picture, the light, the title and the sounds that are still running.
+function catchUp(n) {
+  Object.assign(X, { red: 0, redT: 0, out: 0, outT: 0, bright: 1, brightT: 1, hand: 0 }); shot = before = null; mixT = 1; let on = {}, title = null;
+  for (const part of EP.parts.slice(0, n)) for (const b of part.beats) {
+    if (b.stop) for (const k of [].concat(b.stop)) delete on[k]; if (b.hush) on = {}; if (b.sound && !b.once) on[b.sound] = b;
+    if (b.red != null) X.redT = X.red = b.red; if (b.out != null) X.outT = X.out = b.out; if (b.bright != null) X.brightT = X.bright = b.bright; if (b.title != null) title = b; if (b.play === 'chain' && b.goal) PL.known = b.goal;
+    if (b.shot === null) shot = null; else if (b.shot) { const def = { ...EP.shots[b.shot] }; shot = def.follow && shot ? { ...shot, picture: def.picture } : { seconds: 9, ...def }; shot.t = shot.seconds; shot.mix = 0; delete shot.most; }
+  }
+  for (const k in on) if (on[k].loop) live[k] = play('s:' + k, { ...on[k], fade: .6, late: 0 });
+  const [h, s] = $('title').children; if (title?.title) { h.textContent = title.title; s.textContent = title.sub || ''; } $('title').style.opacity = title?.title ? 1 : 0;
+}
+const long = b => (b.wait || 0) + (b.goal ? b.about || 8 : 0) + (b.say && !b.over ? buf['v:' + b.say]?.duration || .5 + PACK.lines[b.say].text.split(' ').length / 2.4 : 0);
+async function start(from = 0) {
+  const me = ++run, go = $('go'); go.disabled = true; go.textContent = 'One moment';
+  if (!began) { await openSound(); await Promise.all(Object.keys(PACK.pictures).map(openPicture)); if (me !== run) return; began = true; } go.blur(); wipe(); catchUp(from);
+  $('start').style.opacity = 0; setTimeout(() => $('start').hidden = me === run && window.__beat !== 'end', 800);
+  for (let i = from; i < EP.parts.length; i++) { const { id, beats } = EP.parts[i], all = beats.reduce((t, b) => t + long(b), 0) || 1; let t = 0;
+    for (const b of beats) { window.__beat = id + ' ' + JSON.stringify(b); tell({ k: 'at', part: i, q: t / all, to: (t + long(b)) / all, secs: long(b) }); await beat(b); if (me !== run) return; t += long(b); } }
+  hush(.5); window.__beat = 'end'; tell({ k: 'end' }); $('h').textContent = EP.end.title; $('sub').textContent = EP.end.text; $('turn')?.remove(); go.textContent = 'Watch again'; go.disabled = false; $('start').hidden = false; requestAnimationFrame(() => $('start').style.opacity = 1); $('title').style.opacity = 0;
+}
+$('go').onclick = () => start();
+document.addEventListener('visibilitychange', () => { if (!inside && ac) pause(document.hidden); });
+// Inside the series player: it tells the film what to do, the film tells it where it is.
+if (inside) {
+  document.body.classList.add('inside');
+  addEventListener('message', e => { const m = e.data; if (e.source !== parent || !m?.player) return; if (m.k === 'scene') { pause(false); start(Math.max(0, Math.min(EP.parts.length - 1, m.part | 0))); } if (m.k === 'pause') pause(!!m.on); if (m.k === 'sound') { loud = m.on ? 1 : 0; if (vol) vol.gain.setTargetAtTime(loud, ac.currentTime, .03); } });
+  addEventListener('pointermove', () => tell({ k: 'move' })); addEventListener('pointerdown', e => tell({ k: 'tap', touch: e.pointerType === 'touch' }));
+  addEventListener('keydown', e => { if (!PL.on?.live || e.key === 'Escape' || e.key === 'k') { tell({ k: 'key', key: e.key }); if (e.key === ' ' || e.key.startsWith('Arrow')) e.preventDefault(); } });
+}
 addEventListener('resize', fit); fit();
-let last = 0; const loop = t => { const real = (t - last) / 1000 || 0, dt = Math.min(.05, real); last = t; if (!window.__hold) { frame(dt); plays(Math.min(.2, real)); bubbles(dt); } requestAnimationFrame(loop); };
+let last = 0, hands = false; const loop = t => { const real = (t - last) / 1000 || 0, dt = Math.min(.05, real); last = t; if (!window.__hold && !paused) { frame(dt); plays(Math.min(.2, real)); bubbles(dt); const h = !!PL.on?.live; if (h !== hands) tell({ k: 'hands', on: hands = h }); } requestAnimationFrame(loop); };
 requestAnimationFrame(loop);
-window.__t = { bubbles, level: () => { if (!tap) return 0; const d = new Float32Array(2048); tap.getFloatTimeDomainData(d); return d.reduce((m, x) => Math.max(m, Math.abs(x)), 0); }, X, shots: PACK.episode.shots, frame, openPicture, beat, openAll: () => Promise.all(Object.keys(PACK.pictures).map(openPicture)), show: (name, at) => { shot = { seconds: 9, ...PACK.episode.shots[name], t: at || 0 }; before = null; mixT = 1; } };
+tell({ k: 'ready' });
+window.__t = { pause, start, timers, sources, live, get paused() { return paused; }, get shot() { return shot; }, bubbles, level: () => { if (!tap) return 0; const d = new Float32Array(2048); tap.getFloatTimeDomainData(d); return d.reduce((m, x) => Math.max(m, Math.abs(x)), 0); }, X, shots: PACK.episode.shots, frame, openPicture, beat, openAll: () => Promise.all(Object.keys(PACK.pictures).map(openPicture)), show: (name, at) => { shot = { seconds: 9, ...PACK.episode.shots[name], t: at || 0 }; before = null; mixT = 1; } };

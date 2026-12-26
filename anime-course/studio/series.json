@@ -1,0 +1,10 @@
+{
+ "seasons": [
+  {"n": 1, "name": "Fire to numbers", "about": "He knows nothing real. Energy, counting, shadows, waves."},
+  {"n": 2, "name": "Change", "about": "The machine is always faster than him. Slopes, sums and small steps."}
+ ],
+ "next": "Season 3, Electricity, comes next.",
+ "covers": {"s01e01-sharp": "lookup", "s01e02": "joy", "s01e03": "write", "s01e04": "spy", "s01e05": "roll", "s01e06": "panic", "s01e07": "half", "s01e08": "shield",
+  "s02e09": "duel", "s02e10": "ground", "s02e11": "gap", "s02e12": "falling", "s02e13": "back", "s02e14": "pupil", "s02e15": "girlbook", "s02e16": "bang", "s02e17": "threelook", "s02e18": "rocketlow"},
+ "focus": {"s01e01-sharp": 64, "s01e02": 74, "s01e03": 55, "s01e04": 50, "s01e05": 56, "s01e06": 40, "s01e07": 26, "s01e08": 42, "s02e09": 14, "s02e10": 32, "s02e11": 50, "s02e12": 64, "s02e13": 50, "s02e14": 50, "s02e15": 28, "s02e16": 42, "s02e17": 50, "s02e18": 50}
+}

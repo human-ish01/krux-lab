@@ -1,6 +1,7 @@
 """The studio tool: check, build, status, verdict. Plain Python, nothing to install.
   python studio/studio.py check [episode]
   python studio/studio.py build s01e01
+  python studio/studio.py series          the series player, watch/index.html (add "all" to build every episode first)
   python studio/studio.py status
   python studio/studio.py verdict "thing" yes|no "their words"
 """
@@ -125,6 +126,34 @@ def build(eid):
     print(f"Built {out} ({out.stat().st_size / 1e6:.1f} MB)")
 
 
+def series():
+    """One page for everything: the seasons, the episodes, and the player around each built film."""
+    import io
+    from PIL import Image
+    conf, seasons = load(STUDIO / "series.json"), []
+    for s in conf["seasons"]:
+        eps = []
+        for e in episodes():
+            m = re.match(rf"s{s['n']:02d}e(\d+)", e)
+            if not m or not (ROOT / "episodes" / e / "build" / "index.html").exists():
+                continue
+            d, ep = load(ROOT / "episodes" / e / "episode.json"), ROOT / "episodes" / e
+            pic = ep / "pictures" / f"{conf['covers'][e]}.jpg"
+            small = io.BytesIO()
+            Image.open(pic).convert("RGB").resize((640, 360), Image.LANCZOS).save(small, "JPEG", quality=80)
+            said = {b["say"] for p in d["parts"] for b in p["beats"] if b.get("say")}
+            about = d["about"].split(": ", 1)[-1]
+            eps.append({"id": e, "season": s["n"], "n": int(m[1]), "title": d["name"], "about": about[0].upper() + about[1:], "parts": [p["target_seconds"] for p in d["parts"]],
+                        "secs": sum(p["target_seconds"] for p in d["parts"]), "voices": all((ep / "voice" / f"{i}.mp3").exists() for i in said), "src": f"../episodes/{e}/build/index.html",
+                        "thumb": "data:image/jpeg;base64," + base64.b64encode(small.getvalue()).decode(), "focus": conf["focus"].get(e, 50), "big": f"../episodes/{e}/pictures/{pic.name}"})
+        seasons.append({**s, "eps": eps})
+    page = (STUDIO / "player" / "series.html").read_text(encoding="utf-8").replace("@NEXT", conf["next"]).replace('"@SEASONS"', json.dumps(seasons).replace("</", "<\\/"))
+    out = ROOT / "watch" / "index.html"
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(page, encoding="utf-8")
+    print(f"Built {out}: {sum(len(s['eps']) for s in seasons)} episodes")
+
+
 def episodes():
     return sorted(p.parent.name for p in (ROOT / "episodes").glob("*/episode.json"))
 
@@ -141,6 +170,12 @@ def main(a):
         sys.exit(fail)
     elif cmd == "build":
         build(a[1])
+    elif cmd == "series":
+        if "all" in a:
+            for e in episodes():
+                if (ROOT / "episodes" / e / "sound").exists():
+                    build(e)
+        series()
     elif cmd == "verdict":
         if len(a) != 4 or a[2] not in ("yes", "no"):
             sys.exit(__doc__)

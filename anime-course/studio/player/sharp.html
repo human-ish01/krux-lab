@@ -34,7 +34,7 @@ body.hands{touch-action:none;-webkit-user-select:none;user-select:none}
 #go{min-height:52px;padding:0 28px;border:0;border-radius:10px;background:#f7f4ea;color:#17161a;font:500 17px Inter,sans-serif;cursor:pointer}
 #go:disabled{background:#3a383d;color:#cfc8b8;cursor:default}
 #go:focus-visible{outline:3px solid #fff;outline-offset:6px}
-[hidden]{display:none!important}
+[hidden]{display:none!important}.inside #start{display:none}.still #hint{opacity:0!important}
 </style></head><body>
 <div id="stage"><canvas id="c"></canvas></div><canvas id="p"></canvas><div id="nodes" hidden></div><div id="num" aria-hidden="true"></div><div id="hint" role="status"></div><div id="title"><b></b><span></span></div><canvas id="d"></canvas><div id="words" aria-live="polite"></div>
 <div id="start"><h1 id="h">@NAME</h1><p id="sub">Use headphones. Sit in the dark.</p><p id="turn">Turn your phone sideways.</p><button id="go">Begin</button></div>
