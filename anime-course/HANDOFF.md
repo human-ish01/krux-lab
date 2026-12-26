@@ -10,6 +10,16 @@
 - Seven lines of Episodes 1 and 2 (p05a p06c p06d p07a, q01d q07a q08a) have later retakes in the recording folder. The film keeps the versions the owner may already have heard; both are clear. Beware: `play_all.py --voices` on those two episodes copies the retakes in.
 - **Tests draw with the graphics card now** (`GL=card`, the default on Windows). `--jobs 4` takes about five minutes an episode; if parts "DID NOT FINISH", run those with `--jobs 2`. `GL=soft` uses the processor: very slow, only while the card records voices.
 
+## Extra skills on this PC (owner's wish, 27 December 2026)
+
+Set up for `krux-lab` and `krux-anime` only, in `.claude/skills/` (never commit it, the repository is public). Full copies are in `C:/Users/user/.claude/skill-library`. **They change nothing in the finished episodes, and the rules on this page win over any recipe in them.**
+
+- **`nano-code2video`** and **`nano-coding`** (NVlabs/nanolize): short, cheap code for films. The most useful for our player; read its `references/threejs.md`.
+- **`mengto-library`** (MengTo/Skills): 310 design recipes behind one search page. Grep `INDEX.md`, open one recipe.
+- **`code-to-video-cpp`** (petergpt/cpp-3d-styles): 630 looks. Good for ideas: `python scripts/styles.py find "night rain"`. Its C++ cannot be rendered here, there is no compiler on this PC.
+- **Blender plugin**, 28 skills (EL4CTEO/blender-skills), tried with Blender 5.2.2. Set `BLENDER_EXE=C:/Program Files/Blender Foundation/Blender 5.2/blender.exe`. Gaussian splats need 5.3.
+- **The `nanolize` plugin is switched off:** its job runner does not support Windows and its helper crashes now and then.
+
 ## Newest facts (they win over everything below)
 
 - **Pictures: only the LOCAL Coframe**, connector `coframe-local` (`node C:/Users/user/Desktop/Projects/coframestudio-main/connector/scripts/local.mjs`). It was added to Claude Code on 26 December; its tools load in a new chat. Never change anything in `coframe-preprod` again. Same project `prj_xveso1vzph2ik8nf`: 296 items, all 13 locked people are there. First call `list_projects`; if the project is missing, stop and tell the owner. Finished pictures lie in `connector/data/library/<project>/`. Never edit, move or delete anything in `data/`.
