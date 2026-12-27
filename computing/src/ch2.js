@@ -44,9 +44,9 @@ const SCENES = [
     act('Turn on the lights', () => { snd.punch(); snd.room(1); W.lights(1, 0.6, 0); W.shot('wide', 4200); say('They call it **the Baby**. About 550 glass tubes. ENIAC had 18,000.'); done(); }); } },
   { shot: 'racks', light: [1, 0.6, 0.8], line: 'Every computer has three parts. Find them here.', more: 'Input: what you give. Process: what the machine does. Output: what you get.', on() { show(); flow(-1);
     W.setTags([['1. Input: the buttons', W.PLACE.buttons], ['2. Process: the glass tubes', W.PLACE.valves], ['3. Output: the small screen', W.PLACE.screen]]); done(); } },
-  { shot: 'buttons', light: [0.8, 0.5, 0.8], stage: IN, line: 'Your input: two numbers, and what to do with them.', more: 'All of it goes in by these buttons.', on() {
+  { shot: 'buttons', light: [0.8, 0.5, 0.8], stage: IN, line: 'A button is a switch, like a light switch. Pressed, electricity goes in. Not pressed, it does not.', more: 'That is how you give input. Give two numbers now.', on() {
     let at = s.a < 0 ? 0 : s.b < 0 ? 1 : 2; show(); flow(0);
-    const fin = () => { say(`Your input: **${s.a}, ${s.b}, ${s.op}**. On ENIAC, “${s.op}” was days of cables. Here it is a few buttons.`); notebook.add(1, `**Input:** ${s.a}, ${s.b} and “${s.op}”. All by buttons.`); done(); };
+    const fin = () => { say(`Your input: **${s.a}, ${s.b}, ${s.op}**. Each one went in as a pattern of on and off.`, `On ENIAC, “${s.op}” was days of cables. Here it is a few buttons.`); notebook.add(1, `**Input:** ${s.a}, ${s.b} and “${s.op}”. All by buttons.`); done(); };
     const ask = () => { hint('Your turn: what should it do?'); say('Good. Now tell it what to do with them.');
       ['Add', 'Take away'].forEach((t) => act(t, () => { s.op = t.toLowerCase(); s.ran = s.changed = false; snd.punch(); show(); F(); document.querySelectorAll('#acts button').forEach((b) => b.remove()); fin(); }, { quiet: t !== 'Add' })); };
     const p = panel('The buttons', 'Pick one digit, then one more.'); p.append(pad((d) => { if (at > 1) return; at++ ? (s.b = d) : (s.a = d); snd.click(); show(); F(); at > 1 ? ask() : say(`First number: **${s.a}**. Now the second.`); }));
