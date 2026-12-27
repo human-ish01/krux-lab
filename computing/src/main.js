@@ -74,15 +74,22 @@ const SCENES = [
     act('Show me', () => { got = [...good]; see(); yes(`The holes say **${+good.join('')}**.`); }, { quiet: true });
   } },
   { shot: 'all', light: [0.9, 0.7, 0.8], line: 'That is [[computing|computing]]. You give something. The machine does small steps. You get something back.', on() { W.wake(0.9); W.busy(5); W.setTags([['1. You give', W.PLACE.in], ['2. Machine does', W.PLACE.steps], ['3. You get', W.PLACE.out]]); act('And my phone?', () => { say('Same on your phone. You give a touch. Tiny switches add. You get light on the screen.', 'Only smaller, and much faster.'); done(); idea('build', 'You can build the smallest one'); }); } },
-  { shot: 'walk', light: [0.7, 0.6, 0.2], line: 'Now a new question comes.', more: 'The adding takes under a second. But the cables are set for the old question.', on() { W.cables(true); W.busy(3); act('Pull out the cables', () => { W.busy(0); W.cables(false); snd.click(); W.wake(0); ['pull', 'speed', 'height'].forEach(W.blank); W.lights(0.06, 0.05, 0.25); snd.room(0); say('Changing the cables could take days. For under a second of work.', 'What if the steps could go in on a card, like the number?'); notebook.add(4, '**The problem:** new question, new cables. Days.'); store.set('computing.done', [1]); $('.nav-next .words').textContent = 'Start again'; done(); }); } },
+  { shot: 'walk', light: [0.7, 0.6, 0.2], stage: 'Bottleneck 1', line: 'Now a new question comes.', more: 'The adding takes under a second. But the cables are set for the old question.', on() { W.cables(true); W.busy(3); act('Pull out the cables', () => { W.busy(0); W.cables(false); snd.click(); W.wake(0); ['pull', 'speed', 'height'].forEach(W.blank); W.lights(0.06, 0.05, 0.25); snd.room(0); say('Changing the cables could take days. For under a second of work.', 'What if the steps could go in on a card, like the number?'); notebook.add(4, '**Bottleneck 1:** new question, new cables. Days.'); done(); }); } },
+  { shot: 'tube', light: [0.35, 0.4, 0.2], stage: 'Bottleneck 2', line: 'Remember the glass switch? This room has about 18,000 of them.', more: 'They glow hot, like bulbs. And bulbs burn out.', on() {
+    W.tube.visible = true; W.charge(false); W.wake(0.9);
+    act('Burn one out', () => { W.burn(true); snd.click(); W.wake(0); ['pull', 'speed', 'height'].forEach(W.blank); W.lights(0.08, 0.05, 0.2); snd.room(0); say('One dead tube, and the answer can be wrong. Humans must find it.', 'At first, several burned out almost every day. About half the time, the machine could not work.'); notebook.add(5, '**Bottleneck 2:** tubes burn out. Half the time, no work.'); done(); }); } },
+  { shot: 'all', light: [0.9, 0.7, 0.8], stage: 'Bottleneck 3', on() { W.wake(0.9);
+    choose('How many numbers can this whole room keep inside at one time?', ['20', '2,000', '2 million'], 0, 'Only 20. Look at how few boxes stay lit.', () => go(st.at + 1), () => go(st.at - 1)); } },
+  { shot: 'door', light: [0.55, 0.04, 0.3], stage: 'Bottleneck 3', line: 'Only 20 numbers. Ten digits each.', more: 'One photo on your phone is millions of numbers. Here, almost everything had to wait outside, on cards.', on() { W.keep(20); notebook.add(6, '**Bottleneck 3:** room for only 20 numbers.'); done(); } },
+  { shot: 'wide', light: [0.25, 0.3, 0.2], stage: 'The three bottlenecks', line: 'ENIAC worked. But three walls stood in the way.', more: '[[walls|Days of cables. Tubes that burn out. Room for only 20 numbers.]] Chapter 2 starts at the first wall.', on() { W.wake(0.2); store.set('computing.done', [1]); $('.nav-next .words').textContent = 'Start again'; done(); idea('walls', 'ENIAC’s three bottlenecks'); } },
 ];
 const END = SCENES.length - 1;
 
 function go(k) {
   st.at = Math.max(0, Math.min(END, k)); const b = SCENES[st.at], id = ++turn;
-  W.stop(); W.busy(0); W.tube.visible = false; W.cables(false); W.card.hide(); W.answer.hide(); W.setTags([]); tags = [];
+  W.stop(); W.busy(0); W.burn(false); W.tube.visible = false; W.cables(false); W.card.hide(); W.answer.hide(); W.setTags([]); tags = [];
   clearScene(); $('#title-card').classList.add('hidden'); $('#dialogue').classList.remove('hidden');
-  who({ In: 'In · what you give', Inside: 'Inside · what the machine does', Out: 'Out · what you get' }[b.stage] || 'Chapter 1'); if (b.line) say(b.line, b.more);
+  who({ In: 'In · what you give', Inside: 'Inside · what the machine does', Out: 'Out · what you get' }[b.stage] || b.stage || 'Chapter 1'); if (b.line) say(b.line, b.more);
   $('.nav-back').disabled = $('#prev-scene').disabled = !st.at; $('#next-scene').disabled = st.at === END;
   $('#act-label').innerHTML = `<span class="long">Ch 1 · ${TITLE} · </span>${st.at + 1} / ${END + 1}`;
   if (st.at > 3 && st.push.some((d) => d < 0)) st.push = [3, 7]; // jumped ahead: use an example
@@ -100,7 +107,7 @@ function openMenu() {
   const b = document.createElement('button');
   b.className = 'shelf-item current';
   b.append(bookCover({ title: 'Counting room', tag: 'Ch 1', num: '1', done: store.get('computing.done', []).includes(1) }));
-  b.insertAdjacentHTML('beforeend', `<div><div class="s-title">${TITLE}</div><div class="eyebrow s-meta">~10 min · you are here</div><div class="s-log">Paper in, light inside, paper out.</div></div>`);
+  b.insertAdjacentHTML('beforeend', `<div><div class="s-title">${TITLE}</div><div class="eyebrow s-meta">~12 min · you are here</div><div class="s-log">Paper in, light inside, paper out.</div></div>`);
   b.onclick = () => { el.classList.add('hidden'); again(); };
   el.querySelector('.shelf').append(b);
   el.classList.remove('hidden');

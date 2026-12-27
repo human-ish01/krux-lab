@@ -78,10 +78,20 @@ export const LESSONS = {
     ],
     seeAlso: ['switch', 'adding'],
   },
+  walls: {
+    title: 'ENIAC’s three bottlenecks', term: 'the three walls', eyebrow: 'Our notes · page 6',
+    big: 'The machine worked. These three things held it back. Each one pushed people to the next idea.',
+    body: [
+      '<table><tr><th>Bottleneck</th><th>What it cost</th><th>The idea it pushed</th></tr><tr><td>1. The steps are cables</td><td>days for a new question</td><td>keep the steps inside, like numbers</td></tr><tr><td>2. Tubes burn out</td><td>at first, no work about half the time</td><td>a switch with nothing to burn</td></tr><tr><td>3. Room for 20 numbers</td><td>the rest waits outside, on cards</td><td>a much bigger memory</td></tr></table>',
+      'Also: it ate 150 kilowatts of electricity. Later, with better tubes, only about one burned out every two days.',
+    ],
+    notes: ['Numbers checked with Wikipedia’s ENIAC page, December 2026.'],
+    seeAlso: ['program', 'switch'],
+  },
   real: {
     title: 'What is real here', eyebrow: 'Our notes · sources',
     big: 'Real: forty panels along three walls, ten columns of ten counting places on a number box, cards in and out, cables as the program, about 5,000 additions a second.',
-    body: ['Made simpler: where each switch sits, the names on the three boxes, how numbers below zero are shown (the real one used a trick with nines), and a flight without air.', 'Checked with the US Army’s ENIAC history and Presper Eckert’s Smithsonian interview, December 2026.'],
+    body: ['Made simpler: where each switch sits, the names on the three boxes, how numbers below zero are shown (the real one used a trick with nines), and a flight without air.', 'Checked with the US Army’s ENIAC history, Presper Eckert’s Smithsonian interview and Wikipedia’s ENIAC page, December 2026. Which 20 boxes hold the numbers is made simpler too.'],
   },
   mine: {
     title: 'My notes', eyebrow: 'Saved in this browser only',

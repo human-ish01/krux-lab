@@ -66,6 +66,8 @@ export async function makeWorld(host, tagBox) {
   const number = (box, v) => { const s = String(Math.abs(v)).padStart(10, '0'); for (let c = 0; c < 10; c++) lampAt(BOX[box], c, +s[c]); };
   const others = [...Array(N).keys()].filter((p) => !Object.values(BOX).includes(p));
   const wake = (share) => others.forEach((p) => { for (let c = 0; c < 10; c++) lampAt(p, c, Math.random() < share ? (Math.random() * 10) | 0 : -1); });
+  // Only the first n boxes hold a number; every other one is dark.
+  const keep = (n) => { for (let p = 0; p < N; p++) for (let c = 0; c < 10; c++) lampAt(p, c, p < n ? (Math.random() * 10) | 0 : -1); };
   const shuffle = (n) => { for (let k = 0; k < n; k++) { const p = others[(Math.random() * others.length) | 0], c = (Math.random() * 10) | 0; if (lit[p * 10 + c] >= 0) lampAt(p, c, (lit[p * 10 + c] + 1) % 10); } };
 
   // ---------- paper: name plates, the 0 to 9 scale, and the cards ----------
@@ -226,11 +228,12 @@ export async function makeWorld(host, tagBox) {
   electrons(0.4); wake(0); fit();
 
   return {
-    shot, lights, number, wake, setTags, beat, PLACE, lines, plates, tube, S,
+    shot, lights, number, wake, keep, setTags, beat, PLACE, lines, plates, tube, S,
     busy: (n) => (busy = calm ? 0 : n),
     blank: (b) => { for (let c = 0; c < 10; c++) lampAt(BOX[b], c, -1); },
     cables: (on) => Object.values(lines).forEach((l) => (l.m.visible = on)),
     charge(on) { S.shut = on; net.material.color.set(on ? 0xff6a4a : 0xcfcabd); if (calm) { E.forEach((e) => (e.r = 0.0035 + Math.random() * (on ? 0.0085 : 0.022))); electrons(0); } },
+    burn(on) { on ? hot.material.color.setRGB(0.05, 0.03, 0.02) : hot.material.color.setRGB(5, 1.7, 0.4); el.visible = !on; },
     sheet: (which) => (which ? answer : card).sheet,
     card: { show() { card.visible = true; onTable(); }, hide() { card.visible = false; }, draw: (h, f) => card.redraw(h, 'KRUX LAB · INPUT', f),
       async feed() { card.visible = true; await go(card, poseNear(rd, [-0.2, 0.05, 1.243]), 1700, 0.28); await run(250, () => {}); await go(card, poseNear(rd, [0.2, 0.05, 1.075]), 1300); card.visible = false; } },
