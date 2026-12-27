@@ -240,6 +240,7 @@ export async function makeWorld(host, tagBox) {
     answer: { draw: (h) => answer.redraw(h, 'KRUX LAB · ANSWER', 3), hide() { answer.visible = false; },
       async out() { near(answer, pn, [0.2, -0.02, 1.02]); answer.visible = true; await go(answer, poseNear(pn, [-0.28, -0.02, 0.965]), 1500); },
       lift(ms = 1500) { answer.visible = true; ghost.position.copy(B(1.13, -0.36, 1.32)); ghost.quaternion.setFromEuler(new THREE.Euler(-0.6, 0, 0)); return go(answer, pose(ghost), ms, 0.1); } },
+    dispose() { R.setAnimationLoop(null); removeEventListener('resize', fit); tagBox.replaceChildren(); R.dispose(); R.domElement.remove(); },
     stop() { [...jobs].forEach((j) => { j.fn(1); j.ok(); }); jobs.clear(); },
   };
 }

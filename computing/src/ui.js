@@ -13,7 +13,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export const rich = (s) => String(s)
   .replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c])
-  .replace(/\[\[([a-z]+)\|(.+?)\]\]/g, '<button class="term" data-page="$1">$2</button>')
+  .replace(/\[\[([a-z0-9]+)\|(.+?)\]\]/g, '<button class="term" data-page="$1">$2</button>')
   .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 document.addEventListener('click', (e) => { const t = e.target.closest?.('[data-page]'); if (t) hooks.openPage(t.dataset.page); });
 

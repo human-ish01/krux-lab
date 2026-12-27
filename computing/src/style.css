@@ -59,3 +59,7 @@ canvas.sky { width: 100%; display: block; margin: 8px 0 10px; border-radius: 8px
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; } }
 @media (max-width: 760px) { #act-label .long { display: none; } }
 @media (max-width: 1100px) { #notebook { display: none !important; } }
+.rowview { width: 100%; display: block; border-radius: 6px; margin: 2px 0 8px; }
+.rowname { font-size: 12.5px; color: var(--ink-2); margin-top: 6px; }
+.rowname b { font-family: var(--mono); font-weight: 600; color: var(--ink); }
+.panel > .pad { grid-template-columns: repeat(5, 1fr); margin-top: 8px; }

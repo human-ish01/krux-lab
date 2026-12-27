@@ -8,6 +8,12 @@ You turn on the lights in ENIAC's room, 1946. You punch a number into a paper ca
 
 The Notes button holds the ideas in plain words, a real adder to build in 30 minutes, and a page for your own notes (kept in your browser only).
 
+## Chapter 2 · The steps go inside (16 scenes, about 13 minutes)
+
+The Manchester Baby, 1948. You key two numbers and four steps into the same screen of dots and dashes, watch a pointer walk down the rows, read the answer in marks, then change one row to ask a new question. It ends on the Baby's three bottlenecks: speaking in marks, slow hot tubes, 32 rows that fade.
+
+Made simpler than the record: the real Baby had seven orders and could only take away. Ours are take, add, take away, put, stop. The in-course page "What is real in chapter 2" says so. Code: `src/ch2.js`, `src/world2.js`; the room is modelled and baked by `tools/stage/baby.py`.
+
 ## Run
 
 ```
@@ -31,5 +37,6 @@ npm run build    # static site in computing/dist
 
 - US Army, [The ENIAC Story](https://ftp.arl.mil/mike/comphist/eniac-story.html): 30 tons, 20 hours by hand against 30 seconds, ten counters of ten in a number box, cables and trays.
 - [Presper Eckert's Smithsonian interview](https://americanhistory.si.edu/comphist/eckert.htm).
+- [Manchester Baby on Wikipedia](https://en.wikipedia.org/wiki/Manchester_Baby), checked December 2026: first ran 21 June 1948, 32 rows of 32 marks on a Williams tube (dot 0, dash 1, fading in about 0.2 s), about 550 valves, about 700 steps a second, first program 17 rows, 3.5 million steps, 52 minutes.
 - [ENIAC on Wikipedia](https://en.wikipedia.org/wiki/ENIAC): 40 panels, IBM card reader and punch, 5,000 additions a second, set-up taking days.
 - George Stibitz's kitchen-table adder, November 1937: [Wikipedia](https://en.wikipedia.org/wiki/George_Stibitz) and the [Computer History Museum](https://www.computerhistory.org/revolution/birth-of-the-computer/4/85/346).

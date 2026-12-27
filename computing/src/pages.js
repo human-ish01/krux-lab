@@ -88,6 +88,40 @@ export const LESSONS = {
     notes: ['Numbers checked with Wikipedia’s ENIAC page, December 2026.'],
     seeAlso: ['program', 'switch'],
   },
+  marks: {
+    title: 'A number as dots and dashes', term: 'marks', eyebrow: 'Our notes · chapter 2',
+    big: 'Each mark in a row has a worth: 1, 2, 4, 8, 16. A long dash counts. A short dot does not.',
+    diagram(d) {
+      [1, 2, 4, 8, 16].forEach((w, k) => { const x = 120 + k * 100, on = k === 0 || k === 2; d.text(x, 70, String(w), { size: 26, color: on ? d.TEAL : d.SOFT }); on ? d.line(x - 26, 110, x + 26, 110, { w: 6, color: d.TEAL }) : d.circle(x, 110, 8, { fill: d.INK, fillStyle: 'solid' }); });
+      d.text(320, 180, 'dashes under 1 and 4', { size: 20, color: d.SOFT }); d.text(320, 222, '1 + 4 = 5', { size: 30 });
+    },
+    body: ['With only two kinds of mark, the machine can still write any number. It just needs more marks for bigger ones.'],
+    seeAlso: ['place', 'stored'],
+  },
+  stored: {
+    title: 'Steps are numbers too', term: 'stored program', eyebrow: 'Our notes · chapter 2',
+    big: 'A step like “add row 11” is kept as marks in a row, just like a number. A pointer walks down the rows and does each one.',
+    diagram(d) {
+      ['take row 10', 'add row 11', 'put it in row 12', 'stop'].forEach((t, k) => { const y = 30 + k * 50; d.rect(200, y, 300, 38, k === 1 ? { color: d.TEAL } : {}); d.text(350, y + 26, t, { size: 20 }); d.text(170, y + 26, String(k + 1), { size: 18, color: d.SOFT }); });
+      d.arrow(60, 99, 150, 99, { color: d.TEAL, label: 'pointer', ly: 82, lx: 100 });
+    },
+    body: ['To ask a new question, you change the marks. No cable moves.', 'The machine cannot tell a step from a number. Whatever the pointer stands on, it does.'],
+    seeAlso: ['program', 'marks'],
+  },
+  walls2: {
+    title: 'The Baby’s three bottlenecks', term: 'three new walls', eyebrow: 'Our notes · chapter 2',
+    big: 'The Baby broke ENIAC’s first wall. These three held it back next.',
+    body: [
+      '<table><tr><th>Bottleneck</th><th>What it cost</th><th>The idea it pushed</th></tr><tr><td>1. You speak in marks</td><td>slow to key in, one slip breaks it</td><td>let humans write words, and let a program turn them into marks</td></tr><tr><td>2. Slow, hot tubes</td><td>about 700 steps a second, 52 minutes for the first program</td><td>a switch with nothing to burn</td></tr><tr><td>3. 32 rows that fade</td><td>no room, and it must redraw all the time</td><td>a memory that is big and stays</td></tr></table>',
+    ],
+    notes: ['Numbers checked with Wikipedia’s Manchester Baby page, December 2026.'],
+    seeAlso: ['walls', 'stored'],
+  },
+  real2: {
+    title: 'What is real in chapter 2', eyebrow: 'Our notes · sources',
+    big: 'Real: it first ran on 21 June 1948 in Manchester. 32 rows of 32 marks on a glass screen, a dot for 0 and a dash for 1, keyed in by buttons, read from the screen. About 550 tubes.',
+    body: ['Real too: the smallest mark is on the left, the first marks of a step say which row, and marks 14 to 16 say which order. The first program had 17 rows and ran 52 minutes.', 'Made simpler: the real Baby had seven orders and could only take away, so adding took a trick. Our orders (take, add, take away, put, stop) are friendlier. Where each button and tube sits is also made up.', 'Checked with Wikipedia’s Manchester Baby page, December 2026.'],
+  },
   real: {
     title: 'What is real here', eyebrow: 'Our notes · sources',
     big: 'Real: forty panels along three walls, ten columns of ten counting places on a number box, cards in and out, cables as the program, about 5,000 additions a second.',
