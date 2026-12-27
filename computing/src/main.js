@@ -11,7 +11,7 @@ import { $, advance, clearScene, done, hooks, notebook, saveSettings, say, setti
 const CHAPTERS = [ch1, ch2], SAVE = 'computing.place.3', COLORS = ['#0d9488', '#334155'];
 const WHO = { In: 'In · what you give', Inside: 'Inside · what the machine does', Out: 'Out · what you get' };
 let C = -1, W = null, scenes = [], at = 0, turn = 0, loading = 0;
-const seen = () => store.get('computing.done', []);
+const seen = () => store.get('computing.done.2', []);
 const save = () => store.set(SAVE, { ch: C, at, notes: notebook.data(), keep: CHAPTERS[C].keep() });
 
 const D = { next: () => go(at + 1), back: () => go(at - 1), alive: (id) => id === turn };
@@ -26,7 +26,7 @@ function go(k) {
   $('.nav-back').disabled = $('#prev-scene').disabled = !at; $('#next-scene').disabled = at === end;
   $('#act-label').innerHTML = `<span class="long">Ch ${C + 1} · ${ch.title} · </span>${at + 1} / ${end + 1}`;
   if (!at) titleCard(`Chapter ${C + 1}`, ch.title, ch.kicker);
-  if (at === end) { store.set('computing.done', [...new Set([...seen(), C])]); $('.nav-next .words').textContent = CHAPTERS[C + 1] ? `Chapter ${C + 2}` : 'Start again'; }
+  if (at === end) { store.set('computing.done.2', [...new Set([...seen(), C])]); $('.nav-next .words').textContent = CHAPTERS[C + 1] ? `Chapter ${C + 2}` : 'Start again'; }
   W.lights(...b.light); b.on(id); W.shot(b.shot);
   save();
 }
@@ -70,7 +70,7 @@ function openSettings() {
     <label class="setting"><span>Type the lines out<small>Letter by letter, or all at once.</small></span><input type="checkbox" ${settings.typing ? 'checked' : ''}></label>
     <div class="setting"><span>Start over<small>Back to chapter 1, scene 1. Your own notes stay.</small></span><button class="btn-secondary">Start over</button></div></div>`;
   el.querySelector('input').onchange = (e) => { settings.typing = e.target.checked; saveSettings(); };
-  el.querySelector('.btn-secondary').onclick = () => { el.classList.add('hidden'); store.set('computing.done', []); play(0, 0); };
+  el.querySelector('.btn-secondary').onclick = () => { el.classList.add('hidden'); store.set('computing.done.2', []); play(0, 0); };
   el.classList.remove('hidden');
 }
 for (const id of ['#menu', '#settings']) $(id).onclick = (e) => { if (e.target === $(id) || e.target.closest('[data-close], [data-page]')) $(id).classList.add('hidden'); };

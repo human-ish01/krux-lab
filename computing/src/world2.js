@@ -45,7 +45,7 @@ export async function makeBaby(host, tagBox) {
   glassy.position.copy(B(SX, SY, SZ)); scene.add(glassy);
   const S = { mem: new Uint32Array(32), mark: -1, power: 0, want: 0 };
   function draw() {
-    const g = sg, n = 1024, a = 226, step = (n - 2 * a) / 32, p = S.power;
+    const g = sg, n = 1024, a = 168, step = (n - 2 * a) / 32, p = S.power;
     g.fillStyle = '#020604'; g.fillRect(0, 0, n, n);
     const glow = g.createRadialGradient(n / 2, n / 2, 40, n / 2, n / 2, n / 2);
     glow.addColorStop(0, `rgba(40,110,80,${0.2 * p})`); glow.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = glow; g.fillRect(0, 0, n, n);
@@ -56,7 +56,7 @@ export async function makeBaby(host, tagBox) {
       for (let c = 0; c < 32; c++) {
         const one = (S.mem[r] >>> c) & 1, x = a + (c + 0.5) * step;
         g.fillStyle = one ? `rgba(${hot ? '225,255,235' : '150,255,200'},${p})` : `rgba(90,200,150,${(hot ? 0.75 : 0.5) * p})`;
-        one ? g.fillRect(x - step * 0.42, y - 2.6, step * 0.84, 5.2) : g.fillRect(x - 2.2, y - 2.2, 4.4, 4.4);
+        one ? g.fillRect(x - step * 0.42, y - 3.4, step * 0.84, 6.8) : g.fillRect(x - 2.8, y - 2.8, 5.6, 5.6);
       }
     }
     st.needsUpdate = true;
@@ -111,7 +111,7 @@ export async function makeBaby(host, tagBox) {
   // ---------- labels ----------
   let tags = [];
   const setTags = (list) => { tagBox.replaceChildren(); tags = list.map(([text, p, side = '']) => { const e = document.createElement('span'); e.textContent = text; e.className = side; const b = document.createElement('b'); e.append(b); tagBox.append(e); return { e, b, p: B(...p) }; }); return tags; };
-  const PLACE = { screen: [SX, FY - 0.03, SZ + 0.12], buttons: [BX, BY, BZ - 0.2], racks: [1.3, FY, RH + 0.1], valves: [0.98, FY - 0.06, 1.75] };
+  const PLACE = { screen: [SX, FY - 0.03, SZ + 0.12], buttons: [BX, BY, BZ + 0.15], racks: [1.3, FY, RH + 0.1], valves: [0.98, FY - 0.06, 1.75] };
 
   let last = performance.now(), slow = 0;
   const v = new THREE.Vector3();
