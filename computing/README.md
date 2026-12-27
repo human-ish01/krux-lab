@@ -50,3 +50,9 @@ npm run build    # static site in computing/dist
 - [Manchester Baby on Wikipedia](https://en.wikipedia.org/wiki/Manchester_Baby), checked December 2026: first ran 21 June 1948, 32 rows of 32 marks on a Williams tube (dot 0, dash 1, fading in about 0.2 s), about 550 valves, first program 17 rows, 3.5 million steps in 52 minutes (so about 1,100 steps a second).
 - [ENIAC on Wikipedia](https://en.wikipedia.org/wiki/ENIAC): 40 panels, IBM card reader and punch, 5,000 additions a second, set-up taking days.
 - George Stibitz's kitchen-table adder, November 1937: [Wikipedia](https://en.wikipedia.org/wiki/George_Stibitz) and the [Computer History Museum](https://www.computerhistory.org/revolution/birth-of-the-computer/4/85/346).
+
+## Lesson 1 ending: pictures (added 2026-12-28)
+
+Screens 15 to 20 show why the GPU was built for games, why the same card fits AI, and what the CPU still does.
+Pictures are in `src/img/`, with authors and licences in `src/img/CREDITS.md` (also shown under each photo on screen).
+Facts checked on Wikipedia on 2026-12-28: GeForce 256 (1999, sold as "the world's first GPU"), CUDA (2007), AlexNet (2012, two GTX 580 cards, five to six days).

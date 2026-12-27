@@ -36,3 +36,32 @@ export function trip(box, { cases = ['small', 'big', 'heavy'], after } = {}) {
   if (cases.length < 2) pick.style.display = 'none';
   w.append(pick, rows, note); box.append(w); show(cases[0]); return { show };
 }
+
+// A real picture you can zoom into until the dots show, and then the numbers on the dots.
+export function zoom(box, src, { fx = 0.14, fy = 0.38, after } = {}) {
+  const w = el('div', 'w-zoom'), c = el('canvas'), cap = el('div', 'cap'), img = new Image(), LEVELS = [1, 5, 24, 96];
+  c.width = 960; c.height = 540; const g = c.getContext('2d'); let level = 0, data;
+  const paint = () => {
+    if (!img.width) return;
+    const z = LEVELS[level], sw = img.width / z, sh = img.height / z, sx = Math.max(0, Math.min(img.width - sw, fx * img.width - sw / 2)), sy = Math.max(0, Math.min(img.height - sh, fy * img.height - sh / 2));
+    g.imageSmoothingEnabled = z < 4; g.drawImage(img, sx, sy, sw, sh, 0, 0, 960, 540);
+    cap.textContent = [`The whole picture: ${img.width} × ${img.height} dots.`, 'Closer. Still looks smooth.', 'Closer. Now you can see squares.', 'Each square is one dot. The number is how bright it is, 0 to 255.'][level];
+    if (z < 90) return;
+    const px = 960 / sw; g.font = '600 13px "Geist Mono", monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    for (let y = 0; y < Math.ceil(sh); y++) for (let x = 0; x < Math.ceil(sw); x++) {
+      const X = Math.floor(sx) + x, Y = Math.floor(sy) + y, i = (Y * img.width + X) * 4, v = Math.round(0.3 * data[i] + 0.59 * data[i + 1] + 0.11 * data[i + 2]);
+      g.fillStyle = v > 130 ? '#111' : '#fff'; g.fillText(v, (X - sx + 0.5) * px, (Y - sy + 0.5) * px);
+    }
+  };
+  img.onload = () => { const t = el('canvas'); t.width = img.width; t.height = img.height; const tg = t.getContext('2d'); tg.drawImage(img, 0, 0); try { data = tg.getImageData(0, 0, img.width, img.height).data; } catch { data = null; } paint(); };
+  img.src = src; w.append(c, cap); box.append(w);
+  return { step() { if (level < LEVELS.length - 1) level++; if (level === LEVELS.length - 1 && !data) level--; paint(); const last = level >= LEVELS.length - 1 || !data; if (last) after?.(); return last; } };
+}
+
+// The same moving dot drawn 10 times a second and 60 times a second.
+export function fps(box) {
+  const w = el('div', 'w-fps', '<div class="lane"><span>10 pictures a second</span><div><i></i></div></div><div class="lane"><span>60 pictures a second</span><div><i></i></div></div>'), [a, b] = w.querySelectorAll('i'); box.append(w);
+  const at = (t) => (0.5 - 0.5 * Math.cos(t * 1.6)) * 100;
+  const tick = (now) => { if (!w.isConnected) return; const t = now / 1000; b.style.left = at(t) + '%'; a.style.left = at(Math.floor(t * 10) / 10) + '%'; requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}
