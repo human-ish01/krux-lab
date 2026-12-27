@@ -96,7 +96,7 @@ export const LESSONS = {
       [['7', 190], ['5', 290], ['add', 390]].forEach(([t, x]) => { d.rect(x - 35, 95, 70, 60); d.text(x, 133, t, { size: 26 }); });
       d.text(320, 190, 'numbers and “what to do”, side by side', { size: 18, color: d.SOFT });
     },
-    body: ['To ask a new question, you change “what to do” with a few buttons. No cable moves. Seconds, not days.', 'People call this a stored program. Your laptop still works this way: an app is a long list of “what to do”, kept inside.'],
+    body: ['The small screen is like a punch card made of light: a dash is a hole, a dot is no hole. But a hole in paper is forever. A spot of light can be wiped and written again in a blink.', 'To ask a new question, you change “what to do” with a few buttons. No cable moves. Seconds, not days.', 'People call this a stored program. Your laptop still works this way: an app is a long list of “what to do”, kept inside.'],
     seeAlso: ['program', 'walls2'],
   },
   walls2: {
