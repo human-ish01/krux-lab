@@ -45,7 +45,7 @@ export function zoom(box, src, { fx = 0.14, fy = 0.38, after } = {}) {
     if (!img.width) return;
     const z = LEVELS[level], sw = img.width / z, sh = img.height / z, sx = Math.max(0, Math.min(img.width - sw, fx * img.width - sw / 2)), sy = Math.max(0, Math.min(img.height - sh, fy * img.height - sh / 2));
     g.imageSmoothingEnabled = z < 4; g.drawImage(img, sx, sy, sw, sh, 0, 0, 960, 540);
-    cap.textContent = [`The whole picture: ${img.width} × ${img.height} dots.`, 'Closer. Still looks smooth.', 'Closer. Now you can see squares.', 'Each square is one dot. The number is how bright it is, 0 to 255.'][level];
+    cap.textContent = [`The whole picture: ${img.width} × ${img.height} dots.`, 'Closer. Still looks smooth.', 'Closer. Now you can see squares.', 'Each square is one dot. The number is how bright it is, 0 to 255. (A colour dot really keeps three: red, green, blue.)'][level];
     if (z < 90) return;
     const px = 960 / sw; g.font = '600 13px "Geist Mono", monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
     for (let y = 0; y < Math.ceil(sh); y++) for (let x = 0; x < Math.ceil(sw); x++) {
