@@ -34,6 +34,7 @@ const closeup = (c, which) => { const s = W.sheet(which); c.getContext('2d').dra
 const padPanel = (title, desc, fn) => { const p = panel(title, desc), row = document.createElement('div'), z = zoom(); row.className = 'split'; row.append(z, pad(fn)); p.append(row); return { p, z }; };
 const PUNCHED = () => W.card.draw(st.push, 2);
 
+const SMALL = innerWidth <= 760; // a phone cannot fit the wider view
 const SCENES = [
   { shot: 'door', light: [0.12, 0.6, 0.12], line: 'What does a computer really do?', more: 'To find out, let’s go back to 1946.', on(id) { W.wake(0.35); titleCard('Chapter 1', TITLE, 'ENIAC, 1946');
     act('Turn on the lights', () => { snd.punch(); snd.room(1); W.lights(1, 0.5, 0.25); W.shot('wide', 4200); W.wake(0.9); say('This is ENIAC. All of these walls are **one computer**.'); done(); }); } },
@@ -56,10 +57,10 @@ const SCENES = [
     reset(); st.stepped = 0; show(); W.cables(true); three(); let busy = false;
     const p = panel('The sum', 'One step at a time.'), r = readout(['Step', 'Height', 'Speed']), paint = () => r.set(st.n, minus(st.h), minus(st.v)); p.append(r.el); paint();
     act('Do one step', async (b) => { if (busy || st.done) return; busy = true; b.disabled = true; const h = st.h, v = st.v; snd.tick(); await W.beat('speed', Math.min(10, Math.abs(v)), 750); if (id !== turn) return; W.number('height', h + v); await W.beat('pull', 1, 520); if (id !== turn) return; step(); show(); sums(); paint(); snd.click(); say(`${minus(h)} + ${minus(v)} = ${minus(st.h)}. Then speed: ${minus(v)} − 1 = ${minus(st.v)}.`); busy = false; b.disabled = st.done; notebook.add(7, 'Height **+ speed**. Speed **− 1**. Again and again.'); if (++st.stepped > 1 || st.done) done(); }, { again: true }); } },
-  { shot: 'run', light: [0.6, 0.8, 0.2], stage: 'Inside', on() { W.cables(true); reset(); show();
+  { shot: SMALL ? 'boxes' : 'run', light: [0.6, 0.8, 0.2], stage: 'Inside', on() { W.cables(true); reset(); show();
     choose(`Your whole flight takes ${2 * push() + 1} steps. How long did the real ENIAC need for that much adding?`, ['About an hour', 'About a minute', 'Less than a second'], 2, 'It did about 5,000 additions a second. Let’s watch it, slowed down.', () => go(st.at + 1), () => go(st.at - 1)); } },
-  { shot: 'run', light: [0.6, 0.8, 0.2], stage: 'Inside', line: '[[program|The cables]] say which box adds into which.', more: 'Nobody has to stand there. So let it go.', on(id) {
-    W.cables(true); reset(); show();
+  { shot: SMALL ? 'boxes' : 'run', light: [0.6, 0.8, 0.2], stage: 'Inside', line: '[[program|The cables]] say which box adds into which.', more: 'Nobody has to stand there. So let it go.', on(id) {
+    W.cables(true); reset(); show(); three();
     const p = panel('The flight', 'Each dot is one step.'), c = canvas(720, 320, 'sky'), r = readout(['Step', 'Height', 'Speed']), paint = () => { sky(c); r.set(st.n, minus(st.h), minus(st.v)); }; p.append(c, r.el); paint();
     act('Run it', async (b) => { b.disabled = true; reset(); W.busy(26); snd.room(2); const N = 2 * push() + 1, t0 = performance.now(), ms = Math.min(7000, 1500 + N * 70); let q = 0;
       while (!st.done && id === turn) { await wait(30); const to = Math.min(N, Math.ceil(((performance.now() - t0) / ms) * N)); while (st.n < to && !st.done) step(); show(); sums(); paint(); if (q++ % 3 === 0) snd.tick(); }
