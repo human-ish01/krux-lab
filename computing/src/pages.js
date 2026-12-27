@@ -1,3 +1,4 @@
+import { grid, trip } from './gpu.js';
 // The pencil pages: what each idea really means. Same format as film/src/lessons/lessons.js.
 const KEY = 'computing.notes.1';
 const load = () => { try { return localStorage.getItem(KEY) || ''; } catch { return ''; } };
@@ -140,6 +141,120 @@ export const LESSONS = {
     ],
     seeAlso: ['switch', 'stored', 'pattern'],
   },
+  gcalc: {
+    title: 'One sum: the CPU is bored', term: 'your calculator', eyebrow: 'CPU or GPU · 1',
+    big: 'You build a calculator. The user types 7 × 5. Follow it: input, process, output.',
+    diagram(d) {
+      [['INPUT', 'keys: 7, ×, 5'], ['PROCESS', 'take 7, × 5, keep'], ['OUTPUT', '35 on the screen']].forEach(([a, b], k) => { const x = 40 + k * 200; d.rect(x, 20, 160, 78, k === 1 ? { color: d.TEAL } : {}); d.text(x + 80, 52, a, { size: 20 }); d.text(x + 80, 80, b, { size: 16, color: d.SOFT }); if (k < 2) d.arrow(x + 163, 59, x + 196, 59, { color: d.TEAL }); });
+      d.text(40, 150, 'your finger', { size: 17, anchor: 'start' }); d.rect(160, 134, 440, 20, { fill: d.SOFT, fillStyle: 'hachure' }); d.text(380, 180, 'about one second', { size: 15, color: d.SOFT });
+      d.text(40, 222, 'the CPU', { size: 17, anchor: 'start' }); d.circle(163, 216, 7, { fill: d.TEAL, fillStyle: 'solid', color: d.TEAL }); d.text(280, 222, 'a few billionths of a second', { size: 15, color: d.TEAL });
+    },
+    body: [
+      'Each key you press closes a tiny switch. 7, 5 and “multiply” land in memory as patterns of on and off.',
+      'The CPU ticks: take 7, multiply by 5, keep 35. Then 35 becomes dots of light on your screen.',
+      '<b>Now the shock.</b> The sum takes a few billionths of a second. You took a whole second to type it. The CPU sat idle for billions of ticks, waiting for a finger.',
+      'So in a calculator, the slow place is the human. The CPU is bored. Remember that when someone says “we need a GPU”.',
+    ],
+    notes: ['The bars are not measured. They only show the gap.'],
+    seeAlso: ['run', 'gdots'],
+  },
+  gdots: {
+    title: 'A 5 × 5 picture: one worker, or 25?', term: 'many small sums', eyebrow: 'CPU or GPU · 2',
+    big: 'Here is a tiny picture. 25 dots. Each number is how bright the dot is. The job: make it brighter. Add 50 to every dot.',
+    body: [
+      '<div data-w="grid"></div>',
+      'Think of a CPU as one very fast worker. It does the dots one by one: 10 + 50, then 20 + 50, then 30 + 50... <b>25 turns.</b>',
+      'Think of a GPU as many simple workers. Give it 25 workers and each one takes one dot. All at the same moment. <b>1 turn.</b>',
+      'Why is that allowed? Because the top-left dot does not need the answer of any other dot. No worker waits for another worker.',
+      'A real game screen has about 2 million dots, drawn 60 times a second. That is the job the GPU was invented for.',
+    ],
+    notes: ['A real CPU has a few workers (cores), not one. The idea stays the same.'],
+    seeAlso: ['gcalc', 'gfew'],
+  },
+  gfew: {
+    title: 'Fewer workers than dots', term: 'turns', eyebrow: 'CPU or GPU · 3',
+    big: 'What if you have 25 dots but only 5 workers? Guess the number of turns. Then try it.',
+    body: [
+      '<div data-w="slider"></div>',
+      '<details><summary>Guess first, then open</summary><p>5 workers do 5 dots each turn. 25 dots ÷ 5 workers = 5 turns. With 6 workers it is 5 turns too: the last turn has only one dot left.</p></details>',
+      'So: <b>turns = dots ÷ workers</b>, rounded up. More workers, fewer turns. That is all “parallel” means: many workers at the same moment.',
+    ],
+    seeAlso: ['gdots', 'gwait'],
+  },
+  gwait: {
+    title: 'A job that cannot be split', term: 'waiting for the answer before', eyebrow: 'CPU or GPU · 4',
+    big: 'Now a different job: 7 × 5, then add 3, then divide by 2. Give it a thousand workers. How many can work at once?',
+    diagram(d) {
+      [['7 × 5', '35'], ['+ 3', '38'], ['÷ 2', '19']].forEach(([a, b], k) => { const x = 50 + k * 200; d.rect(x, 50, 130, 70, { color: d.TEAL }); d.text(x + 65, 80, a, { size: 22 }); d.text(x + 65, 108, '= ' + b, { size: 17, color: d.SOFT }); if (k < 2) d.arrow(x + 134, 85, x + 196, 85, { label: 'needs ' + b, ly: 40, lx: x + 165, size: 15, color: d.RED }); });
+      d.text(320, 180, 'one worker works. 999 stand and watch.', { size: 19 }); d.text(320, 215, 'each step needs the answer of the step before', { size: 16, color: d.SOFT });
+    },
+    body: [
+      '<b>One.</b> Step 2 cannot start until step 1 gives 35. Step 3 cannot start until step 2 gives 38. It is a queue.',
+      'Here the CPU wins, even against a thousand GPU workers. More workers do not help when each step waits for the one before.',
+      'So “GPU is fast” is the wrong rule. The right one: <b>a GPU is fast only for work you can cut into pieces that do not wait for each other.</b>',
+    ],
+    notes: ['One GPU worker is also slower than one CPU worker. In a queue, that makes the GPU lose twice.'],
+    seeAlso: ['gdots', 'gsplit'],
+  },
+  gsplit: {
+    title: 'Same job, cut another way', term: 'splitting', eyebrow: 'CPU or GPU · 5',
+    big: 'Add four prices: 10, 20, 30, 40. Alone it is a queue. With a friend, it does not have to be.',
+    diagram(d) {
+      d.text(150, 24, 'alone: 3 steps', { size: 19 }); ['10 + 20 = 30', '30 + 30 = 60', '60 + 40 = 100'].forEach((t, k) => { d.rect(60, 40 + k * 66, 180, 44); d.text(150, 69 + k * 66, t, { size: 18 }); if (k < 2) d.arrow(150, 86 + k * 66, 150, 104 + k * 66, { color: d.SOFT }); });
+      d.line(320, 20, 320, 240, { color: d.SOFT, w: 1 });
+      d.text(480, 24, 'with a friend: 2 rounds', { size: 19, color: d.TEAL }); d.rect(350, 60, 120, 44, { color: d.TEAL }); d.text(410, 89, '10 + 20', { size: 18 }); d.rect(490, 60, 120, 44, { color: d.TEAL }); d.text(550, 89, '30 + 40', { size: 18 }); d.text(480, 240, 'the top two happen at the same time', { size: 15, color: d.SOFT });
+      d.arrow(410, 106, 455, 160, { color: d.TEAL }); d.arrow(550, 106, 505, 160, { color: d.TEAL }); d.rect(400, 164, 160, 44, { color: d.TEAL }); d.text(480, 193, '30 + 70 = 100', { size: 18 });
+    },
+    body: [
+      'Alone: each step needs the total so far. Three steps, one after another. A friend standing next to you cannot help.',
+      'With a friend: you add 10 + 20 while your friend adds 30 + 40. Then one of you adds 30 + 70. Two rounds. Same answer.',
+      '<b>The job was the same. Only the way we cut it changed.</b> A lot of GPU work is exactly this: take something that looks like a queue and cut it so workers stop waiting for each other.',
+      'With 4 numbers it saves almost nothing. With millions of numbers and thousands of workers, it saves a lot.',
+    ],
+    seeAlso: ['gwait', 'gtrip'],
+  },
+  gtrip: {
+    title: 'The trap: “25 times faster”', term: 'carrying the numbers', eyebrow: 'CPU or GPU · 6',
+    big: '25 workers, 1 turn instead of 25. So the GPU is 25 times faster on our little picture? Guess. Then press the two buttons.',
+    body: [
+      '<div data-w="trip"></div>',
+      '<b>No. On the little picture the GPU is slower.</b> The workers do not have the numbers in their hands. The GPU is like another building. First carry the 25 numbers there. Then one fast turn. Then carry 25 answers back.',
+      'Why is carrying slow? Your CPU ticks about 4 billion times a second. In one tick even light moves only about 7 cm. So anything a few centimetres away is already far.',
+      'Think of cooking. <b>In your hand:</b> numbers inside the CPU. <b>On the table:</b> memory right next to it. <b>In the cupboard:</b> the main memory, RAM. <b>In the shop:</b> the GPU’s own memory. Your picture sits in the cupboard. The GPU’s workers can only use what is in their shop.',
+      'And a trip has a fixed cost. Going to the shop takes the same time for 1 packet or 100. So for 25 dots you pay a full trip for almost nothing. For 25 million dots, the trip is worth it.',
+      'So with thousands of workers ready, what is everything waiting for? <b>The numbers arriving.</b>',
+    ],
+    notes: ['Light covers about 30 cm in a billionth of a second. At 4 billion ticks a second, that is about 7 cm a tick.'],
+    seeAlso: ['gdots', 'gbatch', 'pattern'],
+  },
+  gbatch: {
+    title: 'One trip, not a million', term: 'batching', eyebrow: 'CPU or GPU · 7',
+    big: 'Your calculator sends each sum to the GPU, one at a time, a million times. What went wrong?',
+    diagram(d) {
+      d.text(150, 26, 'a million small trips', { size: 19, color: d.RED }); d.rect(30, 50, 70, 60); d.text(65, 86, 'RAM', { size: 17 }); d.rect(200, 50, 70, 60); d.text(235, 86, 'GPU', { size: 17 });
+      [60, 74, 88, 102].forEach((y) => d.arrow(104, y, 196, y, { color: d.RED, w: 1.4 })); d.text(150, 140, '1 sum each', { size: 15, color: d.SOFT });
+      d.line(320, 20, 320, 160, { color: d.SOFT, w: 1 });
+      d.text(480, 26, 'one big trip', { size: 19, color: d.TEAL }); d.rect(360, 50, 70, 60); d.text(395, 86, 'RAM', { size: 17 }); d.rect(530, 50, 70, 60); d.text(565, 86, 'GPU', { size: 17 });
+      d.arrow(434, 80, 526, 80, { color: d.TEAL, w: 5 }); d.text(480, 140, 'a million sums together', { size: 15, color: d.SOFT });
+      d.text(320, 200, 'the trip is paid once, not a million times', { size: 18 }); d.text(320, 232, 'like filling the bucket before you walk to the tap', { size: 15, color: d.SOFT });
+    },
+    body: [
+      'A million trips, and each trip costs far more than the sum inside it.',
+      'The fix: collect the sums first. Carry them together. All the workers do them at once. Carry the answers back together. People call this <b>batching</b>.',
+      'And once the numbers are in the GPU’s building, keep them there. Do all the work you can before coming back.',
+      '<b>The price is waiting.</b> When many people ask an AI model something, the server collects a few of them and sends one batch. The first person waits while the batch fills. Too short a wait, and the GPU is wasted. Too long, and the user feels it.',
+    ],
+    seeAlso: ['gtrip', 'gask'],
+  },
+  gask: {
+    title: 'Three questions before you reach for a GPU', term: 'the checklist', eyebrow: 'CPU or GPU · 8',
+    big: 'You built all of this yourself. Here it is in three questions.',
+    body: [
+      '<table><tr><th>Ask</th><th>If the answer is no</th></tr><tr><td>1. Are there many sums, not one?</td><td>one worker works, the rest watch. Use the CPU.</td></tr><tr><td>2. Can they run without waiting for each other?</td><td>it is a queue. Cut it another way, or use the CPU.</td></tr><tr><td>3. Is the job big enough to pay for the trip?</td><td>the carrying costs more than the sums. Batch it, or use the CPU.</td></tr></table>',
+      'Behind all three is the old question from the first computers: <b>what is everything waiting for right now?</b>',
+    ],
+    seeAlso: ['pattern', 'gcalc'],
+  },
   real: {
     title: 'What is real here', eyebrow: 'Our notes · sources',
     big: 'Real: forty panels along three walls, ten columns of ten counting places on a number box, cards in and out, cables as the program, about 5,000 additions a second.',
@@ -161,7 +276,7 @@ export const LESSONS = {
 // The course: topics, each a list of pages (notes with diagrams) and simulations (the 3D rooms).
 export const TOPICS = [
   { title: 'The first computers', sub: '1946 to 1949. What went in, what happened, what came out.', items: [{ group: 'What computing is' }, { page: 'computing' }, { group: 'ENIAC, 1946: what to do was cables' }, { sim: 0 }, { page: 'place' }, { page: 'switch' }, { page: 'adding' }, { page: 'program' }, { page: 'build' }, { page: 'walls' }, { group: 'The Baby, 1948: what to do goes inside' }, { sim: 1 }, { page: 'stored' }, { page: 'walls2' }, { group: 'The pattern' }, { page: 'pattern' }, { group: 'Sources' }, { page: 'real' }, { page: 'real2' }] },
-  { title: 'What happens when you run a program', sub: 'From your code down to the switches. It fills up as you ask.', items: [{ page: 'run' }] },
+  { title: 'What happens when you run a program', sub: 'From your code down to the switches. It fills up as you ask.', items: [{ group: 'From your code down to switches' }, { page: 'run' }, { group: 'CPU or GPU? Start with your calculator' }, { page: 'gcalc' }, { page: 'gdots' }, { page: 'gfew' }, { page: 'gwait' }, { page: 'gsplit' }, { page: 'gtrip' }, { page: 'gbatch' }, { page: 'gask' }] },
 ];
 
 // Every page ends with a box for your own notes on it, kept in this browser.
@@ -172,6 +287,7 @@ for (const [id, L] of Object.entries(LESSONS)) {
   const then = L.after;
   L.after = (box) => {
     then?.(box);
+    box.querySelectorAll('[data-w]').forEach((h) => ({ grid: () => grid(h), slider: () => grid(h, { slider: true }), trip: () => trip(h) })[h.dataset.w]());
     const w = document.createElement('div'); w.className = 'mynote'; w.innerHTML = '<div class="eyebrow">My notes on this</div><textarea aria-label="My notes on this page" placeholder="Write it in your own words."></textarea>';
     const t = w.querySelector('textarea'); t.value = noteOf(id);
     t.oninput = () => { try { localStorage.setItem(noteKey(id), t.value); } catch {} };

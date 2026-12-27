@@ -6,6 +6,10 @@ A course you can touch, about what computing really means. It is topics with not
 
 The course is topics, not chapters. A topic is a list of pages (notes with diagrams, `src/pages.js`, `TOPICS`) and simulations (the 3D rooms, `src/ch1.js`, `src/ch2.js`). The front page and the Course menu show that list. Every page ends with a box for the reader's own notes, kept in the browser, with a button to copy them all. New topics are notes and diagrams about what happens underneath when a program runs; no new 3D is planned.
 
+### Topic 2 section: CPU or GPU? (added 2026-12-28)
+
+Eight pages built from a chat with the owner, around their own calculator: one sum (the CPU is bored), a 5 × 5 picture you can run with 1 to 25 workers, a job that cannot be split, the same job cut another way, the trip to the GPU's memory, batching, and three questions. Widgets are in `src/gpu.js`. The bars on the trip page use made-up units and say so; nothing there is measured yet.
+
 ## Simulation 1 · The room that counted (18 scenes, about 12 minutes)
 
 You turn on the lights in ENIAC's room, 1946. You punch a number into a paper card, feed it to the reader, and find it again as glowing lamps. You open a glass tube and see how electricity can stop electricity. You add by hand, one step at a time, then let the cables do it until a shell lands. A new card comes out, and you read the answer from its holes. It ends on the next wall: a new question means new cables, and that takes days.
