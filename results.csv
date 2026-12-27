@@ -6,3 +6,9 @@ date,attempt,what,value,unit,note
 2026-11-28,00-phone-senses,gyro-only angle error after 60 s,1.01,deg,Oppo F19 Pro+ phyphox 421 Hz flat still; worst axis y; x 0.02 z 0.22; trapezoid sum of rate
 2026-12-01,01-press-play,seconds until pelvis below half height (default start),>10,s,did not fall; G1 menagerie 79a68d4; mujoco 4.0.1
 2026-12-01,01-press-play,seconds until pelvis below half height (stand keyframe),>10,s,did not fall; G1 menagerie 79a68d4; mujoco 4.0.1
+2026-12-28,computing/measure,add 50 to 25 numbers: CPU one core (NumPy),0.0012,ms,both runs; bench_add50.py; Ryzen 5 5600
+2026-12-28,computing/measure,add 50 to 25 numbers: GPU with copies (OpenGL compute),0.23,ms,runs 0.229 and 0.228; RTX 5060 Ti
+2026-12-28,computing/measure,add 50 to 25 million numbers: CPU one core (NumPy),19.8,ms,runs 21.2 and 18.4
+2026-12-28,computing/measure,add 50 to 25 million numbers: GPU with copies,93.8,ms,runs 101.0 and 86.5; sums alone 0.69 and 0.77
+2026-12-28,computing/measure,200 rounds on 10 million numbers: CPU one core (NumPy),213.4,ms,runs 213.1 and 213.6
+2026-12-28,computing/measure,200 rounds on 10 million numbers: GPU with copies,37.6,ms,runs 35.6 and 39.7; sums alone 0.53

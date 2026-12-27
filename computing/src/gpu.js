@@ -24,7 +24,7 @@ export function grid(box, { slider = false, after } = {}) {
 export const MEASURED = {
   small: { name: '25 dots, add 50', cpu: 0.0012, carry: 0.165, sums: 0.063 },
   big: { name: '25 million dots, add 50', cpu: 19.8, carry: 92.8, sums: 0.73 },
-  heavy: { name: '10 million numbers, 200 sums each', cpu: 213.5, carry: 37.1, sums: 0.53 },
+  heavy: { name: '10 million numbers, 200 rounds of sums each', cpu: 213.5, carry: 37.1, sums: 0.53 },
 };
 const ms = (v) => (v < 0.01 ? v.toFixed(4) : v < 1 ? v.toFixed(2) : v < 10 ? v.toFixed(1) : Math.round(v)) + ' ms';
 export function trip(box, { cases = ['small', 'big', 'heavy'], after } = {}) {
