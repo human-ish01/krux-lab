@@ -214,10 +214,10 @@ export async function makeWorld(host, tagBox) {
     slow = raw > 34 && raw < 400 ? slow + 1 : Math.max(0, slow - 1); if (slow > 45 && sharp > 0.8) { sharp = Math.max(0.8, sharp * 0.8); R.setPixelRatio(sharp); R.setSize(innerWidth, innerHeight, false); slow = 0; }
     let ch = false; for (let k = 0; k < 3; k++) if (Math.abs(level[k] - want[k]) > 0.002) (level[k] += (want[k] - level[k]) * Math.min(1, dt * 2.6)), (ch = true);
     if (ch) paint(), paperLight();
-    for (const j of [...jobs]) { j.t += Math.max(0, Math.min(100, raw)); const k = Math.min(1, j.t / j.ms); j.fn(k); if (k >= 1) jobs.delete(j), j.ok(); }
+    for (const j of [...jobs]) { j.t += Math.max(0, Math.min(2000, raw)); const k = Math.min(1, j.t / j.ms); j.fn(k); if (k >= 1) jobs.delete(j), j.ok(); }
     if (busy) shuffle(busy);
     if (tube.visible) { if (!calm) electrons(dt); tube.rotation.y = Math.sin(now / 2600) * 0.14; }
-    if (move) { move.k += Math.max(0, Math.min(100, raw)); const k = Math.min(1, move.k / move.ms), e = ease(k); cam.position.lerpVectors(move.p0, move.p, e); ctl.target.lerpVectors(move.q0, move.q, e); if (k >= 1) move = null; }
+    if (move) { move.k += Math.max(0, Math.min(2000, raw)); const k = Math.min(1, move.k / move.ms), e = ease(k); cam.position.lerpVectors(move.p0, move.p, e); ctl.target.lerpVectors(move.q0, move.q, e); if (k >= 1) move = null; }
     aim(false); ctl.update();
     cam.position.set(Math.max(-3.2, Math.min(3.2, cam.position.x)), Math.max(0.3, Math.min(3, cam.position.y)), Math.min(7.4, cam.position.z));
     R.render(scene, cam);

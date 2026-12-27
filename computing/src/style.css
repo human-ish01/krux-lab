@@ -58,3 +58,4 @@ canvas.sky { width: 100%; display: block; margin: 8px 0 10px; border-radius: 8px
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; } }
 @media (max-width: 760px) { #act-label .long { display: none; } }
+@media (max-width: 1100px) { #notebook { display: none !important; } }

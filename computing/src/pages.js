@@ -5,13 +5,13 @@ const load = () => { try { return localStorage.getItem(KEY) || ''; } catch { ret
 export const LESSONS = {
   computing: {
     title: 'What computing means', term: 'computing', eyebrow: 'Our notes · page 1',
-    big: 'Something goes in. Small, simple steps change it. Something comes out. That is all of it.',
+    big: 'You give something. The machine does small, simple steps. You get something back. That is all of it.',
     diagram(d) {
       d.rect(230, 70, 180, 110); d.text(320, 118, 'small steps', { size: 22 }); d.text(320, 146, '+ + + + +', { size: 22, color: d.TEAL });
-      d.arrow(70, 125, 215, 125, { label: 'in', ly: 108, color: d.TEAL, size: 24 }); d.arrow(425, 125, 570, 125, { label: 'out', ly: 108, color: d.TEAL, size: 24 });
+      d.arrow(70, 125, 215, 125, { label: 'you give', ly: 108, color: d.TEAL, size: 24 }); d.arrow(425, 125, 570, 125, { label: 'you get', ly: 108, color: d.TEAL, size: 24 });
       d.text(110, 165, 'a card', { size: 18, color: d.SOFT }); d.text(530, 165, 'a card', { size: 18, color: d.SOFT });
     },
-    body: ['<table><tr><th></th><th>Then, 1946</th><th>Now, your phone</th></tr><tr><td>In</td><td>holes in paper</td><td>finger, voice</td></tr><tr><td>Steps</td><td>glass tubes, counting</td><td>tiny switches, adding</td></tr><tr><td>Out</td><td>holes in paper</td><td>light, sound</td></tr></table>'],
+    body: ['<table><tr><th></th><th>Then, 1946</th><th>Now, your phone</th></tr><tr><td>You give</td><td>holes in paper</td><td>finger, voice</td></tr><tr><td>Machine does</td><td>glass tubes, counting</td><td>tiny switches, adding</td></tr><tr><td>You get</td><td>holes in paper</td><td>light, sound</td></tr></table>'],
     seeAlso: ['place', 'program'],
   },
   place: {
