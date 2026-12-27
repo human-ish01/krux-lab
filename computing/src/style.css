@@ -88,3 +88,5 @@ canvas.sky { width: 100%; display: block; margin: 8px 0 10px; border-radius: 8px
 .course-foot { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 26px; font-size: 13px; color: var(--muted); }
 .mynote { margin-top: 26px; padding-top: 16px; border-top: 1px dashed var(--border); }
 .mynote textarea { width: 100%; min-height: 110px; margin-top: 8px; }
+.topic li.group { margin: 12px 0 2px; }
+.topic li.group:first-child { margin-top: 0; }

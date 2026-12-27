@@ -36,6 +36,7 @@ export class Blackboard {
   open(id) {
     const L = LESSONS[id];
     if (!L) return Promise.resolve();
+    clearTimeout(this.hiding); this.el.classList.remove('closing');
     if (this.isOpen) this.render(id);
     else {
       this.openId = id;
@@ -66,9 +67,10 @@ export class Blackboard {
     this.el.classList.remove('opening', 'open');
     this.el.classList.add('closing');
     this.score.sfx('shutter', 0.7);
-    setTimeout(() => {
+    clearTimeout(this.hiding); this.hiding = setTimeout(() => {
       this.el.classList.add('hidden');
       this.el.classList.remove('closing');
+      this.afterClose?.();
       this.sim.paused = this.wasPaused;
       for (const r of this.onClose) r();
       this.onClose.clear();

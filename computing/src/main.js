@@ -1,4 +1,4 @@
-// The director: the title screen, the chapters, and one scene after another.
+// The director: the front page with the course, the simulations, and one scene after another.
 // The shell (top bar, dialogue card, panels, notebook, paper pages) is the one from film/.
 import { Blackboard } from './blackboard.js';
 import { LESSONS, TOPICS, noteOf } from './pages.js';
@@ -51,10 +51,11 @@ const again = () => play(C, 0);
 // ---------- menus ----------
 // The course, as a list: topics, their pages (notes and diagrams) and their simulations. Used on the front page and in the menu.
 function course(el, run) {
-  el.innerHTML = TOPICS.map((t, i) => `<section class="topic"><div class="eyebrow">Topic ${i + 1}</div><h3>${t.title}</h3><p class="t-sub">${t.sub}</p><ol>${t.items.map((it, k) => it.page
-    ? `<li><button class="row" data-page="${it.page}"><span class="n">${i + 1}.${k + 1}</span><span class="t">${LESSONS[it.page].title}</span><small>${noteOf(it.page).trim() ? 'your notes' : board.seen.has(it.page) ? 'read' : ''}</small></button></li>`
-    : `<li><button class="row sim" data-sim="${it.sim}"><span class="n">${i + 1}.${k + 1}</span><span class="t">Simulation ${it.sim + 1} · ${CHAPTERS[it.sim].title}<i>${CHAPTERS[it.sim].kicker} · 3D · about ${CHAPTERS[it.sim].minutes} min</i></span><small>${seen().includes(it.sim) ? 'done' : 'play ▶'}</small></button></li>`).join('')}</ol></section>`).join('')
-    + '<div class="course-foot"><button class="btn-secondary" data-copy>Copy all my notes</button><span>Your notes are kept in this browser only. Copy them to keep them safe.</span></div>';
+  el.repaint = () => course(el, run);
+  el.innerHTML = TOPICS.map((t, i) => { let n = 0; return `<section class="topic"><div class="eyebrow">Topic ${i + 1}</div><h3>${t.title}</h3><p class="t-sub">${t.sub}</p><ol>${t.items.map((it) => it.group ? `<li class="group eyebrow">${it.group}</li>`
+    : it.page ? `<li><button class="row" data-page="${it.page}"><span class="n">${i + 1}.${++n}</span><span class="t">${LESSONS[it.page].title}</span><small>${noteOf(it.page).trim() ? 'your notes' : board.seen.has(it.page) ? 'read' : ''}</small></button></li>`
+    : `<li><button class="row sim" data-sim="${it.sim}"><span class="n">${i + 1}.${++n}</span><span class="t">Simulation ${it.sim + 1} · ${CHAPTERS[it.sim].title}<i>${CHAPTERS[it.sim].kicker} · 3D · about ${CHAPTERS[it.sim].minutes} min</i></span><small>${seen().includes(it.sim) ? 'done' : 'play ▶'}</small></button></li>`).join('')}</ol></section>`; }).join('')
+    + '<div class="course-foot"><button class="btn-secondary" data-page="mine">My general notes</button><button class="btn-secondary" data-copy>Copy all my notes</button><span>Your notes are kept in this browser only. Copy them to keep them safe.</span></div>';
   el.querySelectorAll('[data-sim]').forEach((b) => (b.onclick = () => run(+b.dataset.sim)));
   el.querySelector('[data-copy]').onclick = async (e) => {
     const all = Object.keys(LESSONS).filter((id) => noteOf(id).trim()).map((id) => `## ${LESSONS[id].title}\n\n${noteOf(id).trim()}\n`).join('\n') || 'No notes yet.';
@@ -80,6 +81,7 @@ for (const id of ['#menu', '#settings']) $(id).onclick = (e) => { if (e.target =
 
 const board = new Blackboard({ sim: { paused: false }, score: { sfx: (n) => (n === 'shutter' ? snd.slide() : snd.tick()) } });
 hooks.openPage = (id) => board.open(id);
+board.afterClose = () => document.querySelectorAll('.course').forEach((el) => el.repaint?.());
 hooks.tap = snd.click;
 $('.nav-next').onclick = () => (at < scenes.length - 1 ? go(at + 1) : CHAPTERS[C + 1] ? play(C + 1) : openMenu());
 $('.nav-back').onclick = $('#prev-scene').onclick = () => go(at - 1);

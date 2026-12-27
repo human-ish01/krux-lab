@@ -117,12 +117,28 @@ export const LESSONS = {
     title: 'One bottleneck at a time', term: 'the pattern', eyebrow: 'Our notes · the mental model',
     big: 'Every computer is input, process, output, and a memory. At any moment, only one of them makes everything wait.',
     body: [
-      '<table><tr><th>Machine</th><th>What everything waited for</th><th>The fix</th></tr><tr><td>ENIAC, 1946</td><td>a human moving cables</td><td>keep “what to do” inside</td></tr><tr><td>The Baby, 1948</td><td>a human typing dots and dashes</td><td>let the human type letters</td></tr><tr><td>EDSAC, 1949</td><td>hot glass tubes</td><td>the transistor</td></tr></table>',
+      '<table><tr><th>Machine</th><th>What held it back</th><th>The fix</th></tr><tr><td>ENIAC, 1946</td><td>a human moving cables</td><td>keep “what to do” inside</td></tr><tr><td>The Baby, 1948</td><td>a human typing dots and dashes</td><td>let the human type letters</td></tr><tr><td>EDSAC, 1949</td><td>hot glass tubes that burn out</td><td>the transistor</td></tr></table>',
       'Fix the slow place, and the slow place moves. So always ask: what is everything waiting for right now?',
       'Most fixes did not make a part faster. They moved a boring job from the human to the machine.',
     ],
-    notes: ['EDSAC is told in chat only so far. Its facts are not yet checked against a source.'],
+    notes: ['EDSAC first ran on 6 May 1949 in Cambridge: paper tape in, a teleprinter out, and a letter for each order, such as A for add. Checked with Wikipedia’s EDSAC page, December 2026.'],
     seeAlso: ['walls', 'walls2'],
+  },
+  run: {
+    title: 'From 7 + 5 down to switches', term: 'how a CPU runs it', eyebrow: 'Our notes · topic 2',
+    big: 'A CPU is the Baby, made tiny. Switches press other switches, and each instruction opens the right paths for one tick.',
+    diagram(d) {
+      [['you write', '7 + 5'], ['translator', 'patterns'], ['memory', 'on / off'], ['CPU', 'one per tick']].forEach(([a, b], k) => { const x = 30 + k * 152; d.rect(x, 80, 124, 84, k === 3 ? { color: d.TEAL } : {}); d.text(x + 62, 114, a, { size: 20 }); d.text(x + 62, 144, b, { size: 17, color: d.SOFT }); if (k < 3) d.arrow(x + 126, 122, x + 150, 122, { color: d.TEAL }); });
+      d.text(320, 210, 'each tick: read a pattern, it opens a path, numbers flow, the answer is kept', { size: 16, color: d.SOFT });
+    },
+    body: [
+      '<b>1. A transistor is a switch no finger presses.</b> Electricity from another wire presses it. So one switch can press another.',
+      '<b>2. A few switches together can add.</b> Wire them so that on + on gives the right on or off. Only electricity flowing where the switches let it.',
+      '<b>3. Your program is translated</b> into patterns of on and off: take 7, add 5, keep the answer. They sit in memory, like on the Baby.',
+      '<b>4. The instruction is the cable.</b> On ENIAC a human moved cables to send numbers to the adder. In a CPU the pattern for “add” presses the switches that open that path.',
+      '<b>5. A clock ticks.</b> Each tick: read the next pattern, open the path, keep the answer. Billions of ticks a second.',
+    ],
+    seeAlso: ['switch', 'stored', 'pattern'],
   },
   real: {
     title: 'What is real here', eyebrow: 'Our notes · sources',
@@ -144,13 +160,13 @@ export const LESSONS = {
 
 // The course: topics, each a list of pages (notes with diagrams) and simulations (the 3D rooms).
 export const TOPICS = [
-  { title: 'The first computers', sub: '1946 to 1949. What went in, what happened, what came out.', items: [{ page: 'computing' }, { sim: 0 }, { page: 'place' }, { page: 'switch' }, { page: 'adding' }, { page: 'program' }, { page: 'build' }, { page: 'walls' }, { sim: 1 }, { page: 'stored' }, { page: 'walls2' }, { page: 'pattern' }, { page: 'real' }, { page: 'real2' }] },
-  { title: 'What happens when you run a program', sub: 'Empty for now. It fills up as you ask.', items: [] },
+  { title: 'The first computers', sub: '1946 to 1949. What went in, what happened, what came out.', items: [{ group: 'What computing is' }, { page: 'computing' }, { group: 'ENIAC, 1946: what to do was cables' }, { sim: 0 }, { page: 'place' }, { page: 'switch' }, { page: 'adding' }, { page: 'program' }, { page: 'build' }, { page: 'walls' }, { group: 'The Baby, 1948: what to do goes inside' }, { sim: 1 }, { page: 'stored' }, { page: 'walls2' }, { group: 'The pattern' }, { page: 'pattern' }, { group: 'Sources' }, { page: 'real' }, { page: 'real2' }] },
+  { title: 'What happens when you run a program', sub: 'From your code down to the switches. It fills up as you ask.', items: [{ page: 'run' }] },
 ];
 
 // Every page ends with a box for your own notes on it, kept in this browser.
 export const noteKey = (id) => 'computing.note.' + id;
-export const noteOf = (id) => { try { return localStorage.getItem(noteKey(id)) || ''; } catch { return ''; } };
+export const noteOf = (id) => { try { return localStorage.getItem(id === 'mine' ? KEY : noteKey(id)) || ''; } catch { return ''; } };
 for (const [id, L] of Object.entries(LESSONS)) {
   if (id === 'mine') continue;
   const then = L.after;

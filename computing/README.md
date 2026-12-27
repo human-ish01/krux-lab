@@ -1,6 +1,6 @@
 # Computing from scratch
 
-A course you can touch, about what computing really means. Every chapter stands inside a real machine and shows three things: what went in, what happened inside, what came out. It uses the same design as [`film/`](../film/).
+A course you can touch, about what computing really means. It is topics with notes and diagrams, plus simulations that stand inside a real machine and show three things: what went in, what happened inside, what came out. It uses the same design as [`film/`](../film/).
 
 ## Layout (changed 2026-12-27)
 
@@ -16,7 +16,7 @@ The Notes button holds the ideas in plain words, a real adder to build in 30 min
 
 The Manchester Baby, 1948, told with three words only: input, process, output. A strip with those three boxes stays on screen with the real values. You give two numbers and "add" by buttons, press Run, get the answer on the small screen, then change only "add" to "take away" and run again. It ends on the Baby's three bottlenecks: input in dots and dashes, a slow hot process, a 32-line memory that fades.
 
-Made simpler than the record: the real Baby could only take away and had no "add" button. The in-course page "What is real in chapter 2" says so. Code: `src/ch2.js`, `src/world2.js`; the room is modelled and baked by `tools/stage/baby.py`.
+Made simpler than the record: the real Baby could only take away and had no "add" button. The in-course page "What is real in simulation 2" says so. Code: `src/ch2.js`, `src/world2.js`; the room is modelled and baked by `tools/stage/baby.py`.
 
 ## Run
 
