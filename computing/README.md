@@ -13,14 +13,16 @@ The Notes button holds the ideas in plain words, a real adder to build in 30 min
 ```
 cd computing
 npm install
-npm run dev      # http://localhost:5300, ?beat=N opens one screen
+npm run dev      # http://localhost:5300, ?scene=N opens one scene
 npm run build    # static site in computing/dist
 ```
 
 ## Files
 
-- `src/main.js`: the script, one beat per screen, about twenty words each.
-- `src/notes.js`: the notes, and what is real and what is simpler.
+- `src/main.js`: the script, one scene per screen, about twenty words each. The page never waits for anything but the room itself.
+- `src/pages.js`: the pencil pages: what each idea means, and what is real and what is simpler.
+- `src/shell.css`, `src/book.js`, `src/blackboard.js`: the shell, copied from `film/` so all Krux courses look the same.
+- `src/ui.js`: dialogue card, side panels, predictions, notebook.
 - `src/world.js`: the room, the lamps, the card, the beats on the cables, the tube, the camera.
 - `src/stage.js`, `src/pack.js`: read rooms lit in Blender (from the LLM course).
 - `tools/stage/eniac.py`: models the room and a pair of panels, and works out their light. `pip install bpy numpy pillow oidn`, then `python eniac.py OUT room bake` and `python eniac.py OUT panel bake`. Copy the results into `src/room/`.

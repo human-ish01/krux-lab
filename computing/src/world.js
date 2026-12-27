@@ -170,9 +170,13 @@ export async function makeWorld(host, tagBox) {
     reader: [[-1.02, -0.75, 1.72], [-1.36, 0.36, 1.1], 0.95], boxes: [[0.0, 1.35, 1.72], [boxX('speed'), wallY, 1.68], 1.95], speed: [[-0.18, 3.35, 1.86], [boxX('speed') + 0.02, wallY, 1.9], 0.62],
     tube: [[0.02, 1.27, 1.555], [0, 1.9, 1.512], 0.2], run: [[-0.9, 0.1, 1.8], [0.25, 4.55, 1.68], 2.2], punch: [[1.02, -0.8, 1.7], [1.3, 0.36, 1.04], 1.0], read: [[1.12, -0.62, 1.5], [1.13, -0.36, 1.32], 0.13], all: [[0, -4.6, 2.25], [0, 1.6, 1.15], 4.4],
   };
-  let move = null, shotName = 'door', off = 0;
-  // What the words and, on a phone, the little flight chart leave free.
-  const free = () => { const f = document.getElementById('flight'), top = innerWidth <= 600 && !f.hidden ? f.getBoundingClientRect().bottom : 0, low = Math.max(innerHeight * (top ? 0.5 : 0.4), document.getElementById('card').getBoundingClientRect().top); return { h: low - top, mid: (low + top) / 2 }; };
+  let move = null, shotName = 'door', off = 0, side = 0;
+  // What the cards leave free: the words at the bottom and, on a phone, the panel above them.
+  const free = () => {
+    const tops = ['dialogue', 'choices', ...(innerWidth <= 760 ? ['panels'] : [])].map((id) => document.getElementById(id)).filter((e) => e.offsetHeight > 8).map((e) => e.getBoundingClientRect().top);
+    const low = Math.max(innerHeight * 0.38, Math.min(innerHeight, ...tops));
+    return { h: low - 56, mid: (low + 56) / 2 };
+  };
   function goal(n) {
     const [e, t, wide] = SHOTS[n], q = B(...t), p = B(...e), d = p.clone().sub(q), f = free().h, a = innerWidth / f, tan = Math.tan((FOV * Math.PI) / 360) * (f / innerHeight);
     const need = wide / 2 / (tan * a);
@@ -188,7 +192,12 @@ export async function makeWorld(host, tagBox) {
   }
   function fit() { R.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; aim(true); shot(shotName, 0); }
   // The words cover the bottom, so the picture is centred in what is left above them.
-  function aim(now) { const w = innerHeight / 2 - free().mid; off = now ? w : off + (w - off) * 0.12; cam.setViewOffset(innerWidth, innerHeight, 0, off, innerWidth, innerHeight); }
+  // A panel on the right pushes the picture to the left in the same way.
+  function aim(now) {
+    const to = (v, w) => (now || calm ? w : v + (w - v) * 0.12), p = document.getElementById('panels');
+    off = to(off, innerHeight / 2 - free().mid); side = to(side, innerWidth > 760 && p.childElementCount ? p.offsetWidth / 2 : 0);
+    cam.setViewOffset(innerWidth, innerHeight, side, off, innerWidth, innerHeight);
+  }
   addEventListener('resize', fit);
   R.domElement.addEventListener('pointerdown', () => (move = null));
 
@@ -212,7 +221,7 @@ export async function makeWorld(host, tagBox) {
     aim(false); ctl.update();
     cam.position.set(Math.max(-3.2, Math.min(3.2, cam.position.x)), Math.max(0.3, Math.min(3, cam.position.y)), Math.min(7.4, cam.position.z));
     R.render(scene, cam);
-    for (const t of tags) { v.copy(t.p).project(cam); const x = (v.x + 1) / 2 * innerWidth, y = (1 - v.y) / 2 * innerHeight, w = t.e.className ? 6 : t.e.offsetWidth / 2 + 6; t.e.style.visibility = v.z < 1 ? '' : 'hidden'; t.e.style.left = Math.max(w, Math.min(innerWidth - w, x)) + 'px'; t.e.style.top = Math.max(112, y) + 'px'; }
+    for (const t of tags) { v.copy(t.p).project(cam); const x = (v.x + 1) / 2 * innerWidth, y = (1 - v.y) / 2 * innerHeight, w = t.e.className ? 6 : t.e.offsetWidth / 2 + 6; t.e.style.visibility = v.z < 1 ? '' : 'hidden'; t.e.style.left = Math.max(w, Math.min(innerWidth - w, x)) + 'px'; t.e.style.top = Math.max(90, y) + 'px'; }
   });
   electrons(0.4); wake(0); fit();
 

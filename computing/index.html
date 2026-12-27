@@ -3,26 +3,93 @@
   <head>
     <meta charset="UTF-8" />
     <title>Computing from scratch</title>
-    <meta name="claude:search" content="An interactive 3D course chapter about what computing really means. You stand in ENIAC's room in 1946, punch a number into a paper card, feed it to the card reader, watch the number light up on the panels, open a glass tube, add step by step, and read the answer from the holes of a new card. Dark realistic room, short plain sentences, a notes drawer." />
+    <meta name="claude:search" content="An interactive 3D course chapter about what computing really means. You stand in ENIAC's room in 1946, punch a number into a paper card, feed it to the card reader, watch the number light up on the panels, open a glass tube, add step by step, and read the answer from the holes of a new card. Same layout as The Hero Jump: title screen, chapters, dialogue card, side panels, lab notebook and pencil pages." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Geist+Pixel&family=Architects+Daughter&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/shell.css" />
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
     <div id="stage" aria-label="ENIAC's room in 3D. Drag to look around."></div>
     <div id="tags" aria-hidden="true"></div>
-    <header id="bar">
-      <div class="name"><b>Computing from scratch</b><span>Chapter 1 · The room that counted</span></div>
-      <button id="sound" class="ghost" aria-pressed="true">Sound on</button>
-      <button id="notes-btn" class="ghost" aria-expanded="false">Notes</button>
-      <div id="strip" aria-hidden="true"></div>
+
+    <header id="topbar" class="hidden">
+      <button id="menu-btn" class="btn-ghost" title="All chapters (M)"><span class="ico">▤</span><span class="lbl">Chapters</span></button>
+      <div class="chapter-stepper">
+        <button id="prev-scene" class="btn-icon" title="Previous scene">‹</button>
+        <div id="act-label" class="eyebrow"></div>
+        <button id="next-scene" class="btn-icon" title="Next scene">›</button>
+      </div>
+      <div class="spacer"></div>
+      <button id="mine-btn" class="btn-ghost" title="My notes"><span class="ico">✎</span><span class="lbl">My notes</span></button>
+      <button id="restart-btn" class="btn-ghost" title="Restart this chapter"><span class="ico">↺</span><span class="lbl">Restart</span></button>
+      <button id="sound-btn" class="btn-ghost" title="Sound"><span class="ico">♪</span><span class="lbl">Sound on</span></button>
+      <button id="settings-btn" class="btn-icon" title="Settings">⚙</button>
     </header>
-    <div id="flight" hidden><canvas id="sky" width="720" height="320"></canvas><p id="flight-words"></p></div>
-    <div id="close" hidden><canvas id="zoom" width="394" height="1082" role="img" aria-label="The first columns of the card, enlarged"></canvas><p id="close-words"></p></div>
-    <main id="card" aria-live="polite"><p id="stagename"></p><h1 id="line">Opening the door…</h1><p id="more"></p><div id="do"></div><nav><button id="back" class="ghost">Back</button><button id="next" class="solid" disabled>Next</button></nav></main>
-    <aside id="notes" hidden></aside>
+
+    <aside id="notebook" class="hidden">
+      <div class="eyebrow">Lab notebook</div>
+      <p class="nb-sub">What we found out, in short.</p>
+      <ol></ol>
+    </aside>
+
+    <div id="panels"></div>
+
+    <div id="title-card" class="hidden">
+      <div class="eyebrow kicker"></div>
+      <h1><span class="l1"></span><span class="l2 pixel"></span></h1>
+    </div>
+
+    <div id="dialogue" class="hidden">
+      <div class="d-head"><div class="who eyebrow"></div></div>
+      <div class="line" aria-live="polite"></div>
+      <div class="d-foot">
+        <button class="btn-secondary nav-back" title="Back (←)"><span class="arrow-left">←</span> Back</button>
+        <div class="d-hint"></div>
+        <div id="acts"></div>
+        <button class="btn-primary nav-next" title="Next (→ or space)"><span class="words">Next</span> <span class="arrow">→</span></button>
+      </div>
+    </div>
+
+    <div id="choices" class="hidden"></div>
+    <div id="toasts"></div>
+
+    <div id="lesson" class="hidden" role="dialog" aria-modal="true">
+      <div class="lesson-frame">
+        <div class="paper">
+          <button class="lesson-close" title="Close (Esc)">✕</button>
+          <div class="paper-inner"></div>
+        </div>
+        <div class="shutter"><div class="shutter-handle"></div></div>
+      </div>
+    </div>
+
+    <div id="menu" class="modal hidden"></div>
+    <div id="settings" class="modal hidden"></div>
+
+    <main id="home">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">Krux · Interactive course</div>
+          <h1 class="display"><span>Computing from scratch.</span><span class="pixel">Touch it first.</span></h1>
+          <p class="lead">Stand inside the machines that taught the world to compute. Put something in, watch what happens inside, and take the answer out with your own hands.</p>
+          <div class="meta eyebrow">Chapter 1 · about 10 min · real 3D · no account</div>
+        </div>
+        <div class="hero-book" id="hero-book"></div>
+      </section>
+      <section class="card progress-card">
+        <div class="pc-left">
+          <div class="eyebrow" id="pc-eyebrow">Loading</div>
+          <div class="pc-title" id="pc-title">Building the room</div>
+          <div class="pc-bar"><div></div></div>
+        </div>
+        <button id="start-btn" class="btn-primary" disabled>Begin <span class="arrow">→</span></button>
+      </section>
+      <p class="fineprint">Best on a laptop or desktop, with sound. Your place is saved in this browser.</p>
+    </main>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
