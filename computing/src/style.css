@@ -136,4 +136,4 @@ canvas.sky { width: 100%; display: block; margin: 8px 0 10px; border-radius: 8px
 .flat .board > * { flex: none; }
 .flat .w-trip .bar { height: 46px; border-radius: 8px; } .flat .w-trip .r { font-size: 16px; margin-top: 14px; } .flat .w-trip .r b { font-size: 15px; width: 96px; } .flat .w-trip .key { font-size: 13.5px; margin-top: 14px; }
 .flat .reaches { margin-top: 20px; display: grid; gap: 7px; } .flat .reaches .cap { font-size: 12.5px; color: var(--muted); }
-.flat .reach { display: flex; align-items: center; gap: 10px; font-size: 13px; } .flat .reach span { width: 70px; color: var(--ink-2); } .flat .reach i { height: 12px; border-radius: 6px; background: var(--accent); min-width: 6px; } .flat .reach:last-child i { background: #d97706; }
+.flat .reach { display: flex; align-items: center; gap: 10px; font-size: 13px; } .flat .reach span { width: 70px; flex: none; color: var(--ink-2); } .flat .reach i { height: 12px; border-radius: 6px; background: var(--accent); min-width: 6px; } .flat .reach:last-child i { background: #d97706; }
