@@ -8,11 +8,11 @@ You turn on the lights in ENIAC's room, 1946. You punch a number into a paper ca
 
 The Notes button holds the ideas in plain words, a real adder to build in 30 minutes, and a page for your own notes (kept in your browser only).
 
-## Chapter 2 · The steps go inside (16 scenes, about 13 minutes)
+## Chapter 2 · The steps go inside (11 scenes, about 8 minutes)
 
-The Manchester Baby, 1948. You key two numbers and four steps into the same screen of dots and dashes, watch a pointer walk down the rows, read the answer in marks, then change one row to ask a new question. It ends on the Baby's three bottlenecks: speaking in marks, slow hot tubes, 32 rows that fade.
+The Manchester Baby, 1948, told with three words only: input, process, output. A strip with those three boxes stays on screen with the real values. You give two numbers and "add" by buttons, press Run, get the answer on the small screen, then change only "add" to "take away" and run again. It ends on the Baby's three bottlenecks: input in dots and dashes, a slow hot process, a 32-line memory that fades.
 
-Made simpler than the record: the real Baby had seven orders and could only take away. Ours are take, add, take away, put, stop. The in-course page "What is real in chapter 2" says so. Code: `src/ch2.js`, `src/world2.js`; the room is modelled and baked by `tools/stage/baby.py`.
+Made simpler than the record: the real Baby could only take away and had no "add" button. The in-course page "What is real in chapter 2" says so. Code: `src/ch2.js`, `src/world2.js`; the room is modelled and baked by `tools/stage/baby.py`.
 
 ## Run
 
