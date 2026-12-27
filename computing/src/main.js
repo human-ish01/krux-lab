@@ -79,8 +79,8 @@ const SCENES = [
     W.tube.visible = true; W.charge(false); W.wake(0.9);
     act('Burn one out', () => { W.burn(true); snd.click(); W.wake(0); ['pull', 'speed', 'height'].forEach(W.blank); W.lights(0.08, 0.05, 0.2); snd.room(0); say('One dead tube, and the answer can be wrong. Humans must find it.', 'At first, several burned out almost every day. About half the time, the machine could not work.'); notebook.add(5, '**Bottleneck 2:** tubes burn out. Half the time, no work.'); done(); }); } },
   { shot: 'all', light: [0.9, 0.7, 0.8], stage: 'Bottleneck 3', on() { W.wake(0.9);
-    choose('How many numbers can this whole room keep inside at one time?', ['20', '2,000', '2 million'], 0, 'Only 20. Look at how few boxes stay lit.', () => go(st.at + 1), () => go(st.at - 1)); } },
-  { shot: 'door', light: [0.55, 0.04, 0.3], stage: 'Bottleneck 3', line: 'Only 20 numbers. Ten digits each.', more: 'One photo on your phone is millions of numbers. Here, almost everything had to wait outside, on cards.', on() { W.keep(20); notebook.add(6, '**Bottleneck 3:** room for only 20 numbers.'); done(); } },
+    choose('How many numbers can this whole room keep inside at one time?', ['20', '2,000', '2 million'], 0, 'Only 20. The room will show you which boxes.', () => go(st.at + 1), () => go(st.at - 1)); } },
+  { shot: 'door', light: [0.55, 0.04, 0.3], stage: 'Bottleneck 3', line: 'Only 20 numbers. Ten digits each.', more: 'Each lit box holds one number. That is all of them. One photo on your phone is millions of numbers.', on() { W.keep(20); notebook.add(6, '**Bottleneck 3:** room for only 20 numbers.'); done(); } },
   { shot: 'wide', light: [0.25, 0.3, 0.2], stage: 'The three bottlenecks', line: 'ENIAC worked. But three walls stood in the way.', more: '[[walls|Days of cables. Tubes that burn out. Room for only 20 numbers.]] Chapter 2 starts at the first wall.', on() { W.wake(0.2); store.set('computing.done', [1]); $('.nav-next .words').textContent = 'Start again'; done(); idea('walls', 'ENIAC’s three bottlenecks'); } },
 ];
 const END = SCENES.length - 1;

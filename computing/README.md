@@ -2,7 +2,7 @@
 
 A course you can touch, about what computing really means. Every chapter stands inside a real machine and shows three things: what went in, what happened inside, what came out. It uses the same design as [`film/`](../film/).
 
-## Chapter 1 · The room that counted (thirteen screens, about 10 minutes)
+## Chapter 1 · The room that counted (18 scenes, about 12 minutes)
 
 You turn on the lights in ENIAC's room, 1946. You punch a number into a paper card, feed it to the reader, and find it again as glowing lamps. You open a glass tube and see how electricity can stop electricity. You add by hand, one step at a time, then let the cables do it until a shell lands. A new card comes out, and you read the answer from its holes. It ends on the next wall: a new question means new cables, and that takes days.
 
