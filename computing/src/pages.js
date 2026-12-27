@@ -156,30 +156,7 @@ export const LESSONS = {
       'So in a calculator, the slow place is the human. The CPU is bored. Remember that when someone says “we need a GPU”.',
     ],
     notes: ['The bars are not measured. They only show the gap.'],
-    seeAlso: ['run', 'gdots'],
-  },
-  gdots: {
-    title: 'A 5 × 5 picture: one worker, or 25?', term: 'many small sums', eyebrow: 'CPU or GPU · 2',
-    big: 'Here is a tiny picture. 25 dots. Each number is how bright the dot is. The job: make it brighter. Add 50 to every dot.',
-    body: [
-      '<div data-w="grid"></div>',
-      'Think of a CPU as one very fast worker. It does the dots one by one: 10 + 50, then 20 + 50, then 30 + 50... <b>25 turns.</b>',
-      'Think of a GPU as many simple workers. Give it 25 workers and each one takes one dot. All at the same moment. <b>1 turn.</b>',
-      'Why is that allowed? Because the top-left dot does not need the answer of any other dot. No worker waits for another worker.',
-      'A real game screen has about 2 million dots, drawn 60 times a second. That is the job the GPU was invented for.',
-    ],
-    notes: ['A real CPU has a few workers (cores), not one. The idea stays the same.'],
-    seeAlso: ['gcalc', 'gfew'],
-  },
-  gfew: {
-    title: 'Fewer workers than dots', term: 'turns', eyebrow: 'CPU or GPU · 3',
-    big: 'What if you have 25 dots but only 5 workers? Guess the number of turns. Then try it.',
-    body: [
-      '<div data-w="slider"></div>',
-      '<details><summary>Guess first, then open</summary><p>5 workers do 5 dots each turn. 25 dots ÷ 5 workers = 5 turns. With 6 workers it is 5 turns too: the last turn has only one dot left.</p></details>',
-      'So: <b>turns = dots ÷ workers</b>, rounded up. More workers, fewer turns. That is all “parallel” means: many workers at the same moment.',
-    ],
-    seeAlso: ['gdots', 'gwait'],
+    seeAlso: ['run'],
   },
   gwait: {
     title: 'A job that cannot be split', term: 'waiting for the answer before', eyebrow: 'CPU or GPU · 4',
@@ -194,7 +171,7 @@ export const LESSONS = {
       'So “GPU is fast” is the wrong rule. The right one: <b>a GPU is fast only for work you can cut into pieces that do not wait for each other.</b>',
     ],
     notes: ['One GPU worker is also slower than one CPU worker. In a queue, that makes the GPU lose twice.'],
-    seeAlso: ['gdots', 'gsplit'],
+    seeAlso: ['gsplit'],
   },
   gsplit: {
     title: 'Same job, cut another way', term: 'splitting', eyebrow: 'CPU or GPU · 5',
@@ -211,21 +188,7 @@ export const LESSONS = {
       '<b>The job was the same. Only the way we cut it changed.</b> A lot of GPU work is exactly this: take something that looks like a queue and cut it so workers stop waiting for each other.',
       'With 4 numbers it saves almost nothing. With millions of numbers and thousands of workers, it saves a lot.',
     ],
-    seeAlso: ['gwait', 'gtrip'],
-  },
-  gtrip: {
-    title: 'The trap: “25 times faster”', term: 'carrying the numbers', eyebrow: 'CPU or GPU · 6',
-    big: '25 workers, 1 turn instead of 25. So the GPU is 25 times faster on our little picture? Guess. Then press the two buttons.',
-    body: [
-      '<div data-w="trip"></div>',
-      '<b>No. On the little picture the GPU is slower.</b> The workers do not have the numbers in their hands. The GPU is like another building. First carry the 25 numbers there. Then one fast turn. Then carry 25 answers back.',
-      'Why is carrying slow? Your CPU ticks about 4 billion times a second. In one tick even light moves only about 7 cm. So anything a few centimetres away is already far.',
-      'Think of cooking. <b>In your hand:</b> numbers inside the CPU. <b>On the table:</b> memory right next to it. <b>In the cupboard:</b> the main memory, RAM. <b>In the shop:</b> the GPU’s own memory. Your picture sits in the cupboard. The GPU’s workers can only use what is in their shop.',
-      'And a trip has a fixed cost. Going to the shop takes the same time for 1 packet or 100. So for 25 dots you pay a full trip for almost nothing. For 25 million dots, the trip is worth it.',
-      'So with thousands of workers ready, what is everything waiting for? <b>The numbers arriving.</b>',
-    ],
-    notes: ['Light covers about 30 cm in a billionth of a second. At 4 billion ticks a second, that is about 7 cm a tick.'],
-    seeAlso: ['gdots', 'gbatch', 'pattern'],
+    seeAlso: ['gwait'],
   },
   gbatch: {
     title: 'One trip, not a million', term: 'batching', eyebrow: 'CPU or GPU · 7',
@@ -244,16 +207,7 @@ export const LESSONS = {
       'And once the numbers are in the GPU’s building, keep them there. Do all the work you can before coming back.',
       '<b>The price is waiting.</b> When many people ask an AI model something, the server collects a few of them and sends one batch. The first person waits while the batch fills. Too short a wait, and the GPU is wasted. Too long, and the user feels it.',
     ],
-    seeAlso: ['gtrip', 'gask'],
-  },
-  gask: {
-    title: 'Three questions before you reach for a GPU', term: 'the checklist', eyebrow: 'CPU or GPU · 8',
-    big: 'You built all of this yourself. Here it is in three questions.',
-    body: [
-      '<table><tr><th>Ask</th><th>If the answer is no</th></tr><tr><td>1. Are there many sums, not one?</td><td>one worker works, the rest watch. Use the CPU.</td></tr><tr><td>2. Can they run without waiting for each other?</td><td>it is a queue. Cut it another way, or use the CPU.</td></tr><tr><td>3. Is the job big enough to pay for the trip?</td><td>the carrying costs more than the sums. Batch it, or use the CPU.</td></tr></table>',
-      'Behind all three is the old question from the first computers: <b>what is everything waiting for right now?</b>',
-    ],
-    seeAlso: ['pattern', 'gcalc'],
+    seeAlso: ['gsplit'],
   },
   real: {
     title: 'What is real here', eyebrow: 'Our notes · sources',
@@ -276,7 +230,7 @@ export const LESSONS = {
 // The course: topics, each a list of pages (notes with diagrams) and simulations (the 3D rooms).
 export const TOPICS = [
   { title: 'The first computers', sub: '1946 to 1949. What went in, what happened, what came out.', items: [{ group: 'What computing is' }, { page: 'computing' }, { group: 'ENIAC, 1946: what to do was cables' }, { sim: 0 }, { page: 'place' }, { page: 'switch' }, { page: 'adding' }, { page: 'program' }, { page: 'build' }, { page: 'walls' }, { group: 'The Baby, 1948: what to do goes inside' }, { sim: 1 }, { page: 'stored' }, { page: 'walls2' }, { group: 'The pattern' }, { page: 'pattern' }, { group: 'Sources' }, { page: 'real' }, { page: 'real2' }] },
-  { title: 'What happens when you run a program', sub: 'From your code down to the switches. It fills up as you ask.', items: [{ group: 'From your code down to switches' }, { page: 'run' }, { group: 'CPU or GPU? Start with your calculator' }, { page: 'gcalc' }, { page: 'gdots' }, { page: 'gfew' }, { page: 'gwait' }, { page: 'gsplit' }, { page: 'gtrip' }, { page: 'gbatch' }, { page: 'gask' }] },
+  { title: 'What happens when you run a program', sub: 'From your code down to the switches. It fills up as you ask.', items: [{ group: 'From your code down to switches' }, { page: 'run' }, { group: 'CPU or GPU?' }, { sim: 2 }] },
 ];
 
 // Every page ends with a box for your own notes on it, kept in this browser.
@@ -287,7 +241,7 @@ for (const [id, L] of Object.entries(LESSONS)) {
   const then = L.after;
   L.after = (box) => {
     then?.(box);
-    box.querySelectorAll('[data-w]').forEach((h) => ({ grid: () => grid(h), slider: () => grid(h, { slider: true }), trip: () => trip(h) })[h.dataset.w]());
+    box.querySelectorAll('[data-w]').forEach((h) => ({ grid: () => grid(h), slider: () => grid(h, { slider: true }), trip: () => trip(h) })[h.dataset.w]?.());
     const w = document.createElement('div'); w.className = 'mynote'; w.innerHTML = '<div class="eyebrow">My notes on this</div><textarea aria-label="My notes on this page" placeholder="Write it in your own words."></textarea>';
     const t = w.querySelector('textarea'); t.value = noteOf(id);
     t.oninput = () => { try { localStorage.setItem(noteKey(id), t.value); } catch {} };

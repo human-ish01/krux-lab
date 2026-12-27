@@ -6,9 +6,11 @@ A course you can touch, about what computing really means. It is topics with not
 
 The course is topics, not chapters. A topic is a list of pages (notes with diagrams, `src/pages.js`, `TOPICS`) and simulations (the 3D rooms, `src/ch1.js`, `src/ch2.js`). The front page and the Course menu show that list. Every page ends with a box for the reader's own notes, kept in the browser, with a button to copy them all. New topics are notes and diagrams about what happens underneath when a program runs; no new 3D is planned.
 
-### Topic 2 section: CPU or GPU? (added 2026-12-28)
+### Lesson 1: CPU or GPU? (2026-12-28)
 
-Eight pages built from a chat with the owner, around their own calculator: one sum (the CPU is bored), a 5 × 5 picture you can run with 1 to 25 workers, a job that cannot be split, the same job cut another way, the trip to the GPU's memory, batching, and three questions. Widgets are in `src/gpu.js`. The bars on the trip page use made-up units and say so; nothing there is measured yet.
+A walk-through like the simulations (one screen at a time, guesses, a notebook) but with no 3D: `src/ch3.js` on the flat stage `src/flat.js`, widgets in `src/gpu.js`. It came from a chat with the owner around their own calculator: one sum (the CPU is bored), a 5 × 5 picture you can run with 1 to 25 workers, a job that cannot be split, the same job cut another way, the trip to the GPU's memory, batching, three questions.
+
+The carrying bars are real timings from the owner's PC, taken 2026-12-28: Ryzen 5 5600 and RTX 5060 Ti; CPU = NumPy on one core; GPU = an OpenGL compute shader through PyOpenGL, timed with the copies there and back; middle of two runs. Add 50 to 25 numbers: CPU 0.0012 ms, GPU 0.23 ms. Add 50 to 25 million: CPU 18 to 21 ms, GPU 86 to 101 ms (sums alone 0.7 ms). 200 sums on each of 10 million numbers: CPU 213 ms, GPU 36 to 40 ms. Limits: the copies ran at only 1.5 to 3 GB/s, so a tuned copy would be faster; the CPU side is one core. The measuring script is not in the repo yet.
 
 ## Simulation 1 · The room that counted (18 scenes, about 12 minutes)
 

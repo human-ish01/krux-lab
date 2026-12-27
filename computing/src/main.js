@@ -5,9 +5,10 @@ import { LESSONS, TOPICS, noteOf } from './pages.js';
 import * as snd from './sound.js';
 import ch1 from './ch1.js';
 import ch2 from './ch2.js';
+import ch3 from './ch3.js';
 import { $, advance, clearScene, done, hooks, notebook, saveSettings, say, settings, store, titleCard, who } from './ui.js';
 
-const CHAPTERS = [ch1, ch2], SAVE = 'computing.place.3';
+const CHAPTERS = [ch1, ch2, ch3], SAVE = 'computing.place.3';
 const WHO = { In: 'In · what you give', Inside: 'Inside · what the machine does', Out: 'Out · what you get' };
 let C = -1, W = null, scenes = [], at = 0, turn = 0, loading = 0;
 const seen = () => store.get('computing.done.2', []);
@@ -21,12 +22,12 @@ function go(k) {
   const b = scenes[at], id = ++turn;
   W.stop(); W.setTags([]); ch.clear(at); clearScene();
   $('#title-card').classList.add('hidden'); $('#dialogue').classList.remove('hidden');
-  who(WHO[b.stage] || b.stage || `Simulation ${C + 1}`); if (b.line) say(b.line, b.more);
+  who(WHO[b.stage] || b.stage || ch.label); if (b.line) say(b.line, b.more);
   $('.nav-back').disabled = $('#prev-scene').disabled = !at; $('#next-scene').disabled = at === end;
-  $('#act-label').innerHTML = `<span class="long">Simulation ${C + 1} · ${ch.title} · </span>${at + 1} / ${end + 1}`;
-  if (!at) titleCard(`Simulation ${C + 1}`, ch.title, ch.kicker);
-  if (at === end) { store.set('computing.done.2', [...new Set([...seen(), C])]); $('.nav-next .words').textContent = CHAPTERS[C + 1] ? `Simulation ${C + 2}` : 'Back to the course'; }
-  W.lights(...b.light); b.on(id); W.shot(b.shot);
+  $('#act-label').innerHTML = `<span class="long">${ch.label} · ${ch.title} · </span>${at + 1} / ${end + 1}`;
+  if (!at && !ch.plain) titleCard(ch.label, ch.title, ch.kicker);
+  if (at === end) { store.set('computing.done.2', [...new Set([...seen(), C])]); $('.nav-next .words').textContent = CHAPTERS[C + 1] && C < 1 ? CHAPTERS[C + 1].label : 'Back to the course'; }
+  W.lights(...(b.light || [])); b.on(id); W.shot(b.shot);
   save();
 }
 
@@ -36,8 +37,8 @@ async function play(c, k = 0, fresh = true) {
   turn++; clearScene(); $('#dialogue').classList.add('hidden'); notebook.clear();
   if (c !== C) {
     W?.dispose(); W = null; C = c;
-    $('#act-label').textContent = `Simulation ${c + 1} · opening`;
-    titleCard(`Simulation ${c + 1}`, ch.title, ch.kicker, 60000);
+    $('#act-label').textContent = `${ch.label} · opening`;
+    titleCard(ch.label, ch.title, ch.kicker, 60000);
     try { const make = await ch.load(); if (me !== loading) return; W = await make($('#stage'), $('#tags')); }
     catch (e) { console.error(e); $('#title-card .l2').textContent = 'This device could not open the 3D room.'; return; }
     if (me !== loading) return W.dispose();
@@ -54,7 +55,7 @@ function course(el, run) {
   el.repaint = () => course(el, run);
   el.innerHTML = TOPICS.map((t, i) => { let n = 0; return `<section class="topic"><div class="eyebrow">Topic ${i + 1}</div><h3>${t.title}</h3><p class="t-sub">${t.sub}</p><ol>${t.items.map((it) => it.group ? `<li class="group eyebrow">${it.group}</li>`
     : it.page ? `<li><button class="row" data-page="${it.page}"><span class="n">${i + 1}.${++n}</span><span class="t">${LESSONS[it.page].title}</span><small>${noteOf(it.page).trim() ? 'your notes' : board.seen.has(it.page) ? 'read' : ''}</small></button></li>`
-    : `<li><button class="row sim" data-sim="${it.sim}"><span class="n">${i + 1}.${++n}</span><span class="t">Simulation ${it.sim + 1} · ${CHAPTERS[it.sim].title}<i>${CHAPTERS[it.sim].kicker} · 3D · about ${CHAPTERS[it.sim].minutes} min</i></span><small>${seen().includes(it.sim) ? 'done' : 'play ▶'}</small></button></li>`).join('')}</ol></section>`; }).join('')
+    : `<li><button class="row sim" data-sim="${it.sim}"><span class="n">${i + 1}.${++n}</span><span class="t">${CHAPTERS[it.sim].label} · ${CHAPTERS[it.sim].title}<i>${CHAPTERS[it.sim].kicker} · ${CHAPTERS[it.sim].tag} · about ${CHAPTERS[it.sim].minutes} min</i></span><small>${seen().includes(it.sim) ? 'done' : 'play ▶'}</small></button></li>`).join('')}</ol></section>`; }).join('')
     + '<div class="course-foot"><button class="btn-secondary" data-page="mine">My general notes</button><button class="btn-secondary" data-copy>Copy all my notes</button><span>Your notes are kept in this browser only. Copy them to keep them safe.</span></div>';
   el.querySelectorAll('[data-sim]').forEach((b) => (b.onclick = () => run(+b.dataset.sim)));
   el.querySelector('[data-copy]').onclick = async (e) => {
@@ -83,7 +84,7 @@ const board = new Blackboard({ sim: { paused: false }, score: { sfx: (n) => (n =
 hooks.openPage = (id) => board.open(id);
 board.afterClose = () => document.querySelectorAll('.course').forEach((el) => el.repaint?.());
 hooks.tap = snd.click;
-$('.nav-next').onclick = () => (at < scenes.length - 1 ? go(at + 1) : CHAPTERS[C + 1] ? play(C + 1) : openMenu());
+$('.nav-next').onclick = () => (at < scenes.length - 1 ? go(at + 1) : CHAPTERS[C + 1] && C < 1 ? play(C + 1) : openMenu());
 $('.nav-back').onclick = $('#prev-scene').onclick = () => go(at - 1);
 $('#next-scene').onclick = () => go(at + 1);
 $('#restart-btn').onclick = again;

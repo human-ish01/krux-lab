@@ -79,7 +79,7 @@ const SCENES = [
 ];
 
 export default {
-  title: 'The room that counted', cover: 'Counting room', kicker: 'ENIAC, 1946', log: 'Paper in, light inside, paper out.', minutes: 12,
+  label: 'Simulation 1', tag: '3D', title: 'The room that counted', cover: 'Counting room', kicker: 'ENIAC, 1946', log: 'Paper in, light inside, paper out.', minutes: 12,
   load: () => import('./world.js').then((m) => m.makeWorld),
   start(world, director) { W = world; D = director; return SCENES; },
   // Before every scene: put away whatever the last one took out.

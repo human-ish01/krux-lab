@@ -78,7 +78,7 @@ const SCENES = [
 ];
 
 export default {
-  title: 'The steps go inside', cover: 'Steps inside', kicker: 'Manchester, 1948', log: 'Buttons in, glass tubes work, a screen out.', minutes: 8,
+  label: 'Simulation 2', tag: '3D', title: 'The steps go inside', cover: 'Steps inside', kicker: 'Manchester, 1948', log: 'Buttons in, glass tubes work, a screen out.', minutes: 8,
   load: () => import('./world2.js').then((m) => m.makeBaby),
   start(world, director) { W = world; D = director; return SCENES; },
   // Before every scene: everything as it would be if you had played up to here.
