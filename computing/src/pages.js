@@ -89,7 +89,7 @@ export const LESSONS = {
     seeAlso: ['program', 'switch'],
   },
   stored: {
-    title: 'What to do lives inside', term: 'stored program', eyebrow: 'Our notes · chapter 2',
+    title: 'What to do lives inside', term: 'stored program', eyebrow: 'Our notes · simulation 2',
     big: 'On ENIAC, “add” was a set of cables. On the Baby, “add” goes in by buttons and is kept inside, next to your numbers.',
     diagram(d) {
       d.rect(150, 40, 340, 170, { color: d.TEAL }); d.text(320, 30, 'inside the machine', { size: 20, color: d.SOFT });
@@ -100,7 +100,7 @@ export const LESSONS = {
     seeAlso: ['program', 'walls2'],
   },
   walls2: {
-    title: 'The Baby’s three bottlenecks', term: 'three new problems', eyebrow: 'Our notes · chapter 2',
+    title: 'The Baby’s three bottlenecks', term: 'three new problems', eyebrow: 'Our notes · simulation 2',
     big: 'The Baby fixed ENIAC’s cables. These three held it back next.',
     body: [
       '<table><tr><th>Bottleneck</th><th>What it cost</th><th>The idea it pushed</th></tr><tr><td>1. Input is dots and dashes</td><td>slow to put in, one slip breaks it</td><td>let humans write words, and let the machine turn them into dots and dashes</td></tr><tr><td>2. The process is slow and hot</td><td>about 1,100 steps a second: 52 minutes for the first question</td><td>a switch with nothing to burn</td></tr><tr><td>3. Memory is 32 lines that fade</td><td>no room, and it must draw them again and again</td><td>a memory that is big and stays</td></tr></table>',
@@ -109,9 +109,20 @@ export const LESSONS = {
     seeAlso: ['walls', 'stored'],
   },
   real2: {
-    title: 'What is real in chapter 2', eyebrow: 'Our notes · sources',
+    title: 'What is real in simulation 2', eyebrow: 'Our notes · sources',
     big: 'Real: it first ran on 21 June 1948 in Manchester. Input by buttons. About 550 glass tubes. Output on a small glass screen, as dots and dashes. That screen was also its memory: 32 lines.',
     body: ['Real too: the dots fade in about a fifth of a second. The first real question took 3.5 million steps and 52 minutes.', 'Made simpler: the real Baby could only take away, so adding took a trick. It also had no “add” button: every question went in as a few lines of dots and dashes. Where each button and tube sits is made up.', 'Checked with Wikipedia’s Manchester Baby page, December 2026.'],
+  },
+  pattern: {
+    title: 'One bottleneck at a time', term: 'the pattern', eyebrow: 'Our notes · the mental model',
+    big: 'Every computer is input, process, output, and a memory. At any moment, only one of them makes everything wait.',
+    body: [
+      '<table><tr><th>Machine</th><th>What everything waited for</th><th>The fix</th></tr><tr><td>ENIAC, 1946</td><td>a human moving cables</td><td>keep “what to do” inside</td></tr><tr><td>The Baby, 1948</td><td>a human typing dots and dashes</td><td>let the human type letters</td></tr><tr><td>EDSAC, 1949</td><td>hot glass tubes</td><td>the transistor</td></tr></table>',
+      'Fix the slow place, and the slow place moves. So always ask: what is everything waiting for right now?',
+      'Most fixes did not make a part faster. They moved a boring job from the human to the machine.',
+    ],
+    notes: ['EDSAC is told in chat only so far. Its facts are not yet checked against a source.'],
+    seeAlso: ['walls', 'walls2'],
   },
   real: {
     title: 'What is real here', eyebrow: 'Our notes · sources',
@@ -130,3 +141,24 @@ export const LESSONS = {
     },
   },
 };
+
+// The course: topics, each a list of pages (notes with diagrams) and simulations (the 3D rooms).
+export const TOPICS = [
+  { title: 'The first computers', sub: '1946 to 1949. What went in, what happened, what came out.', items: [{ page: 'computing' }, { sim: 0 }, { page: 'place' }, { page: 'switch' }, { page: 'adding' }, { page: 'program' }, { page: 'build' }, { page: 'walls' }, { sim: 1 }, { page: 'stored' }, { page: 'walls2' }, { page: 'pattern' }, { page: 'real' }, { page: 'real2' }] },
+  { title: 'What happens when you run a program', sub: 'Empty for now. It fills up as you ask.', items: [] },
+];
+
+// Every page ends with a box for your own notes on it, kept in this browser.
+export const noteKey = (id) => 'computing.note.' + id;
+export const noteOf = (id) => { try { return localStorage.getItem(noteKey(id)) || ''; } catch { return ''; } };
+for (const [id, L] of Object.entries(LESSONS)) {
+  if (id === 'mine') continue;
+  const then = L.after;
+  L.after = (box) => {
+    then?.(box);
+    const w = document.createElement('div'); w.className = 'mynote'; w.innerHTML = '<div class="eyebrow">My notes on this</div><textarea aria-label="My notes on this page" placeholder="Write it in your own words."></textarea>';
+    const t = w.querySelector('textarea'); t.value = noteOf(id);
+    t.oninput = () => { try { localStorage.setItem(noteKey(id), t.value); } catch {} };
+    box.append(w);
+  };
+}

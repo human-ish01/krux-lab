@@ -1,4 +1,4 @@
-// Chapter 1: ENIAC, 1946. One scene per screen: at most about twenty words, and something to do with your hands.
+// Simulation 1: ENIAC, 1946. One scene per screen: at most about twenty words, and something to do with your hands.
 import * as snd from './sound.js';
 import { act, choose, done, hint, idea, notebook, pad, panel, readout, say } from './ui.js';
 
@@ -75,7 +75,7 @@ const SCENES = [
   { shot: 'all', light: [0.9, 0.7, 0.8], stage: 'Bottleneck 3', on() { W.wake(0.9);
     choose('How many numbers can this whole room keep inside at one time?', ['20', '2,000', '2 million'], 0, 'Only 20. The room will show you which boxes.', () => D.next(), () => D.back()); } },
   { shot: 'door', light: [0.55, 0.04, 0.3], stage: 'Bottleneck 3', line: 'Only 20 numbers. Ten digits each.', more: 'Each lit box holds one number. That is all of them. One photo on your phone is millions of numbers.', on() { W.keep(20); notebook.add(6, '**Bottleneck 3:** room for only 20 numbers.'); done(); } },
-  { shot: 'wide', light: [0.25, 0.3, 0.2], stage: 'The three bottlenecks', line: 'ENIAC worked. But three walls stood in the way.', more: '[[walls|Days of cables. Tubes that burn out. Room for only 20 numbers.]] The next chapter starts at the first wall.', on() { W.wake(0.2); done(); idea('walls', 'ENIAC’s three bottlenecks'); } },
+  { shot: 'wide', light: [0.25, 0.3, 0.2], stage: 'The three bottlenecks', line: 'ENIAC worked. But three walls stood in the way.', more: '[[walls|Days of cables. Tubes that burn out. Room for only 20 numbers.]] The next machine starts at the first wall.', on() { W.wake(0.2); done(); idea('walls', 'ENIAC’s three bottlenecks'); } },
 ];
 
 export default {

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <title>Computing from scratch</title>
-    <meta name="claude:search" content="An interactive 3D course chapter about what computing really means. You stand in ENIAC's room in 1946, punch a number into a paper card, feed it to the card reader, watch the number light up on the panels, open a glass tube, add step by step, and read the answer from the holes of a new card. Same layout as The Hero Jump: title screen, chapters, dialogue card, side panels, lab notebook and pencil pages." />
+    <meta name="claude:search" content="An interactive course, with notes, diagrams and 3D simulations, about what computing really means. You stand in ENIAC's room in 1946, punch a number into a paper card, feed it to the card reader, watch the number light up on the panels, open a glass tube, add step by step, and read the answer from the holes of a new card. Same layout as The Hero Jump: title screen, chapters, dialogue card, side panels, lab notebook and pencil pages." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,7 +16,7 @@
     <div id="tags" aria-hidden="true"></div>
 
     <header id="topbar" class="hidden">
-      <button id="menu-btn" class="btn-ghost" title="All chapters (M)"><span class="ico">▤</span><span class="lbl">Chapters</span></button>
+      <button id="menu-btn" class="btn-ghost" title="The course (M)"><span class="ico">▤</span><span class="lbl">Course</span></button>
       <div class="chapter-stepper">
         <button id="prev-scene" class="btn-icon" title="Previous scene">‹</button>
         <div id="act-label" class="eyebrow"></div>
@@ -24,7 +24,7 @@
       </div>
       <div class="spacer"></div>
       <button id="mine-btn" class="btn-ghost" title="My notes"><span class="ico">✎</span><span class="lbl">My notes</span></button>
-      <button id="restart-btn" class="btn-ghost" title="Restart this chapter"><span class="ico">↺</span><span class="lbl">Restart</span></button>
+      <button id="restart-btn" class="btn-ghost" title="Restart this simulation"><span class="ico">↺</span><span class="lbl">Restart</span></button>
       <button id="sound-btn" class="btn-ghost" title="Sound"><span class="ico">♪</span><span class="lbl">Sound on</span></button>
       <button id="settings-btn" class="btn-icon" title="Settings">⚙</button>
     </header>
@@ -73,21 +73,13 @@
       <section class="hero">
         <div class="hero-copy">
           <div class="eyebrow">Krux · Interactive course</div>
-          <h1 class="display"><span>Computing from scratch.</span><span class="pixel">Touch it first.</span></h1>
-          <p class="lead">You give a number. The machine does small steps. You get an answer. See all three happen, inside the first computers.</p>
-          <div class="meta eyebrow">2 chapters · about 20 min · real 3D · no account</div>
+          <h1 class="display"><span>Computing from scratch.</span><span class="pixel">What happens underneath.</span></h1>
+          <p class="lead">Input, process, output. Topics with notes and diagrams, your own notes on every page, and simulations where you touch the machine.</p>
+          <div class="meta eyebrow">2 topics · 2 simulations · no account</div>
         </div>
-        <div class="hero-book" id="hero-book"></div>
-      </section>
-      <section class="card progress-card">
-        <div class="pc-left">
-          <div class="eyebrow" id="pc-eyebrow">Loading</div>
-          <div class="pc-title" id="pc-title">Opening the book</div>
-          <div class="pc-bar"><div></div></div>
-        </div>
-        <button id="start-btn" class="btn-primary" disabled>Begin <span class="arrow">→</span></button>
-      </section>
-      <p class="fineprint">Best on a laptop or desktop, with sound. Your place is saved in this browser.</p>
+        </section>
+      <section class="card course" id="course"></section>
+      <p class="fineprint">Simulations are best on a laptop or desktop, with sound. Your place and notes are saved in this browser.</p>
     </main>
 
     <script type="module" src="/src/main.js"></script>

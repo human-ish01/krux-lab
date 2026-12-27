@@ -2,13 +2,17 @@
 
 A course you can touch, about what computing really means. Every chapter stands inside a real machine and shows three things: what went in, what happened inside, what came out. It uses the same design as [`film/`](../film/).
 
-## Chapter 1 · The room that counted (18 scenes, about 12 minutes)
+## Layout (changed 2026-12-27)
+
+The course is topics, not chapters. A topic is a list of pages (notes with diagrams, `src/pages.js`, `TOPICS`) and simulations (the 3D rooms, `src/ch1.js`, `src/ch2.js`). The front page and the Course menu show that list. Every page ends with a box for the reader's own notes, kept in the browser, with a button to copy them all. New topics are notes and diagrams about what happens underneath when a program runs; no new 3D is planned.
+
+## Simulation 1 · The room that counted (18 scenes, about 12 minutes)
 
 You turn on the lights in ENIAC's room, 1946. You punch a number into a paper card, feed it to the reader, and find it again as glowing lamps. You open a glass tube and see how electricity can stop electricity. You add by hand, one step at a time, then let the cables do it until a shell lands. A new card comes out, and you read the answer from its holes. It ends on the next wall: a new question means new cables, and that takes days.
 
 The Notes button holds the ideas in plain words, a real adder to build in 30 minutes, and a page for your own notes (kept in your browser only).
 
-## Chapter 2 · The steps go inside (11 scenes, about 8 minutes)
+## Simulation 2 · The steps go inside (11 scenes, about 8 minutes)
 
 The Manchester Baby, 1948, told with three words only: input, process, output. A strip with those three boxes stays on screen with the real values. You give two numbers and "add" by buttons, press Run, get the answer on the small screen, then change only "add" to "take away" and run again. It ends on the Baby's three bottlenecks: input in dots and dashes, a slow hot process, a 32-line memory that fades.
 

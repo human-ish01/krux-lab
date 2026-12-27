@@ -1,4 +1,4 @@
-// Chapter 2: the Manchester Baby, 1948. What to do ("add") goes inside the machine, by buttons, next to the numbers.
+// Simulation 2: the Manchester Baby, 1948. What to do ("add") goes inside the machine, by buttons, next to the numbers.
 // Told with three words only: input, process, output. Made simpler than the record; see the "What is real" page.
 import * as snd from './sound.js';
 import { act, choose, done, hint, idea, notebook, pad, panel, say } from './ui.js';
@@ -21,7 +21,7 @@ function build() {
 }
 const show = (mark = -1) => { build(); W.screen.set(s.mem, mark); };
 
-// The strip that stays all chapter: input, process, output, with the real values. One box is lit.
+// The strip that stays for the whole simulation: input, process, output, with the real values. One box is lit.
 function flow(on) {
   const p = panel('Input, process, output'), box = document.createElement('div'); box.className = 'flow'; p.append(box);
   F = (now = on, say = {}) => {
@@ -74,7 +74,7 @@ const SCENES = [
   { shot: 'screen', light: [0.35, 0.5, 1], stage: 'Bottleneck 3 · the memory', line: 'This screen is also where the machine keeps things. 32 lines. That is all.', more: 'Your numbers, “what to do” and the answer must all fit. And the dots fade, so it must draw them again and again.', on() {
     show(); flow(-1); notebook.add(6, '**Bottleneck 2:** the process is slow. About 1,100 steps a second, on tubes that burn out.');
     act('Stop drawing them again', () => { W.screen.fade(); snd.room(0); F(-1, { inp: 'gone', proc: 'gone', out: 'gone' }); say('Gone. Your numbers, and what to do with them.', 'A dot lasts about a fifth of a second.'); notebook.add(7, '**Bottleneck 3:** it can keep only 32 lines, and they fade.'); done(); }); } },
-  { shot: 'door', light: [0.25, 0.5, 0.6], stage: 'The three bottlenecks', line: 'The Baby fixed ENIAC’s cables. Then it hit [[walls2|three new problems]].', more: 'Input in dots and dashes. A slow, hot process. A tiny memory that fades. The next chapter starts at the first one.', on() { show(); flow(-1); done(); idea('walls2', 'The Baby’s three bottlenecks'); } },
+  { shot: 'door', light: [0.25, 0.5, 0.6], stage: 'The three bottlenecks', line: 'The Baby fixed ENIAC’s cables. Then it hit [[walls2|three new problems]].', more: 'Input in dots and dashes. A slow, hot process. A tiny memory that fades. The next machine starts at the first one.', on() { show(); flow(-1); done(); idea('walls2', 'The Baby’s three bottlenecks'); } },
 ];
 
 export default {
