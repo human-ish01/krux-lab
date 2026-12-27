@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Computing from scratch</title>
+    <meta name="claude:search" content="An interactive 3D course chapter about what computing really means. You stand in ENIAC's room in 1946, punch a number into a paper card, feed it to the card reader, watch the number light up on the panels, open a glass tube, add step by step, and read the answer from the holes of a new card. Dark realistic room, short plain sentences, a notes drawer." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="stage" aria-label="ENIAC's room in 3D. Drag to look around."></div>
+    <div id="tags" aria-hidden="true"></div>
+    <header id="bar">
+      <div class="name"><b>Computing from scratch</b><span>Chapter 1 · The room that counted</span></div>
+      <button id="sound" class="ghost" aria-pressed="true">Sound on</button>
+      <button id="notes-btn" class="ghost" aria-expanded="false">Notes</button>
+      <div id="strip" aria-hidden="true"></div>
+    </header>
+    <div id="flight" hidden><canvas id="sky" width="720" height="320"></canvas><p id="flight-words"></p></div>
+    <div id="close" hidden><canvas id="zoom" width="394" height="1082" role="img" aria-label="The first columns of the card, enlarged"></canvas><p id="close-words"></p></div>
+    <main id="card" aria-live="polite"><p id="stagename"></p><h1 id="line">Opening the door…</h1><p id="more"></p><div id="do"></div><nav><button id="back" class="ghost">Back</button><button id="next" class="solid" disabled>Next</button></nav></main>
+    <aside id="notes" hidden></aside>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

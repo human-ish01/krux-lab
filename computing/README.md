@@ -1,0 +1,33 @@
+# Computing from scratch
+
+A course you can touch, about what computing really means. Every chapter stands inside a real machine and shows three things: what went in, what happened inside, what came out. It uses the same design as [`film/`](../film/).
+
+## Chapter 1 · The room that counted (thirteen screens, about 10 minutes)
+
+You turn on the lights in ENIAC's room, 1946. You punch a number into a paper card, feed it to the reader, and find it again as glowing lamps. You open a glass tube and see how electricity can stop electricity. You add by hand, one step at a time, then let the cables do it until a shell lands. A new card comes out, and you read the answer from its holes. It ends on the next wall: a new question means new cables, and that takes days.
+
+The Notes button holds the ideas in plain words, a real adder to build in 30 minutes, and a page for your own notes (kept in your browser only).
+
+## Run
+
+```
+cd computing
+npm install
+npm run dev      # http://localhost:5300, ?beat=N opens one screen
+npm run build    # static site in computing/dist
+```
+
+## Files
+
+- `src/main.js`: the script, one beat per screen, about twenty words each.
+- `src/notes.js`: the notes, and what is real and what is simpler.
+- `src/world.js`: the room, the lamps, the card, the beats on the cables, the tube, the camera.
+- `src/stage.js`, `src/pack.js`: read rooms lit in Blender (from the LLM course).
+- `tools/stage/eniac.py`: models the room and a pair of panels, and works out their light. `pip install bpy numpy pillow oidn`, then `python eniac.py OUT room bake` and `python eniac.py OUT panel bake`. Copy the results into `src/room/`.
+
+## Where the facts come from (checked December 2026)
+
+- US Army, [The ENIAC Story](https://ftp.arl.mil/mike/comphist/eniac-story.html): 30 tons, 20 hours by hand against 30 seconds, ten counters of ten in a number box, cables and trays.
+- [Presper Eckert's Smithsonian interview](https://americanhistory.si.edu/comphist/eckert.htm).
+- [ENIAC on Wikipedia](https://en.wikipedia.org/wiki/ENIAC): 40 panels, IBM card reader and punch, 5,000 additions a second, set-up taking days.
+- George Stibitz's kitchen-table adder, November 1937: [Wikipedia](https://en.wikipedia.org/wiki/George_Stibitz) and the [Computer History Museum](https://www.computerhistory.org/revolution/birth-of-the-computer/4/85/346).

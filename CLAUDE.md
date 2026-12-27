@@ -86,6 +86,7 @@ journal/YYYY-MM-DD.md     his own dated notes
 data/              videos and recordings, git-ignored
 archive/           the earlier camera/VLM ladder brief and roadmap (superseded 2026-11-30)
 film/              "The Hero Jump": interactive browser film for other learners (started 2026-12-01)
+computing/         "Computing from scratch": 3D course on what computing means, starting with ENIAC (started 2026-12-27). A product, like film/
 ```
 
 `film/` is a product, not the lab. Manish asked for it to be built for him and others, so the "he writes the core code" rule does not apply there; the honesty rules do (real physics only, no invented numbers, sourced facts). Its own rules are in `film/STORY.md`. Its finale waits for a real trained jump policy that follows `film/POLICY_CONTRACT.md`.

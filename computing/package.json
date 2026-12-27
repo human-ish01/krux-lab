@@ -1,0 +1,10 @@
+{
+  "name": "krux-computing-from-scratch",
+  "version": "0.1.0",
+  "description": "Computing from scratch: a course you can touch, about what computing really is, starting in ENIAC's room.",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "vite", "build": "vite build", "preview": "vite preview" },
+  "dependencies": { "three": "^0.187.0" },
+  "devDependencies": { "vite": "^8.4.0" }
+}
