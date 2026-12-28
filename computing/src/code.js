@@ -54,7 +54,7 @@ const svg = (box, cls, inner) => { const w = el('div', cls, `<svg viewBox="0 0 6
 export function gate(box, { after } = {}) {
   const w = svg(box, 'w-gate', '<path class="wire" d="M40 150H170M250 150H350M430 150H520"/><g class="sw" data-k="0"><rect x="160" y="96" width="100" height="74" rx="8"/><line x1="170" y1="150" x2="246" y2="112"/><text x="210" y="196">switch A</text></g><g class="sw" data-k="1"><rect x="340" y="96" width="100" height="74" rx="8"/><line x1="350" y1="150" x2="426" y2="112"/><text x="390" y="196">switch B</text></g><circle class="bulb" cx="550" cy="150" r="28"/><text x="550" y="206">lamp</text><text x="40" y="136" class="s">electricity in</text><circle class="flow" r="6" cy="150" cx="40"/>');
   const v = [0, 0], sw = [...w.querySelectorAll('.sw')];
-  const paint = () => { sw.forEach((s, k) => { s.classList.toggle('on', !!v[k]); s.querySelector('line').setAttribute('y2', v[k] ? 150 : 112); s.querySelector('line').setAttribute('x2', v[k] ? 250 : 246); }); w.classList.toggle('lit', !!(v[0] && v[1])); w.classList.toggle('half', !!v[0] && !v[1]); };
+  const paint = () => { sw.forEach((s, k) => { s.classList.toggle('on', !!v[k]); s.querySelector('line').setAttribute('y2', v[k] ? 150 : 112); s.querySelector('line').setAttribute('x2', (k ? 180 : 0) + (v[k] ? 250 : 246)); }); w.classList.toggle('lit', !!(v[0] && v[1])); w.classList.toggle('half', !!v[0] && !v[1]); };
   sw.forEach((s) => (s.onclick = () => { v[s.dataset.k] ^= 1; paint(); after?.(v[0] && v[1]); })); paint();
 }
 
