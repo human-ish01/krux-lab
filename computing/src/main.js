@@ -6,9 +6,10 @@ import * as snd from './sound.js';
 import ch1 from './ch1.js';
 import ch2 from './ch2.js';
 import ch3 from './ch3.js';
+import ch4 from './ch4.js';
 import { $, advance, clearScene, done, hooks, notebook, saveSettings, say, settings, store, titleCard, who } from './ui.js';
 
-const CHAPTERS = [ch1, ch2, ch3], SAVE = 'computing.place.3';
+const CHAPTERS = [ch1, ch2, ch3, ch4], SAVE = 'computing.place.3';
 const WHO = { In: 'In · what you give', Inside: 'Inside · what the machine does', Out: 'Out · what you get' };
 let C = -1, W = null, scenes = [], at = 0, turn = 0, loading = 0;
 const seen = () => store.get('computing.done.2', []);

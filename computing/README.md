@@ -56,3 +56,9 @@ npm run build    # static site in computing/dist
 Screens 15 to 20 show why the GPU was built for games, why the same card fits AI, and what the CPU still does.
 Pictures are in `src/img/`, with authors and licences in `src/img/CREDITS.md` (also shown under each photo on screen).
 Facts checked on Wikipedia on 2026-12-28: GeForce 256 (1999, sold as "the world's first GPU"), CUDA (2007), AlexNet (2012, two GTX 580 cards, five to six days).
+
+## Lesson 1: From your code to silicon (added 2026-12-28)
+
+`src/ch4.js` with widgets in `src/code.js`. A for loop that prints 1 to 100, followed down six floors: code, orders, fetch-read-do, the adder, a gate, a silicon switch. 16 screens, a guess before each answer.
+The owner asked to start the course here, so it is labelled Lesson 1 and "CPU or GPU?" (`src/ch3.js`) is now Lesson 2.
+Simplified on purpose, and said on the last screen: order names are plain words, Python really runs through an interpreter, real gates use four switches, a full adder has a third input.

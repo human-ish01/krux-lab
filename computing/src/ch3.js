@@ -1,4 +1,4 @@
-// Lesson 1: CPU or GPU? Told with your own calculator and a 5 × 5 picture. No 3D: flat drawings and things you can run.
+// Lesson 2: CPU or GPU? Told with your own calculator and a 5 × 5 picture. No 3D: flat drawings and things you can run.
 // It follows the chat it came from: a small job, a guess, then the idea. The carrying bars are real timings from the owner's PC (see gpu.js).
 import { fps, grid, trip, zoom } from './gpu.js';
 import FRAME from './img/frame-eniac.jpg';
@@ -66,7 +66,7 @@ const SCENES = [
 ];
 
 export default {
-  label: 'Lesson 1', tag: 'no 3D', plain: true, title: 'CPU or GPU?', cover: 'CPU or GPU', kicker: 'Start with your calculator', log: 'One sum, a 5 × 5 picture, and the trip to the GPU.', minutes: 15,
+  label: 'Lesson 2', tag: 'no 3D', plain: true, title: 'CPU or GPU?', cover: 'CPU or GPU', kicker: 'Start with your calculator', log: 'One sum, a 5 × 5 picture, and the trip to the GPU.', minutes: 15,
   load: () => import('./flat.js').then((m) => m.makeFlat),
   start(world, director) { W = world; D = director; return SCENES; },
   clear() { W.clear(); },

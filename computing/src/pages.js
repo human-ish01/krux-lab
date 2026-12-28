@@ -230,7 +230,7 @@ export const LESSONS = {
 // The course: topics, each a list of pages (notes with diagrams) and simulations (the 3D rooms).
 export const TOPICS = [
   { title: 'The first computers', sub: '1946 to 1949. What went in, what happened, what came out.', items: [{ group: 'What computing is' }, { page: 'computing' }, { group: 'ENIAC, 1946: what to do was cables' }, { sim: 0 }, { page: 'place' }, { page: 'switch' }, { page: 'adding' }, { page: 'program' }, { page: 'build' }, { page: 'walls' }, { group: 'The Baby, 1948: what to do goes inside' }, { sim: 1 }, { page: 'stored' }, { page: 'walls2' }, { group: 'The pattern' }, { page: 'pattern' }, { group: 'Sources' }, { page: 'real' }, { page: 'real2' }] },
-  { title: 'What happens when you run a program', sub: 'From your code down to the switches. It fills up as you ask.', items: [{ group: 'From your code down to switches' }, { page: 'run' }, { group: 'CPU or GPU?' }, { sim: 2 }] },
+  { title: 'What happens when you run a program', sub: 'From your code down to the switches. It fills up as you ask.', items: [{ group: 'Start here: from your code down to silicon' }, { sim: 3 }, { page: 'run' }, { group: 'CPU or GPU?' }, { sim: 2 }] },
 ];
 
 // Every page ends with a box for your own notes on it, kept in this browser.

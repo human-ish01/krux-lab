@@ -1,0 +1,52 @@
+// Lesson 1: From your code to silicon. One small loop, followed down six floors: code, orders, fetch-read-do, the adder, a gate, a silicon switch.
+// No 3D. A guess comes before each answer. The order names are plain words, said so on the last screen.
+import { adder, cpu, floors, gate, half, orderList, seven, silicon } from './code.js';
+import * as snd from './sound.js';
+import { act, choose, done, hint, notebook, say } from './ui.js';
+
+let W, D;
+const head = (t) => W.add(t, 'b-head');
+const big = (a, b, c) => W.add(`<b>${a}</b><span>${b}</span><i>${c}</i>`, 'b-big');
+const CODE = '<pre class="code"><b>for</b> i <b>in</b> range(1, 101):\n    print(i)</pre>';
+const ask = (q, opts, right, why) => choose(q, opts, right, why, () => D.next(), () => D.back());
+
+const SCENES = [
+  { line: 'You write two lines. They print 1 to 100.', more: 'Press Run. Then we go down, floor by floor, until we reach the silicon.', on() { floors(W.board, 0); head('Your program'); W.add(CODE, ''); const out = W.add('', 'screenbox');
+    act('Run', (b) => { b.remove(); snd.punch(); let n = 0; const t = setInterval(() => { if (!out.isConnected) return clearInterval(t); n += 4; out.textContent = Array.from({ length: Math.min(n, 100) }, (_, k) => k + 1).join(' '); if (n >= 100) { clearInterval(t); say('**Done in a blink.** But the CPU has never heard the word “for”.', 'So what did it really do? Go one floor down.'); done(); } }, 40); }); } },
+  { stage: 'Floor 2 · Orders', on() { floors(W.board, 1, 0); head('What does the CPU know?'); big('for', 'is a word for humans', 'The CPU is only switches.');
+    ask('The CPU does not know “for”. What do you think it knows?', ['A “repeat 100 times” order', 'Only tiny orders, like add, compare, jump', 'It reads the words, slowly'], 1, 'Only tiny orders. A few kinds, each very small.'); } },
+  { stage: 'Floor 2 · Orders', line: 'Before it runs, your two lines are translated into tiny orders.', more: 'The translator is a program too. People call it a compiler. The orders sit in memory, like the steps on the Baby.', on() { floors(W.board, 1); head('Your two lines, translated'); const t = W.add(CODE + '<span class="arrow">↓</span>', 'trans'); orderList(t); notebook.add(1, '**Code → orders.** A translator turns your lines into tiny orders: put, add, compare, jump.'); done(); } },
+  { stage: 'Floor 2 · Orders', on() { floors(W.board, 1); head('Look at the list'); orderList(W.board);
+    ask('There is no “repeat” in this list. So which order makes it loop?', ['ADD', 'COMPARE', 'JUMP'], 2, 'JUMP. It sends the CPU back to order 2, again and again.'); } },
+  { stage: 'Floor 3 · Fetch, read, do', line: 'Now be the CPU. It does only one thing: fetch the next order, read it, do it.', more: 'Press the button and watch box i, the screen, and which order is next.', on() { floors(W.board, 2); head('The CPU, one order at a time'); const c = cpu(W.board); let n = 0, busy = false;
+    const b = act('Do one order', async () => { if (busy) return; busy = true; snd.click(); await c.step(); busy = false; if (++n === 9) { b.remove(); say('You see the circle: **print, add, compare, jump back.** That circle is your for loop.', 'Now let it run to the end.'); act('Run to 100', async (r) => { r.remove(); await c.run(); snd.punch(); say(`Stop. **${c.state.n} tiny orders** for your two lines.`, 'When box i became 101, the answer was “yes”, so no jump, and the next order was STOP.'); notebook.add(2, '**Fetch, read, do.** A loop is: add 1, compare, jump back.'); done(); }); } }, { again: true });
+    hint('Your turn: press 9 times'); } },
+  { stage: 'Floor 4 · The adder', on() { floors(W.board, 3, 2); head('One order: ADD 1 to box i'); big('5 + 1', 'inside the CPU', 'Who does the adding?');
+    ask('The order says ADD. Inside the CPU, what really does the adding?', ['Another small program', 'Wires and switches. No program at all', 'The memory looks up the answer'], 1, 'Wires and switches. Below the orders there is no more code.'); } },
+  { stage: 'Floor 4 · The adder', line: 'Box i is a row of switches. Adding 1 is switches flipping switches.', more: 'The rule: off + 1 = on. On + 1 = off, and pass one to the left. Like 9 + 1 = 0, carry 1.', on() { floors(W.board, 3); head('Box i, as the CPU keeps it'); const a = adder(W.board, { after(p, n) { if (n === 8) { say('7 + 1: three switches were on, so the “one” was passed left three times. **That passing is the whole trick of adding.**', 'Next: the small part that does this for one switch.'); notebook.add(3, '**Adding** = switches: on + 1 = off, pass one left.'); done(); } } });
+    act('Add 1', () => { snd.click(); a.add(); }, { again: true }); hint('Your turn: add 1 until you reach 8'); } },
+  { stage: 'Floor 4 · The adder', line: 'This is the part that adds two switches. You know it: your half adder.', more: 'Only two gates. Each gate asks one yes or no question. Try all three cases.', on() { floors(W.board, 3); head('Two switches in, two answers out'); half(W.board, { after(sum, seen) { if (seen >= 2 && sum === 2) { say('**on + on:** this place goes off, and one is passed left.', 'Chain these parts along the row and you have the adder for box i.'); done(); } } }); hint('Your turn: press A and B'); } },
+  { stage: 'Floor 5 · A gate', on() { floors(W.board, 4, 3); head('What is inside a gate?'); big('Are both on?', 'a gate answers this', 'With no brain. How?');
+    ask('A gate must answer “are both on?”. You only have switches and a wire. How do you put them?', ['Two switches in one line, one after the other', 'Two switches side by side', 'One big switch'], 0, 'One after the other. Electricity must get through both.'); } },
+  { stage: 'Floor 5 · A gate', line: 'Two switches in one line. The lamp is the answer.', more: 'Like your punch card: a hole lets electricity through. Here it needs two holes in a row.', on() { floors(W.board, 4); head('The “are both on?” gate'); gate(W.board, { after(lit) { if (lit) { snd.punch(); say('Both closed: **electricity gets through. The answer is yes.**', 'Nobody decided anything. The shape of the wiring is the answer.'); notebook.add(4, '**A gate** = a few switches wired so that electricity getting through is the answer.'); done(); } } }); hint('Your turn: press both switches'); } },
+  { stage: 'Floor 6 · Silicon', on() { floors(W.board, 5, 4); head('Who presses the switch?'); big('Billions of switches', 'on a chip smaller than a coin', 'No fingers in there.');
+    ask('No finger fits inside a chip. So what presses each switch?', ['A tiny motor', 'Electricity from another wire', 'Light'], 1, 'Electricity from another wire. So one switch can press the next.'); } },
+  { stage: 'Floor 6 · Silicon', line: 'The bottom floor. One switch, cut open: a slice of silicon with a small plate on top.', more: 'No voltage on the plate: no path. Put a small voltage on it and it pulls electrons under it. A path opens. People call this switch a transistor.', on() { floors(W.board, 5); head('One silicon switch'); const s = silicon(W.board); let on = false;
+    act('Put voltage on the gate', (b) => { on = !on; s.set(on); snd.click(); b.textContent = on ? 'Voltage off' : 'Put voltage on the gate'; if (on) { say('A path opens and electricity gets through. **Nothing moved. No finger, no metal arm.**', 'That is why it can switch billions of times a second, and why billions fit on one chip.'); notebook.add(5, '**Silicon switch (transistor):** a small voltage opens a path. Electricity presses the switch.'); done(); } }, { again: true }); } },
+  { stage: 'Back up', on() { floors(W.board, 1, 5); head('One more order: PRINT'); big('print(i)', 'a number appears on your screen', 'Who lights the dots?');
+    ask('PRINT is also an order in the list. Does the CPU light the dots on the screen itself?', ['Yes, directly', 'No. It asks the operating system, which owns the screen', 'The screen reads box i'], 1, 'It asks. Your program is not allowed to touch the screen.'); } },
+  { stage: 'Back up', line: 'Your program asks the operating system. It works out which dots make a “7” and has them lit.', more: 'That is thousands more tiny orders, and the same floors under each one. The dots are the same dots as in the lesson CPU or GPU.', on() { floors(W.board, 1, 5); head('From box i to dots'); W.add('<div class="chain"><span>your program<i>“print 7”</i></span><b>→</b><span>operating system<i>which dots?</i></span><b>→</b><span>screen<i>dots on or off</i></span></div>', ''); seven(W.board); notebook.add(6, '**Print** = ask the operating system. It turns the number into dots.'); done(); } },
+  { stage: 'The slow place', on() { floors(W.board, 0, 5); head('Your loop again'); W.add(CODE, '');
+    ask('Every machine has a slow place. In this loop, what takes most of the time?', ['Adding 1', 'Comparing with 100', 'Printing'], 2, 'Printing. Add and compare are a few switches. Print is a long trip.'); } },
+  { stage: 'The whole tower', line: 'Two lines of code. Six floors. At the bottom, only electricity getting through, or not.', more: 'This is the whole of computing. Everything later, also the GPU and AI, is this tower made bigger and faster.', on() { head('Top to bottom');
+    W.add('<table><tr><th>Floor</th><th>What happens there</th></tr><tr><td>1. Your code</td><td>two lines for humans</td></tr><tr><td>2. Orders</td><td>put, print, add, compare, jump</td></tr><tr><td>3. Fetch, read, do</td><td>the CPU takes one order after another</td></tr><tr><td>4. The adder</td><td>on + 1 = off, pass one left</td></tr><tr><td>5. A gate</td><td>switches wired so the path is the answer</td></tr><tr><td>6. A silicon switch</td><td>a small voltage opens a path</td></tr></table>', 'b-table');
+    W.add('Honest notes: the order names here are plain words. A real CPU has its own short names. Python takes a longer road than this (another program reads your lines and runs them), but the same kinds of orders run at the bottom. Real chips build gates from four switches, not two. A full adder also takes in the “one” passed from the right.', 'b-note'); done(); } },
+];
+
+export default {
+  label: 'Lesson 1', tag: 'no 3D', plain: true, title: 'From your code to silicon', cover: 'Code to silicon', kicker: 'Start here: one for loop, six floors down', log: 'A for loop, followed down to one silicon switch.', minutes: 12,
+  load: () => import('./flat.js').then((m) => m.makeFlat),
+  start(world, director) { W = world; D = director; return SCENES; },
+  clear() { W.clear(); },
+  restart() {}, keep: () => ({}), restore() {},
+};
