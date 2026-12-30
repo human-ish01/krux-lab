@@ -901,3 +901,12 @@ body:has(#end:not(.hidden)) #topbar { opacity: 0.0; pointer-events: none; }
   .panel[data-p='person'] p { font-size: 13px; margin-top: 3px; }
   .panel[data-p='person'] i { right: auto; left: 10px; bottom: 12px; width: 88px; padding: 3px 4px; font-size: 11px; line-height: 1.15; text-align: center; }
 }
+
+
+/* Chapter 7: six sliders, two in a row where the panel is wide and low. */
+@media (max-width: 899px) {
+  .six-sliders { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; }
+}
+
+/* photo screens on small windows: the caption stays clear of the Next button */
+@media (max-width: 1100px) { .ph-text { bottom: 104px; } }

@@ -291,6 +291,127 @@ Rules this chapter added:
   that the number that follows means something.
 - **People are not villains or saints.** Everybody in it gets one true, small, human detail.
 
+## Chapter 6 · Scaling Laws (made)
+
+A sealed envelope on a physicist's desk, and seven small machines that write children's stories. Six of
+them drew a line. The seventh's score was written down, and put online, before it learned a thing. The
+chapter opens on GPT-4's guess and ends on the one thing the line can't say: what the machine knows.
+
+| Scene | The wall it hits | What the reader does | What they write | Where it cuts to today, or back |
+|---|---|---|---|---|
+| 1 The envelope | Somebody knew the score before the machine existed | Sees GPT-4's guess land, bets on their own exam | | Pi day, 2023 |
+| 2 Once upon a… | What is a score for a machine that writes? | Asks the smallest machine, grades its bet, slides a bet and watches the meter, shortens a sentence to L = −(1/n) Σ ln p | Surprise from a bet | |
+| 3 Can it reach zero? | Even a perfect machine is surprised | Finishes Lily's sentence, reads Einstein's other first names | | DeepMind's floor, 1.69 |
+| 4 Stretch the paper | Bigger is better, but by how much? | Trains six machines, stretches the paper until the dots line up | | A physicist, January 2020 |
+| 5 One petaflop-day | How do you weigh a training run? | Loads 33 cards, grows the hall to 10,000, then to today | | GPT-3, Memphis 2026, Three Mile Island |
+| 6 The edge nobody crosses | Which machine for your money? | Picks one, draws the edge | | |
+| 7 Gopher and Chinchilla | Bigger brain or more reading? | Votes, then sees who won | | DeepMind, 2021 and 2022 |
+| 8 One formula | Three numbers you can bet on | Shortens the sentence, beats Gopher with the same money | Gopher against Chinchilla | Llama 3 and Karpathy |
+| 9 Open it | Was our guess right? | Opens the envelope, lets the seventh land | | |
+| 10 Why a line? | Nobody planned it | Rolls random digits, lets a reader learn until the digits become islands | | |
+| 11 Beads, tiles, sugar cubes | How much data fills a sheet? | Halves the gap on a wire, a tray and a box | How the gap shrinks | 42 against 100 |
+| 12 Smooth score, sudden skill? | Do skills jump? | Tests all seven on who is who | | The emergence debate |
+| 13 Is there a wall? | Does the line go on forever? | Votes | | Sutton, Marcus, Altman, Sutskever |
+| 14 Take it out | No line, no bet | Reads the smallest machine's story, then the biggest's | | |
+| 15 You write the law | Two dots and a ruler | Closes their eyes | The prediction, from two dots | |
+
+Rules this chapter added:
+
+- **Bet before you look.** Our own guess was written down, committed and pushed before the machine it
+  predicts started learning. The film shows the time it was written, and whether it hit or missed.
+- **The run is ours.** Every curve, bet, story and score of the seven machines is from one run on one
+  home computer (tools/scale). The film says "one home computer", nothing more about whose.
+- **Name the unit after it has been felt.** The meter swings before anybody says loss; the cart runs for
+  a day before anybody says petaflop-day.
+
+## Chapter 7 · Mechanistic Interpretability (made)
+
+A recording studio at night: one lamp for every number on one floor of a real AI, one big knob, and a piano. The
+chapter opens on an AI that says it forgot a word, and ends on a doubt that sits on the wrong word.
+
+| Scene | The wall it hits | What the reader does | What they write | Where it cuts to today, or back |
+|---|---|---|---|---|
+| 1 Forget Boston | It says it forgot. The word is still there | Asks, checks, votes: did it lie? | | |
+| 2 Very… what? | One sentence, many answers | Rolls the dice, takes the dice away, meets the polite one | | |
+| 3 26 floors | Where does a doubt come from? | Shortens to x₂₁ = x₂₀ + f(x₂₀), rides up and reads the card | Notes that add up | |
+| 4 Lamp 1393 | 2,304 lamps, no labels | Forces a lamp both ways, then sees what it really likes | | Goji berries |
+| 5 The grandmother cell | Everybody expected one cell, one idea | Votes on a plane that was grown | | MIT 1969, Jennifer Aniston 2005, Chris Olah |
+| 6 Three keys | One key has no mood | Plays, moves one finger, counts chords | How many chords fit on the wall | |
+| 7 Five ideas, two lamps | Is it true? | Trains the smallest machine that can cheat | Lamps times chord | Superposition, 2022 |
+| 8 What's in the mix? | Nobody gives you the chords | Rebuilds a sound from six nameless sliders | Copy well, use few | |
+| 9 Let it listen | Who sets 16,384 sliders? | Lets the untangler learn, lays the secret under it | | |
+| 10 Idea 8,249 | A light with no label | Names it | | Gemma Scope |
+| 11 The knob | You're holding a doubt | Turns it to 100, then 500. Asks about Boston again | | Golden Gate Claude |
+| 12 Dark matter | Under 1% found | Looks through the telescope | | Olah, July 2024 |
+| 13 Does it work? | Not everybody is convinced | Votes | | 2025 and 2026, both sides |
+| 14 Take it out | All you have is its word | Asks how it adds, then looks inside | | 36 + 59 |
+| 15 You read it | Two lamps, one idea | Closes their eyes | A small sparse autoencoder at work | |
+
+Rules this chapter added:
+
+- **Let the wrong answer win first.** Lamp 1393 looks like the answer, the music says so, and one screen later it falls.
+- **No stop in between.** The knob clicks between the three settings we have real numbers for. It never makes one up.
+- **Both sides of a fight.** The tool this chapter teaches is doubted by people who built it. The film says so.
+
+## Chapter 8 · Attention (made)
+
+An old telephone exchange at night. A word is a caller, a cord is one word looking at another, an operator is one
+head, and the cards on the floor are the memory. It opens on chapter 7's question, who told it, and ends on a
+picture, which has no next word.
+
+| Scene | The wall it hits | What the reader does | What they write | Where it cuts to today, or back |
+|---|---|---|---|---|
+| 1 Who told it? | "very" rings. Very what? | Plugs it into one word after another | | |
+| 2 The bank | One word, two places, one card | Votes, reads on to the ducks | | |
+| 3 Whispers | Passed on, it fades | Whispers, then plugs straight in | | 2014 Montreal, 2017 Google |
+| 4 What do you want? | Nobody told it whom to call | Sets what "very" looks for until Wikipedia matches | Matches | |
+| 5 Cut the cake | One shouts everybody down | Turns the volume, shortens to A = softmax(QKᵀ / √d) | Shares | |
+| 6 What did it say? | A name tag is not a message | Opens the lines, adds up the messages | | |
+| 7 No peeking | A perfect score, nothing learned | Lets it cheat, then cuts the cords to the right | The staircase | |
+| 8 It finds the ducks | We chose the lists by hand | Trains one head, swaps ducks for a loan, cuts the cords | | |
+| 9 Dog bites man | It cannot see order | Swaps two words, hands out seat numbers | | |
+| 10 The night shift | One operator, one question | Watches two real heads of GPT-2, says "blue" | | 7,808 in DeepSeek R1 |
+| 11 The phone bill | 10 times the words, 100 times the work | Makes the text longer, finds out what to keep | Starting over, or keeping | |
+| 12 Out of drawers | 4 MB for one word | Files one word and buries the floor | | Memory prices, 2026 |
+| 13 The short note | Share more, get dumber | Files it the new way, moves the brackets | 57 times | 27 January 2025 |
+| 14 Cut the cords | Is it all you need? | Votes | | One of the eight wants out |
+| 15 You wire it | | Closes their eyes | One whole attention head | |
+
+Rules this chapter added:
+
+- **One place, one meaning for everything in it.** A cord is always attention, a card is always memory.
+- **The fix pays for the next wall.** The mask that stops the cheating is what makes keeping possible.
+- **Say what is drawn.** Only which cords are strong in GPT-2 is known here, so no numbers stand next to them.
+
+## Chapter 9 · Diffusion (made)
+
+A photographer's darkroom under red light. Static is where every picture starts, every place in the tray is a picture
+with two dots, the line holds the steps of one picture, and the projector shows the drawings. It opens on chapter 8's
+static and ends the film on chapter 1's first screen.
+
+| Scene | The wall it hits | What the reader does | What they write | Where it cuts to today, or back |
+|---|---|---|---|---|
+| 1 Static | There is no picture in there. Then there is | Waits | | A person nobody ever met |
+| 2 Which dot first? | A picture has no next word | Draws dot by dot, asks for the average cat, lets a forger fight a detective | | 2014, a bar in Montreal |
+| 3 A drop of ink | Destroying is easy | Drops ink, shakes a fox to pieces, shortens to x_t | Picture and static | 2015 Stanford, 2020 Berkeley |
+| 4 Guess the static | What should it guess? | Picks, shortens the loss | Takes the guess away | |
+| 5 Two dots | Nobody can imagine 16,384 dots | Paints a two-dot picture, sends a drunk off | | |
+| 6 The way home | The last step says nothing | Finds the average of a hundred walks | The average | |
+| 7 What time is it? | Same place, two arrows | Turns the static down until the curl wakes up | | |
+| 8 Let go | Can it learn that? | Trains it live, lets 300 dots go, then a face | | |
+| 9 Mud on the window | Why put static back? | Takes the dice out, sees the pile, puts them back | Clean and shake | |
+| 10 A thousand steps | 20 hours | Walks half as far, without dice | | 2020 Stanford |
+| 11 Man minus hat | It draws what it wants | Lets words find their pictures | | 400 million captions |
+| 12 It forgot the tree | It hardly listens | Pushes towards dogs until they break | The push | Extra fingers |
+| 13 The copy machine | A perfect painter copies | Lets it draw six, then makes it short-sighted | | Getty in London, 2026 |
+| 14 Lights on | Take it away | Draws in order after all, writes a page out of a mess | | ChatGPT's pictures, Mercury, Sora |
+| 15 You draw | | Closes their eyes, presses send again | The whole loop | Back to chapter 1 |
+
+Rules this chapter added:
+
+- What the reader saw early (the dog) may turn out to be something else later (a copy). Tell them.
+- Never mix or change real people's faces. The album is animals only.
+
 ## Code, in the same breath
 
 The reader builds the machine in Python while they build it by hand. They know a
@@ -312,27 +433,6 @@ variable, an `if` and a `for`, and nothing more. There is no separate practice p
 - **Real Python only.** Nothing pretends to run. Numbers in the messages come from the
   reader's own run.
 
-## The rest of the film (planned, not made)
+## The rest of the film
 
-Each chapter gets its own close reading of the book and its own fact check when it
-is made. The links to today below are starting points.
-
-**6 · Bigger.** *Opens on:* a number written down before the machine was finished. *Wall:* should you spend ten times more? *Do:* plot small models,
-draw the line, predict the big one. *Name:* scaling laws. *Today:* the giant data
-centres, and whether the line is bending. *Last frame:* it works, and nobody can
-say what it learned.
-
-**7 · Looking inside.** *Wall:* you own every number and can read none of them.
-*Do:* turn one neuron up and watch the text change. *Name:* features,
-superposition. *Today:* the labs trying to read their own models. *Last frame:* a
-word whose meaning depends on the word before it.
-
-**8 · Attention.** *Wall:* "bank" means nothing alone. *Do:* wire each word to the
-words it needs; then run out of memory. *Name:* queries, keys, values, the KV
-cache. *Today:* DeepSeek's 57 times smaller cache, and the memory chip shortage.
-*Last frame:* it writes. Can it draw?
-
-**9 · Pictures from noise.** *Wall:* how do you predict a picture that has no next
-word? *Do:* shake an image into static, then learn to walk it back. *Name:*
-diffusion. *Today:* image and video models. *Last frame:* the chat window from
-chapter 1, and the reader knows every part of it.
+All nine are made.

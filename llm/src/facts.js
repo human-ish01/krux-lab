@@ -197,7 +197,7 @@
 //          found by adding up its 169 lamps on this film's photos: pizza 0, castle 0, a dog 16, the cat 40, and Turing 370,
 //          Fei-Fei Li 396, Jensen Huang 428. With a card over the face 396 falls to 64 (tools/alexnet/said.py). It is not a
 //          perfect face finder: small faces in a crowd leave it dark. None of the thousand answers of the contest is "face"
-// Scene 7  LeCun, 1989: 9,760 knobs, zip codes from real envelopes: https://papers.baulab.info/papers/LeCun-1989.pdf
+// Scene 7  LeCun, 1989: 9,760 knobs, zip codes from real envelopes: Backpropagation Applied to Handwritten Zip Code Recognition, Neural Computation 1(4), 1989
 //          Our small eye: tools/alexnet/digits.py, 484 of 500 digits it had never seen
 // Scene 8  90 years, the student's tip, the poster in a corner in 2009: https://qz.com/1034972
 //          49,000 people, 167 countries, 14,197,122 photos: https://en.wikipedia.org/wiki/ImageNet
@@ -226,6 +226,148 @@
 // Scene 15 GPT-2, 1.5 billion. GPT-3, 175 billion. Kimi K2 (2025), 1 trillion: https://arxiv.org/abs/2507.20534
 //          More than 100 million dollars for GPT-4, said Sam Altman: https://fortune.com/2024/04/04/ai-training-costs-how-much-is-too-much-openai-gpt-anthropic-microsoft/
 //          The score written down before the training was finished: https://arxiv.org/abs/2303.08774, section 3
+//
+// Chapter 6
+//
+// Scene 1  GPT-4, 14 March 2023, its report, section 3 "Predictable Scaling": the final loss was predicted from models
+//            "using at most 10,000x less compute", the prediction "made shortly after the run started, without use of any
+//            partial results": https://arxiv.org/abs/2303.08774
+//          Our own envelope: tools/scale. The guess for machine 7 was committed and pushed before machine 7 started (the time
+//            is in scale.json, from the commit). The film says "one home computer" and nothing more about whose
+// Scene 2  Cross-entropy is minus the natural log of the bet on the real next word, averaged: the book, chapter 6. Our machines
+//            bet on 2,048 words and bits of words (a byte-level BPE trained for this run). Their bets and the per-word surprise
+//            on a story they never saw are in scale.json
+// Scene 3  The Einstein endings are from the book's footnote to chapter 6, sent in by viewers of Welch Labs' video
+//          1.69 for MassiveText: Hoffmann et al. 2022, https://arxiv.org/abs/2203.15556 (Chinchilla), as the book reports it
+// Scene 4  Kaplan et al., January 2020, https://arxiv.org/abs/2001.08361: trends "spanning more than seven orders of magnitude";
+//            slopes −0.050 (computing), −0.076 (knobs), −0.095 (data); "no signs of deviation from these trends on the upper end"
+//            (quoted by the book). Jared Kaplan was a physics professor at Johns Hopkins working with OpenAI
+//          Our six: same text (TinyStories, GPT-4 stories, CDLA-Sharing-1.0, https://huggingface.co/datasets/roneneldan/TinyStories),
+//            same recipe, 20 words read per knob. The line is a least-squares fit of log score against log computing (scale.json)
+// Scene 5  A V100 does about 30 TeraFLOP/s (fp16), so about 33 make a petaflop; about 10,000 dollars each; Kaplan's largest
+//            model, 1.5 billion knobs, about 10 petaflop-days; GPT-3, 3,640 petaflop-days on a Microsoft machine with 10,000
+//            V100s: the book, chapter 6, and the GPT-3 paper, https://arxiv.org/abs/2005.14165
+//          Our biggest machine on the cart: its computing (6 × knobs × words read, scale.json) divided by 10^15 a second
+//          In this drawing a rack holds 6 servers of 8 cards; 24 racks an aisle, 4 of them for the network
+//          Memphis, end of 2026: Colossus 2 in Epoch AI's data centre directory (updated 27 November 2026), 1,475 thousand
+//            H100-equivalents and 1,246 megawatts. Estimates: https://epoch.ai/data/ai-data-centers/directory/colossus-2
+//          Three Mile Island unit 1, closed in 2019, being restarted for Microsoft as the Crane Clean Energy Center, 20-year deal:
+//            https://www.inquirer.com/business/three-mile-island-tmi-nuclear-plant-microsoft-early-restart-20250627.html
+// Scene 6  The compute-efficient frontier: the book, figure 6.1. Ours is the lowest of our six curves at every amount of computing
+// Scene 7  Gopher, 280 billion knobs, 300 billion words, December 2021: https://arxiv.org/abs/2112.11446
+//          Chinchilla, 70 billion knobs, 1.4 trillion words, same computing, "uniformly and significantly outperforms Gopher":
+//            https://arxiv.org/abs/2203.15556 and https://deepmind.google/discover/blog/an-empirical-analysis-of-compute-optimal-large-language-model-training/
+//          About 20 words a knob is the rule of thumb people took from it
+// Scene 8  L(N, D) = 1.69 + 406.4 / N^0.34 + 410.7 / D^0.28: Hoffmann et al. 2022, approach 3, as the book reports it.
+//            Gopher 1.993, Chinchilla 1.937 by that formula
+//          Llama 3, April 2024, 8 billion knobs, more than 15 trillion words: https://ai.meta.com/blog/meta-llama-3/
+//          Karpathy's post: tweets.json
+// Scene 10 tools/scale/manifold.py: a reader with layers of 32 and 16 trained on 1,297 real digits (UCI, CC BY 4.0). 462 of the
+//            500 it never saw read right. 1,000 random pictures: the closest real digit is a median 3.55 away; for real digits,
+//            1.13. The map squashes its 16 numbers to 2 with t-SNE, same settings before and after
+//          x3 = 1 + cos(x2): the book's own example of a bent sheet
+// Scene 11 s = L · D^(−1/d), and loss ∝ D^(−4/d); 0.095 ≥ 4/d gives d ≥ 42; measured another way about 100 (Sharma and Kaplan):
+//            the book, chapter 6, figures 6.20 to 6.24. 2^100 = 1,267,650,600,228,229,401,496,703,205,376
+// Scene 12 Our 40 who-is-who questions, made from stories the machines never saw: scale.json
+//          Emergent abilities: Wei et al. 2022, https://arxiv.org/abs/2206.07682. The mirage: Schaeffer, Miranda and Koyejo,
+//            NeurIPS 2023, https://arxiv.org/abs/2304.15004
+// Scene 13 Sutton, The Bitter Lesson, 13 March 2019: http://www.incompleteideas.net/IncIdeas/BitterLesson.html
+//          Marcus, "Deep Learning Is Hitting a Wall", Nautilus, 10 March 2022: https://nautil.us/deep-learning-is-hitting-a-wall-238440/
+//          Altman's post and Marcus's reply, November 2024: tweets.json
+//          Sutskever at NeurIPS, Vancouver, 13 December 2024 ("the data is not growing, because we have but one internet"), Reuters:
+//            https://thestar.com.my/tech/tech-news/2024/12/14/ai-with-reasoning-power-will-be-less-predictable-ilya-sutskever-says
+//          Sutskever with Dwarkesh Patel, 25 November 2025: https://www.dwarkesh.com/p/ilya-sutskever-2
+// Scene 15 Two dots and a ruler: machines 1 and 6 only, carried on to machine 7 (programs6.js)
+//
+// Chapter 7 (checked 24 December 2026)
+// Scenes 1 and 11  The Boston chat, and the answer with "internal conflict" held at twice its maximum: Templeton et al., Scaling
+//            Monosemanticity, 21 May 2024, https://transformer-circuits.pub/2024/scaling-monosemanticity/ , as printed in the book, figure 7.1
+// Scene 2  Gemma 2, 2 billion knobs: its ten bets, how they go on, the loop without dice, and the chat version's bets: the book, chapter 7
+// Scene 3  26 floors, 2,304 numbers, and the bets after every floor: the book, figure 7.9 (src/lens7.json). Floor 0 is the start
+// Scene 4  The wall: colours read off the book's figure 7.10 (src/lamps7.json). Numbers printed there: lamp 1393 is −41.4, 1945 is
+//            28.3. 186 lamps lie under a table in the figure and repeat a neighbour. Lamp 1393 held at −160 and 160: the same figure.
+//            The book's text and its table disagree about the direction. The film follows the table
+//          What moves lamp 1393 most, out of 100,000 texts of the Pile: the book, figure 7.11
+// Scene 5  The grandmother cell: Jerome Lettvin's joke to his students at MIT, about 1969
+//          The Jennifer Aniston cell: Quiroga et al., Nature, 23 June 2005, https://www.nature.com/articles/nature03687
+//          Chris Olah: no degree, Google Brain, OpenAI, co-founder of Anthropic. "AI systems are not engineered the way a bridge or an
+//            airplane is engineered", "They are grown": his talk at the Vatican, 25 May 2026
+// Scene 6  12 keys, three at a time: 220. 2,304 lamps, three at a time: 2,035,778,304
+// Scene 7  Elhage et al., Toy Models of Superposition, 2022, https://arxiv.org/abs/2209.10652. Ours is trained on the page (mind7.js)
+//          One neuron at a time, still mixed: Bricken et al. 2023, as the book reports it
+// Scene 8  2,304 in, 16,384 ideas: Gemma Scope, Lieberum et al. 2024, https://arxiv.org/abs/2408.05147. ‖a − â‖² + λ Σ|f| is the classic
+//            form; Gemma Scope's own version pushes ideas to zero in another way
+// Scenes 10 and 11  Idea 8,249, the texts that light it, and the bets and texts at 30, 100 and 500: the book, figures 7.13 and 7.14.
+//            Ten strong ideas are placed as in the book's picture; only 7,344, 8,353 and 8,249 are named there
+// Scene 11 Golden Gate Claude: https://www.anthropic.com/news/mapping-mind-language-model (the quote) and
+//            https://www.anthropic.com/news/golden-gate-claude (23 May 2024, online for a day, the ten dollars)
+// Scene 12 1, 4 and 34 million ideas, about 65% of the biggest never lit: Scaling Monosemanticity
+//          "a telescope, allowing us to stare into neural networks and observe features", 'a kind of "dark matter" of interpretability',
+//            San Francisco: Olah, July 2024, https://transformer-circuits.pub/2024/july-update/ . "Less than 1%" is the book's estimate, not his
+// Scene 13 Amodei, The Urgency of Interpretability, April 2025: https://www.darioamodei.com/post/the-urgency-of-interpretability
+//          DeepMind's team puts untanglers lower on its list, 2025: Smith et al., cited in https://arxiv.org/abs/2506.23845
+//          9% of the known ideas found, random ones nearly as good, February 2026: https://arxiv.org/abs/2602.14111 (a test with made-up data)
+//          Natural Language Autoencoders, Anthropic, 7 May 2026: "This feels like a constructed scenario designed to manipulate me"
+// Scene 14 36 + 59: Tracing the thoughts of a large language model, 27 March 2025, https://www.anthropic.com/research/tracing-thoughts-language-model
+// Scene 15 The film reads floor 21 at the last word, "very". That the doubt came from "Wikipedia" is the next chapter's question
+//
+// Chapter 8 (checked 24 December 2026)
+// Scenes 1, 4, 5, 6 and 15  What the six words want, have and tell is made up by hand (src/mind8.js), so it can be checked on paper. Which word
+//            Gemma's own cords pulled is not known here. The match is divided by √4 = 2 because each list has 4 numbers. The book says "the
+//            square root of our embedding dimension"; the paper and the book's own code use the length of a head's list. The film does too
+// Scene 2  "bank", river and money: Google's own example, 31 August 2017, https://research.google/blog/transformer-a-novel-neural-network-architecture-for-language-understanding/
+// Scene 3  75% per whisper is made up; 0.75 to the 7th is 13%
+//          2014: Sutskever, Vinyals, Le, https://arxiv.org/abs/1409.3215 . Long sentences go wrong: Cho et al., https://arxiv.org/abs/1409.1259
+//          Bahdanau, the school exercises, RNNSearch, and Bengio's better word: Bahdanau's letter, published by Andrej Karpathy on 3 December
+//            2024, https://threadreaderapp.com/thread/1864023344435380613.html . The paper: https://arxiv.org/abs/1409.0473
+//          Attention Is All You Need, 2017: https://arxiv.org/abs/1706.03762 . The Beatles, more than 250,000 citations, all eight gone from
+//            Google: https://en.wikipedia.org/wiki/Attention_Is_All_You_Need
+// Scene 8  A machine with one attention head, trained on the page (src/mind8.js): sentences of nine words, eight of them say nothing
+// Scene 9  Seat numbers: the 2017 paper's position waves. Most machines now turn the lists instead (RoPE, https://arxiv.org/abs/2104.09864)
+// Scene 10 GPT-2 small: 12 × 12. Third floor, first head, "flag" to "American"; eleventh floor, eighth head, "and" to "flag", "red", "white",
+//            and it says "blue": the book, figure 8.4. How strong each cord is, and the 144 little pages, are drawn by us
+//          DeepSeek R1: 61 × 128 = 7,808
+// Scene 11 100,000 pieces, about the first Harry Potter: the book, figure 8.9
+// Scenes 12 and 13  2 bytes × 2 × 128 × 128 × 61 = 3,997,696 bytes for a word; 576 × 61 × 2 = 70,272; 56.9 times: the book, figure 8.14.
+//            One card in the room is about 7 KB. Of the 576, 512 are the shared note and 64 carry the position
+//          Sharing costs quality; the short note beat even the full version in their tests; first published May 2024, updated June:
+//            DeepSeek-V2, https://arxiv.org/abs/2405.04434 . There: 93.3% less cache and 5.76 times the speed, against their own older model
+//          An Nvidia B200 carries 192 GB
+//          Phones: average price up 14% to 523 dollars, IDC, February 2026, as reported by
+//            https://tech-insider.org/memory-chip-shortage-2026-ai-consumer-electronics/
+//          Nvidia, −589 billion dollars on 27 January 2025: https://www.bloomberg.com/news/articles/2025-01-27/asml-sinks-as-china-ai-startup-triggers-panic-in-tech-stocks
+// Scene 14 "I'm explicitly now exploring and looking for the next big thing": Llion Jones, TED AI, San Francisco, October 2025,
+//            https://venturebeat.com/ai/sakana-ais-cto-says-hes-absolutely-sick-of-transformers-the-tech-that-powers
+//          Mixed models, and MiniMax going back to calls everywhere: https://blog.korolevalab.com/blog/2026/hybrid-attention/ and
+//            https://huggingface.co/blog/MiniMax-AI/why-did-m2-end-up-as-a-full-attention-model
+//          "Attention is not Explanation", February 2019, https://arxiv.org/abs/1902.10186 ; "Attention is not not Explanation", August 2019,
+//            https://arxiv.org/abs/1908.04626
+//
+// Chapter 9 (checked 24 December 2026)
+// Everywhere The two-dot pictures and their curl are made up (the idea of a spiral of points is the book's). The net that moves the dots has 4,002
+//            knobs and was trained with this page's code (tools/diffusion/train.mjs). A smaller training runs live in scene 8 and is used in scene 12.
+//            The faces are ten of the film's own animal photographs. The machine that draws them is not trained: for ten photos the best guess can
+//            be written down (src/mind9.js). The film says so in scene 13
+// Scene 2  Ian Goodfellow, the bar and "It worked the first time": MIT Technology Review, 21 February 2018,
+//            https://www.technologyreview.com/2018/02/21/145289/the-ganfather-the-man-whos-given-machines-the-gift-of-imagination/
+//            The napkin is ours. A 12-megapixel photo has 12 million dots
+// Scene 3  Sohl-Dickstein, the ink, "I don't think at the time this was seen as exciting", and the quiet years: Quanta, 5 January 2023,
+//            https://www.quantamagazine.org/the-physics-principle-that-inspired-modern-ai-art-20230105/
+//          2015: https://arxiv.org/abs/1503.03585 . 2020, Ho, Jain, Abbeel: https://arxiv.org/abs/2006.11239 (also: guessing the picture was worse)
+// Scene 6  The score: Song and Ermon, 2019, https://arxiv.org/abs/1907.05600
+// Scene 9  No dice, a blurry tree: the book tried it with a real model
+// Scene 10 About 20 hours for 50,000 pictures of 32 x 32, under a minute for a GAN, 10 to 50 times faster: DDIM, https://arxiv.org/abs/2010.02502
+//            "Half as far" is how the smooth road compares with the random one: https://arxiv.org/abs/2011.13456
+// Scene 11 CLIP: https://arxiv.org/abs/2103.00020 . The hat: the book's own test, 0.1652, 0.1129, 0.1064. The little man is our drawing
+// Scene 12 The desert, the shadow and the missing tree: the book. Our drawing. Guidance: Ho and Salimans, https://arxiv.org/abs/2207.12598
+//            The list of what not to draw comes with Alibaba's Wan 2.1 and is in Chinese; some of its lines, translated
+// Scene 13 Kamb and Ganguli: https://arxiv.org/abs/2412.20292 . 350,000 captions, 175 million pictures, 94 near copies: https://arxiv.org/abs/2301.13188
+//          Getty Images v Stability AI: the Court of Appeal in London dismissed the appeal on 10 December 2026. Getty had accepted that the model holds
+//            no copy of its photos: https://pitch.law
+// Scene 14 Over 700 million pictures in the first week, and drawing in order: https://en.wikipedia.org/wiki/GPT_Image . People suspect that a small
+//            diffusion step polishes them at the end. OpenAI has not said
+//          Mercury 2.5, over 1,100 pieces of words a second, as its makers claim, reported by shattered.io, 8 September 2026
+//          Sora: app in September 2025, end announced on 25 March 2026 (Euronews)
 //
 // This film was written with Claude, which Anthropic makes. Say so wherever Anthropic is shown (the credits do).
 

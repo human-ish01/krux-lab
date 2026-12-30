@@ -5,6 +5,10 @@ import { race } from './python/index.js';
 import { RACE } from './programs.js';
 import { makeActs4 } from './acts4.js';
 import { makeActs5 } from './acts5.js';
+import { makeActs6 } from './acts6.js';
+import { makeActs7 } from './acts7.js';
+import { makeActs8 } from './acts8.js';
+import { makeActs9 } from './acts9.js';
 import { nudge } from './blame.js';
 import { HAIR } from './proof.js';
 import { backAll, bets, descend, FRANCE, KNOBS, lesson, LESSONS, nudgeAll, PARIS, slope, TRAINED, WORDS } from './tiny.js';
@@ -559,5 +563,9 @@ export function makeActs({ world, ctx, sfx, changed, paint, beat }) {
     ),
     ...makeActs4({ world, ctx, sfx, changed, until }),
     ...makeActs5({ world, ctx, sfx, changed, until, beat }),
+    ...makeActs6({ world, ctx, sfx, changed, until, beat }),
+    ...makeActs7({ world, ctx, sfx, changed, until, beat }),
+    ...makeActs8({ world, ctx, sfx, changed, until, beat }),
+    ...makeActs9({ world, ctx, sfx, changed, until, beat }),
   };
 }

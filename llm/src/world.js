@@ -41,8 +41,13 @@ import { hotelSet } from './sets/hotel.js';
 import { flapSet } from './sets/flap.js';
 import { glassSet } from './sets/glass.js';
 import { nearSet } from './sets/near.js';
+import { studySet } from './sets/study.js';
+import { racksSet } from './sets/racks.js';
+import { boothSet } from './sets/booth.js';
+import { exchangeSet } from './sets/exchange.js';
+import { darkroomSet } from './sets/darkroom.js';
 
-const MAKE = { tower: towerSet, cubes: cubesSet, mark1: mark1Set, trio: trioSet, bowl: bowlSet, chip: chipSet, peaks: peaksSet, odds: oddsSet, tiny: tinySet, pair: pairSet, forest: forestSet, orbit: orbitSet, city: citySet, duel: duelSet, shadow: shadowSet, worm: wormSet, rail: railSet, doors: doorsSet, phone: phoneSet, room: roomSet, board: boardSet, earth: earthSet, bike: bikeSet, hall: hallSet, winter: winterSet, town: townSet, theatre: theatreSet, moon: moonSet, lift: liftSet, wall: wallSet, slides: slidesSet, bedroom: bedroomSet, hotel: hotelSet, flap: flapSet, glass: glassSet, near: nearSet };
+const MAKE = { tower: towerSet, cubes: cubesSet, mark1: mark1Set, trio: trioSet, bowl: bowlSet, chip: chipSet, peaks: peaksSet, odds: oddsSet, tiny: tinySet, pair: pairSet, forest: forestSet, orbit: orbitSet, city: citySet, duel: duelSet, shadow: shadowSet, worm: wormSet, rail: railSet, doors: doorsSet, phone: phoneSet, room: roomSet, board: boardSet, earth: earthSet, bike: bikeSet, hall: hallSet, winter: winterSet, town: townSet, theatre: theatreSet, moon: moonSet, lift: liftSet, wall: wallSet, slides: slidesSet, bedroom: bedroomSet, hotel: hotelSet, flap: flapSet, glass: glassSet, near: nearSet, study: studySet, racks: racksSet, booth: boothSet, exchange: exchangeSet, darkroom: darkroomSet };
 
 export function createWorld(host, { onChange = () => {}, sfx = () => {} } = {}) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -145,6 +145,7 @@ export function makeFlash({ rig, world, stage, sfx, score, chat }) {
     if (name !== 'rig') world.snap(), world.pause(false);
     s.by = name === 'rig' ? rig : world;
     s.shot = shot;
+    during(s, 0); // the camera is there before the first picture is drawn
   }
   function during(s, k) {
     while (s.at && s.ran < s.at.length && k >= s.at[s.ran][0]) s.at[s.ran++][1](rig, world, sfx);

@@ -120,7 +120,7 @@ export class Score {
   }
 
   // --- sound effects ----------------------------------------------------------------
-  sfx(name, intensity = 1) {
+  sfx(name, intensity = 1, key = 24) {
     if (!this.ctx || !this.enabled) return;
     const ctx = this.ctx;
     const now = ctx.currentTime;
@@ -135,6 +135,15 @@ export class Score {
     }
     if (name === 'click') {
       blip(ctx, out, now, 'triangle', 1400, 700, 0.03, 0.05 * intensity);
+      return;
+    }
+    if (name === 'note') {
+      // the electric piano: a soft hammer, a long tone that dies away, and a little bell on top. `key` counts up from C2
+      const f = 65.406 * 2 ** (key / 12);
+      blip(ctx, this.bus, now, 'sine', f, f, 2.4, 0.15 * intensity);
+      blip(ctx, this.bus, now, 'triangle', f * 1.002, f * 1.002, 1.5, 0.05 * intensity);
+      blip(ctx, this.bus, now, 'sine', f * 4, f * 4, 0.5, 0.018 * intensity);
+      noiseBurst(ctx, out, now, 0.015, 0.03 * intensity, 1800);
       return;
     }
     if (name === 'twang') {

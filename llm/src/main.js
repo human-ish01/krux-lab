@@ -9,18 +9,24 @@ import { Score } from './score.js';
 import { Blackboard } from './blackboard.js';
 import { LESSONS } from './lessons.js';
 import { bookCover } from './book.js';
-import { CHAPTERS, SOON } from './course.js';
+import { CHAPTERS } from './course.js';
 import { trainGateLive } from './course-kit.js';
 import { makePanels } from './panels.js';
 import { makePanels2 } from './panels2.js';
 import { makePanels3 } from './panels3.js';
 import { makePanels4 } from './panels4.js';
 import { makePanels5 } from './panels5.js';
+import { makePanels6 } from './panels6.js';
+import { makePanels7 } from './panels7.js';
+import { makePanels8 } from './panels8.js';
+import { makePanels9 } from './panels9.js';
+import { DEV } from './scale6.js';
 import { makeActs } from './acts.js';
 import { makeScreens } from './screens.js';
 import { photo, photoCredits } from './photos.js';
 import { makeCoder } from './coder.js';
 import { makeFlash } from './flash.js';
+import { ALL, markRead, mount, openBook, PARTS } from './book/index.js';
 
 const $ = (s) => document.querySelector(s);
 // Storage can be missing or refused (private windows, sandboxed frames): the course still runs.
@@ -67,7 +73,7 @@ function openChapter(ch) {
 // ---------- sound ----------
 const score = new Score();
 score.enabled = store.get(SOUND) !== false;
-const sfx = (name, v = 1) => score.ctx && score.enabled && score.sfx(name, v);
+const sfx = (name, v = 1, key) => score.ctx && score.enabled && score.sfx(name, v, key);
 
 // ---------- text ----------
 // Course text is written in this repo, so it may contain HTML. [[id|words]] links a blackboard page.
@@ -109,6 +115,10 @@ const PANELS = {
   ...makePanels3({ world, ctx: () => ctx }),
   ...makePanels4({ world, ctx: () => ctx }),
   ...makePanels5({ world, ctx: () => ctx }),
+  ...makePanels6({ world, ctx: () => ctx, changed }),
+  ...makePanels7({ world, ctx: () => ctx, changed }),
+  ...makePanels8({ world, ctx: () => ctx, changed }),
+  ...makePanels9({ world, ctx: () => ctx, changed }),
 };
 const ACTS = makeActs({ world, ctx: () => ctx, sfx, changed, paint: () => paintPanels(), beat: () => beats[i] });
 const screens = makeScreens({
@@ -152,12 +162,16 @@ function power() {
     else if (onStage === 'rig' || !onStage) world.show(null);
   }, 900);
 }
-function cover(on) {
+const covers = new Set(); // what lies over the stage: a photograph, a reading page, the open book
+function cover(on, what = 'photo') {
+  covers[on ? 'add' : 'delete'](what);
+  on = covers.size > 0;
   if (on === covered) return;
   covered = on;
   if (!on) onStage === 'rig' ? rig.setRunning(true) : world.pause(false);
   power();
 }
+const book = (id) => (cover(true, 'book'), openBook(id, () => cover(false, 'book')));
 function camera(b, still) {
   if (!b.cam) return;
   const [set, shot] = b.cam.split(':'), arrived = set !== onStage;
@@ -248,13 +262,25 @@ function paintFoot() {
       task.done = true;
       paintFoot();
     };
+  } else if (beats[i].kind === 'read') {
+    hint.innerHTML = '<button class="skip">skip to the film</button>';
+    hint.querySelector('.skip').onclick = () => {
+      let k = i;
+      while (beats[k]?.kind === 'read') k++;
+      go(k, true);
+    };
   } else hint.textContent = task ? 'Done' : screens.reelAt ? screens.reelAt.join(' / ') : `${i - sc.at + 1} / ${sc.n}`;
   $('#dialogue .nav-back').disabled = i <= 0;
   next.innerHTML = `${beats[i].next || (i >= beats.length - 1 ? 'Finish' : 'Next')} <span class="arrow">→</span>`;
 }
 
 // ---------- moving through the film ----------
+let leaveRead = null;
 function hideAll() {
+  leaveRead?.();
+  leaveRead = null;
+  cover(false, 'page');
+  $('#read').classList.add('hidden');
   for (const id of ['#story-card', '#title-card', '#choices', '#end']) $(id).classList.add('hidden');
   const acts = $('#dialogue .d-acts');
   acts.innerHTML = '';
@@ -366,6 +392,15 @@ function show(b, fwd) {
     ending(b);
   } else if (b.kind === 'page') {
     page(b);
+    setPanels([]);
+    nav(true);
+    if (fwd) sfx('page', 0.8);
+  } else if (b.kind === 'read') {
+    const el = $('#read');
+    el.classList.remove('hidden');
+    leaveRead = mount(el, b.sec, true);
+    cover(true, 'page');
+    el.scrollTop = 0;
     setPanels([]);
     nav(true);
     if (fwd) sfx('page', 0.8);
@@ -529,6 +564,7 @@ function vote(b) {
 
 const asking = (b) => b.kind === 'ask' || b.kind === 'ways' || b.kind === 'vote';
 function next() {
+  if (beats[i].kind === 'read') markRead(beats[i].sec.id);
   if (beats[i].kind === 'flash') return go(i + 1, true);
   if (asking(beats[i]) && !$('#choices').open) return;
   if (task && !task.done) return;
@@ -556,7 +592,8 @@ function openMenu() {
       <button class="btn-icon" data-close title="Close (Esc)">✕</button>
     </div>
     <div class="chapters">${CHAPTERS.map((c, k) => `<button data-chapter="${k}" class="${c === chapter ? 'current' : ''}"><small>Chapter ${c.numeral}</small>${c.title}</button>`).join('')}</div>
-    <div class="scene-list">${list}${last ? `<p class="soon"><span class="n">?</span><span class="t">Chapter ${SOON.numeral}<small>${SOON.hook}</small></span><span class="st">soon</span></p>` : ''}</div>
+    <div class="scene-list">${list}</div>
+    <button class="btn-secondary" data-book="${PARTS.find((p) => p.ch === chapter.numeral)?.sections[0].id || ''}">Read this chapter as a book</button>
     <div class="eyebrow section-title">Blackboard pages · ${pages.filter(([id]) => seen.has(id)).length} of ${pages.length} opened</div>
     <div class="glossary">${pages
       .map(([id, L]) => `<button data-lesson="${id}">${L.title}<small>${seen.has(id) ? 'read' : ''}</small></button>`)
@@ -566,6 +603,7 @@ function openMenu() {
       <p>The hiker in the snow starts from MakeHuman's body (CC0). The comet, its path and the race are worked out on this page.</p>
       <p>Europe at night: NASA, Black Marble 2016. The Moon: NASA's Scientific Visualization Studio, from the Lunar Reconnaissance Orbiter. Coasts: Natural Earth. Towns: GeoNames (CC BY 4.0). The map of Baarle: © OpenStreetMap contributors (ODbL); its house heights, roofs and trees are made up.</p>
       <p>The big network is AlexNet, one-card version, with the knobs that come with torchvision (BSD licence). The small one that reads your drawing was trained by us on Optical Recognition of Handwritten Digits, E. Alpaydin and C. Kaynak, UCI (CC BY 4.0).</p>
+      ${DEV ? '<p>Chapter 6 is a preview. Its seven story machines were not trained yet: their scores, the guess in the envelope and what they write are test numbers, not results.</p>' : ''}
       <p>Photographs from Wikimedia Commons, cropped: ${photoCredits().map((p) => `${esc(p.what)} (${esc(p.author)}, ${esc(p.licence)})`).join('; ')}.</p>
       <details class="credits"><summary>The ${Object.keys(SMALL).length} small photos of chapter 5</summary><p>${Object.values(SMALL).map((p) => `${esc(p.title.replace(/^File:|\.\w+$/g, ''))} (${esc(p.author.replace(/\s*\(\s*www\.[^)]*\)/, ''))}, ${esc(p.licence)})`).join('; ')}.</p></details>
     </details>
@@ -623,10 +661,12 @@ function boot() {
         <div class="pc-title">${at ? c.scenes[c.beats[at].sc].title : c.title}<small>${c.hook}</small></div>
         <div class="pc-bar"><div style="width:${Math.round((at / c.beats.length) * 100)}%"></div></div>
       </div>
-      <button data-open="${k}" class="${main ? 'btn-primary' : 'btn-secondary'}">${at ? 'Continue' : 'Begin'} <span class="arrow">→</span></button>
+      <div class="pc-btns">${PARTS.some((p) => p.ch === c.numeral) ? `<button data-read="${c.numeral}" class="btn-secondary">Read</button>` : ''}<button data-open="${k}" class="${main ? 'btn-primary' : 'btn-secondary'}">${at ? 'Continue' : 'Begin'} <span class="arrow">→</span></button></div>
     </section>`;
   }).join('');
   $('#home-chapters').onclick = (e) => {
+    const r = e.target.closest('[data-read]');
+    if (r) return book(PARTS.find((p) => p.ch === r.dataset.read).sections[0].id);
     const b = e.target.closest('[data-open]');
     if (!b) return;
     const c = CHAPTERS[+b.dataset.open];
@@ -634,6 +674,14 @@ function boot() {
     begin(placeIn(c));
   };
 
+  // The parts of the book that have no film of their own.
+  const extra = PARTS.filter((p) => !CHAPTERS.some((c) => c.numeral === p.ch));
+  $('#home-chapters').insertAdjacentHTML('beforebegin', `<div class="home-book"><button class="btn-secondary" data-book>Open the whole book</button> ${extra.map((p) => `<button class="btn-ghost" data-book="${p.sections[0].id}">${p.title}</button>`).join('')}</div>`);
+  document.addEventListener('click', (e) => {
+    const x = e.target.closest?.('[data-book]'), ref = e.target.closest?.('#read [data-sec]');
+    if (x) $('#menu').classList.add('hidden'), book(x.dataset.book || undefined);
+    else if (ref) book(ref.dataset.sec);
+  });
   $('#menu-btn').onclick = openMenu;
   $('#prev-chapter').onclick = () => {
     const sc = sceneOf(i), k = beats[i].sc;
@@ -681,7 +729,9 @@ function boot() {
   openChapter(CHAPTERS[(parseInt(q.get('ch'), 10) || 1) - 1] || CHAPTERS[0]);
   if (q.has('beat')) begin(Math.max(0, Math.min(beats.length - 1, parseInt(q.get('beat'), 10) || 0)));
   else if (q.has('scene')) begin(scenes[Math.max(1, Math.min(scenes.length, parseInt(q.get('scene'), 10) || 1)) - 1].at);
-  window.course = { go, next, back, rig, world, flash, CHAPTERS, openChapter, get beats() { return beats; }, get scenes() { return scenes; }, get i() { return i; }, get ctx() { return ctx; }, get task() { return task; } };
+  const page = location.hash.match(/^#read=([a-z0-9-]+)/);
+  if (page) book(page[1]);
+  window.course = { go, next, back, rig, world, flash, CHAPTERS, openChapter, book: { ALL, openBook: book }, get beats() { return beats; }, get scenes() { return scenes; }, get i() { return i; }, get ctx() { return ctx; }, get task() { return task; } };
 }
 
 boot();

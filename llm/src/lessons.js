@@ -6,6 +6,10 @@ import { LESSONS2 } from './lessons2.js';
 import { LESSONS3 } from './lessons3.js';
 import { LESSONS4 } from './lessons4.js';
 import { LESSONS5 } from './lessons5.js';
+import { LESSONS6 } from './lessons6.js';
+import { LESSONS7 } from './lessons7.js';
+import { LESSONS8 } from './lessons8.js';
+import { LESSONS9 } from './lessons9.js';
 
 const T1 = ['XXX.', '.X..', '.X..', '.X..'];
 const J1 = ['.X..', '.X..', '.X..', 'XX..'];
@@ -532,4 +536,8 @@ export const LESSONS = {
   ...LESSONS3,
   ...LESSONS4,
   ...LESSONS5,
+  ...LESSONS6,
+  ...LESSONS7,
+  ...LESSONS8,
+  ...LESSONS9,
 };

@@ -339,7 +339,7 @@ const bigger = [
   dark({ kind: 'vote', id: 'bet', cam: 'bedroom:night', cut: true, tags: [], set: (r, c, w) => w.bedroom.put({ cards: 2, on: 1, day: 3 }), tag: 'Your money', q: '100 million, for a machine nobody has ever built. Do you press start?', opts: ['Yes', 'No way', 'Only if I know the score first'], reply: ['Brave. Somebody else was smarter.', 'Fair. Somebody else found a way.', 'You can\'t know the score first. Can you?'] }),
   dark(say('In 2022, a few people wrote down a number. The score of a giant machine. It wasn\'t finished yet.', { cam: 'flap:side', cut: true, tags: [], cue: 'curious', set: (r, c, w) => w.flap.put([['THE GIANT MACHINE', 'dim'], '', 'FINISHED             NO', ['ITS SCORE         KNOWN', 'teal']]) })),
   {
-    kind: 'end', cue: 'silence', then: 'Chapter 6', sub: 'soon',
+    kind: 'end', cue: 'silence', then: 'Chapter 6', sub: 'Who knew the score?', next: 'Find out',
     lines: ['It gets better when it\'s bigger.', 'Nobody knows why.', 'But their number was right.'],
   },
 ];

@@ -49,7 +49,7 @@ export const LESSONS4 = {
       'In theory folding again and again doubles the pieces each time. Real networks learn far fewer than that. Depth gives you the chance, not the promise.',
     ],
     formulas: [{ expr: 'fold(fold(fold(fold(x))))', legend: [['x', 'what goes in'], ['fold', 'one row: tip, lift, and max(0, …)'], ['inside out', 'the one nearest x happens first']] }, { expr: 'x + fold(x)', legend: [['x', 'what the floor was given'], ['+', 'keep it'], ['fold(x)', 'and add what this floor found. This is how networks got from about 20 rows to 152']] }],
-    notes: ['In 1989 George Cybenko proved that one row is enough for any shape, if it may be as wide as it likes. He used a smooth bend. The proof does not say how wide, and does not say training will find it. One reader of the same book did solve this map with one row of 1,000, using a slower and much heavier way to train.', 'The networks on the table were trained 40,000 steps each, with the same method. We tried two or three step sizes for each and show the best.'],
+    notes: ['In 1989 George Cybenko proved that one row is enough for any shape, if it may be as wide as it likes. He used a smooth bend. The proof does not say how wide, and does not say training will find it. One reader of the same book did solve this map with one row of 1,000, using a way to train that needs far more memory.', 'The networks on the table were trained 40,000 steps each, with the same method. We tried two or three step sizes for each and show the best.'],
     seeAlso: ['relu', 'dead-relu', 'backprop'],
   },
 

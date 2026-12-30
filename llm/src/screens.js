@@ -93,19 +93,20 @@ export function makeScreens({ sfx, onSend }) {
   }
 
   function setPhoto(o, fwd) {
-    clearTimeout(offTimer);
     document.body.classList.toggle('on-photo', !!o);
     if (!o) {
       clearInterval(cutTimer);
-      if (!key) return;
+      if (!key) return; // already fading: leave its timer alone, or an unseen photo stays and catches every click
       key = '';
       ph.classList.remove('on');
+      clearTimeout(offTimer);
       offTimer = setTimeout(() => {
         shots.innerHTML = text.innerHTML = '';
         ph.classList.add('hidden');
       }, 750);
       return;
     }
+    clearTimeout(offTimer);
     ph.classList.remove('hidden');
     void ph.offsetWidth;
     ph.classList.add('on');
