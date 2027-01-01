@@ -1,0 +1,33 @@
+{
+  "station_name": "Station 1",
+  "camera": "http://192.168.1.5:4747/video",
+  "frame_width": 960,
+
+  "count_mode": "crossing",
+  "parts_per_cycle": 1,
+  "zones": {
+    "work": [0.20, 0.30, 0.25, 0.30],
+    "exit": [0.50, 0.55, 0.25, 0.30]
+  },
+  "motion_threshold": 0.02,
+  "crossing_window_s": 3.0,
+  "min_gap_s": 1.0,
+
+  "ideal_cycle_s": null,
+  "learn_cycles": 5,
+  "yellow_after": 1.5,
+  "red_after": 3.0,
+
+  "serial_port": null,
+
+  "clip_seconds": 10,
+  "why": {
+    "provider": "ollama",
+    "ollama_url": "http://localhost:11434",
+    "ollama_model": "qwen3-vl:8b",
+    "claude_model": "claude-opus-5-5"
+  },
+
+  "face_blur": true,
+  "api_port": 8000
+}

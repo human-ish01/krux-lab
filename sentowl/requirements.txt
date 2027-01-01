@@ -1,0 +1,8 @@
+opencv-python
+numpy
+fastapi
+uvicorn
+pyserial
+requests
+# only if you set "provider": "claude" in config.json
+anthropic

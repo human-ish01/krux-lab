@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SentOwl · Floor screen</title>
+<style>
+  :root{
+    --bg:#0e1013; --panel:#171a1f; --line:#262a31; --ink:#e9ecef; --mute:#8b929c;
+    --green:#22c55e; --yellow:#facc15; --red:#ef4444; --grey:#64748b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,Segoe UI,Roboto,sans-serif}
+  header{display:flex;align-items:center;gap:14px;padding:14px 22px;border-bottom:1px solid var(--line)}
+  header b{font-size:20px;letter-spacing:.5px}
+  header .clock{margin-left:auto;color:var(--mute);font-variant-numeric:tabular-nums}
+  .dot{width:10px;height:10px;border-radius:50%;background:var(--grey);display:inline-block}
+  main{display:grid;grid-template-columns:minmax(320px,1fr) minmax(360px,1.2fr);gap:18px;padding:18px 22px}
+  .tile{border-radius:18px;padding:22px;background:var(--panel);border:3px solid var(--grey);transition:border-color .3s, box-shadow .3s}
+  .tile.green{border-color:var(--green)} .tile.yellow{border-color:var(--yellow)}
+  .tile.red{border-color:var(--red);box-shadow:0 0 0 6px rgba(239,68,68,.18);animation:pulse 1.2s infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 14px rgba(239,68,68,.05)}}
+  .name{font-size:22px;color:var(--mute)}
+  .state{font-size:64px;font-weight:800;letter-spacing:1px;margin:4px 0 10px}
+  .green .state{color:var(--green)} .yellow .state{color:var(--yellow)} .red .state{color:var(--red)}
+  .learning .state,.starting .state{color:var(--grey)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+  .stat{background:#0f1215;border:1px solid var(--line);border-radius:12px;padding:12px}
+  .stat .v{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums}
+  .stat .k{color:var(--mute);font-size:13px}
+  .reason{margin-top:12px;padding:14px;border-radius:12px;background:#1d1213;border:1px solid #4a1f22;display:none}
+  .reason.show{display:block}
+  .reason .r{font-size:24px;font-weight:700;color:#fca5a5}
+  .reason .d{color:var(--mute);margin-top:4px}
+  .reason .frames{display:flex;gap:6px;margin-top:10px}
+  .reason .frames img{width:32%;border-radius:6px;border:1px solid var(--line)}
+  .cam{background:#000;border-radius:14px;overflow:hidden;border:1px solid var(--line);position:relative}
+  .cam img{width:100%;display:block}
+  .cam .tag{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.6);padding:4px 8px;border-radius:6px;font-size:12px;color:var(--mute)}
+  .controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  button{background:#20252c;color:var(--ink);border:1px solid #333a43;border-radius:10px;padding:10px 14px;font-size:15px;cursor:pointer}
+  button:hover{background:#2a3039}
+  button.stop{border-color:#7f1d1d} button.run{border-color:#14532d}
+  .feed{margin-top:14px;max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:12px}
+  .feed div{padding:8px 12px;border-bottom:1px solid var(--line);font-size:14px;display:flex;gap:10px}
+  .feed .t{color:var(--mute);font-variant-numeric:tabular-nums;min-width:70px}
+  .small{color:var(--mute);font-size:13px}
+  #alert{position:fixed;inset:auto 0 0 0;background:var(--red);color:#fff;font-size:28px;font-weight:800;text-align:center;padding:18px;transform:translateY(100%);transition:transform .3s}
+  #alert.show{transform:none}
+  @media (max-width:900px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <span class="dot" id="live"></span><b>SentOwl</b><span class="small">floor screen · this PC is playing the edge box</span>
+  <span class="clock" id="clock"></span>
+</header>
+
+<main>
+  <section>
+    <div class="tile starting" id="tile">
+      <div class="name" id="sname">Station</div>
+      <div class="state" id="state">STARTING</div>
+      <div class="stats">
+        <div class="stat"><div class="v" id="count">0</div><div class="k">parts (camera)</div></div>
+        <div class="stat"><div class="v" id="cycle">–</div><div class="k">cycle time, last 3</div></div>
+        <div class="stat"><div class="v" id="since">–</div><div class="k">since last part</div></div>
+      </div>
+      <div class="small" id="sub"></div>
+      <div class="reason" id="reason">
+        <div class="small">Why did it stop? (AI looked at 3 blurred frames)</div>
+        <div class="r" id="rtext"></div>
+        <div class="d" id="rdetail"></div>
+        <div class="frames" id="rframes"></div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <span class="small" style="width:100%">Desk demo controls (they talk to the Arduino):</span>
+      <button class="run" onclick="cmd('run')">▶ Run</button>
+      <button class="stop" onclick="cmd('stop')">■ Stop machine</button>
+      <button onclick="cmd('slow')">🐢 Slow down</button>
+      <button onclick="cmd('normal')">Normal speed</button>
+      <button onclick="summary()">Shift summary</button>
+    </div>
+    <pre class="small" id="sum" style="white-space:pre-wrap"></pre>
+  </section>
+
+  <section>
+    <div class="cam"><img id="frame" alt="camera"><span class="tag" id="camtag">face blur on</span></div>
+    <div class="feed" id="feed"></div>
+  </section>
+</main>
+<div id="alert"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const NICE = {material_ran_out:"Material ran out", operator_away:"Operator away",
+  jig_or_fixture_issue:"Jig / fixture issue", machine_fault:"Machine fault",
+  part_jammed:"Part jammed", changeover:"Changeover", unknown:"Not sure"};
+let lastStatus = null;
+
+setInterval(()=>{ $("clock").textContent = new Date().toLocaleTimeString(); }, 1000);
+setInterval(()=>{ $("frame").src = "/api/frame.jpg?t=" + Date.now(); }, 250);
+
+function beep(){
+  try{ const a=new AudioContext(), o=a.createOscillator(), g=a.createGain();
+    o.frequency.value=880; o.connect(g); g.connect(a.destination); g.gain.value=.15;
+    o.start(); setTimeout(()=>{o.frequency.value=660},200); setTimeout(()=>{o.stop();a.close()},450);}catch(e){}
+}
+
+function render(s){
+  const tile = $("tile");
+  tile.className = "tile " + s.status;
+  $("sname").textContent = s.station;
+  $("state").textContent = {green:"RUNNING", yellow:"SLOW", red:"STOPPED",
+                            learning:"LEARNING", starting:"STARTING"}[s.status] || s.status.toUpperCase();
+  $("count").textContent = s.count;
+  $("cycle").textContent = s.recent_cycle_s ? s.recent_cycle_s.toFixed(1)+"s" : "–";
+  $("since").textContent = s.seconds_since_last_part!=null ? Math.round(s.seconds_since_last_part)+"s" : "–";
+  let sub = [];
+  if (s.ideal_cycle_s) sub.push("normal cycle " + s.ideal_cycle_s + "s (learned)");
+  else sub.push("learning the normal cycle from the first few parts…");
+  if (s.true_count!=null) sub.push(`Arduino says ${s.true_count} → camera ${s.count}`);
+  if (s.stopped_for_s) sub.push("stopped for " + Math.round(s.stopped_for_s) + "s");
+  sub.push(`${s.fps} fps · count mode: ${s.count_mode}`);
+  $("sub").textContent = sub.join("  ·  ");
+  $("camtag").textContent = s.face_blur === "pixelate_all" ? "no face model: whole frame pixelated"
+                          : "face blur: " + s.face_blur;
+
+  const r = s.last_reason;
+  if (s.status === "red" && r){
+    $("reason").classList.add("show");
+    $("rtext").textContent = NICE[r.reason] || r.reason;
+    $("rdetail").textContent = r.detail || "";
+    $("rframes").innerHTML = (r.frames||[]).map(f=>`<img src="${f}">`).join("");
+  } else $("reason").classList.remove("show");
+
+  if (s.status === "red" && lastStatus !== "red"){
+    $("alert").textContent = `⚠ ${s.station} has STOPPED`;
+    $("alert").classList.add("show"); beep();
+    if (window.Notification && Notification.permission === "granted")
+      new Notification("SentOwl", {body: s.station + " has stopped"});
+  }
+  if (s.status !== "red") $("alert").classList.remove("show");
+  lastStatus = s.status;
+}
+
+function addEvents(evs){
+  const feed = $("feed");
+  for (const e of evs){
+    if (e.type === "part") continue; // too many; the counter shows them
+    let txt = e.type;
+    if (e.type==="status") txt = `status ${e.data.from} → ${e.data.to}`;
+    if (e.type==="stopped") txt = "STOPPED" + (e.data.reason && e.data.reason!=="checking..." ? " · " + (NICE[e.data.reason]||e.data.reason) : "");
+    if (e.type==="resumed") txt = `resumed after ${e.data.downtime_s}s`;
+    if (e.type==="operator_command") txt = `button: ${e.data.cmd}`;
+    const row = document.createElement("div");
+    row.innerHTML = `<span class="t">${e.time.slice(11)}</span><span>${txt}</span>`;
+    feed.prepend(row);
+  }
+}
+
+function connect(){
+  const es = new EventSource("/api/stream");
+  es.onmessage = m => { const d = JSON.parse(m.data); $("live").style.background="var(--green)";
+    render(d.stations[0]); addEvents(d.events); };
+  es.onerror = () => { $("live").style.background="var(--red)"; };
+}
+
+async function cmd(c){ await fetch("/api/machine/"+c, {method:"POST"}); }
+async function summary(){
+  const s = (await (await fetch("/api/summary")).json())[0];
+  const reasons = Object.entries(s.stop_reasons).map(([k,v])=>`${NICE[k]||k} ×${v}`).join(", ") || "none";
+  $("sum").textContent =
+`Shift so far (${s.running_for_min} min)
+Parts: ${s.parts}${s.true_parts!=null ? "  (Arduino true count: "+s.true_parts+")" : ""}
+Normal cycle: ${s.ideal_cycle_s ?? "still learning"} s
+Stops: ${s.stops}, downtime ${s.downtime_min} min
+Reasons: ${reasons}
+Clips: ${s.clips.length}`;
+}
+
+if (window.Notification && Notification.permission === "default") Notification.requestPermission();
+connect();
+</script>
+</body>
+</html>
