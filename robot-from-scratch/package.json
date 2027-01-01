@@ -1,0 +1,13 @@
+{
+  "name": "krux-robot-from-scratch",
+  "version": "1.0.0",
+  "description": "Robot From Scratch: a beginner's course that builds, wires, programs and trains a small walking duck in the browser.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node ../film/node_modules/vite/bin/vite.js",
+    "build": "node ../film/node_modules/vite/bin/vite.js build",
+    "preview": "node ../film/node_modules/vite/bin/vite.js preview --port 4210 --strictPort",
+    "check": "node tools/check.mjs"
+  }
+}

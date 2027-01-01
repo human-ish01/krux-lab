@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Robot From Scratch</title>
+    <meta name="description" content="A course for people who have never built a robot. Print it, solder it, wire it, build it, program it and train it, all in the browser." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2318181b'/><rect x='7' y='11' width='7' height='9' rx='2' fill='%2363e6ee'/><rect x='18' y='11' width='7' height='9' rx='2' fill='%2363e6ee'/></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Geist+Pixel&family=Architects+Daughter&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="stage"></div>
+    <div id="tags"></div>
+
+    <header id="topbar" class="hidden">
+      <button id="menu-btn" class="btn-ghost" title="All chapters (M)"><span class="ico">▤</span><span class="lbl">Chapters</span></button>
+      <div class="chapter-stepper">
+        <button id="prev-chapter" class="btn-icon" title="Previous chapter">‹</button>
+        <div id="act-label" class="eyebrow"></div>
+        <button id="next-chapter" class="btn-icon" title="Next chapter">›</button>
+      </div>
+      <div class="spacer"></div>
+      <button id="restart-btn" class="btn-ghost" title="Restart this chapter"><span class="ico">↺</span><span class="lbl">Restart</span></button>
+      <button id="sound-btn" class="btn-ghost" title="Sound"><span class="ico">♪</span><span class="lbl">Sound on</span></button>
+      <button id="settings-btn" class="btn-icon" title="Settings">⚙</button>
+    </header>
+
+    <aside id="notebook" class="hidden">
+      <div class="eyebrow">Your notebook</div>
+      <p class="nb-sub">What you worked out so far.</p>
+      <ol></ol>
+    </aside>
+
+    <div id="panels"></div>
+    <div id="lab"></div>
+
+    <div id="story-card" class="hidden">
+      <article class="page">
+        <div class="eyebrow place"></div>
+        <div class="body"></div>
+        <div class="src"></div>
+      </article>
+    </div>
+
+    <div id="title-card" class="hidden">
+      <div class="eyebrow kicker"></div>
+      <h1><span class="l1"></span><span class="l2 pixel"></span></h1>
+    </div>
+
+    <div id="dialogue" class="hidden">
+      <div class="d-head">
+        <div class="who eyebrow"></div>
+        <div class="review-tag eyebrow hidden"></div>
+      </div>
+      <div class="line"></div>
+      <div class="d-foot">
+        <button class="btn-secondary nav-back" title="Back (←)"><span class="arrow-left">←</span> Back</button>
+        <div class="d-hint"></div>
+        <button class="btn-primary nav-next" title="Next (→ or space)">Next <span class="arrow">→</span></button>
+      </div>
+    </div>
+
+    <div id="choices" class="hidden"></div>
+    <div id="actions" class="hidden"></div>
+    <div id="toasts"></div>
+
+    <!-- The paper page: a roller shutter over a sheet of paper -->
+    <div id="lesson" class="hidden" role="dialog" aria-modal="true" aria-label="Paper page">
+      <div class="lesson-frame">
+        <div class="paper">
+          <button class="lesson-close" title="Close (Esc)">✕</button>
+          <div class="paper-inner"></div>
+        </div>
+        <div class="shutter"><div class="shutter-handle"></div></div>
+      </div>
+    </div>
+
+    <div id="menu" class="modal hidden"></div>
+    <div id="settings" class="modal hidden"></div>
+
+    <main id="home">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">Krux Lab · Course</div>
+          <h1 class="display"><span>Robot From Scratch.</span><span class="pixel">Start knowing nothing.</span></h1>
+          <p class="lead">You'll take a small robot duck apart, find out what every piece is for, and put it back together yourself: print it, solder it, wire it, program it. Then you'll teach it something it can't do yet. Everything happens on this page, in front of you.</p>
+          <div class="meta eyebrow">12 chapters · about 2 hours · real robot · real physics</div>
+        </div>
+      </section>
+      <section class="card progress-card">
+        <div class="pc-left">
+          <div class="eyebrow" id="pc-eyebrow">Loading</div>
+          <div class="pc-title" id="pc-title">Waking the physics engine</div>
+          <div class="pc-bar"><div></div></div>
+        </div>
+        <div class="pc-btns"><button id="home-chapters" class="btn-secondary">Chapters</button><button id="start-btn" class="btn-primary" disabled>Begin <span class="arrow">→</span></button></div>
+      </section>
+      <p class="fineprint">Best on a laptop or desktop, with sound. Your place is saved in this browser.</p>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

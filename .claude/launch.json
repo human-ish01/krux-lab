@@ -12,6 +12,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["--prefix", "film", "run", "preview", "--", "--port", "4173", "--strictPort"],
       "port": 4173
+    },
+    {
+      "name": "robot-from-scratch",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "robot-from-scratch", "run", "dev"],
+      "port": 5210
     }
   ]
 }
